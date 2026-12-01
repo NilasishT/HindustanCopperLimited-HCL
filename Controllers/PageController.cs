@@ -227,10 +227,17 @@ namespace Hindustancopperlimited.Controllers
             return View();
         }
 
-        public ActionResult Search(string id)
+        //public ActionResult Search(string id)
+        //{
+
+        //    TempData["SearchText"] = id;
+
+        //    return View();
+        //}
+        public ActionResult Search(string q)
         {
 
-            TempData["SearchText"] = id;
+            TempData["SearchText"] = q;
 
             return View();
         }
