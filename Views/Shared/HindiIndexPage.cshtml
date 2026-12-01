@@ -3005,7 +3005,7 @@
                                     </button>
                                 </div>
                             </div>
-                            
+
 
                             <div class="gx-access-group">टेक्स्ट आकार</div>
                             <div class="gx-access-grid">
@@ -3022,7 +3022,7 @@
                                         <span>पंक्ति ऊँचाई</span>
                                     </button>
                                 </div>
-                                
+
                             </div>
 
                             <div style="display:none;">
@@ -3040,8 +3040,60 @@
 
                                 <a class="gx-access-link" href="@Url.Action("screenreader", "Page")">स्क्रीन रीडर एक्सेस</a>
                             </div>
-                           
+
                         </div>
+                    </div>
+
+                    <div class="pull-right nav">
+                        <ul class="login-srch-box">
+
+                            @if ((Session["UserType"] != null) && (Session["UserType"].ToString() == "VENDOR" || Session["UserType"].ToString() == "CONTRACTOR"))
+                            {
+                                <li class="dropdown">
+                                    <a href="@Url.Action("LogOut", "VendorRegistration")" title="login" class="login">
+                                        विक्रेता लॉग आउट
+                                    </a>
+                                </li>
+
+                                <li class="dropdown">
+                                    <a href="@Url.Action("Dashboard", "Admin")" title="login" class="login">
+                                        विक्रेता डैशबोर्ड
+                                    </a>
+                                </li>
+                            }
+                            else if (Session["UserType"] != null && Session["UserType"].ToString() != "VENDOR" && Session["UserType"].ToString() != "CONTRACTOR")
+                            {
+                                <li class="dropdown">
+                                    <a href="@Url.Action("LogOut", "Admin")" title="login" class="login">
+                                        लॉग आउट
+                                    </a>
+                                </li>
+
+                                <li class="dropdown">
+                                    <a href="@Url.Action("Dashboard", "Admin")" title="login" class="login">
+                                        एडमिन डैशबोर्ड
+                                    </a>
+                                </li>
+                            }
+                            @*else
+                {
+                    <li>
+                        <a href="@Url.Action("index", "HindiPage")" title="Home"></a>
+                    </li>
+
+                    <li>
+                        <a href="@Url.Action("Index", "Home")"
+                           title="Home"
+                           aria-label="Home">
+                            <i class="fa fa-home fa-lg"
+                               style="color:White; font-size:25px; padding-right:10px"></i>
+                        </a>
+                    </li>
+
+
+                }*@
+
+                        </ul>
                     </div>
 
                 </div>
