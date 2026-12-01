@@ -1572,57 +1572,39 @@
                         </div>
                     </div>
 
-                    <div class="pull-right nav">
-                        <ul class="login-srch-box">
+                    @if ((Session["UserType"] != null) && (Session["UserType"].ToString() == "VENDOR" || Session["UserType"].ToString() == "CONTRACTOR"))
+                    {
+                        <div class="gx-tool">
+                            <a href="@Url.Action("LogOut", "VendorRegistration")" title="login" class="gx-tool-btn">
+                                <img class="dbim-icon" src="/Content/icon/Logout.svg" alt="Logout">
+                            </a>
+                        </div>
 
-                            @if ((Session["UserType"] != null) && (Session["UserType"].ToString() == "VENDOR" || Session["UserType"].ToString() == "CONTRACTOR"))
-                            {
-                                <li class="dropdown">
-                                    <a href="@Url.Action("LogOut", "VendorRegistration")" title="login" class="login">
-                                        Vendor Log Out
-                                    </a>
-                                </li>
 
-                                <li class="dropdown">
-                                    <a href="@Url.Action("Dashboard", "Admin")" title="login" class="login">
-                                        Vendor Dashboard
-                                    </a>
-                                </li>
-                            }
-                            else if (Session["UserType"] != null && Session["UserType"].ToString() != "VENDOR" && Session["UserType"].ToString() != "CONTRACTOR")
-                            {
-                                <li class="dropdown">
-                                    <a href="@Url.Action("LogOut", "Admin")" title="login" class="login">
-                                        Log Out
-                                    </a>
-                                </li>
+                        <div class="gx-tool">
+                            <a href="@Url.Action("Dashboard", "Admin")" title="login" class="gx-tool-btn">
+                                Dashboard
+                            </a>
+                        </div>
 
-                                <li class="dropdown">
-                                    <a href="@Url.Action("Dashboard", "Admin")" title="login" class="login">
-                                        Admin Dashboard
-                                    </a>
-                                </li>
-                            }
-                            @*else
-                            {
-                                <li>
-                                    <a href="@Url.Action("index", "Home")" title="Home"></a>
-                                </li>
+                    }
+                    else if (Session["UserType"] != null && Session["UserType"].ToString() != "VENDOR" && Session["UserType"].ToString() != "CONTRACTOR")
+                    {
+                        <div class="gx-tool">
+                            <a href="@Url.Action("LogOut", "Admin")" title="login" class="gx-tool-btn">
+                                <img class="dbim-icon" src="/Content/icon/Logout.svg" alt="Logout">
+                            </a>
+                        </div>
 
-                                <li>
-                                    <a href="@Url.Action("Index", "Home")"
-                                       title="Home"
-                                       aria-label="Home">
-                                        <i class="fa fa-home fa-lg"
-                                           style="color:White; font-size:25px; padding-right:10px"></i>
-                                    </a>
-                                </li>
 
-                                
-                            }*@
+                        <div class="gx-tool">
+                            <a href="@Url.Action("Dashboard", "Admin")" title="login" class="gx-tool-btn DashboardLink">
+                                Dashboard
+                            </a>
+                        </div>
 
-                        </ul>
-                    </div>
+                    }
+
                 </div>
             </div>
         </div>
