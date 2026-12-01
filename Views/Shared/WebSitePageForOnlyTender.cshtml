@@ -948,6 +948,39 @@
                         </div>
                     </div>
 
+                    @if ((Session["UserType"] != null) && (Session["UserType"].ToString() == "VENDOR" || Session["UserType"].ToString() == "CONTRACTOR"))
+                    {
+                        <div class="gx-tool">
+                            <a href="@Url.Action("LogOut", "VendorRegistration")" title="login" class="gx-tool-btn">
+                                <img class="dbim-icon" src="/Content/icon/Logout.svg" alt="Logout">
+                            </a>
+                        </div>
+
+
+                        <div class="gx-tool">
+                            <a href="@Url.Action("Dashboard", "Admin")" title="login" class="gx-tool-btn">
+                                Dashboard
+                            </a>
+                        </div>
+
+                    }
+                    else if (Session["UserType"] != null && Session["UserType"].ToString() != "VENDOR" && Session["UserType"].ToString() != "CONTRACTOR")
+                    {
+                        <div class="gx-tool">
+                            <a href="@Url.Action("LogOut", "Admin")" title="login" class="gx-tool-btn">
+                                <img class="dbim-icon" src="/Content/icon/Logout.svg" alt="Logout">
+                            </a>
+                        </div>
+
+
+                        <div class="gx-tool">
+                            <a href="@Url.Action("Dashboard", "Admin")" title="login" class="gx-tool-btn">
+                                Dashboard
+                            </a>
+                        </div>
+
+                    }
+
                 </div>
             </div>
         </div>
