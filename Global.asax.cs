@@ -72,22 +72,49 @@ namespace Hindustancopperlimited
             ////    "font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; " +
             ////    "img-src 'self' data: https:;"
             ////);
-            
+
+
+            ////HttpContext.Current.Response.AddHeader(
+            ////    "Content-Security-Policy",
+            ////    "default-src 'self'; " +
+            ////    "script-src 'self' 'unsafe-inline' 'unsafe-eval' " +
+            ////        "https://static.cloudflareinsights.com " +
+            ////        "https://unpkg.com; " +
+            ////    "style-src 'self' 'unsafe-inline' " +
+            ////        "https://fonts.googleapis.com " +
+            ////        "https://cdnjs.cloudflare.com " +
+            ////        "https://unpkg.com; " +
+            ////    "font-src 'self' https://fonts.gstatic.com " +
+            ////        "https://cdnjs.cloudflare.com data:; " +
+            ////    "img-src 'self' data: https:; " +
+            ////    "connect-src 'self' https://*.tile.openstreetmap.org https://unpkg.com;"
+            ////);
 
             HttpContext.Current.Response.AddHeader(
                 "Content-Security-Policy",
                 "default-src 'self'; " +
+
                 "script-src 'self' 'unsafe-inline' 'unsafe-eval' " +
-                    "https://static.cloudflareinsights.com " +
-                    "https://unpkg.com; " +
+                "https://static.cloudflareinsights.com " +
+                "https://unpkg.com " +
+                "https://cse.google.com " +
+                "https://www.google.com; " +
+
                 "style-src 'self' 'unsafe-inline' " +
-                    "https://fonts.googleapis.com " +
-                    "https://cdnjs.cloudflare.com " +
-                    "https://unpkg.com; " +
+                "https://fonts.googleapis.com " +
+                "https://cdnjs.cloudflare.com " +
+                "https://unpkg.com; " +
+
                 "font-src 'self' https://fonts.gstatic.com " +
-                    "https://cdnjs.cloudflare.com data:; " +
+                "https://cdnjs.cloudflare.com data:; " +
+
                 "img-src 'self' data: https:; " +
-                "connect-src 'self' https://*.tile.openstreetmap.org https://unpkg.com;"
+
+                "connect-src 'self' " +
+                "https://*.tile.openstreetmap.org " +
+                "https://unpkg.com " +
+                "https://cse.google.com " +
+                "https://www.google.com;"
             );
 
 
