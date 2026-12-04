@@ -1867,7 +1867,16 @@
 
                 <p class="last-updated"><strong>आगंतुक : </strong> @ApplicationInstance.Application["NoOfVisitors"]</p>
 
-                <p class="last-updated"><strong>अंतिम अपडेट :</strong> @ApplicationInstance.Application["lastUpdated"]</p>
+                @*<p class="last-updated"><strong>अंतिम अपडेट :</strong> @ApplicationInstance.Application["lastUpdated"]</p>*@
+                <p class="last-updated">
+                    <strong>अंतिम अपडेट :</strong>
+                    @if (ApplicationInstance.Application["lastUpdated"] != null)
+                    {
+                        DateTime publishedDate = (DateTime)ApplicationInstance.Application["lastUpdated"];
+
+                        @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
+                    }
+                </p>
             </div>
         </div>
 

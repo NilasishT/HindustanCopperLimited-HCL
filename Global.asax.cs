@@ -28,6 +28,16 @@ namespace Hindustancopperlimited
             //Application["lastUpdated"] = "06/01/2020 17:10:13";
             //Application["NoOfVisitors"] = _tenderContext.tbl_hitCount.FirstOrDefault().intQuantity; 
 
+            // Get Last Published Date and Time
+            string dllPath = System.IO.Path.Combine(
+                HttpRuntime.AppDomainAppPath, "bin", "Hindustancopperlimited.dll"
+            );
+
+            if (System.IO.File.Exists(dllPath))
+            {
+                Application["lastUpdated"] = System.IO.File.GetLastWriteTime(dllPath);
+            }
+
         }
 
         //protected void Session_Start(object sender, EventArgs e)
@@ -46,7 +56,7 @@ namespace Hindustancopperlimited
                 _tenderContext.Entry(hitData).State = EntityState.Modified;
                 _tenderContext.SaveChanges();
                 Application["NoOfVisitors"] = hitData.intQuantity + 1;
-                Application["lastUpdated"] = hitData.LastUpdate;
+                ////Application["lastUpdated"] = hitData.LastUpdate;
             }
             catch { }
             Application.UnLock();
