@@ -32,7 +32,7 @@ namespace Hindustancopperlimited.Models
         public DbSet<AdvId99_CandidateDetails> AdvId99_CandidateDetails { get; set; }
         public DbSet<AdvId99_CandidateDetailsInterview> AdvId99_CandidateDetailsInterview { get; set; }
 
-
+        public DbSet<AdvId99_CandidateDetailsInterview_139> AdvId99_CandidateDetailsInterview_139 { get; set; }
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Vw_Applicationdetails>().HasKey(p => p.Pk_int_CandidateRegistrationID);
