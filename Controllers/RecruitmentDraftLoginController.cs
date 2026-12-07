@@ -3032,7 +3032,7 @@ namespace Hindustancopperlimited.Controllers
                     chl.HeadLine3 = "Kolkata-700019";
                     chl.decipline = candidate.DisciplineName;
                     chl.post = candidate.Postname;
-                    var mem = chl.CreateRequirtment134();
+                    var mem = chl.CreateRequirtment141();
                     byte[] bytesInStream = mem.ToArray();
                     Response.Clear();
                     Response.ContentType = "application/force-download";

@@ -424,10 +424,30 @@
                                                             </td>
 
                                                             <!-- Enquiry Number and Tender Details Link -->
-                                                            <td>
+                                                            @*<td>
+
+                                                                    <a style="color: #0D6EFD; text-decoration: none;"
+                                                                       onmouseover="this.style.textDecoration='underline'"
+                                                                       onmouseout="this.style.textDecoration='none'"
+                                                                       href="@Url.Content("~/Page/TenderListforDetails/" + item.pk_intTenderId)"
+                                                                       target="_blank"
+                                                                       rel="noopener noreferrer"
+                                                                       aria-label="View tender details for enquiry number @item.strEnquiryNo">
+
+                                                                        @item.strEnquiryNo
+
+                                                                        <span class="sr-only">
+                                                                            - View Tender Details
+                                                                        </span>
+
+                                                                    </a>
+
+                                                                </td>*@
+
+                                                            <td style="text-align: @(item.strEnquiryNo != null && item.strEnquiryNo.ToString().Trim().Equals("NA", StringComparison.OrdinalIgnoreCase) ? "left" : "right");">
 
                                                                 <a style="color: #0D6EFD; text-decoration: none;"
-                                                                   onmouseover="this.style.textDecoration='underline'" 
+                                                                   onmouseover="this.style.textDecoration='underline'"
                                                                    onmouseout="this.style.textDecoration='none'"
                                                                    href="@Url.Content("~/Page/TenderListforDetails/" + item.pk_intTenderId)"
                                                                    target="_blank"
@@ -443,6 +463,9 @@
                                                                 </a>
 
                                                             </td>
+
+
+
 
                                                             <!-- Enquiry Date -->
                                                             <td>
