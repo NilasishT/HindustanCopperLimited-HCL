@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -70,6 +70,10 @@ namespace Hindustancopperlimited.GlobalClass
             if (controllerName.ToLower() == "recruitmentadv") return;
             if (controllerName.ToLower() == "recruitmentenglish") return;
             if (controllerName.ToLower() == "recruitmentdraftlogin") return;
+            if (controllerName.ToLower() == "itiapplicationmcp") return;
+            if (controllerName.ToLower() == "recruitmentfixed") return;
+            if (controllerName.ToLower() == "recruitmentkcc") return;
+
             
             if (userId == null)
             {
