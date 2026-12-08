@@ -303,7 +303,7 @@ namespace Hindustancopperlimited.Controllers
 
 
 
-
+        [NonAction]
         public ActionResult OfficeandGodown()
         {
             //ViewBag.OfficeandGodown = dbContext001.tbl_mstPageDetail.Where(x => x.strHindiPageTitle == "कार्यालय और गोदाम").FirstOrDefault().strHindiPageDetails;
