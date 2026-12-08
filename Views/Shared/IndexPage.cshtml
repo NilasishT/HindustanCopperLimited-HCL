@@ -71,7 +71,7 @@
         // ==========================================
 
         var noHindiPages = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
+    {
                 "Page/WebsitePolicies",
                 "Page/BlackListedVendors",
                 "HindiPage/WebsitePolicies",
@@ -100,7 +100,7 @@
         // ==========================================
 
         var englishToHindi = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-        {
+    {
             { "Page/Reg74OfSEBI", "Req74" },
             { "Page/detailofbusiness", "BusinessDetails_Hindi" },
             { "Page/pankyc", "StatementOfDeviation" }
@@ -111,7 +111,7 @@
         // ==========================================
 
         var hindiToEnglish = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-        {
+    {
                 { "Req74", "Reg74OfSEBI" },
                 { "BusinessDetails_Hindi", "detailofbusiness" },
                 { "StatementOfDeviation", "pankyc" }
@@ -2774,7 +2774,8 @@
         DBIM COMPLIANCE: NOTO SANS TYPEFACE (ALL ELEMENTS)
         ===================================================== */
         *:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not(.fa-brands):not(.glyphicon):not([class*="icon"]) {
-            font-family: 'Noto Sans', 'Noto Sans Devanagari', sans-serif !important;
+            /*font-family: 'Noto Sans', 'Noto Sans Devanagari', sans-serif !important;*/
+            font-family: "Noto Sans", sans-serif !important;
         }
 
         /* Protect icon fonts so icons never break */
@@ -2942,7 +2943,7 @@
 
 </head>
 <body>
-    
+
     <!-- #region MySection -->
     <header class="gx-header" id="gxHeader">
 
@@ -2950,7 +2951,7 @@
         <div class="gx-topbar">
             <div class="gx-container gx-topbar-inner">
 
-                
+
 
                 <div class="gx-tools">
 
@@ -3087,10 +3088,10 @@
             <div class="gx-container gx-brand-inner">
 
                 <div class="gx-logos">
-                    <a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
-                        <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
-                    </a>
-                    
+                    @*<a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
+                            <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
+                        </a>*@
+
                     <a class="gx-logo-link" href="@Url.Action("Index", "Home")" title="Hindustan Copper Limited - Home">
                         <img class="gx-logo" src="@Url.Content("~/Content/img/logo2.png")" alt="Hindustan Copper Limited" decoding="async">
                     </a>
@@ -3104,8 +3105,13 @@
 
                     </button>
                 </form>
-                <a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="Digital India">
-                    <img src="~/Content/icon/Digital_India.svg" alt="Digital India" loading="lazy" decoding="async" style=" height: 84px;">
+
+                @*<a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="Digital India">
+                        <img src="~/Content/icon/Digital_India.svg" alt="Digital India" loading="lazy" decoding="async" style=" height: 84px;">
+                    </a>*@
+
+                <a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
+                    <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
                 </a>
 
                 <button type="button" class="gx-burger" id="gxBurger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="gxNavPanel">
@@ -3505,7 +3511,7 @@
                     <li><span class="hcl-ico"></span><h3>Customer Focus</h3><p>We deliver reliable copper products and services our customers trust.</p></li>
                     <li><span class="hcl-ico"></span><h3>Nation Building</h3><p>We contribute to India's self-reliance in copper as a Government of India enterprise.</p></li>
                 </ul>
-               
+
             </section>
 
             <!--<section class="hcl-section" id="history" aria-labelledby="histHeading">
@@ -3518,7 +3524,6 @@
                 <li><span class="yr">Integrated producer</span><p>Mining, beneficiation, smelting, refining and casting into saleable copper products.</p></li>
                 <li><span class="yr">Today</span><p>Expanding mining capacity and serving industry with copper cathode, CC rod and allied products.</p></li>
             </ol>-->
-           
             <!--</section>-->
             <section class="hcl-section" id="history" aria-labelledby="histHeading">
                 <h2 style="margin-bottom: 20px;" class="hcl-title" id="histHeading">Our History &amp; Journey</h2>
@@ -3542,7 +3547,7 @@
                         <p>We continue to expand our mining capacity while serving industry with copper cathode (pure copper sheets), continuous cast (CC) copper rod (used to make electrical wires and cables) and allied products.</p>
                     </li>
                 </ol>
-              
+
             </section>
 
             <div class="hcl-grid-2">
@@ -3584,7 +3589,7 @@
                     </h2>
                     <p>Welcome to the Hindustan Copper Limited Vendor Portal.</p>
                     <p>Register your business, check your vendor registration status and view public tender notices through the Hindustan Copper Limited Vendor Portal.</p>
-                    
+
                     <a class="login meripehchan-btn external-confirm" href="@Url.Action("login", "VendorRegistration")">Vendor Login</a>
                 </section>
             </div>
@@ -3677,7 +3682,7 @@
                     </a>
                 </div>
                 <p class="last-updated"><strong>Visitors : </strong> @ApplicationInstance.Application["NoOfVisitors"]</p>
-                @*<p class="last-updated"><strong>Last Updated :</strong> @ApplicationInstance.Application["lastUpdated"]</p>*@                
+                @*<p class="last-updated"><strong>Last Updated :</strong> @ApplicationInstance.Application["lastUpdated"]</p>*@
 
                 <p class="last-updated">
                     <strong>Last Updated :</strong>
