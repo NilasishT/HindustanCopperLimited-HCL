@@ -7,6 +7,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <!-- Canonical Tag -->
+    <link rel="canonical" href="@Request.Url.GetLeftPart(UriPartial.Path)" />
+
     @*@{
             var authority = Request.Url.GetLeftPart(UriPartial.Authority);
             var controllerObj = ViewContext.RouteData.Values["controller"];
@@ -64,7 +67,7 @@
         // ==========================================
 
         var noHindiPages = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
+{
                 "Page/WebsitePolicies",
                 "Page/BlackListedVendors",
                 "HindiPage/WebsitePolicies",
@@ -85,15 +88,16 @@
                 "Page/ArcrivedTenderList",
 
                 "Home/TermsandCondition",
-                "Home/PrivacyPolicy"
-            };  
+                "Home/PrivacyPolicy",
+                "Page/screenreader"
+            };
 
         // ==========================================
         // ENGLISH ACTION -> HINDI ACTION
         // ==========================================
 
         var englishToHindi = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-        {
+{
                 { "Page/Reg74OfSEBI", "Req74" },
                 { "Page/detailofbusiness", "BusinessDetails_Hindi" },
                 { "Page/pankyc", "StatementOfDeviation" }
@@ -104,7 +108,7 @@
         // ==========================================
 
         var hindiToEnglish = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-        {
+{
                 { "Req74", "Reg74OfSEBI" },
                 { "BusinessDetails_Hindi", "detailofbusiness" },
                 { "StatementOfDeviation", "pankyc" }
@@ -287,6 +291,8 @@
     <meta name="description" content="@(ViewData["MetaDescription"] ?? "हिंदुस्तान कॉपर लिमिटेड (एचसीएल) भारत की अग्रणी तांबा उत्पादक कंपनी है, जो तांबे के खनन, संकेंद्रण, प्रगलन, परिशोधन और डाउनस्ट्रीम उत्पादों के क्षेत्र में कार्यरत है।")" />
     <meta name="keywords" content="@(ViewData["MetaKeywords"] ?? "हिंदुस्तान कॉपर लिमिटेड, एचसीएल, तांबा उत्पादक, तांबा खनन, तांबा संकेंद्रण, तांबा प्रगलन, तांबा परिशोधन, तांबा उत्पाद, तांबा कैथोड, तांबा सांद्रण, तांबा छड़ें, खान मंत्रालय, एचसीएल भारत, Hindustan Copper Limited, HCL, Copper Producer, Copper Mining, Copper Beneficiation, Copper Smelting, Copper Refining, Copper Products, Copper Cathodes, Copper Concentrates, Copper Rods, Ministry of Mines, HCL India.")" />
 
+    <meta property="og:title" content="@(ViewData["OgTitle"] ?? ViewData["Title"] ?? "हिंदुस्तान कॉपर लिमिटेड | भारत का अग्रणी तांबा उत्पादक")" />
+    <meta property="og:description" content="@(ViewData["OgDescription"] ?? ViewData["MetaDescription"] ?? "हिंदुस्तान कॉपर लिमिटेड (एचसीएल) भारत की अग्रणी तांबा उत्पादक कंपनी है, जो तांबे के खनन, संकेंद्रण, प्रगलन, परिशोधन और डाउनस्ट्रीम उत्पादों के क्षेत्र में कार्यरत है।")" />
 
 
     <script>

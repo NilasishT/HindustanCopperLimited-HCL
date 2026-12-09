@@ -8,7 +8,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     @*<meta name="viewport" content="width=device-width, initial-scale=1">*@
     <meta name="viewport" content="width=1024, initial-scale=1.0">
-    <title>@ViewBag.Title</title>
+
     <!-- Canonical Tag -->
     <link rel="canonical" href="@Request.Url.GetLeftPart(UriPartial.Path)" />
 
@@ -37,8 +37,17 @@
     <script src="@Url.Content("~/AdminCssJs/js/jquery.number.js?a=5")"></script>
     <script src="@Url.Content("~/AdminCssJs/js/numericInput.min.js")"></script>
     <script type="text/javascript" src="@Url.Content("~/AdminCssJs/js/plugins/jquery.dataTables.min.js")"></script>
-    <meta name="description" content="Hindustan Copper Limited (HCL), a public sector undertaking under the administrative control of the Ministry of Mines, was incorporated on 9th November 1967. It has the distinction of being the nation’s only vertically integrated copper producing company as it manufactures copper right from the stage of mining to beneficiation, smelting, refining and casting of refined copper metal into downstream saleable products." />
-    <meta name="keywords" content="hindustan, hindustan copper, hindustan Copper Limited, HCL, copper producing company, manufactures copper, continuous cast copper rod manufactures, copper cathode manufactures, copper concentrate manufactures, copper sulphate manufactures, tamra bhavan, hcl procurement manual, hcl vendor registration, copper news" />
+
+    @*<title>@ViewBag.Title</title>
+        <meta name="description" content="Hindustan Copper Limited (HCL), a public sector undertaking under the administrative control of the Ministry of Mines, was incorporated on 9th November 1967. It has the distinction of being the nation’s only vertically integrated copper producing company as it manufactures copper right from the stage of mining to beneficiation, smelting, refining and casting of refined copper metal into downstream saleable products." />
+        <meta name="keywords" content="hindustan, hindustan copper, hindustan Copper Limited, HCL, copper producing company, manufactures copper, continuous cast copper rod manufactures, copper cathode manufactures, copper concentrate manufactures, copper sulphate manufactures, tamra bhavan, hcl procurement manual, hcl vendor registration, copper news" />*@
+
+    <title>@(ViewData["Title"] ?? "Hindustan Copper Limited | India’s Leading Copper Producer")</title>
+    <meta name="description" content="@(ViewData["MetaDescription"] ?? "Hindustan Copper Limited (HCL) is India’s leading copper producer, engaged in copper mining, beneficiation, smelting, refining and downstream products.")" />
+    <meta name="keywords" content="@(ViewData["MetaKeywords"] ?? "Hindustan Copper Limited, HCL, copper producer, copper mining, copper beneficiation, copper smelting, copper refining, copper products, copper cathodes, copper concentrates, copper rods, Ministry of Mines, HCL India.")" />
+
+    <meta property="og:title" content="@(ViewData["OgTitle"] ?? ViewData["Title"] ?? "Hindustan Copper Limited | India’s Leading Copper Producer")" />
+    <meta property="og:description" content="@(ViewData["OgDescription"] ?? ViewData["MetaDescription"] ?? "Hindustan Copper Limited (HCL) is India’s leading copper producer, engaged in copper mining, beneficiation, smelting, refining and downstream products.")" />
 
 
 </head>
@@ -69,7 +78,7 @@
                                         <ul class="breadcrumb">
 
                                             <li><a href="/Admin/Dashboard"></a></li>
-                                           
+
                                             <li><a href="@Url.Action("Dashboard", "Admin")" aria-label="Home"></a></li>
 
                                             @if (Session["VendorCode"] != null)
@@ -134,7 +143,7 @@
                     </div>*@
 
 
-               
+
 
             </header>
             <!-- Side-Nav-->
@@ -151,7 +160,7 @@
                     <ul class="sidebar-menu">
 
                         @Html.Partial("MenuDashboard")
-                        
+
                     </ul>
 
 
@@ -167,7 +176,7 @@
 
                     </div>
 
-                    
+
 
                 </div>
                 <div class="row mt-20">
@@ -434,7 +443,7 @@
                 })
             })
         </script>
-
+    </div>
 
 </body>
 </html>

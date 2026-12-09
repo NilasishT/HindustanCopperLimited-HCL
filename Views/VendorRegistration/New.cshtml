@@ -48,7 +48,7 @@
                                         <div class="form-group">
                                             <div class="col-lg-10">
 
-                                                @Html.TextBoxFor(model => model.strNameofFirmCompany, null, new { @class = "form-control", autocomplete = "organization" })
+                                                @Html.TextBoxFor(model => model.strNameofFirmCompany, null, new { @class = "form-control", autocomplete = "organization", placeholder = "Enter Firm/ Company Name" })
                                                 @Html.ValidationMessageFor(model => model.strNameofFirmCompany)
                                             </div>
                                         </div>
@@ -65,7 +65,7 @@
                                         <label for="fk_intConstitutionFirmID">Type of the Firm<span style="color: #DC3545"><span aria-hidden="true"> (*)</span><span class="sr-only"> (required)</span></span></label>
                                         <div class="form-group">
                                             <div class="col-lg-10">
-                                                @Html.DropDownList("fk_intConstitutionFirmID", null, "--- Select ---", new { @class = "form-control" })
+                                                @Html.DropDownList("fk_intConstitutionFirmID", null, "--- Select Firm ---", new { @class = "form-control" })
                                             </div>
                                         </div>
 
@@ -84,7 +84,7 @@
                                         <div class="form-group">
                                             <div class="col-lg-10">
 
-                                                @Html.TextBoxFor(model => model.str_company_others, null, new { @class = "form-control" })
+                                                @Html.TextBoxFor(model => model.str_company_others, null, new { @class = "form-control", placeholder = "Enter Type of Firm" })
                                             </div>
                                         </div>
                                     </fieldset>
@@ -105,7 +105,7 @@
                                         <div class="form-group">
                                             <div class="col-lg-10">
                                                 <label for="str_country">Country<span style="color: #DC3545"><span aria-hidden="true"> (*)</span><span class="sr-only"> (required)</span></span></label>
-                                                @Html.DropDownList("str_country", null, "--- Select ---", new { @class = "form-control" })
+                                                @Html.DropDownList("str_country", null, "--- Select Country ---", new { @class = "form-control" })
                                             </div>
                                         </div>
                                     </fieldset>
@@ -121,7 +121,7 @@
                                         <div class="form-group">
                                             <div class="col-lg-10">
                                                 <label id="GST" for="strGSTNo">GST No.<span style="color: #DC3545"><span aria-hidden="true"> (*)</span><span class="sr-only"> (required)</span></span></label>
-                                                @Html.TextBoxFor(model => model.strGSTNo, null, new { @class = "form-control" })
+                                                @Html.TextBoxFor(model => model.strGSTNo, null, new { @class = "form-control", placeholder = "Enter GST No." })
                                             </div>
                                         </div>
                                     </fieldset>
@@ -139,11 +139,11 @@
                                             <div class="col-lg-10">
                                                 @if (TempData["PanNo"] == "YES")
                                                 {
-                                                    @Html.TextBoxFor(model => model.strPANNo, null, new { @class = "form-control" })
+                                                    @Html.TextBoxFor(model => model.strPANNo, null, new { @class = "form-control", placeholder = "Enter PAN No." })
                                                 }
                                                 else
                                                 {
-                                                    @Html.TextBoxFor(model => model.strPANNo, null, new { @class = "form-control" })
+                                                    @Html.TextBoxFor(model => model.strPANNo, null, new { @class = "form-control", placeholder = "Enter PAN No." })
                                                 }
 
                                             </div>
@@ -162,7 +162,7 @@
                                         <label for="int_fk_CompanyStatusID">Status of Company<span style="color: #DC3545"><span aria-hidden="true"> (*)</span><span class="sr-only"> (required)</span></span></label>
                                         <div class="form-group">
                                             <div class="col-lg-10">
-                                                @Html.DropDownList("int_fk_CompanyStatusID", null, "--- Select ---", new { @class = "form-control" })
+                                                @Html.DropDownList("int_fk_CompanyStatusID", null, "--- Select Company Status ---", new { @class = "form-control" })
                                             </div>
                                         </div>
 
@@ -181,7 +181,7 @@
                                         <div class="form-group">
                                             <div class="col-lg-10">
 
-                                                @Html.DropDownList("str_serviceprovidertype", null, "--- Select ---", new { @class = "form-control" })
+                                                @Html.DropDownList("str_serviceprovidertype", null, "--- Select Service Provider ---", new { @class = "form-control" })
                                             </div>
                                         </div>
                                     </fieldset>
@@ -204,7 +204,7 @@
                                                 @Html.DropDownList("strIsManpowerSupplier", new List<SelectListItem> {
                                                   new SelectListItem {Text="Yes",Value="Yes"},
                                                   new SelectListItem {Text="No",Value="No"}
-                                                                           }, "--- Select ---", new { @class = "form-control" })
+                                                                           }, "--- Select ManPower Provided ---", new { @class = "form-control" })
                                             </div>
                                         </div>
                                     </fieldset>
@@ -234,7 +234,7 @@
                                     <div class="form-group">
                                         <div class="col-lg-10">
 
-                                            @Html.TextAreaFor(model => model.strCorrespondenceAddress, new { @class = "form-control", autocomplete = "street-address" })
+                                            @Html.TextAreaFor(model => model.strCorrespondenceAddress, new { @class = "form-control", autocomplete = "street-address", placeholder = "Enter Address" })
 
                                         </div>
                                     </div>
@@ -242,7 +242,7 @@
                                     <div class="form-group">
                                         <div class="col-lg-10">
 
-                                            @Html.TextBoxFor(model => model.str_city, null, new { @class = "form-control", autocomplete = "address-level2" })
+                                            @Html.TextBoxFor(model => model.str_city, null, new { @class = "form-control", autocomplete = "address-level2", placeholder = "Enter City" })
 
                                         </div>
                                     </div>
@@ -251,7 +251,7 @@
                                         <div class="col-lg-10">
 
 
-                                            @Html.DropDownList("str_state", null, "--- Select ---", new { @class = "form-control" })
+                                            @Html.DropDownList("str_state", null, "--- Select State ---", new { @class = "form-control" })
                                         </div>
                                     </div>
 
@@ -259,7 +259,7 @@
                                     <div class="form-group">
                                         <div class="col-lg-10">
                                             @*   @Html.DropDownList("str_country", null, "--- Select ---", new { @class = "form-control" })*@
-                                            @Html.TextBox("country", null, new { @class = "form-control", @readonly = "readonly" })
+                                            @Html.TextBox("country", null, new { @class = "form-control", @readonly = "readonly", placeholder = "Enter Country" })
 
                                         </div>
                                     </div>
@@ -269,7 +269,7 @@
                                     <div class="form-group">
                                         <div class="col-lg-10">
 
-                                            @Html.TextBoxFor(model => model.str_pin, null, new { @class = "form-control", autocomplete = "postal-code" })
+                                            @Html.TextBoxFor(model => model.str_pin, null, new { @class = "form-control", autocomplete = "postal-code", placeholder = "Enter Pin" })
                                         </div>
                                     </div>
                                 </fieldset>
@@ -290,7 +290,7 @@
                                     <div class="form-group">
                                         <div class="col-lg-10">
 
-                                            @Html.TextBoxFor(model => model.strPhone1, null, new { @class = "form-control", autocomplete = "tel" })
+                                            @Html.TextBoxFor(model => model.strPhone1, null, new { @class = "form-control", autocomplete = "tel", placeholder = "Enter STD Code with Phone No" })
 
                                         </div>
                                     </div>
@@ -298,7 +298,7 @@
                                     <div class="form-group">
                                         <div class="col-lg-10">
 
-                                            @Html.TextBoxFor(model => model.strFax, null, new { @class = "form-control" })
+                                            @Html.TextBoxFor(model => model.strFax, null, new { @class = "form-control", placeholder = "Enter Fax" })
                                             @Html.ValidationMessageFor(model => model.strFax, "", new { @class = "text-danger" })
                                         </div>
                                     </div>
@@ -306,7 +306,7 @@
                                     <label for="strWebsite1">Website</label>
                                     <div class="form-group">
                                         <div class="col-lg-10">
-                                            @Html.TextBoxFor(model => model.strWebsite1, null, new { @class = "form-control", autocomplete = "url" })
+                                            @Html.TextBoxFor(model => model.strWebsite1, null, new { @class = "form-control", autocomplete = "url", placeholder = "Enter Website" })
                                             @Html.ValidationMessageFor(model => model.strWebsite1, "", new { @class = "text-danger" })
                                         </div>
                                     </div>
@@ -316,14 +316,14 @@
                                     <label for="strMobile">Mobile<span style="color: #DC3545"><span aria-hidden="true"> (*)</span><span class="sr-only"> (required)</span></span></label>
                                     <div class="form-group">
                                         <div class="col-lg-10">
-                                            @Html.TextBoxFor(model => model.strMobile, null, new { @class = "form-control", autocomplete = "tel" })
+                                            @Html.TextBoxFor(model => model.strMobile, null, new { @class = "form-control", autocomplete = "tel", placeholder = "Enter Mobile" })
                                             @Html.ValidationMessageFor(model => model.strMobile, "", new { @class = "text-danger" })
                                         </div>
                                     </div>
                                     <label for="strEmail">E-mail<span style="color: #DC3545"><span aria-hidden="true"> (*)</span><span class="sr-only"> (required)</span></span></label>
                                     <div class="form-group">
                                         <div class="col-lg-10">
-                                            @Html.TextBoxFor(model => model.strEmail, null, new { @class = "form-control", autocomplete = "email" })
+                                            @Html.TextBoxFor(model => model.strEmail, null, new { @class = "form-control", autocomplete = "email", placeholder = "Enter E-mail" })
                                             @Html.ValidationMessageFor(model => model.strEmail, "", new { @class = "text-danger" })
                                         </div>
                                     </div>
@@ -340,13 +340,13 @@
                                     <label for="strNameContactPerson">Name of Contact Person<span style="color: #DC3545"><span aria-hidden="true"> (*)</span><span class="sr-only"> (required)</span></span></label>
                                     <div class="form-group">
                                         <div class="col-lg-10">
-                                            @Html.TextBoxFor(model => model.strNameContactPerson, null, new { @class = "form-control", autocomplete = "name" })
+                                            @Html.TextBoxFor(model => model.strNameContactPerson, null, new { @class = "form-control", autocomplete = "name", placeholder = "Enter Name of Contact Person" })
                                         </div>
                                     </div>
                                     <label for="strDesignationofContactPerson">Designation of Contact Person<span style="color: #DC3545"><span aria-hidden="true"> (*)</span><span class="sr-only"> (required)</span></span></label>
                                     <div class="form-group">
                                         <div class="col-lg-10">
-                                            @Html.TextBoxFor(model => model.strDesignationofContactPerson, null, new { @class = "form-control", autocomplete = "organization-title" })
+                                            @Html.TextBoxFor(model => model.strDesignationofContactPerson, null, new { @class = "form-control", autocomplete = "organization-title", placeholder = "Enter Designation of Contact Person" })
                                         </div>
                                     </div>
 
@@ -356,7 +356,7 @@
                                             @Html.DropDownList("strTypeofIndustry", new List<SelectListItem> {
                                               new SelectListItem {Text="Yes",Value="MSME"},
                                               new SelectListItem {Text="No",Value="OTHERS"}
-                                                                       }, "--- Select ---", new { @id = "strTypeofIndustry", @class = "form-control" })
+                                                                       }, "--- Select Firm MSME ---", new { @id = "strTypeofIndustry", @class = "form-control" })
 
                                         </div>
                                     </div>
@@ -364,7 +364,7 @@
                                         <label id="cast" for="intfk_CategoryID">Category of MSME <span style="color: #DC3545"><span aria-hidden="true"> (*)</span><span class="sr-only"> (required)</span></span></label>
                                         <div class="form-group">
                                             <div class="col-lg-10">
-                                                @Html.DropDownList("intfk_CategoryID", null, "--- Select ---", new { @class = "form-control" })<span id="errmsgStatusofMSME"></span>
+                                                @Html.DropDownList("intfk_CategoryID", null, "--- Select Category of MSME ---", new { @class = "form-control" })<span id="errmsgStatusofMSME"></span>
                                             </div>
                                         </div>
                                     </div>
@@ -376,7 +376,7 @@
                                         <div class="col-lg-10">
 
 
-                                            @Html.TextAreaFor(model => model.str_companydesc, new { @class = "form-control" })
+                                            @Html.TextAreaFor(model => model.str_companydesc, new { @class = "form-control", placeholder = "Enter Description of Business" })
 
 
                                         </div>
@@ -530,7 +530,7 @@
                             </label>
                             <noscript><span class="error-text" style="color: #DC3545"> JavaScript is required to show this security question.</span></noscript>
                             <br />
-                            <input id="CaptchaRoniInput" type="text" maxlength="2" size="4" inputmode="numeric" autocomplete="off" class="form-control" style="width: 90px; display: inline-block;" title="Enter the answer as a number" />
+                            <input id="CaptchaRoniInput" type="text" maxlength="2" size="4" inputmode="numeric" autocomplete="off" class="form-control" style="width: 120px; display: inline-block;" title="Enter the answer as a number" placeholder="Enter Answer" />
                         </div>
                         <script type="text/javascript">
                             var a = Math.ceil(Math.random() * 10);
