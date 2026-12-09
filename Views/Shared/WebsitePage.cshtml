@@ -68,7 +68,7 @@
         // ==========================================
 
         var noHindiPages = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
+    {
             "Page/WebsitePolicies",
             "Page/BlackListedVendors",
             "HindiPage/WebsitePolicies",
@@ -90,14 +90,14 @@
 
             "Home/TermsandCondition",
             "Home/PrivacyPolicy"
-        };          
+        };
 
         // ==========================================
         // ENGLISH ACTION -> HINDI ACTION
         // ==========================================
 
         var englishToHindi = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-        {
+    {
                 { "Page/Reg74OfSEBI", "Req74" },
                 { "Page/detailofbusiness", "BusinessDetails_Hindi" },
                 { "Page/pankyc", "StatementOfDeviation" }
@@ -108,7 +108,7 @@
         // ==========================================
 
         var hindiToEnglish = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-        {
+    {
                 { "Req74", "Reg74OfSEBI" },
                 { "BusinessDetails_Hindi", "detailofbusiness" },
                 { "StatementOfDeviation", "pankyc" }
@@ -297,6 +297,9 @@
     <title>@(ViewData["Title"] ?? "Hindustan Copper Limited | India’s Leading Copper Producer")</title>
     <meta name="description" content="@(ViewData["MetaDescription"] ?? "Hindustan Copper Limited (HCL) is India’s leading copper producer, engaged in copper mining, beneficiation, smelting, refining and downstream products.")" />
     <meta name="keywords" content="@(ViewData["MetaKeywords"] ?? "Hindustan Copper Limited, HCL, copper producer, copper mining, copper beneficiation, copper smelting, copper refining, copper products, copper cathodes, copper concentrates, copper rods, Ministry of Mines, HCL India.")" />
+
+    <meta property="og:title" content="@(ViewData["OgTitle"] ?? ViewData["Title"] ?? "Hindustan Copper Limited | India’s Leading Copper Producer")" />
+    <meta property="og:description" content="@(ViewData["OgDescription"] ?? ViewData["MetaDescription"] ?? "Hindustan Copper Limited (HCL) is India’s leading copper producer, engaged in copper mining, beneficiation, smelting, refining and downstream products.")" />
 
 
     <style>
