@@ -1,7 +1,7 @@
 ﻿
 @model Hindustancopperlimited.Models.T_GrievanceMaster
 @{
-    
+
     ViewBag.Title = "Status Complaint | Hindustan Copper Limited";
     ViewBag.MetaDescription = "Hindustan Copper Limited (HCL) is India’s leading copper producer, engaged in copper mining, beneficiation, smelting, refining and downstream products.";
     ViewBag.MetaKeywords = "Hindustan Copper Limited, HCL, copper producer, copper mining, copper beneficiation, copper smelting, copper refining, copper products, copper cathodes, copper concentrates, copper rods, Ministry of Mines, HCL India.";
@@ -10,83 +10,84 @@
 }
 
 @*<div class="wrap" style="margin: 51px auto;">
-    <div class="header" style="align-content:center;margin-left:400px">
-        <table width="50%" border="0" cellspacing="0" cellpadding="0">
-            <tr>
-                <td><img src="../Content/img/UnderContruction.png" width="100%" height="188" /></td>
-            </tr>
-        </table>
-    </div>
-</div>*@
-
-       <div class="row" style="width:100%">
-              <div class="vigiTop">
-             
-              <h1>STATUS OF COMPLAINT</h1>
-              </div>
+        <div class="header" style="align-content:center;margin-left:400px">
+            <table width="50%" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                    <td><img src="../Content/img/UnderContruction.png" width="100%" height="188" alt="Under Contruction"/></td>
+                </tr>
+            </table>
         </div>
+    </div>*@
+
+<div class="row" style="width:100%">
+    <div class="vigiTop">
+
+        <h1>STATUS OF COMPLAINT</h1>
+    </div>
+</div>
 
 
 
 @using (Html.BeginForm("Status_Complaint", "Vigilance", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal" }))
 {
-<div class="container">
+    <div class="container">
         <div class="row">
-              		<div class="col-lg-8 col-md-12 col-sm-12">
-                      <div class="aboutus_area wow fadeInLeft wow fadeInUp">
-                      		<h2 style="text-align: center!important;">Check Status</h2>
-                      </div>
-                  </div>
-
-                  <div class="col-lg-12">
-                  
-                 <div class="col-lg-8">
-                  <div class="well bs-component">
-                   <div class="form-horizontal">
-                    <fieldset>
-                        @Html.LabelFor(model => model.vchCompRegNo, "Complain No.:", new { @class = "col-lg-6 control-label" })
-
-                        <div class="form-group">
-                            <div class="col-lg-4" style="padding-top:9px">
-
-                                @Html.TextBoxFor(model => model.vchCompRegNo, null, new { @class = "form-control" })
-
-                            </div>
-                        </div>
-                    </fieldset>
-                  
-                 
-                    <fieldset>
-                        @Html.LabelFor(model => model.dtmDob, "Date of Birth:", new { @class = "col-lg-6 control-label" })
-
-                        <div class="form-group">
-                            <div class="col-lg-6" style="padding-top:9px">
-
-                                @Html.TextBoxFor(model => model.dtmDob, new { @class = "date", @readonly = "readonly" })
-
-                            </div>
-                        </div>
-                    </fieldset>
-                    
-
-                   </div>
-                  </div>
-                  <div class="col-lg-10 col-lg-offset-5">
-               
-                  <button type="submit" class="btn btn-primary" style="margin-top:15px;">
-                        Submit</button>
-             
-               
-                   
+            <div class="col-lg-8 col-md-12 col-sm-12">
+                <div class="aboutus_area wow fadeInLeft wow fadeInUp">
+                    <h2 style="text-align: center!important;">Check Status</h2>
                 </div>
+            </div>
+
+            <div class="col-lg-12">
+
+                <div class="col-lg-8">
+                    <div class="well bs-component">
+                        <div class="form-horizontal">
+                            <fieldset>
+                                @Html.LabelFor(model => model.vchCompRegNo, "Complain No.:", new { @class = "col-lg-6 control-label" })
+
+                                <div class="form-group">
+                                    <div class="col-lg-4" style="padding-top:9px">
+
+                                        @Html.TextBoxFor(model => model.vchCompRegNo, null, new { @class = "form-control", placeholder = "Enter Complain No." })
+
+                                    </div>
+                                </div>
+                            </fieldset>
+
+
+                            <fieldset>
+                                @Html.LabelFor(model => model.dtmDob, "Date of Birth:", new { @class = "col-lg-6 control-label" })
+
+                                <div class="form-group">
+                                    <div class="col-lg-6" style="padding-top:9px">
+
+                                        @Html.TextBoxFor(model => model.dtmDob, new { @class = "date", @readonly = "readonly", placeholder = "Enter Date of Birth" })
+
+                                    </div>
+                                </div>
+                            </fieldset>
+
+
+                        </div>
+                    </div>
+                    <div class="col-lg-10 col-lg-offset-5">
+
+                        <button type="submit" class="btn btn-primary" style="margin-top:15px;">
+                            Submit
+                        </button>
+
+
+
+                    </div>
                 </div>
-               
-                  
-                  
-                     </div>
-              
+
+
+
+            </div>
+
         </div>
-</div>
+    </div>
 }
 
 
@@ -98,53 +99,53 @@
 
 
 @*<script type="text/javascript">
-    $(function () {
-        $(".demo1").bootstrapNews({
-            newsPerPage: 2,
-            autoplay: true,
-            pauseOnHover: true,
-            direction: 'up',
-            newsTickerInterval: 4000,
-            onToDo: function () {
-                //console.log(this);
-            }
-        });
-
-    });
-
-    $(window).scroll(function () {
-        if ($(".top-head").offset().top > 50) {
-            $(".top-head").addClass("hidden");
-        } else {
-            $(".top-head").removeClass("hidden");
-        }
-
-
-        $(document).ready(function () {
-            $("div.bhoechie-tab-menu>div.list-group>a").click(function (e) {
-                e.preventDefault();
-                $(this).siblings('a.active').removeClass("active");
-                $(this).addClass("active");
-                var index = $(this).index();
-                $("div.bhoechie-tab>div.bhoechie-tab-content").removeClass("active");
-                $("div.bhoechie-tab>div.bhoechie-tab-content").eq(index).addClass("active");
+        $(function () {
+            $(".demo1").bootstrapNews({
+                newsPerPage: 2,
+                autoplay: true,
+                pauseOnHover: true,
+                direction: 'up',
+                newsTickerInterval: 4000,
+                onToDo: function () {
+                    //console.log(this);
+                }
             });
+
         });
 
+        $(window).scroll(function () {
+            if ($(".top-head").offset().top > 50) {
+                $(".top-head").addClass("hidden");
+            } else {
+                $(".top-head").removeClass("hidden");
+            }
 
 
-        $(document).on('show', '.accordion', function (e) {
-            //$('.accordion-heading i').toggleClass(' ');
-            $(e.target).prev('.accordion-heading').addClass('accordion-opened');
+            $(document).ready(function () {
+                $("div.bhoechie-tab-menu>div.list-group>a").click(function (e) {
+                    e.preventDefault();
+                    $(this).siblings('a.active').removeClass("active");
+                    $(this).addClass("active");
+                    var index = $(this).index();
+                    $("div.bhoechie-tab>div.bhoechie-tab-content").removeClass("active");
+                    $("div.bhoechie-tab>div.bhoechie-tab-content").eq(index).addClass("active");
+                });
+            });
+
+
+
+            $(document).on('show', '.accordion', function (e) {
+                //$('.accordion-heading i').toggleClass(' ');
+                $(e.target).prev('.accordion-heading').addClass('accordion-opened');
+            });
+
+            $(document).on('hide', '.accordion', function (e) {
+                $(this).find('.accordion-heading').not($(e.target)).removeClass('accordion-opened');
+                //$('.accordion-heading i').toggleClass('fa-chevron-right fa-chevron-down');
+            });
+
+
+
+
         });
-
-        $(document).on('hide', '.accordion', function (e) {
-            $(this).find('.accordion-heading').not($(e.target)).removeClass('accordion-opened');
-            //$('.accordion-heading i').toggleClass('fa-chevron-right fa-chevron-down');
-        });
-
-
-
-
-    });
-</script>*@
+    </script>*@
