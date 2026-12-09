@@ -172,7 +172,7 @@
     {
         var captchaQuery = (HttpContext.Current.Session["query"] ?? "").ToString();
 
-        <div class="container">
+        <div class="container Tablet-container">
             <div class="row">
                 <div class="col-lg-8 col-md-12 col-sm-12">
                     @Html.Hidden("HidFile")
@@ -183,33 +183,33 @@
 
                         <div class="hc-field">
                             <label for="vchComplainer">Name <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            @Html.TextBoxFor(model => model.vchComplainer, new { aria_required = "true", aria_describedby = "R1", autocomplete = "name" })
+                            @Html.TextBoxFor(model => model.vchComplainer, new { aria_required = "true", placeholder = "Enter Your Name", aria_describedby = "R1", autocomplete = "name" })
                             <span class="alert" id="R1" role="alert" style="display: none">Please Enter Your First Name </span>
                         </div>
 
                         <div class="hc-field">
                             <label for="vchEmail">Email ID <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            @Html.TextBoxFor(model => model.vchEmail, new { aria_required = "true", autocomplete = "email", inputmode = "email" })
+                            @Html.TextBoxFor(model => model.vchEmail, new { aria_required = "true", placeholder = "Enter Email ID", autocomplete = "email", inputmode = "email" })
                             @* <input name="txtEmail" maxlength="50" id="txtEmail" class="textbox" style="width: 165px;"
                                 type="text"/>*@
                         </div>
 
                         <div class="hc-field">
                             <label for="vchContactNo">Mobile No. (Enter 10 Digit No) <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            @Html.TextBoxFor(model => model.vchContactNo, new { aria_required = "true", autocomplete = "tel-national", inputmode = "numeric" })
+                            @Html.TextBoxFor(model => model.vchContactNo, new { aria_required = "true", placeholder = "Enter Mobile No.", autocomplete = "tel-national", inputmode = "numeric" })
                             @*<input name="txtConNo" maxlength="10" id="txtConNo" class="textbox" style="width: 165px;"
                                 type="text">*@
                         </div>
 
                         <div class="hc-field">
                             <label for="dtmDob">Date of Birth <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            @Html.TextBoxFor(model => model.dtmDob, new { @class = "date", aria_required = "true", autocomplete = "bday" })
+                            @Html.TextBoxFor(model => model.dtmDob, new { @class = "date", placeholder = "Enter Date of Birth", aria_required = "true", autocomplete = "bday" })
                             @*<input name="txtDOB" maxlength="100" id="txtDOB" class ="date" style="width: 165px;" type="text"/>*@
                         </div>
 
                         <div class="hc-field">
                             <label for="vchComplainerAddress">Address <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            @Html.TextAreaFor(model => model.vchComplainerAddress, htmlAttributes: new { aria_required = "true", autocomplete = "street-address" })
+                            @Html.TextAreaFor(model => model.vchComplainerAddress, htmlAttributes: new { aria_required = "true", placeholder = "Enter Address", autocomplete = "street-address" })
 
                             @* <textarea name="txtAddress" rows="2" cols="20" id="txtAddress" class="textbox" style="width: 165px;"></textarea>
                                 <span class="alert" id="R2" style="display: none">Please Enter Your Last Name </span>*@
@@ -217,14 +217,14 @@
 
                         <div class="hc-field">
                             <label for="vchCity">City <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            @Html.TextBoxFor(model => model.vchCity, new { aria_required = "true", autocomplete = "address-level2" })
+                            @Html.TextBoxFor(model => model.vchCity, new { aria_required = "true", placeholder = "Enter City", autocomplete = "address-level2" })
                             @* <input name="txtCity" maxlength="100" id="txtCity" class="textbox" style="width: 165px;"
                                 type="text">*@
                         </div>
 
                         <div class="hc-field">
                             <label for="vchPin">Pin No <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            @Html.TextBoxFor(model => model.vchPin, new { aria_required = "true", autocomplete = "postal-code", inputmode = "numeric" })
+                            @Html.TextBoxFor(model => model.vchPin, new { aria_required = "true", placeholder = "Enter Pin No", autocomplete = "postal-code", inputmode = "numeric" })
                             @* <input name="txtPin" maxlength="7" id="txtPin" class="textbox" style="width: 165px;"
                                 type="text">*@
                         </div>
@@ -234,11 +234,11 @@
                             <div class="hc-phone-row">
                                 <div>
                                     <label for="vchStdCode">STD Code</label>
-                                    @Html.TextBoxFor(model => model.vchStdCode, new { inputmode = "numeric" })
+                                    @Html.TextBoxFor(model => model.vchStdCode, new { inputmode = "numeric",placeholder = "Enter STD Code" })
                                 </div>
                                 <div>
                                     <label for="vchLPhoneNo">Phone No</label>
-                                    @Html.TextBoxFor(model => model.vchLPhoneNo, new { inputmode = "numeric", autocomplete = "tel-national" })
+                                    @Html.TextBoxFor(model => model.vchLPhoneNo, new { inputmode = "numeric", placeholder = "Enter Phone No", autocomplete = "tel-national" })
                                     @*<input name="txtLphoneNo" maxlength="10" id="txtLphoneNo" class="textbox" style="width: 165px;"
                                         type="text">*@
                                 </div>
@@ -248,7 +248,7 @@
                         <div class="hc-field">
                             <label for="vchComplainType">Complaint Type <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
                             <select name="vchComplainType" id="vchComplainType" aria-required="true">
-                                <option value="0">--Select--</option>
+                                <option value="0">--Select Complaint Type --</option>
                                 <option value="Contract-Labour">Contract-Labour</option>
                                 <option value="Disproportionate Assets-Income">Disproportionate Assets-Income</option>
                                 <option value="HRD-Administration">HRD-Administration</option>
@@ -264,7 +264,7 @@
                         <div class="hc-field">
                             <label for="vchLocation">Grievance Location <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
                             <select name="vchLocation" id="vchLocation" class="textbox" aria-required="true">
-                                <option value="0">--Select--</option>
+                                <option value="0">--Select Grievance Location --</option>
                                 <option value="Bangalore Office">Bangalore Office</option>
                                 <option value="Corporate Office">Corporate Office </option>
                                 <option value="Delhi Office">Coordination Office - New Delhi</option>
@@ -289,7 +289,7 @@
                             </select>
                             <div id="tdDesigdet" style="display: none;">
                                 <label for="txtDesig" class="sr-only">Designation</label>
-                                <input name="txtDesig" maxlength="50" id="txtDesig" class="textbox" type="text">
+                                <input name="txtDesig" maxlength="50" id="txtDesig" class="textbox" type="text" placeholder="Enter Designation">
                             </div>
                         </div>
 
@@ -305,7 +305,7 @@
 
                         <div class="hc-field hc-full">
                             <label for="vchComplainDetails">Complaint Details <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            @Html.TextAreaFor(model => model.vchComplainDetails, new { aria_required = "true" })
+                            @Html.TextAreaFor(model => model.vchComplainDetails, new { aria_required = "true", placeholder = "Enter Complaint Details " })
                             @* <textarea name="txtCompDetails" rows="2" cols="20" id="txtCompDetails" class="textbox"
                                 style="width: 190px;"></textarea>*@
                         </div>
@@ -314,7 +314,7 @@
                             <label for="answer" class="hc-captcha-question">
                                 Security question: <span>@captchaQuery</span> = ? <span class="sr-only">(enter the correct answer as a number)</span>
                             </label>
-                            <input type="text" placeholder="Answer" name="answer" id="answer" class="form-control" required aria-required="true" autocomplete="off" inputmode="numeric">
+                            <input type="text" placeholder="Enter Answer" name="answer" id="answer" class="form-control" required aria-required="true" autocomplete="off" inputmode="numeric">
                             <p>
                                 <a class="hc-captcha-refresh" href="@Url.Action("complaint")" title="Get a new security question">
                                     <img src="/Content/images/recaptcha.png" alt="Get a new security question" />

@@ -179,7 +179,7 @@
 
                         <div class="hc-field">
                             <label for="vchComplainer">नाम <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(अनिवार्य)</span></label>
-                            @Html.TextBoxFor(model => model.vchComplainer, new { aria_required = "true", aria_describedby = "R1", autocomplete = "name" })
+                            @Html.TextBoxFor(model => model.vchComplainer, new { aria_required = "true", placeholder = "नाम दर्ज करें", aria_describedby = "R1", autocomplete = "name" })
                             <span class="alert" id="R1" role="alert" style="display: none">
                                 कृपया अपना प्रथम नाम प्रविष्ट करें
                             </span>
@@ -187,22 +187,22 @@
 
                         <div class="hc-field">
                             <label for="vchEmail">ईमेल आईडी <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(अनिवार्य)</span></label>
-                            @Html.TextBoxFor(model => model.vchEmail, new { aria_required = "true", autocomplete = "email", inputmode = "email" })
+                            @Html.TextBoxFor(model => model.vchEmail, new { aria_required = "true", placeholder = "ईमेल आईडी दर्ज करें", autocomplete = "email", inputmode = "email" })
                         </div>
 
                         <div class="hc-field">
                             <label for="vchContactNo">मोबाइल नंबर (10 अंक नंबर दर्ज करें) <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(अनिवार्य)</span></label>
-                            @Html.TextBoxFor(model => model.vchContactNo, new { aria_required = "true", autocomplete = "tel-national", inputmode = "numeric" })
+                            @Html.TextBoxFor(model => model.vchContactNo, new { aria_required = "true", placeholder = "मोबाइल नंबर दर्ज करें", autocomplete = "tel-national", inputmode = "numeric" })
                         </div>
 
                         <div class="hc-field">
                             <label for="dtmDob">जन्म की तारीख <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(अनिवार्य)</span></label>
-                            @Html.TextBoxFor(model => model.dtmDob, new { @class = "date", aria_required = "true", autocomplete = "bday" })
+                            @Html.TextBoxFor(model => model.dtmDob, new { @class = "date", placeholder = "जन्म की तारीख दर्ज करें", aria_required = "true", autocomplete = "bday" })
                         </div>
 
                         <div class="hc-field">
                             <label for="vchComplainerAddress">पता <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(अनिवार्य)</span></label>
-                            @Html.TextAreaFor(model => model.vchComplainerAddress, htmlAttributes: new { aria_required = "true", autocomplete = "street-address" })
+                            @Html.TextAreaFor(model => model.vchComplainerAddress, htmlAttributes: new { aria_required = "true", placeholder = "पता दर्ज करें", autocomplete = "street-address" })
 
                             @* <textarea name="txtAddress" rows="2" cols="20" id="txtAddress" class="textbox" style="width: 165px;"></textarea>
                                 <span class="alert" id="R2" style="display: none">Please Enter Your Last Name </span>*@
@@ -210,14 +210,14 @@
 
                         <div class="hc-field">
                             <label for="vchCity">शहर <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(अनिवार्य)</span></label>
-                            @Html.TextBoxFor(model => model.vchCity, new { aria_required = "true", autocomplete = "address-level2" })
+                            @Html.TextBoxFor(model => model.vchCity, new { aria_required = "true", placeholder = "शहर दर्ज करें", autocomplete = "address-level2" })
                             @* <input name="txtCity" maxlength="100" id="txtCity" class="textbox" style="width: 165px;"
                                 type="text">*@
                         </div>
 
                         <div class="hc-field">
                             <label for="vchPin">पिन नंबर <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(अनिवार्य)</span></label>
-                            @Html.TextBoxFor(model => model.vchPin, new { aria_required = "true", autocomplete = "postal-code", inputmode = "numeric" })
+                            @Html.TextBoxFor(model => model.vchPin, new { aria_required = "true", placeholder = "पिन नंबर दर्ज करें", autocomplete = "postal-code", inputmode = "numeric" })
                             @* <input name="txtPin" maxlength="7" id="txtPin" class="textbox" style="width: 165px;"
                                 type="text">*@
                         </div>
@@ -227,11 +227,11 @@
                             <div class="hc-phone-row">
                                 <div>
                                     <label for="vchStdCode">एसटीडी कोड</label>
-                                    @Html.TextBoxFor(model => model.vchStdCode, new { inputmode = "numeric" })
+                                    @Html.TextBoxFor(model => model.vchStdCode, new { inputmode = "numeric", placeholder = "एसटीडी कोड दर्ज करें", })
                                 </div>
                                 <div>
                                     <label for="vchLPhoneNo">फोन नंबर</label>
-                                    @Html.TextBoxFor(model => model.vchLPhoneNo, new { inputmode = "numeric", autocomplete = "tel-national" })
+                                    @Html.TextBoxFor(model => model.vchLPhoneNo, new { inputmode = "numeric", placeholder = "फोन नंबर दर्ज करें", autocomplete = "tel-national" })
                                     @*<input name="txtLphoneNo" maxlength="10" id="txtLphoneNo" class="textbox" style="width: 165px;"
                                         type="text">*@
                                 </div>
@@ -241,7 +241,7 @@
                         <div class="hc-field">
                             <label for="vchComplainType">शिकायत प्रकार <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(अनिवार्य)</span></label>
                             <select name="vchComplainType" id="vchComplainType" aria-required="true">
-                                <option value="0">-- चुनें --</option>
+                                <option value="0">-- शिकायत प्रकार चुनें --</option>
                                 <option value="Contract-Labour">ठेका श्रमिक</option>
                                 <option value="Disproportionate Assets-Income">आय से अधिक संपत्ति</option>
                                 <option value="HRD-Administration">मानव संसाधन विकास &ndash; प्रशासन</option>
@@ -257,7 +257,7 @@
                         <div class="hc-field">
                             <label for="vchLocation">शिकायत स्थान <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(अनिवार्य)</span></label>
                             <select name="vchLocation" id="vchLocation" class="textbox" aria-required="true">
-                                <option value="0">-- चुनें --</option>
+                                <option value="0">-- शिकायत स्थान चुनें --</option>
                                 <option value="Bangalore Office">बेंगलुरु कार्यालय</option>
                                 <option value="Corporate Office">कॉर्पोरेट कार्यालय</option>
                                 <option value="Delhi Office">समन्वय कार्यालय - नई दिल्ली</option>
@@ -282,7 +282,7 @@
                             </select>
                             <div id="tdDesigdet" style="display: none;">
                                 <label for="txtDesig" class="sr-only">पद</label>
-                                <input name="txtDesig" maxlength="50" id="txtDesig" class="textbox" type="text">
+                                <input name="txtDesig" maxlength="50" id="txtDesig" class="textbox" type="text" placeholder="पद दर्ज करें">
                             </div>
                         </div>
 
@@ -298,7 +298,7 @@
 
                         <div class="hc-field hc-full">
                             <label for="vchComplainDetails">शिकायत विवरण <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(अनिवार्य)</span></label>
-                            @Html.TextAreaFor(model => model.vchComplainDetails, new { aria_required = "true" })
+                            @Html.TextAreaFor(model => model.vchComplainDetails, new { aria_required = "true", placeholder = "शिकायत विवरण दर्ज करें", })
                             @* <textarea name="txtCompDetails" rows="2" cols="20" id="txtCompDetails" class="textbox"
                                 style="width: 190px;"></textarea>*@
                         </div>
@@ -307,7 +307,7 @@
                             <label for="answer" class="hc-captcha-question">
                                 सुरक्षा प्रश्न: <span>@captchaQuery</span> = ? <span class="sr-only">(सही उत्तर संख्या में दर्ज करें)</span>
                             </label>
-                            <input type="text" placeholder="उत्तर" name="answer" id="answer" class="form-control" required aria-required="true" autocomplete="off" inputmode="numeric">
+                            <input type="text" placeholder="उत्तर दर्ज करें" name="answer" id="answer" class="form-control" required aria-required="true" autocomplete="off" inputmode="numeric">
                             <p>
                                 <a class="hc-captcha-refresh" href="@Url.Action("complaint")" title="नया सुरक्षा प्रश्न प्राप्त करें">
                                     <img src="/Content/images/recaptcha.png" alt="नया सुरक्षा प्रश्न प्राप्त करें" />
