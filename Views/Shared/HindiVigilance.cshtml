@@ -8,6 +8,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <!-- Canonical Tag -->
+    <link rel="canonical" href="@Request.Url.GetLeftPart(UriPartial.Path)" />
+
     @*@{
             var authority = Request.Url.GetLeftPart(UriPartial.Authority);
             var controllerObj = ViewContext.RouteData.Values["controller"];
@@ -86,7 +89,8 @@
                 "Page/ArcrivedTenderList",
 
                 "Home/TermsandCondition",
-                "Home/PrivacyPolicy"
+                "Home/PrivacyPolicy",
+                "Page/screenreader"
             };
 
         // ==========================================
