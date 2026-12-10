@@ -15,6 +15,35 @@
     <meta name="description" content="@ViewBag.MetaDescription" />
     <meta name="keywords" content="@ViewBag.MetaKeywords" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Added Canonical & Open Graph Tags -->
+    <link rel="canonical" href="@Request.Url.GetLeftPart(UriPartial.Path)" />
+    <meta property="og:title" content="@ViewBag.Title" />
+    <meta property="og:description" content="@ViewBag.MetaDescription" />
+
+    <style>
+             /* Google Fonts */
+             @@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap%27');
+             /* ==========================================
+        LANGUAGE BASED FONT CONFIGURATION
+        ========================================== */
+
+             /* English Page */
+             html[lang="en"] body {
+                 font-family: "Noto Sans", sans-serif !important;
+             }
+
+             /* Hindi Page */
+             html[lang="hi"] body {
+                 font-family: "Noto Sans Devanagari", sans-serif !important;
+             }
+
+                 /* Hindi typography for all text elements */
+                 html[lang="hi"] body :not(i):not([class*="fa-"]):not(.glyphicon):not(.material-icons) {
+                     font-family: "Noto Sans Devanagari", sans-serif !important;
+                 }
+    </style>
+
 </head>
 <body>
 
@@ -31,7 +60,7 @@
                 <tr>
                     <td colspan="6" align="center" bgcolor="#FFFFFF" class="content">
                         <span class="orangetext" style="color:#916100; font-weight:bold">
-                            <font color="#0033FF">
+                            <font color="#0D6EFD">
                                 <b style="color: var(--dbim-primary-medium) !important">सूचना: शुद्धि, अगर कोई भी हमारी वेबसाइट www.hindustancopper.com पर दी जाएगी</b>
                         </span><br>
                         <span class="orangetext">
@@ -41,7 +70,7 @@
                 </tr>
 
                 <tr>
-                    <td bgcolor="#ff0000"><span class="subhead2" style="font-size:20px">यह निविदा आपको लोड नहीं है.</span> </td>
+                    <td bgcolor="#DC3545"><span class="subhead2" style="font-size:20px">यह निविदा आपको लोड नहीं है.</span> </td>
                 </tr>
             }
 
@@ -57,7 +86,7 @@
                             <h2 style="color: var(--dbim-primary-darkest) !important"><span class="blackbold">@item.strUnitAddress</span></h2><br>
                             <h3 style="color: var(--dbim-primary-darkest) !important"><span class="Bodyblack">@item.strContactInfo</span></h3><br>
                             <br>
-                            <font color="#0033FF">
+                            <font color="#0D6EFD">
                                 <b style="color: var(--dbim-primary-medium) !important">सूचना: शुद्धि, अगर कोई भी हमारी वेबसाइट www.hindustancopper.com पर दी जाएगी</b>
                         </span><br>
                         <span class="orangetext">

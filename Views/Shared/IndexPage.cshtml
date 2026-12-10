@@ -71,7 +71,7 @@
         // ==========================================
 
         var noHindiPages = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
+{
                 "Page/WebsitePolicies",
                 "Page/BlackListedVendors",
                 "HindiPage/WebsitePolicies",
@@ -92,7 +92,8 @@
                 "Page/ArcrivedTenderList",
 
                 "Home/TermsandCondition",
-                "Home/PrivacyPolicy"
+                "Home/PrivacyPolicy",
+                "Page/screenreader"
             };
 
         // ==========================================
@@ -100,7 +101,7 @@
         // ==========================================
 
         var englishToHindi = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-        {
+{
             { "Page/Reg74OfSEBI", "Req74" },
             { "Page/detailofbusiness", "BusinessDetails_Hindi" },
             { "Page/pankyc", "StatementOfDeviation" }
@@ -111,7 +112,7 @@
         // ==========================================
 
         var hindiToEnglish = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-        {
+{
                 { "Req74", "Reg74OfSEBI" },
                 { "BusinessDetails_Hindi", "detailofbusiness" },
                 { "StatementOfDeviation", "pankyc" }
@@ -305,6 +306,8 @@
     <meta name="description" content="@(ViewData["MetaDescription"] ?? "Hindustan Copper Limited (HCL) is India’s leading copper producer, engaged in copper mining, beneficiation, smelting, refining and downstream products.")" />
     <meta name="keywords" content="@(ViewData["MetaKeywords"] ?? "Hindustan Copper Limited, HCL, copper producer, copper mining, copper beneficiation, copper smelting, copper refining, copper products, copper cathodes, copper concentrates, copper rods, Ministry of Mines, HCL India.")" />
 
+    <meta property="og:title" content="@(ViewData["OgTitle"] ?? ViewData["Title"] ?? "Hindustan Copper Limited | India’s Leading Copper Producer")" />
+    <meta property="og:description" content="@(ViewData["OgDescription"] ?? ViewData["MetaDescription"] ?? "Hindustan Copper Limited (HCL) is India’s leading copper producer, engaged in copper mining, beneficiation, smelting, refining and downstream products.")" />
 
     <!-- Organization Schema Markup -->
     <script type="application/ld+json">
@@ -428,7 +431,7 @@
                 width: 160px;
                 height: 29px;
                 padding: 5px 10px;
-                border: 1px solid #ccc;
+                border: 1px solid #C6C6C6;
                 outline: none;
                 box-sizing: border-box;
             }
@@ -1031,7 +1034,7 @@
             }
 
             #header .js-navbar-collapse > .navbar-nav > li > a {
-                padding: 11px 12px;
+                padding: 10px 16px;
             }
 
             #header .mega-dropdown-menu .dropdown-header a,
@@ -1197,7 +1200,7 @@
             padding: 15px;
             background: #FFEECC;
             border: 1px solid #e3c9ab;
-            border-radius: 6px;
+            border-radius: 4px;
             box-sizing: border-box;
         }
 
@@ -1230,9 +1233,9 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            min-height: 40px;
+            min-height: 44px;
             min-width: 44px;
-            padding: 8px 14px;
+            padding: 10px 16px;
             background: #916100;
             color: #fff !important;
             border: 0;
@@ -1259,7 +1262,7 @@
                 display: inline-flex;
                 align-items: center;
                 min-height: 40px;
-                padding: 8px 14px;
+                padding: 10px 16px;
                 border: 1px solid #916100;
                 border-radius: 4px;
                 color: #5D3E00;
@@ -1315,7 +1318,7 @@
             .ux4g-values li {
                 background: #fff;
                 border: 1px solid #e3c9ab;
-                border-radius: 6px;
+                border-radius: 4px;
                 padding: 12px;
             }
 
@@ -1469,7 +1472,7 @@
 
                 #footer .single_footer_widget h3.footer-acc-toggle:after {
                     content: "\f107";
-                    font-family: FontAwesome, "Font Awesome 6 Free";
+                    font-family: "Noto Sans", sans-serif !important;
                     font-weight: 900;
                     margin-left: 8px;
                 }
@@ -1689,7 +1692,7 @@
             display: inline-flex;
             align-items: center;
             min-height: 40px;
-            padding: 8px 16px;
+            padding: 10px 16px;
             font-size: 14px;
             border: 1.5px solid var(--hcl-copper);
             color: var(--hcl-copper) !important;
@@ -2774,16 +2777,17 @@
         DBIM COMPLIANCE: NOTO SANS TYPEFACE (ALL ELEMENTS)
         ===================================================== */
         *:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not(.fa-brands):not(.glyphicon):not([class*="icon"]) {
-            font-family: 'Noto Sans', 'Noto Sans Devanagari', sans-serif !important;
+            /*font-family: 'Noto Sans', 'Noto Sans Devanagari', sans-serif !important;*/
+            font-family: "Noto Sans", sans-serif !important;
         }
 
         /* Protect icon fonts so icons never break */
         .fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands {
-            font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands", "FontAwesome" !important;
+            font-family: "Noto Sans", sans-serif !important;
         }
 
         .glyphicon {
-            font-family: "Glyphicons Halflings" !important;
+            font-family: "Noto Sans", sans-serif !important;
         }
 
 
@@ -2837,7 +2841,7 @@
             min-height: 40px;
             min-width: 44px;
             padding: 8px 18px;
-            border-radius: 6px;
+            border-radius: 4px;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
@@ -2942,7 +2946,7 @@
 
 </head>
 <body>
-    
+
     <!-- #region MySection -->
     <header class="gx-header" id="gxHeader">
 
@@ -2950,21 +2954,21 @@
         <div class="gx-topbar">
             <div class="gx-container gx-topbar-inner">
 
-                
+
 
                 <div class="gx-tools">
 
                     <!-- Skip to content -->
                     <div class="gx-tool">
-                        <a href="#totalCol" class="gx-tool-btn SkipLink" title="Skip to Content" aria-label="Skip to Content">
-                            Skip To Main Content
+                        <a href="#totalCol" class="gx-tool-btn" title="Skip to Content" aria-label="Skip to Content">
+                            <img class="dbim--icon" src="~/Content/icon/Skip_to_Content.svg" alt="Skip To Main Content" />
                         </a>
                     </div>
 
                     <!-- Language -->
                     <div class="gx-tool">
                         <button type="button" class="gx-tool-btn" data-gx-popup="gxLangPopup" aria-expanded="false" aria-label="Select Language" title="Language">
-                            <img class="dbim-icon" src="~/Content/icon/Language.svg" alt="Language" />
+                            <img class="dbim--icon" src="~/Content/icon/Language.svg" alt="Language" />
                         </button>
                         <ul class="gx-popup gx-lang-popup" id="gxLangPopup">
                             <li><a lang="en" hreflang="en" href="@enUrl">English</a></li>
@@ -2975,7 +2979,7 @@
                     <!-- Accessibility tools -->
                     <div class="gx-tool">
                         <button type="button" class="gx-tool-btn" data-gx-popup="gxAccessPopup" aria-expanded="false" aria-label="Accessibility Tools" title="Accessibility Tools">
-                            <img class="dbim-icon" src="~/Content/icon/Accessibility.svg" alt="Accessibility" />
+                            <img class="dbim--icon" src="~/Content/icon/Accessibility.svg" alt="Accessibility" />
                         </button>
 
                         <div class="gx-popup gx-access-popup" id="gxAccessPopup" role="dialog" aria-label="Accessibility Tools">
@@ -3049,7 +3053,7 @@
                     {
                         <div class="gx-tool">
                             <a href="@Url.Action("LogOut", "VendorRegistration")" title="Logout" class="gx-tool-btn">
-                                <img class="dbim-icon" src="/Content/icon/Logout.svg" alt="Logout">
+                                <img class="dbim--icon" src="/Content/icon/Logout.svg" alt="Logout">
                             </a>
                         </div>
 
@@ -3065,7 +3069,7 @@
                     {
                         <div class="gx-tool">
                             <a href="@Url.Action("LogOut", "Admin")" title="Logout" class="gx-tool-btn">
-                                <img class="dbim-icon" src="/Content/icon/Logout.svg" alt="Logout">
+                                <img class="dbim--icon" src="/Content/icon/Logout.svg" alt="Logout">
                             </a>
                         </div>
 
@@ -3087,10 +3091,10 @@
             <div class="gx-container gx-brand-inner">
 
                 <div class="gx-logos">
-                    <a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
-                        <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
-                    </a>
-                    
+                    @*<a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
+                            <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
+                        </a>*@
+
                     <a class="gx-logo-link" href="@Url.Action("Index", "Home")" title="Hindustan Copper Limited - Home">
                         <img class="gx-logo" src="@Url.Content("~/Content/img/logo2.png")" alt="Hindustan Copper Limited" decoding="async">
                     </a>
@@ -3104,8 +3108,13 @@
 
                     </button>
                 </form>
-                <a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="Digital India">
-                    <img src="~/Content/icon/Digital_India.svg" alt="Digital India" loading="lazy" decoding="async" style=" height: 84px;">
+
+                @*<a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="Digital India">
+                        <img src="~/Content/icon/Digital_India.svg" alt="Digital India" loading="lazy" decoding="async" style=" height: 84px;">
+                    </a>*@
+
+                <a class="gx--login--btn" href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
+                    <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
                 </a>
 
                 <button type="button" class="gx-burger" id="gxBurger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="gxNavPanel">
@@ -3505,7 +3514,7 @@
                     <li><span class="hcl-ico"></span><h3>Customer Focus</h3><p>We deliver reliable copper products and services our customers trust.</p></li>
                     <li><span class="hcl-ico"></span><h3>Nation Building</h3><p>We contribute to India's self-reliance in copper as a Government of India enterprise.</p></li>
                 </ul>
-               
+
             </section>
 
             <!--<section class="hcl-section" id="history" aria-labelledby="histHeading">
@@ -3518,7 +3527,6 @@
                 <li><span class="yr">Integrated producer</span><p>Mining, beneficiation, smelting, refining and casting into saleable copper products.</p></li>
                 <li><span class="yr">Today</span><p>Expanding mining capacity and serving industry with copper cathode, CC rod and allied products.</p></li>
             </ol>-->
-           
             <!--</section>-->
             <section class="hcl-section" id="history" aria-labelledby="histHeading">
                 <h2 style="margin-bottom: 20px;" class="hcl-title" id="histHeading">Our History &amp; Journey</h2>
@@ -3542,7 +3550,7 @@
                         <p>We continue to expand our mining capacity while serving industry with copper cathode (pure copper sheets), continuous cast (CC) copper rod (used to make electrical wires and cables) and allied products.</p>
                     </li>
                 </ol>
-              
+
             </section>
 
             <div class="hcl-grid-2">
@@ -3584,7 +3592,7 @@
                     </h2>
                     <p>Welcome to the Hindustan Copper Limited Vendor Portal.</p>
                     <p>Register your business, check your vendor registration status and view public tender notices through the Hindustan Copper Limited Vendor Portal.</p>
-                    
+
                     <a class="login meripehchan-btn external-confirm" href="@Url.Action("login", "VendorRegistration")">Vendor Login</a>
                 </section>
             </div>
@@ -3612,22 +3620,22 @@
             <ul class="logo-list">
                 <li>
                     <a href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
-                        <img src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="lazy" decoding="async">
+                        <img src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="eager" decoding="async">
                     </a>
                 </li>
                 <li>
                     <a href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
-                        <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="lazy" decoding="async">
+                        <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="eager" decoding="async">
                     </a>
                 </li>
                 <li>
                     <a href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="Digital India">
-                        <img src="~/Content/icon/Digital_India.svg" alt="Digital India" loading="lazy" decoding="async">
+                        <img src="~/Content/icon/Digital_India.svg" alt="Digital India" loading="eager" decoding="async">
                     </a>
                 </li>
                 <li>
                     <a href="https://www.nic.in" target="_blank" rel="noopener noreferrer" title="National Informatics Centre">
-                        <img src="~/Content/icon/National_Informatics_Centre.svg" alt="National Informatics Centre" loading="lazy" decoding="async">
+                        <img src="~/Content/icon/National_Informatics_Centre.svg" alt="National Informatics Centre" loading="eager" decoding="async">
                     </a>
                 </li>
             </ul>
@@ -3652,28 +3660,32 @@
 
                 </ul>
                 <p class="ownership-text">
-                    © Copyrights 2026 Hindustan Copper Limited. All rights reserved
+                    Copyright © 2026 This is the official Website
+                    of Hindustan Copper Limited (HCL), a Public Sector
+                    Undertaking of the Government of India under the
+                    Ministry of Mines. All rights reserved
                 </p>
             </div>
             <!-- Right Section: Socials, Badges & Last Updated -->
             <div class="footer-right">
                 <h3 class="footer-heading">SUBSCRIBE FOR UPDATES</h3>
                 <div class="social-icons">
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" class="soc_tooltip" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" class="soc_tooltip" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" class="soc_tooltip" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" class="soc_tooltip" href="https://www.linkedin.com/company/96686711/admin/feed/posts/"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" target="_blank" class="soc_tooltip" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" target="_blank" class="soc_tooltip" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" target="_blank" class="soc_tooltip" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
+                    @*<a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" class="soc_tooltip" href="https://www.linkedin.com/company/96686711/admin/feed/posts/"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>*@
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" target="_blank" class="soc_tooltip" href="https://in.linkedin.com/company/hindustancopper"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
                 </div>
                 <div class="gov-badges">
                     <a class="badge-box mygov" href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
-                        <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="lazy" decoding="async">
+                        <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="eager" decoding="async">
                     </a>
                     <a class="badge-box indiagov" href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
-                        <img src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="lazy" decoding="async">
+                        <img src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="eager" decoding="async">
                     </a>
                 </div>
                 <p class="last-updated"><strong>Visitors : </strong> @ApplicationInstance.Application["NoOfVisitors"]</p>
-                @*<p class="last-updated"><strong>Last Updated :</strong> @ApplicationInstance.Application["lastUpdated"]</p>*@                
+                @*<p class="last-updated"><strong>Last Updated :</strong> @ApplicationInstance.Application["lastUpdated"]</p>*@
 
                 <p class="last-updated">
                     <strong>Last Updated :</strong>
@@ -3686,7 +3698,7 @@
                 </p>
             </div>
         </div>
-        <a class="scrollToTop" href="#" aria-label="Scroll to top">@*<img src="../content/images/top.png" alt="Scroll To Top" loading="lazy" decoding="async">*@</a>
+        <a class="scrollToTop" href="#" aria-label="Scroll to top"><img class="dbim--icon" src="../content/icon/Arrow_Downward.svg" alt="Scroll To Top" loading="lazy" decoding="async"></a>
     </footer>
 
 

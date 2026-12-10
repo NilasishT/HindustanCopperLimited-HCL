@@ -7,6 +7,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <!-- Canonical Tag -->
+    <link rel="canonical" href="@Request.Url.GetLeftPart(UriPartial.Path)" />
+
     @*@{
             var authority = Request.Url.GetLeftPart(UriPartial.Authority);
             var controllerObj = ViewContext.RouteData.Values["controller"];
@@ -64,7 +67,7 @@
         // ==========================================
 
         var noHindiPages = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
+{
                 "Page/WebsitePolicies",
                 "Page/BlackListedVendors",
                 "HindiPage/WebsitePolicies",
@@ -85,15 +88,16 @@
                 "Page/ArcrivedTenderList",
 
                 "Home/TermsandCondition",
-                "Home/PrivacyPolicy"
-            };  
+                "Home/PrivacyPolicy",
+                "Page/screenreader"
+            };
 
         // ==========================================
         // ENGLISH ACTION -> HINDI ACTION
         // ==========================================
 
         var englishToHindi = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-        {
+{
                 { "Page/Reg74OfSEBI", "Req74" },
                 { "Page/detailofbusiness", "BusinessDetails_Hindi" },
                 { "Page/pankyc", "StatementOfDeviation" }
@@ -104,7 +108,7 @@
         // ==========================================
 
         var hindiToEnglish = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-        {
+{
                 { "Req74", "Reg74OfSEBI" },
                 { "BusinessDetails_Hindi", "detailofbusiness" },
                 { "StatementOfDeviation", "pankyc" }
@@ -287,6 +291,8 @@
     <meta name="description" content="@(ViewData["MetaDescription"] ?? "हिंदुस्तान कॉपर लिमिटेड (एचसीएल) भारत की अग्रणी तांबा उत्पादक कंपनी है, जो तांबे के खनन, संकेंद्रण, प्रगलन, परिशोधन और डाउनस्ट्रीम उत्पादों के क्षेत्र में कार्यरत है।")" />
     <meta name="keywords" content="@(ViewData["MetaKeywords"] ?? "हिंदुस्तान कॉपर लिमिटेड, एचसीएल, तांबा उत्पादक, तांबा खनन, तांबा संकेंद्रण, तांबा प्रगलन, तांबा परिशोधन, तांबा उत्पाद, तांबा कैथोड, तांबा सांद्रण, तांबा छड़ें, खान मंत्रालय, एचसीएल भारत, Hindustan Copper Limited, HCL, Copper Producer, Copper Mining, Copper Beneficiation, Copper Smelting, Copper Refining, Copper Products, Copper Cathodes, Copper Concentrates, Copper Rods, Ministry of Mines, HCL India.")" />
 
+    <meta property="og:title" content="@(ViewData["OgTitle"] ?? ViewData["Title"] ?? "हिंदुस्तान कॉपर लिमिटेड | भारत का अग्रणी तांबा उत्पादक")" />
+    <meta property="og:description" content="@(ViewData["OgDescription"] ?? ViewData["MetaDescription"] ?? "हिंदुस्तान कॉपर लिमिटेड (एचसीएल) भारत की अग्रणी तांबा उत्पादक कंपनी है, जो तांबे के खनन, संकेंद्रण, प्रगलन, परिशोधन और डाउनस्ट्रीम उत्पादों के क्षेत्र में कार्यरत है।")" />
 
 
     <script>
@@ -1391,16 +1397,19 @@
         DBIM COMPLIANCE: NOTO SANS TYPEFACE (ALL ELEMENTS)
         ===================================================== */
         *:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not(.fa-brands):not(.glyphicon):not([class*="icon"]) {
-            font-family: 'Noto Sans', 'Noto Sans Devanagari', sans-serif !important;
+            /*font-family: 'Noto Sans', 'Noto Sans Devanagari', sans-serif !important;*/
+            font-family: "Noto Sans Devanagari", sans-serif !important;
         }
 
         /* Protect icon fonts so icons never break */
         .fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands {
-            font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands", "FontAwesome" !important;
+            /*font-family: "Noto Sans", sans-serif !important;*/
+            font-family: "Noto Sans Devanagari", sans-serif !important;
         }
 
         .glyphicon {
-            font-family: "Glyphicons Halflings" !important;
+            /*font-family: "Noto Sans", sans-serif !important;*/
+            font-family: "Noto Sans Devanagari", sans-serif !important;
         }
 
 
@@ -1416,7 +1425,8 @@
             border-top: 4px solid #916100;
             box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.18);
             padding: 16px 20px;
-            font-family: "Noto Sans", sans-serif !important;
+            /*font-family: "Noto Sans", sans-serif !important;*/
+            font-family: "Noto Sans Devanagari", sans-serif !important;
             display: none;
         }
 
@@ -1454,7 +1464,7 @@
             min-height: 40px;
             min-width: 44px;
             padding: 8px 18px;
-            border-radius: 6px;
+            border-radius: 4px;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
@@ -1505,7 +1515,8 @@
             width: 100%;
             padding: 24px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            font-family: "Noto Sans", sans-serif !important;
+            /*font-family: "Noto Sans", sans-serif !important;*/
+            font-family: "Noto Sans Devanagari", sans-serif !important;
         }
 
             .hcl-cm-dialog h2 {
@@ -1573,14 +1584,14 @@
                     <!-- Skip to content -->
                     <div class="gx-tool">
                         <a href="#totalCol" class="gx-tool-btn SkipLink" title="मुख्य सामग्री पर जाएँ" aria-label="मुख्य सामग्री पर जाएँ">
-                            मुख्य विषयवस्तु में जाएं
+                            <img class="dbim--icon" src="~/Content/icon/Skip_to_Content.svg" alt="मुख्य विषयवस्तु में जाएं" />
                         </a>
                     </div>
 
                     <!-- Language -->
                     <div class="gx-tool">
                         <button type="button" class="gx-tool-btn" data-gx-popup="gxLangPopup" aria-expanded="false" aria-label="भाषा चुनें" title="भाषा">
-                            <img class="dbim-icon" src="~/Content/icon/Language.svg" alt="Language" />
+                            <img class="dbim--icon" src="~/Content/icon/Language.svg" alt="Language" />
                         </button>
                         <ul class="gx-popup gx-lang-popup" id="gxLangPopup">
                             <li><a lang="en" hreflang="en" href="@enUrl">English</a></li>
@@ -1591,7 +1602,7 @@
                     <!-- Accessibility tools -->
                     <div class="gx-tool">
                         <button type="button" class="gx-tool-btn" data-gx-popup="gxAccessPopup" aria-expanded="false" aria-label="सुगम्यता उपकरण" title="सुगम्यता उपकरण">
-                            <img class="dbim-icon" src="~/Content/icon/Accessibility.svg" alt="Accessibility" />
+                            <img class="dbim--icon" src="~/Content/icon/Accessibility.svg" alt="Accessibility" />
                         </button>
 
                         <div class="gx-popup gx-access-popup" id="gxAccessPopup" role="dialog" aria-label="सुगम्यता उपकरण">
@@ -1665,7 +1676,7 @@
                     {
                         <div class="gx-tool">
                             <a href="@Url.Action("LogOut", "VendorRegistration")" title="लॉग आउट" class="gx-tool-btn">
-                                <img class="dbim-icon" src="/Content/icon/Logout.svg" alt="लॉग आउट">
+                                <img class="dbim--icon" src="/Content/icon/Logout.svg" alt="लॉग आउट">
                             </a>
                         </div>
 
@@ -1681,7 +1692,7 @@
                     {
                         <div class="gx-tool">
                             <a href="@Url.Action("LogOut", "Admin")" title="लॉग आउट" class="gx-tool-btn">
-                                <img class="dbim-icon" src="/Content/icon/Logout.svg" alt="लॉग आउट">
+                                <img class="dbim--icon" src="/Content/icon/Logout.svg" alt="लॉग आउट">
                             </a>
                         </div>
 
@@ -1703,10 +1714,10 @@
             <div class="gx-container gx-brand-inner">
 
                 <div class="gx-logos">
-                    <a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
-                        <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="भारत का राज्य प्रतीक - खान मंत्रालय, भारत सरकार" decoding="async">
-                    </a>
-                    
+                    @*<a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
+                <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="भारत का राज्य प्रतीक - खान मंत्रालय, भारत सरकार" decoding="async">
+            </a>*@
+
                     <a class="gx-logo-link" href="@Url.Action("Index", "")" title="हिंदुस्तान कॉपर लिमिटेड - मुखपृष्ठ">
                         <img class="gx-logo" src="@Url.Content("~/Content/img/logoHindi.png")" alt="हिंदुस्तान कॉपर लिमिटेड" decoding="async">
                     </a>
@@ -1720,8 +1731,12 @@
                     </button>
                 </form>
 
-                <a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="डिजिटल इंडिया">
-                    <img src="~/Content/icon/Digital_India.svg" alt="डिजिटल इंडिया" loading="lazy" decoding="async" style=" height: 84px;">
+                @*<a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="डिजिटल इंडिया">
+            <img src="~/Content/icon/Digital_India.svg" alt="डिजिटल इंडिया" loading="lazy" decoding="async" style=" height: 84px;">
+        </a>*@
+
+                <a class="gx--login--btn" href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
+                    <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="भारत का राज्य प्रतीक - खान मंत्रालय, भारत सरकार" decoding="async">
                 </a>
 
                 <button type="button" class="gx-burger" id="gxBurger" aria-label="नेविगेशन टॉगल करें" aria-expanded="false" aria-controls="gxNavPanel">
@@ -1908,145 +1923,6 @@
     <!-- #endregion -->
 
     <main role="main">
-        <section id="slider">
-            <div class="row">
-                <div class="col-lg-12 col-md-12">
-                    <div class="slider_area">
-                        <section class="col-xs-12">
-                            <div class="container">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="clearfix">
-                                            <div class="slide wow fadeInUp slidedot">
-                                                @*<img class="img-responsive" src="@Url.Content("~/Content/img/tableTop.jpg")" alt="crs1">*@
-
-                                                @*<div class="latest-posts-classic custom-carousel slider-carousel" data-appeared-items="8">
-                                                      <div class="col-md-12 item">
-                                                        <div class="block block-1"> <img class="img-responsive" src="@Url.Content("~/Content/img/slider/1.jpg")" alt="slider1">
-                                                          <h4 class="top-gap"><a href="#">Mining <br />Opencast</a></h4>
-                                                        </div>
-                                                      </div>
-                                                      <div class="col-md-12 item">
-                                                        <div class="block block-2"> <img class="img-responsive" src="@Url.Content("~/Content/img/slider/2.jpg")" alt="slider2">
-                                                          <h4 class="top-gap"><a href="#">Mining<br /> Underground</a></h4>
-                                                        </div>
-                                                      </div>
-                                                      <div class="col-md-12 item">
-                                                        <div class="block block-3"> <img class="img-responsive" src="@Url.Content("~/Content/img/slider/3.jpg")" alt="slider3">
-                                                          <h4 class="top-gap"><a href="#">Centrifuge <br />Concentrator</a></h4>
-                                                        </div>
-                                                      </div>
-                                                      <div class="col-md-12 item">
-                                                        <div class="block block-4"> <img class="img-responsive" src="@Url.Content("~/Content/img/slider/4.jpg")" alt="slider4">
-                                                          <h4 class="top-gap"><a href="#">Anode<br /> Furnace</a></h4>
-                                                        </div>
-                                                      </div>
-                                                      <div class="col-md-12 item">
-                                                        <div class="block block-4"> <img class="img-responsive" src="@Url.Content("~/Content/img/slider/5.jpg")" alt="slider5">
-                                                          <h4 class="top-gap"><a href="#">Anode<br /> Casting</a></h4>
-                                                        </div>
-                                                      </div>
-                                                      <div class="col-md-12 item">
-                                                        <div class="block block-1"> <img class="img-responsive" src="@Url.Content("~/Content/img/slider/6.jpg")" alt="slider6">
-                                                          <h4 class="top-gap"><a href="#">Refinery<br />Work</a></h4>
-                                                        </div>
-                                                      </div>
-                                                      <div class="col-md-12 item">
-                                                        <div class="block block-2"> <img class="img-responsive" src="@Url.Content("~/Content/img/slider/7.jpg")" alt="slider7">
-                                                          <h4 class="top-gap"><a href="#">Automated <br />Pulling</a></h4>
-                                                        </div>
-                                                      </div>
-                                                      <div class="col-md-12 item">
-                                                        <div class="block block-3"> <img class="img-responsive" src="@Url.Content("~/Content/img/slider/8.jpg")" alt="slider8">
-                                                          <h4 class="top-gap"><a href="#">Copper<br /> Cathode</a></h4>
-                                                        </div>
-                                                      </div>
-                                                      <div class="col-md-12 item">
-                                                        <div class="block block-4"> <img class="img-responsive" src="@Url.Content("~/Content/img/slider/9.jpg")" alt="slider9">
-                                                          <h4 class="top-gap"><a href="#">Melting<br /> Furnace</a></h4>
-                                                        </div>
-                                                      </div>
-                                                      <div class="col-md-12 item">
-                                                        <div class="block block-4"> <img class="img-responsive" src="@Url.Content("~/Content/img/slider/10.jpg")" alt="slider10">
-                                                          <h4 class="top-gap"><a href="#">CC Wire <br />Rods</a></h4>
-                                                        </div>
-                                                      </div>
-                                                    </div>*@
-
-                                            </div>
-
-                                            <!-- /item -->
-                                        </div>
-                                        <!-- /thumbcarousel -->
-                                    </div>
-                                    <!-- /clearfix -->
-                                </div>
-                            </div>
-                        </section>
-                    </div>
-                </div>
-                <div>
-                    <section>
-                    </section>
-                </div>
-            </div>
-            <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                            <h4 class="modal-title" id="myModalLabel">Welcome</h4>
-                        </div>
-                        <div class="modal-body">
-                            About Me-<br>
-                            <p>My website</p><br>
-                            <p>facebook</p><br>
-                            <p>twitter</p><br>
-                            <p>linkedin</p><br>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                            <button type="button" class="btn btn-primary">Save changes</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            </div>
-        </section>
-
-        @*<div id="runningText">
-                <marquee align="middle" behavior="scroll" direction="left" onmouseover="javascript:this.stop()" onmouseout="javascript:this.start()" scrollamount="4" scrolldelay="1" style="margin-top:10px;">
-                <a href="#">&nbsp;
-                NIT for Operation and Maintenance of Surda Mine & Mosaboni Concentrator Plant </a>
-                &nbsp; &nbsp;|&nbsp; &nbsp;
-
-                <a href="#">NIT for Operation and Maintenance of Surda Mine & Mosaboni Concentrator Plant </a>
-                </marquee>
-            </div>*@
-
-
-
-
-
-        @*<section id="whyUs">
-                <div class="row">
-                    <div class="col-lg-12 col-sm-12">
-                        <div class="whyus_top">
-                            <div class="container">
-                                <div class="row">
-                                      <div class="col-lg-12 col-md-12">
-                                        <div class="title_area">
-                                          <h2 class="title_two">Why Us</h2>
-                                          <span></span>
-                                        </div>
-                                      </div>
-                                    </div>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>*@
 
         <!-- Start Company Profile -->
         <div id="totalCol">
@@ -2066,22 +1942,22 @@
             <ul class="logo-list">
                 <li>
                     <a href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="भारत का राष्ट्रीय पोर्टल">
-                        <img src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="भारत का राष्ट्रीय पोर्टल" loading="lazy" decoding="async">
+                        <img src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="भारत का राष्ट्रीय पोर्टल" loading="eager" decoding="async">
                     </a>
                 </li>
                 <li>
                     <a href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="मेरी सरकार">
-                        <img src="~/Content/icon/My_Gov.svg" alt="मेरी सरकार" loading="lazy" decoding="async">
+                        <img src="~/Content/icon/My_Gov.svg" alt="मेरी सरकार" loading="eager" decoding="async">
                     </a>
                 </li>
                 <li>
                     <a href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="डिजिटल इंडिया">
-                        <img src="~/Content/icon/Digital_India.svg" alt="डिजिटल इंडिया" loading="lazy" decoding="async">
+                        <img src="~/Content/icon/Digital_India.svg" alt="डिजिटल इंडिया" loading="eager" decoding="async">
                     </a>
                 </li>
                 <li>
                     <a href="https://www.nic.in" target="_blank" rel="noopener noreferrer" title="राष्ट्रीय सूचना विज्ञान केंद्र">
-                        <img src="~/Content/icon/National_Informatics_Centre.svg" alt="राष्ट्रीय सूचना विज्ञान केंद्र" loading="lazy" decoding="async">
+                        <img src="~/Content/icon/National_Informatics_Centre.svg" alt="राष्ट्रीय सूचना विज्ञान केंद्र" loading="eager" decoding="async">
                     </a>
                 </li>
             </ul>
@@ -2106,7 +1982,7 @@
                 </ul>
 
                 <p class="ownership-text">
-                    © कॉपीराइट 2026 हिंदुस्तान कॉपर लिमिटेड। सर्वाधिकार सुरक्षित।
+                    कॉपीराइट © 2026 यह हिंदुस्तान कॉपर लिमिटेड (एचसीएल) की आधिकारिक वेबसाइट है, जो भारत सरकार के खान मंत्रालय के अंतर्गत एक सार्वजनिक क्षेत्र का उपक्रम है। सर्वाधिकार सुरक्षित।
                 </p>
             </div>
 
@@ -2115,22 +1991,23 @@
                 <h3 class="footer-heading">अपडेट प्राप्त करने के लिए सदस्यता लें</h3>
 
                 <div class="social-icons">
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" class="soc_tooltip" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" target="_blank" class="soc_tooltip" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
 
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" class="soc_tooltip" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" target="_blank" class="soc_tooltip" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
 
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" class="soc_tooltip" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" target="_blank" class="soc_tooltip" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
 
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" class="soc_tooltip" href="https://www.linkedin.com/company/96686711/admin/feed/posts/"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
+                    @*<a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" class="soc_tooltip" href="https://www.linkedin.com/company/96686711/admin/feed/posts/"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>*@
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" target="_blank" class="soc_tooltip" href="https://in.linkedin.com/company/hindustancopper"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
                 </div>
 
                 <div class="gov-badges">
                     <a class="badge-box mygov" href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
-                        <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="lazy" decoding="async">
+                        <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="eager" decoding="async">
                     </a>
 
                     <a class="badge-box indiagov" href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
-                        <img src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="lazy" decoding="async">
+                        <img src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="eager" decoding="async">
                     </a>
                 </div>
 
@@ -2149,7 +2026,7 @@
             </div>
         </div>
 
-        <a class="scrollToTop" href="#" aria-label="ऊपर जाएँ">@*<img src="../content/images/top.png" alt="ऊपर जाएँ" loading="lazy" decoding="async">*@</a>
+        <a class="scrollToTop" href="#" aria-label="ऊपर जाएँ"><img class="dbim--icon" src="../content/icon/Arrow_Downward.svg" alt="ऊपर जाएँ" loading="lazy" decoding="async"></a>
     </footer>
 
 

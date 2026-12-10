@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hindustan Copper Limited</title>
+
     <!-- Canonical Tag -->
     <link rel="canonical" href="@Request.Url.GetLeftPart(UriPartial.Path)" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,15 +21,35 @@
     <link href="@CssVersionHelper.GetVersionedUrl("~/Content/css/styleInnerpage.css")" rel="stylesheet">
     <link href="@Url.Content("~/Content/css/owl.carousel.css")" rel="stylesheet" media="screen">
     <link href="@Url.Content("~/Content/css/owl.theme.css")" rel="stylesheet" media="screen">
-    <link href='http://fonts.googleapis.com/css?family=Merriweather' rel='stylesheet' type='text/css'>
-    <link href='http://fonts.googleapis.com/css?family=Varela' rel='stylesheet' type='text/css'>
+
+
+    @*<link href='http://fonts.googleapis.com/css?family=Merriweather' rel='stylesheet' type='text/css'>
+        <link href='http://fonts.googleapis.com/css?family=Varela' rel='stylesheet' type='text/css'>
+        <link href='http://fonts.googleapis.com/css?family=Baumans' rel='stylesheet' type='text/css'>
+        <link href='http://fonts.googleapis.com/css?family=Poppins:400,600,700,500,300' rel='stylesheet' type='text/css'>
+        <link href='http://fonts.googleapis.com/css?family=Roboto:400,900italic,900,700italic,700,400italic,500,500italic,300,100italic,100,300italic' rel='stylesheet' type='text/css'>
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet" type='text/css'>*@
+
+    <!-- DBIM Compliance: Noto Sans & Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link href='http://fonts.googleapis.com/css?family=Baumans' rel='stylesheet' type='text/css'>
-    <link href='http://fonts.googleapis.com/css?family=Poppins:400,600,700,500,300' rel='stylesheet' type='text/css'>
-    <link href='http://fonts.googleapis.com/css?family=Roboto:400,900italic,900,700italic,700,400italic,500,500italic,300,100italic,100,300italic' rel='stylesheet' type='text/css'>
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet" type='text/css'>
-    <meta name="description" content="Hindustan Copper Limited (HCL), a public sector undertaking under the administrative control of the Ministry of Mines, was incorporated on 9th November 1967. It has the distinction of being the nation’s only vertically integrated copper producing company as it manufactures copper right from the stage of mining to beneficiation, smelting, refining and casting of refined copper metal into downstream saleable products." />
-    <meta name="keywords" content="hindustan, hindustan copper, hindustan Copper Limited, HCL, copper producing company, manufactures copper, continuous cast copper rod manufactures, copper cathode manufactures, copper concentrate manufactures, copper sulphate manufactures, tamra bhavan, hcl procurement manual, hcl vendor registration, copper news" />
+
+    @*<title>Hindustan Copper Limited</title>
+        <meta name="description" content="Hindustan Copper Limited (HCL), a public sector undertaking under the administrative control of the Ministry of Mines, was incorporated on 9th November 1967. It has the distinction of being the nation’s only vertically integrated copper producing company as it manufactures copper right from the stage of mining to beneficiation, smelting, refining and casting of refined copper metal into downstream saleable products." />
+        <meta name="keywords" content="hindustan, hindustan copper, hindustan Copper Limited, HCL, copper producing company, manufactures copper, continuous cast copper rod manufactures, copper cathode manufactures, copper concentrate manufactures, copper sulphate manufactures, tamra bhavan, hcl procurement manual, hcl vendor registration, copper news" />*@
+
+    <title>@(ViewData["Title"] ?? "Hindustan Copper Limited | India’s Leading Copper Producer")</title>
+    <meta name="description" content="@(ViewData["MetaDescription"] ?? "Hindustan Copper Limited (HCL) is India’s leading copper producer, engaged in copper mining, beneficiation, smelting, refining and downstream products.")" />
+    <meta name="keywords" content="@(ViewData["MetaKeywords"] ?? "Hindustan Copper Limited, HCL, copper producer, copper mining, copper beneficiation, copper smelting, copper refining, copper products, copper cathodes, copper concentrates, copper rods, Ministry of Mines, HCL India.")" />
+
+    <meta property="og:title" content="@(ViewData["OgTitle"] ?? ViewData["Title"] ?? "Hindustan Copper Limited | India’s Leading Copper Producer")" />
+    <meta property="og:description" content="@(ViewData["OgDescription"] ?? ViewData["MetaDescription"] ?? "Hindustan Copper Limited (HCL) is India’s leading copper producer, engaged in copper mining, beneficiation, smelting, refining and downstream products.")" />
+
+
 
     @{
         var authority = Request.Url.GetLeftPart(UriPartial.Authority);
@@ -48,7 +68,7 @@
         // ==========================================
 
         var noHindiPages = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
- {
+{
              "Page/WebsitePolicies",
              "Page/BlackListedVendors",
              "HindiPage/WebsitePolicies",
@@ -69,7 +89,8 @@
              "Page/ArcrivedTenderList",
 
              "Home/TermsandCondition",
-             "Home/PrivacyPolicy"
+             "Home/PrivacyPolicy",
+             "Page/screenreader"
          };
 
         // ==========================================
@@ -77,7 +98,7 @@
         // ==========================================
 
         var englishToHindi = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
- {
+{
          { "Page/Reg74OfSEBI", "Req74" },
          { "Page/detailofbusiness", "BusinessDetails_Hindi" },
          { "Page/pankyc", "StatementOfDeviation" }
@@ -88,7 +109,7 @@
         // ==========================================
 
         var hindiToEnglish = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
- {
+{
              { "Req74", "Reg74OfSEBI" },
              { "BusinessDetails_Hindi", "detailofbusiness" },
              { "StatementOfDeviation", "pankyc" }
@@ -305,7 +326,7 @@
                 width: 160px;
                 height: 29px;
                 padding: 5px 10px;
-                border: 1px solid #ccc;
+                border: 1px solid #C6C6C6;
                 outline: none;
                 box-sizing: border-box;
             }
@@ -908,7 +929,7 @@
             }
 
             #header .js-navbar-collapse > .navbar-nav > li > a {
-                padding: 11px 12px;
+                padding: 10px 16px;
             }
 
             #header .mega-dropdown-menu .dropdown-header a,
@@ -1037,21 +1058,21 @@
         <div class="gx-topbar">
             <div class="gx-container gx-topbar-inner">
 
-                
+
 
                 <div class="gx-tools">
 
                     <!-- Skip to content -->
                     <div class="gx-tool">
-                        <a href="#totalCol" class="gx-tool-btn SkipLink" title="Skip to Content" aria-label="Skip to Content">
-                            Skip To Main Content
+                        <a href="#totalCol" class="gx-tool-btn" title="Skip to Content" aria-label="Skip to Content">
+                            <img class="dbim--icon" src="~/Content/icon/Skip_to_Content.svg" alt="Skip To Main Content" />
                         </a>
                     </div>
 
                     <!-- Language -->
                     <div class="gx-tool">
                         <button type="button" class="gx-tool-btn" data-gx-popup="gxLangPopup" aria-expanded="false" aria-label="Select Language" title="Language">
-                            <img class="dbim-icon" src="~/Content/icon/Language.svg" alt="Language" />
+                            <img class="dbim--icon" src="~/Content/icon/Language.svg" alt="Language" />
                         </button>
                         <ul class="gx-popup gx-lang-popup" id="gxLangPopup">
                             <li><a lang="en" hreflang="en" href="@enUrl">English</a></li>
@@ -1062,7 +1083,7 @@
                     <!-- Accessibility tools -->
                     <div class="gx-tool">
                         <button type="button" class="gx-tool-btn" data-gx-popup="gxAccessPopup" aria-expanded="false" aria-label="Accessibility Tools" title="Accessibility Tools">
-                            <img class="dbim-icon" src="~/Content/icon/Accessibility.svg" alt="Accessibility" />
+                            <img class="dbim--icon" src="~/Content/icon/Accessibility.svg" alt="Accessibility" />
                         </button>
 
                         <div class="gx-popup gx-access-popup" id="gxAccessPopup" role="dialog" aria-label="Accessibility Tools">
@@ -1136,7 +1157,7 @@
                     {
                         <div class="gx-tool">
                             <a href="@Url.Action("LogOut", "VendorRegistration")" title="Logout" class="gx-tool-btn">
-                                <img class="dbim-icon" src="/Content/icon/Logout.svg" alt="Logout">
+                                <img class="dbim--icon" src="/Content/icon/Logout.svg" alt="Logout">
                             </a>
                         </div>
 
@@ -1152,7 +1173,7 @@
                     {
                         <div class="gx-tool">
                             <a href="@Url.Action("LogOut", "Admin")" title="Logout" class="gx-tool-btn">
-                                <img class="dbim-icon" src="/Content/icon/Logout.svg" alt="Logout">
+                                <img class="dbim--icon" src="/Content/icon/Logout.svg" alt="Logout">
                             </a>
                         </div>
 
@@ -1174,10 +1195,10 @@
             <div class="gx-container gx-brand-inner">
 
                 <div class="gx-logos">
-                    <a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
-                        <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
-                    </a>
-                    
+                    @*<a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
+                            <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
+                        </a>*@
+
                     <a class="gx-logo-link" href="@Url.Action("Index", "Home")" title="Hindustan Copper Limited - Home">
                         <img class="gx-logo" src="@Url.Content("~/Content/img/logo2.png")" alt="Hindustan Copper Limited" decoding="async">
                     </a>
@@ -1191,8 +1212,12 @@
 
                     </button>
                 </form>
-                <a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="Digital India">
-                    <img src="~/Content/icon/Digital_India.svg" alt="Digital India" loading="lazy" decoding="async" style=" height: 84px;">
+                @*<a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="Digital India">
+                        <img src="~/Content/icon/Digital_India.svg" alt="Digital India" loading="lazy" decoding="async" style=" height: 84px;">
+                    </a>*@
+
+                <a class="gx--login--btn" href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
+                    <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
                 </a>
 
                 <button type="button" class="gx-burger" id="gxBurger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="gxNavPanel">
@@ -1212,7 +1237,7 @@
                         <li class="gx-menu-item">
                             <a class="gx-menu-link gx--active" href="@Url.Action("Index", "Home")">Home</a>
                         </li>
-                                                            </a>
+                        </a>
                         <!-- About HCL -->
                         <li class="gx-menu-item">
                             <button type="button" class="gx-menu-link" aria-expanded="false">About HCL <i class="gx-arrow"></i></button>
@@ -1241,7 +1266,7 @@
                                 </div>
                             </div>
                         </li>
-                                                   
+
                         <!-- Business & Product -->
                         <li class="gx-menu-item">
                             <button type="button" class="gx-menu-link" aria-expanded="false">Business &amp; Product <i class="gx-arrow"></i></button>
@@ -1273,7 +1298,7 @@
                                 </div>
                             </div>
                         </li>
-                                                        </li>
+                        </li>
                         <!-- Financial -->
                         <li class="gx-menu-item">
                             <button type="button" class="gx-menu-link" aria-expanded="false">Financial <i class="gx-arrow"></i></button>
@@ -1286,7 +1311,7 @@
                                 </ul>
                             </div>
                         </li>
-                                                <span class="caret"></span>
+                        <span class="caret"></span>
                         <!-- Tender -->
                         <li class="gx-menu-item">
                             <button type="button" class="gx-menu-link" aria-expanded="false">Tender <i class="gx-arrow"></i></button>
@@ -1307,7 +1332,7 @@
                                 </ul>
                             </div>
                         </li>
-                                                <span class="caret"></span>
+                        <span class="caret"></span>
                         <!-- Investors -->
                         <li class="gx-menu-item">
                             <button type="button" class="gx-menu-link" aria-expanded="false">Investors <i class="gx-arrow"></i></button>
@@ -1317,7 +1342,7 @@
                                 </ul>
                             </div>
                         </li>
-                                                <span class="caret"></span>
+                        <span class="caret"></span>
                         <!-- News & Notices -->
                         <li class="gx-menu-item">
                             <button type="button" class="gx-menu-link" aria-expanded="false">News &amp; Notices <i class="gx-arrow"></i></button>
@@ -1344,7 +1369,7 @@
                                 </div>
                             </div>
                         </li>
-                                                <span class="caret"></span>
+                        <span class="caret"></span>
                         <!-- Services -->
                         <li class="gx-menu-item">
                             <button type="button" class="gx-menu-link" aria-expanded="false">Services <i class="gx-arrow"></i></button>
@@ -1354,7 +1379,7 @@
                                 </ul>
                             </div>
                         </li>
-                                                <span class="caret"></span>
+                        <span class="caret"></span>
                         <!-- Vigilance -->
                         <li class="gx-menu-item">
                             <button type="button" class="gx-menu-link" aria-expanded="false">Vigilance <i class="gx-arrow"></i></button>
@@ -1370,10 +1395,10 @@
                                 </ul>
                             </div>
                         </li>
-                                            <a href="@Url.Action("Vigilance", "Vigilance")">
-                                                Vigilance Info
-                                            </a>
-                                        </li>
+                        <a href="@Url.Action("Vigilance", "Vigilance")">
+                            Vigilance Info
+                        </a>
+                        </li>
 
                     </ul>
                 </div>
@@ -1444,33 +1469,37 @@
 
                 </ul>
                 <p class="ownership-text">
-                    © Copyrights 2026 Hindustan Copper Limited. All rights reserved
+                    Copyright © 2026 This is the official Website
+                    of Hindustan Copper Limited (HCL), a Public Sector
+                    Undertaking of the Government of India under the
+                    Ministry of Mines. All rights reserved
                 </p>
             </div>
             <!-- Right Section: Socials, Badges & Last Updated -->
             <div class="footer-right">
                 <h3 class="footer-heading">SUBSCRIBE FOR UPDATES</h3>
                 <div class="social-icons">
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" class="soc_tooltip" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" class="soc_tooltip" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" class="soc_tooltip" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" class="soc_tooltip" href="https://www.linkedin.com/company/96686711/admin/feed/posts/"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" target="_blank" class="soc_tooltip" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" target="_blank" class="soc_tooltip" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" target="_blank" class="soc_tooltip" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
+                    @*<a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" class="soc_tooltip" href="https://www.linkedin.com/company/96686711/admin/feed/posts/"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>*@
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" target="_blank" class="soc_tooltip" href="https://in.linkedin.com/company/hindustancopper"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
                 </div>
                 <div class="gov-badges">
                     <a class="badge-box mygov" href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
-                        <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="lazy" decoding="async">
+                        <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="eager" decoding="async">
                     </a>
                     <a class="badge-box indiagov" href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
-                        <img src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="lazy" decoding="async">
+                        <img src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="eager" decoding="async">
                     </a>
                 </div>
                 <p class="last-updated"><strong>Visitors : </strong> @ApplicationInstance.Application["NoOfVisitors"]</p>
                 <p class="last-updated"><strong>Last Updated :</strong> @ApplicationInstance.Application["lastUpdated"]</p>
             </div>
         </div>
-        <a class="scrollToTop" href="#" aria-label="Scroll to top">@*<img src="../content/images/top.png" alt="Scroll To Top" loading="lazy" decoding="async">*@</a>
+        <a class="scrollToTop" href="#" aria-label="Scroll to top"><img class="dbim--icon" src="../content/icon/Arrow_Downward.svg" alt="Scroll To Top" loading="lazy" decoding="async"></a>
     </footer>
-    
+
 
 
     <script src="@Url.Content("~/Content/js/jquery-1.10.2.min.js")"></script>

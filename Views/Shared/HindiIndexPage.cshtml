@@ -72,7 +72,7 @@
         // ==========================================
 
         var noHindiPages = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
+{
                 "Page/WebsitePolicies",
                 "Page/BlackListedVendors",
                 "HindiPage/WebsitePolicies",
@@ -93,7 +93,8 @@
                 "Page/ArcrivedTenderList",
 
                 "Home/TermsandCondition",
-                "Home/PrivacyPolicy"
+                "Home/PrivacyPolicy",
+                "Page/screenreader"
             };
 
         // ==========================================
@@ -305,6 +306,9 @@
     <meta name="description" content="@(ViewData["MetaDescription"] ?? "हिंदुस्तान कॉपर लिमिटेड (एचसीएल) भारत की अग्रणी तांबा उत्पादक कंपनी है, जो तांबे के खनन, संकेंद्रण, प्रगलन, परिशोधन और डाउनस्ट्रीम उत्पादों के क्षेत्र में कार्यरत है।")" />
     <meta name="keywords" content="@(ViewData["MetaKeywords"] ?? "हिंदुस्तान कॉपर लिमिटेड, एचसीएल, तांबा उत्पादक, तांबा खनन, तांबा संकेंद्रण, तांबा प्रगलन, तांबा परिशोधन, तांबा उत्पाद, तांबा कैथोड, तांबा सांद्रण, तांबा छड़ें, खान मंत्रालय, एचसीएल भारत, Hindustan Copper Limited, HCL, Copper Producer, Copper Mining, Copper Beneficiation, Copper Smelting, Copper Refining, Copper Products, Copper Cathodes, Copper Concentrates, Copper Rods, Ministry of Mines, HCL India.")" />
 
+    <meta property="og:title" content="@(ViewData["OgTitle"] ?? ViewData["Title"] ?? "हिंदुस्तान कॉपर लिमिटेड | भारत का अग्रणी तांबा उत्पादक")" />
+    <meta property="og:description" content="@(ViewData["OgDescription"] ?? ViewData["MetaDescription"] ?? "हिंदुस्तान कॉपर लिमिटेड (एचसीएल) भारत की अग्रणी तांबा उत्पादक कंपनी है, जो तांबे के खनन, संकेंद्रण, प्रगलन, परिशोधन और डाउनस्ट्रीम उत्पादों के क्षेत्र में कार्यरत है।")" />
+
 
     <!-- Organization Schema Markup -->
     <script type="application/ld+json">
@@ -429,7 +433,7 @@
                 width: 160px;
                 height: 29px;
                 padding: 5px 10px;
-                border: 1px solid #ccc;
+                border: 1px solid #C6C6C6;
                 outline: none;
                 box-sizing: border-box;
             }
@@ -1032,7 +1036,7 @@
             }
 
             #header .js-navbar-collapse > .navbar-nav > li > a {
-                padding: 11px 12px;
+                padding: 10px 16px;
             }
 
             #header .mega-dropdown-menu .dropdown-header a,
@@ -1198,7 +1202,7 @@
             padding: 15px;
             background: #FFEECC;
             border: 1px solid #e3c9ab;
-            border-radius: 6px;
+            border-radius: 4px;
             box-sizing: border-box;
         }
 
@@ -1231,9 +1235,10 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            min-height: 40px;
+            min-height: 44px;
+            max-height: 44px;
             min-width: 44px;
-            padding: 8px 14px;
+            padding: 10px 16px;
             background: #916100;
             color: #fff !important;
             border: 0;
@@ -1260,7 +1265,7 @@
                 display: inline-flex;
                 align-items: center;
                 min-height: 40px;
-                padding: 8px 14px;
+                padding: 10px 16px;
                 border: 1px solid #916100;
                 border-radius: 4px;
                 color: #5D3E00;
@@ -1316,7 +1321,7 @@
             .ux4g-values li {
                 background: #fff;
                 border: 1px solid #e3c9ab;
-                border-radius: 6px;
+                border-radius: 4px;
                 padding: 12px;
             }
 
@@ -1470,7 +1475,7 @@
 
                 #footer .single_footer_widget h3.footer-acc-toggle:after {
                     content: "\f107";
-                    font-family: FontAwesome, "Font Awesome 6 Free";
+                    font-family: "Noto Sans", sans-serif !important;
                     font-weight: 900;
                     margin-left: 8px;
                 }
@@ -1690,7 +1695,7 @@
             display: inline-flex;
             align-items: center;
             min-height: 40px;
-            padding: 8px 16px;
+            padding: 10px 16px;
             font-size: 14px;
             border: 1.5px solid var(--hcl-copper);
             color: var(--hcl-copper) !important;
@@ -2771,16 +2776,19 @@
         DBIM COMPLIANCE: NOTO SANS TYPEFACE (ALL ELEMENTS)
         ===================================================== */
         *:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not(.fa-brands):not(.glyphicon):not([class*="icon"]) {
-            font-family: 'Noto Sans', 'Noto Sans Devanagari', sans-serif !important;
+            /*font-family: 'Noto Sans', 'Noto Sans Devanagari', sans-serif !important;*/
+            font-family: "Noto Sans Devanagari", sans-serif !important;
         }
 
         /* Protect icon fonts so icons never break */
         .fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands {
-            font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands", "FontAwesome" !important;
+            /*font-family: "Noto Sans", sans-serif !important;*/
+            font-family: "Noto Sans Devanagari", sans-serif !important;
         }
 
         .glyphicon {
-            font-family: "Glyphicons Halflings" !important;
+            /*font-family: "Noto Sans", sans-serif !important;*/
+            font-family: "Noto Sans Devanagari", sans-serif !important;
         }
 
 
@@ -2834,7 +2842,7 @@
             min-height: 40px;
             min-width: 44px;
             padding: 8px 18px;
-            border-radius: 6px;
+            border-radius: 4px;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
@@ -2946,21 +2954,21 @@
         <div class="gx-topbar">
             <div class="gx-container gx-topbar-inner">
 
-                
+
 
                 <div class="gx-tools">
 
                     <!-- Skip to content -->
                     <div class="gx-tool">
-                        <a href="#totalCol" class="gx-tool-btn SkipLink" title="मुख्य सामग्री पर जाएँ" aria-label="मुख्य सामग्री पर जाएँ">
-                            मुख्य विषयवस्तु में जाएं
+                        <a href="#totalCol" class="gx-tool-btn" title="मुख्य सामग्री पर जाएँ" aria-label="मुख्य सामग्री पर जाएँ">
+                            <img class="dbim--icon" src="~/Content/icon/Skip_to_Content.svg" alt="मुख्य विषयवस्तु में जाएं" />
                         </a>
                     </div>
 
                     <!-- Language -->
                     <div class="gx-tool">
                         <button type="button" class="gx-tool-btn" data-gx-popup="gxLangPopup" aria-expanded="false" aria-label="भाषा चुनें" title="भाषा">
-                            <img class="dbim-icon" src="~/Content/icon/Language.svg" alt="Language" />
+                            <img class="dbim--icon" src="~/Content/icon/Language.svg" alt="Language" />
                         </button>
                         <ul class="gx-popup gx-lang-popup" id="gxLangPopup">
                             <li><a lang="en" hreflang="en" href="@enUrl">English</a></li>
@@ -2971,7 +2979,7 @@
                     <!-- Accessibility tools -->
                     <div class="gx-tool">
                         <button type="button" class="gx-tool-btn" data-gx-popup="gxAccessPopup" aria-expanded="false" aria-label="सुगम्यता उपकरण" title="सुगम्यता उपकरण">
-                            <img class="dbim-icon" src="~/Content/icon/Accessibility.svg" alt="Accessibility" />
+                            <img class="dbim--icon" src="~/Content/icon/Accessibility.svg" alt="Accessibility" />
                         </button>
 
                         <div class="gx-popup gx-access-popup" id="gxAccessPopup" role="dialog" aria-label="सुगम्यता उपकरण">
@@ -3045,7 +3053,7 @@
                     {
                         <div class="gx-tool">
                             <a href="@Url.Action("LogOut", "VendorRegistration")" title="लॉग आउट" class="gx-tool-btn">
-                                <img class="dbim-icon" src="/Content/icon/Logout.svg" alt="लॉग आउट">
+                                <img class="dbim--icon" src="/Content/icon/Logout.svg" alt="लॉग आउट">
                             </a>
                         </div>
 
@@ -3061,7 +3069,7 @@
                     {
                         <div class="gx-tool">
                             <a href="@Url.Action("LogOut", "Admin")" title="लॉग आउट" class="gx-tool-btn">
-                                <img class="dbim-icon" src="/Content/icon/Logout.svg" alt="लॉग आउट">
+                                <img class="dbim--icon" src="/Content/icon/Logout.svg" alt="लॉग आउट">
                             </a>
                         </div>
 
@@ -3083,10 +3091,10 @@
             <div class="gx-container gx-brand-inner">
 
                 <div class="gx-logos">
-                    <a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
-                        <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="भारत का राज्य प्रतीक - खान मंत्रालय, भारत सरकार" decoding="async">
-                    </a>
-                    
+                    @*<a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
+                            <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="भारत का राज्य प्रतीक - खान मंत्रालय, भारत सरकार" decoding="async">
+                        </a>*@
+
                     <a class="gx-logo-link" href="@Url.Action("Index", "")" title="हिंदुस्तान कॉपर लिमिटेड - मुखपृष्ठ">
                         <img class="gx-logo" src="@Url.Content("~/Content/img/logoHindi.png")" alt="हिंदुस्तान कॉपर लिमिटेड" decoding="async">
                     </a>
@@ -3100,8 +3108,12 @@
                     </button>
                 </form>
 
-                <a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="डिजिटल इंडिया">
-                    <img src="~/Content/icon/Digital_India.svg" alt="डिजिटल इंडिया" loading="lazy" decoding="async" style=" height: 84px;">
+                @*<a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="डिजिटल इंडिया">
+                        <img src="~/Content/icon/Digital_India.svg" alt="डिजिटल इंडिया" loading="lazy" decoding="async" style=" height: 84px;">
+                    </a>*@
+
+                <a class="gx--login--btn" href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
+                    <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="भारत का राज्य प्रतीक - खान मंत्रालय, भारत सरकार" decoding="async">
                 </a>
 
                 <button type="button" class="gx-burger" id="gxBurger" aria-label="नेविगेशन टॉगल करें" aria-expanded="false" aria-controls="gxNavPanel">
@@ -3509,7 +3521,7 @@
                     <li><span class="hcl-ico"></span><h3>ग्राहक केंद्रितता</h3><p>हम अपने ग्राहकों के भरोसेमंद तांबा उत्पाद और सेवाएँ प्रदान करते हैं।</p></li>
                     <li><span class="hcl-ico"></span><h3>राष्ट्र निर्माण</h3><p>भारत सरकार के उद्यम के रूप में हम तांबे में देश की आत्मनिर्भरता में योगदान देते हैं।</p></li>
                 </ul>
-               
+
             </section>
 
             <!--<section class="hcl-section" id="history" aria-labelledby="histHeading">
@@ -3522,7 +3534,6 @@
                 <li><span class="yr">एकीकृत उत्पादक</span><p>खनन, संकेंद्रण, प्रगलन, परिशोधन और ढलाई द्वारा बिक्री योग्य तांबा उत्पादों का निर्माण।</p></li>
                 <li><span class="yr">आज</span><p>खनन क्षमता का विस्तार और कॉपर कैथोड, सीसी रॉड तथा अन्य उत्पादों के साथ उद्योग की सेवा।</p></li>
             </ol>-->
-          
             <!--</section>-->
             <section class="hcl-section" id="history" aria-labelledby="histHeading">
                 <h2 style="margin-bottom: 20px;" class="hcl-title" id="histHeading">हमारा इतिहास एवं यात्रा</h2>
@@ -3546,7 +3557,7 @@
                         <p>हम अपनी खनन क्षमता का विस्तार जारी रखे हुए हैं और कॉपर कैथोड (शुद्ध तांबे की प्लेटें), सतत ढलाई (सीसी) तांबा रॉड (बिजली के तार और केबल बनाने में प्रयुक्त) तथा अन्य उत्पादों के साथ उद्योग की सेवा कर रहे हैं।</p>
                     </li>
                 </ol>
-               
+
             </section>
 
             <div class="hcl-grid-2">
@@ -3597,8 +3608,8 @@
             <div class="ux4g-row">
                 <a class="ux4g-btn fb" id="shFb" href="https://www.facebook.com/hindcopper/" target="_blank" rel="noopener noreferrer" aria-label="Facebook पर साझा करें"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
                 <a class="ux4g-btn tw" id="shTw" href="https://twitter.com/copper_ltd" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) पर साझा करें"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
-                <a class="ux4g-btn li" id="shLi" href="https://www.linkedin.com/company/96686711/admin/feed/posts/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn पर साझा करें"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
-                <a class="ux4g-btn wa" id="shWa" href="https://api.whatsapp.com/send/?text=Hindustan+Copper+Limited+%7C+India%E2%80%99s+Leading+Copper+Producer+https%3A%2F%2Fhcl.beas.in%2FHome&type=custom_url&app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp पर साझा करें"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+                <a class="ux4g-btn li" id="shLi" href="https://www.linkedin.com/company/96686711/admin/feed/posts/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn पर साझा करें"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
+                <a class="ux4g-btn wa" id="shWa" href="https://api.whatsapp.com/send/?text=Hindustan+Copper+Limited+%7C+India%E2%80%99s+Leading+Copper+Producer+https%3A%2F%2Fhcl.beas.in%2FHome&type=custom_url&app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp पर साझा करें"><img class="dbim-icon" src="~/Content/icon/WhatsApp.svg" alt="WhatsApp" /></a>
                 <a class="ux4g-btn ml" id="shMl" href="mailto:?subject=Check%20this%20out&body=I%20thought%20you%20might%20find%20this%20useful." aria-label="ईमेल से साझा करें"><img class="dbim-icon" src="~/Content/icon/Email.svg" alt="Email" /></a>
                 <button type="button" class="ux4g-btn" id="shCopy" aria-label="पृष्ठ का लिंक कॉपी करें"><img class="dbim-icon" src="~/Content/icon/Links.svg" alt="Links" /> लिंक कॉपी करें</button>
                 <span id="copyStatus" role="status" aria-live="polite"></span>
@@ -3613,22 +3624,22 @@
             <ul class="logo-list">
                 <li>
                     <a href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="भारत का राष्ट्रीय पोर्टल">
-                        <img src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="भारत का राष्ट्रीय पोर्टल" loading="lazy" decoding="async">
+                        <img src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="भारत का राष्ट्रीय पोर्टल" loading="eager" decoding="async">
                     </a>
                 </li>
                 <li>
                     <a href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="मेरी सरकार">
-                        <img src="~/Content/icon/My_Gov.svg" alt="मेरी सरकार" loading="lazy" decoding="async">
+                        <img src="~/Content/icon/My_Gov.svg" alt="मेरी सरकार" loading="eager" decoding="async">
                     </a>
                 </li>
                 <li>
                     <a href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="डिजिटल इंडिया">
-                        <img src="~/Content/icon/Digital_India.svg" alt="डिजिटल इंडिया" loading="lazy" decoding="async">
+                        <img src="~/Content/icon/Digital_India.svg" alt="डिजिटल इंडिया" loading="eager" decoding="async">
                     </a>
                 </li>
                 <li>
                     <a href="https://www.nic.in" target="_blank" rel="noopener noreferrer" title="राष्ट्रीय सूचना विज्ञान केंद्र">
-                        <img src="~/Content/icon/National_Informatics_Centre.svg" alt="राष्ट्रीय सूचना विज्ञान केंद्र" loading="lazy" decoding="async">
+                        <img src="~/Content/icon/National_Informatics_Centre.svg" alt="राष्ट्रीय सूचना विज्ञान केंद्र" loading="eager" decoding="async">
                     </a>
                 </li>
             </ul>
@@ -3654,7 +3665,7 @@
                 </ul>
 
                 <p class="ownership-text">
-                    © कॉपीराइट 2026 हिंदुस्तान कॉपर लिमिटेड। सर्वाधिकार सुरक्षित।
+                    कॉपीराइट © 2026 यह हिंदुस्तान कॉपर लिमिटेड (एचसीएल) की आधिकारिक वेबसाइट है, जो भारत सरकार के खान मंत्रालय के अंतर्गत एक सार्वजनिक क्षेत्र का उपक्रम है। सर्वाधिकार सुरक्षित।
                 </p>
             </div>
 
@@ -3663,22 +3674,23 @@
                 <h3 class="footer-heading">अपडेट प्राप्त करने के लिए सदस्यता लें</h3>
 
                 <div class="social-icons">
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" class="soc_tooltip" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" target="_blank" class="soc_tooltip" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
 
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" class="soc_tooltip" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" target="_blank" class="soc_tooltip" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
 
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" class="soc_tooltip" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" target="_blank" class="soc_tooltip" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
 
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" class="soc_tooltip" href="https://www.linkedin.com/company/96686711/admin/feed/posts/"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
+                    @*<a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" class="soc_tooltip" href="https://www.linkedin.com/company/96686711/admin/feed/posts/"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>*@
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" target="_blank" class="soc_tooltip" href="https://in.linkedin.com/company/hindustancopper"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
                 </div>
 
                 <div class="gov-badges">
                     <a class="badge-box mygov" href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
-                        <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="lazy" decoding="async">
+                        <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="eager" decoding="async">
                     </a>
 
                     <a class="badge-box indiagov" href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
-                        <img src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="lazy" decoding="async">
+                        <img src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="eager" decoding="async">
                     </a>
                 </div>
 
@@ -3697,7 +3709,7 @@
             </div>
         </div>
 
-        <a class="scrollToTop" href="#" aria-label="ऊपर जाएँ">@*<img src="../content/images/top.png" alt="ऊपर जाएँ" loading="lazy" decoding="async">*@</a>
+        <a class="scrollToTop" href="#" aria-label="ऊपर जाएँ"><img class="dbim--icon" src="../content/icon/Arrow_Downward.svg" alt="ऊपर जाएँ" loading="lazy" decoding="async"></a>
     </footer>
 
 

@@ -56,7 +56,7 @@
         color: #0D6EFD !important;
         text-decoration: underline !important;
         font-weight: bold;
-        padding: 8px 12px;
+        padding: 10px 16px;
         display: inline-flex;
         align-items: center;
         min-height: 40px;
@@ -65,13 +65,13 @@
 
         /*.policy-link:hover {
             color: #0D6EFD !important;
-            background-color: #f0f0f0;
-            border-radius: 3px;
+            background-color: #EBEAEA;
+            border-radius: 4px;
         }*/
         .policy-link:hover {
             color: var(--dbim-bg-page) !important;
             background-color: var(--dbim-primary-dark);
-            border-radius: 3px;
+            border-radius: 4px;
         }
 
         .policy-link:focus-visible {
@@ -93,7 +93,7 @@
     }
 
     .search-input {
-        padding: 8px 12px;
+        padding: 10px 16px;
         font-size: 14px;
         border: 1px solid #C6C6C6;
         border-radius: 4px;
@@ -227,7 +227,8 @@
         border: 1px solid #C6C6C6;
         border-radius: 4px;
         font-size: 13px;
-        min-height: 40px;
+        min-height: 44px;
+        max-height: 44px;
         cursor: pointer;
         transition: all 0.2s;
     }
@@ -242,7 +243,7 @@
     /*.nearest-office-directions {
         display: inline-block;
         margin-top: 8px;
-        padding: 8px 14px;
+        padding: 10px 16px;
         background: #0D6EFD;
         color: #ffffff !important;
         text-decoration: none !important;
@@ -640,11 +641,11 @@
                 tileLayer.on("tileerror", function () {
 
                     console.error(
-                        "OpenStreetMap की एक या अधिक tiles लोड नहीं हुईं।"
+                        "OpenStreetMap की एक या अधिक टाइल्स लोड नहीं हुईं।"
                     );
 
                     showMapFallback(
-                        "मैप की कुछ tiles लोड नहीं हो सकीं। कृपया नीचे दिए गए कार्यालय लिंक का उपयोग करें।"
+                        "मैप की कुछ टाइल्स लोड नहीं हो सकीं। कृपया नीचे दिए गए कार्यालय लिंक का उपयोग करें।"
                     );
                 });
 
@@ -666,7 +667,10 @@
                     var marker = L.marker([
                         office.lat,
                         office.lng
-                    ]).addTo(map);
+                    ], {
+                        alt: office.name + " लोकेशन का मार्कर",
+                        title: office.name
+                    }).addTo(map);
 
                     // Popup का content सुरक्षित तरीके से बनाएँ।
                     var popupContent =
@@ -857,7 +861,10 @@
                             userMarker = L.marker([
                                 userLat,
                                 userLng
-                            ])
+                            ], {
+                                alt: "आपकी वर्तमान लोकेशन का मार्कर",
+                                title: "आपकी वर्तमान लोकेशन"
+                            })
                                 .addTo(map)
                                 .bindPopup("आपकी वर्तमान लोकेशन");
 

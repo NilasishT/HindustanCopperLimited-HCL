@@ -504,7 +504,7 @@ namespace Hindustancopperlimited.Controllers
             return View();
         }
 
-
+        [NonAction]
         public ActionResult OfficeandGodown()
         {
             // ViewBag.OfficeandGodown = dbContext001.tbl_mstPageDetail.Where(x => x.strPageTitle == "Office & Godown").FirstOrDefault().strPageDetails;
