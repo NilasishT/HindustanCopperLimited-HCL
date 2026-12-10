@@ -748,7 +748,7 @@ $("#str_GATEResult").on("change", function () {
     // if (file_size > 2097152) {
     if (file_size > 1048576 || file_size < 20480) {
         //$("#file_error").html("File size is greater than 2MB");
-        //$(".demoInputBox").css("border-color", "#FF0000");
+        //$(".demoInputBox").css("border-color", "#DC3545");
         // alert("File size is greater than 1MB & ");
         alert("File size must be between 20 Kb to 1 Mb");
         $(this).val("");
@@ -795,7 +795,7 @@ $("input[type=file]").on("change", function () {
     // if (file_size > 2097152) {
     if (file_size > 1048576 || file_size < 20480) {
         //$("#file_error").html("File size is greater than 2MB");
-        //$(".demoInputBox").css("border-color", "#FF0000");
+        //$(".demoInputBox").css("border-color", "#DC3545");
         // alert("File size is greater than 1MB & ");
         alert("File size must be between 20 Kb to 1 Mb");
         $(this).val("");

@@ -31,46 +31,46 @@
    <div>
         
         <div class="row" >
-          <div class="col-md-18">
-            <div class="card">
-              <div class="card-body">
-                <table id="sampleTable" class="table table-hover table-bordered" >
-                  <thead>
-                   <tr>
-                      <th>Edit</th>
-                       <th>Delete</th>
-                      
-                      <th>Mail Title </th>
-                      <th>Mail Subject </th>
-                      <th>Mail Body</th>
-                      <th>Mail Signature</th>
-                      <th>Mail Template</th>
-                      
-                    </tr>
-                  </thead>
-                 <tbody>
+            <div class="col-md-12">
+                <div class="card cardAdmin">
+                    <div class="card-body">
+                        <table id="sampleTable" class="table table-hover table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Edit</th>
+                                    <th>Delete</th>
 
-            @foreach (var item in Model)
-            {
-                    <tr>
-                      <td>@Html.ActionLink("Edit", "EditMailcontent", new { id = item.pk_intMailId })</td>
-                      <td>@Html.ActionLink("Delete", "DeleteMailcontent", "Admin", new { id = item.pk_intMailId }, new { id = item.pk_intMailId, onclick = "return confirm('Are you sure for delete?')" })</td>
-                      <td> @item.strTitle</td>
-                       <td> @item.strSubject</td>
-                       <td>@item.strBody</td>
-                       <td>@item.strSign</td>
-                       <td>@item.strMailPurposeType</td>
-	                    
-                    </tr>
+                                    <th>Mail Title </th>
+                                    <th>Mail Subject </th>
+                                    <th>Mail Body</th>
+                                    <th>Mail Signature</th>
+                                    <th>Mail Template</th>
 
-            }
-                    
-                    
-                  </tbody>
-                </table>
-              </div>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@Html.ActionLink("Edit", "EditMailcontent", new { id = item.pk_intMailId })</td>
+                                        <td>@Html.ActionLink("Delete", "DeleteMailcontent", "Admin", new { id = item.pk_intMailId }, new { id = item.pk_intMailId, onclick = "return confirm('Are you sure for delete?')" })</td>
+                                        <td> @item.strTitle</td>
+                                        <td> @item.strSubject</td>
+                                        <td>@item.strBody</td>
+                                        <td>@item.strSign</td>
+                                        <td>@item.strMailPurposeType</td>
+
+                                    </tr>
+
+                                }
+
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
       </div>
       </fieldset>
