@@ -6197,9 +6197,9 @@ html.gx-high-contrast .gx-header {
 /* ---------- 1) TOP BAR ---------- */
 .gx-topbar {
 	position: relative;
-	background: var(--gx-bar-bg);
-	color: var(--gx-bar-text);
-	border-bottom: 1px solid var(--gx-bar-border);
+	background: var(--dbim-bg-page);
+	color: var(--dbim-text-body);
+	border-bottom: 1px solid var(--dbim-gray-01);
 }
 
 .gx-topbar-inner {
@@ -6232,9 +6232,14 @@ html.gx-high-contrast .gx-header {
 
 .gx-tool {
 	position: relative;
-	border-left: 1px solid var(--gx-bar-border);
+	border-left: 1px solid var(--dbim-gray-01);
 }
-
+body button.gx-tool-btn {
+	border-radius: 0 !important;
+}
+.gx-tool-btn:hover .dbim--icon {
+	filter: brightness(0) invert(1);
+}
 	.gx-tool:last-child {
 		border-right: 1px solid var(--gx-bar-border);
 	}
@@ -6249,6 +6254,14 @@ html.gx-high-contrast .gx-header {
 	background: transparent;
 	border: 0;
 	color: var(--gx-bar-text);
+}
+
+	.gx-tool-btn:hover .dbim--icon,
+	.gx-tool-btn[aria-expanded="true"] .dbim--icon {
+		filter: brightness(0) invert(1);
+	}
+.btn-primary img.dbim--icon {
+	filter: brightness(0) invert(1);
 }
 
 	.gx-tool-btn:hover,
@@ -7171,11 +7184,12 @@ html body .table-font a {
 	width: unset !important;
 	padding-left: 15px;
 	padding-right: 15px;
+	color: var(--dbim-bg-page);
 }
-.gx-tool-btn.DashboardLink:hover {
-	background: var(--gx-soft);
-	color: var(--gx-ink);
-}
+	.gx-tool-btn.DashboardLink:hover {
+		background: var(--gx-soft);
+		color: var(--dbim-text-body);
+	}
 .gsc-tabHeader.gsc-tabhActive, .gsc-refinementHeader.gsc-refinementhActive {
 	color: var(--dbim-text-body) !important;
 	border-color: unset !important;
