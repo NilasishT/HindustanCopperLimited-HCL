@@ -667,7 +667,10 @@
                     var marker = L.marker([
                         office.lat,
                         office.lng
-                    ]).addTo(map);
+                    ], {
+                        alt: office.name + " लोकेशन का मार्कर",
+                        title: office.name
+                    }).addTo(map);
 
                     // Popup का content सुरक्षित तरीके से बनाएँ।
                     var popupContent =
@@ -858,7 +861,10 @@
                             userMarker = L.marker([
                                 userLat,
                                 userLng
-                            ])
+                            ], {
+                                alt: "आपकी वर्तमान लोकेशन का मार्कर",
+                                title: "आपकी वर्तमान लोकेशन"
+                            })
                                 .addTo(map)
                                 .bindPopup("आपकी वर्तमान लोकेशन");
 
