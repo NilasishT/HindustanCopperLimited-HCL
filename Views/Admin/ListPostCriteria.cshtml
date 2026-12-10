@@ -22,52 +22,54 @@
    <div>
         
         <div class="row" >
-          <div class="col-md-18">
-            <div class="card">
-              <div class="card-body">
-                <table id="sampleTable" class="table table-hover table-bordered" >
-                  <thead>
-                   <tr>
-                   <th>Delete</th>
-                   <th>Edit</th>
-                      <th>Adv No.</th>
-                      
-                      
-                      <th>Post Name</th>
-                      
-                       <th>Discipline</th>
-                       <th>Grade</th>
-                        <th>CTC</th>
-                      
-                    </tr>
-                  </thead>
-                 <tbody>
+            <div class="col-md-12">
+                <div class="card cardAdmin">
+                    <div class="card-body">
+                        <table id="sampleTable" class="table table-hover table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Delete</th>
+                                    <th>Edit</th>
+                                    <th>Adv No.</th>
 
-            @foreach (var item in Model)
-            {
-                    <tr>
-                       <td>@Html.ActionLink("Delete", "DeletePostCriteria", "Admin", new { id = item.Pk_criteriaid }, new { id = item.Pk_criteriaid, onclick = "return confirm('Are you sure for delete?')" })
-                       </td>
-                       <td>@Html.ActionLink("Edit", "EditPostCriteria", "Admin", new { id = item.Pk_criteriaid }, new { id = item.Pk_criteriaid })
-                       </td>
-                      <td> @item.Empnoticeno</td>
-                     
-                       <td> @item.Postname</td>
-                       
-                       <td> @item.DisciplineName</td>
-                       <td> @item.str_postGrade</td>
-                       <td> @item.str_postCTC</td>
-                          
-                    </tr>
 
-            }
-                    
-                    
-                  </tbody>
-                </table>
-              </div>
+                                    <th>Post Name</th>
+
+                                    <th>Discipline</th>
+                                    <th>Grade</th>
+                                    <th>CTC</th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.ActionLink("Delete", "DeletePostCriteria", "Admin", new { id = item.Pk_criteriaid }, new { id = item.Pk_criteriaid, onclick = "return confirm('Are you sure for delete?')" })
+                                    </td>
+                                    <td>
+                                        @Html.ActionLink("Edit", "EditPostCriteria", "Admin", new { id = item.Pk_criteriaid }, new { id = item.Pk_criteriaid })
+                                </td>
+                                <td> @item.Empnoticeno</td>
+
+                                <td> @item.Postname</td>
+
+                                <td> @item.DisciplineName</td>
+                                <td> @item.str_postGrade</td>
+                                <td> @item.str_postCTC</td>
+
+                            </tr>
+
+                        }
+
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
       </div>
       </fieldset>

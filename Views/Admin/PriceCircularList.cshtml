@@ -31,56 +31,56 @@
    <div>
         
         <div class="row" >
-          <div class="col-md-18">
-            <div class="card">
-              <div class="card-body">
-                <table id="sampleTable" class="table table-hover table-bordered" >
-                  <thead>
-                   <tr>
-                      <th>Edit</th>
-                      <th>Delete</th>
-                      <th>Headline in English</th>
-                      <th>Headline in Hindi</th>
-                      <th>Uploaded Circular(English)</th>
-                      <th>Uploaded Circular(Hindi)</th>
-                    </tr>
-                  </thead>
-                 <tbody>
+            <div class="col-md-12">
+                <div class="card cardAdmin">
+                    <div class="card-body">
+                        <table id="sampleTable" class="table table-hover table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Edit</th>
+                                    <th>Delete</th>
+                                    <th>Headline in English</th>
+                                    <th>Headline in Hindi</th>
+                                    <th>Uploaded Circular(English)</th>
+                                    <th>Uploaded Circular(Hindi)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
 
-            @foreach (var item in Model)
-            {
-                    <tr>
-                      <td>@Html.ActionLink("Edit", "EditPriceCircular", new { id = item.pk_intPriceCircular })</td>
-                      <td>@Html.ActionLink("Delete", "PriceCircularDelete", "Admin", new { id = item.pk_intPriceCircular }, new { id = item.pk_intPriceCircular, onclick = "return confirm('Are you sure for delete?')" })</td>
-                      <td> @item.strHeadline</td>
-                       <td> @item.strHeadline_hindi</td>
-                        @if (@item.strReportUpload != null)
-                        {
-                           <td><a href= @item.strReportUpload.Replace("~","../..") target="_blank"> Download/View</a></td>
-                        }
-                         else
-	                    {
-                           <td>N/A</td>
-	                    }
-                       
-                       @if (@item.strReportupload_hindi != null)
-                        {
-                           <td><a href= @item.strReportupload_hindi.Replace("~","../..") target="_blank"> Download/View</a></td>
-                        }
-                         else
-	                    {
-                           <td>N/A</td>
-	                    }
-                    </tr>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@Html.ActionLink("Edit", "EditPriceCircular", new { id = item.pk_intPriceCircular })</td>
+                                        <td>@Html.ActionLink("Delete", "PriceCircularDelete", "Admin", new { id = item.pk_intPriceCircular }, new { id = item.pk_intPriceCircular, onclick = "return confirm('Are you sure for delete?')" })</td>
+                                        <td> @item.strHeadline</td>
+                                        <td> @item.strHeadline_hindi</td>
+                                        @if (@item.strReportUpload != null)
+                                        {
+                                            <td><a href=@item.strReportUpload.Replace("~","../..") target="_blank"> Download/View</a></td>
+                                        }
+                                        else
+                                        {
+                                            <td>N/A</td>
+                                        }
 
-            }
-                    
-                    
-                  </tbody>
-                </table>
-              </div>
+                                        @if (@item.strReportupload_hindi != null)
+                                        {
+                                            <td><a href=@item.strReportupload_hindi.Replace("~","../..") target="_blank"> Download/View</a></td>
+                                        }
+                                        else
+                                        {
+                                            <td>N/A</td>
+                                        }
+                                    </tr>
+
+                                }
+
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
       </div>
       </fieldset>

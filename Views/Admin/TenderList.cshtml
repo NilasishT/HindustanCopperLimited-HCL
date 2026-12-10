@@ -60,46 +60,46 @@
    <div>
         
         <div class="row" >
-          <div class="col-md-18">
-            <div class="card">
-              <div class="card-body">
-                <table id="sampleTable" class="table table-hover table-bordered" >
-                  <thead>
-                    <tr>
-                    <th>Edit</th>
-                   <th>Enquiry Title</th>
-                   <th>Enquiry No</th>
-                   <th>Enquiry Date</th>
-                   <th>Tender Type</th>
-                    <th>Closing Date/Time</th>
-                   <th>Estimated Value</th>                   
-                   <th>Tender Document</th>
-                    </tr>
-                  </thead>
-                 <tbody>
+            <div class="col-md-12">
+                <div class="card cardAdmin">
+                    <div class="card-body">
+                        <table id="sampleTable" class="table table-hover table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Edit</th>
+                                    <th>Enquiry Title</th>
+                                    <th>Enquiry No</th>
+                                    <th>Enquiry Date</th>
+                                    <th>Tender Type</th>
+                                    <th>Closing Date/Time</th>
+                                    <th>Estimated Value</th>
+                                    <th>Tender Document</th>
+                                </tr>
+                            </thead>
+                            <tbody>
 
-            @foreach (var item in Model)
-            {
-                    <tr>
-                    <td>@Html.ActionLink("Edit", "EditTender", new { id = item.pk_intTenderId })</td>
-                     <td> @item.strEnquiryTitle</td>
-                     <td> @item.strEnquiryNo</td>                      
-                      <td> @item.dtEnquiryDate.Value.ToString("dd-MMM-yyyy")</td>                      
-                       <td> @item.strTenderType</td>
-                       <td> @item.dtClosingDate.ToString("dd-MMM-yyyy h:mm tt")</td>                     
-                       <td> @item.numCostofTender</td>
-                     <td><a href=@item.strFilePath.Replace("~", "../..") target="_blank">Download</a></td>
-                    </tr>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@Html.ActionLink("Edit", "EditTender", new { id = item.pk_intTenderId })</td>
+                                        <td> @item.strEnquiryTitle</td>
+                                        <td> @item.strEnquiryNo</td>
+                                        <td> @item.dtEnquiryDate.Value.ToString("dd-MMM-yyyy")</td>
+                                        <td> @item.strTenderType</td>
+                                        <td> @item.dtClosingDate.ToString("dd-MMM-yyyy h:mm tt")</td>
+                                        <td> @item.numCostofTender</td>
+                                        <td><a href=@item.strFilePath.Replace("~", "../..") target="_blank">Download</a></td>
+                                    </tr>
 
-            }
-                    
-            
-                    
-                  </tbody>
-                </table>
-              </div>
+                                }
+
+
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
       </div>
       </fieldset>
