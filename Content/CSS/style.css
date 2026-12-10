@@ -7313,7 +7313,7 @@ a.gx-tool-btn.SkipLink {
 	.scrollToTop img {
 		rotate: 180deg;
 	}
-	.scrollToTop img:hover {
+	.scrollToTop:hover img {
 		filter: brightness(0) invert(1);
 	}
 @media only screen and (max-width: 991.99px) {
@@ -7468,3 +7468,55 @@ a.gx-tool-btn.SkipLink {
 		width: 100%;
 	}
 }
+
+/* Make sure the header cell is positioned relatively */
+table.dataTable thead .sorting,
+table.dataTable thead .sorting_asc,
+table.dataTable thead .sorting_desc {
+	position: relative;
+	padding-right: 20px; /* Leaves space for the arrows */
+}
+
+	/* Base styles for both top and bottom triangles */
+	table.dataTable thead .sorting:before,
+	table.dataTable thead .sorting:after,
+	table.dataTable thead .sorting_asc:before,
+	table.dataTable thead .sorting_asc:after,
+	table.dataTable thead .sorting_desc:before,
+	table.dataTable thead .sorting_desc:after {
+		content: "";
+		position: absolute;
+		right: 8px;
+		width: 0;
+		height: 0;
+		border-left: 4px solid transparent;
+		border-right: 4px solid transparent;
+		opacity: 0.2; /* Default inactive state */
+	}
+
+	/* Top Up-Arrow */
+	table.dataTable thead .sorting:before,
+	table.dataTable thead .sorting_asc:before,
+	table.dataTable thead .sorting_desc:before {
+		bottom: 50%;
+		margin-bottom: 1px; /* Gap between the two triangles */
+		border-bottom: 4px solid currentColor; /* Matches your header text color */
+	}
+
+	/* Bottom Down-Arrow */
+	table.dataTable thead .sorting:after,
+	table.dataTable thead .sorting_asc:after,
+	table.dataTable thead .sorting_desc:after {
+		top: 50%;
+		margin-top: 1px; /* Gap between the two triangles */
+		border-top: 4px solid currentColor; /* Matches your header text color */
+	}
+
+	/* Active states when sorted */
+	table.dataTable thead .sorting_asc:before {
+		opacity: 1;
+	}
+
+	table.dataTable thead .sorting_desc:after {
+		opacity: 1;
+	}
