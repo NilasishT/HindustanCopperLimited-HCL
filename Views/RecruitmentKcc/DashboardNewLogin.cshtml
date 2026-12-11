@@ -6,46 +6,47 @@
 }
 
 <style>
-
-    table {
-        margin-top: 50px;
-        width: 60%
+    /* DBIM v3.0 */
+    :root {
+        --dbim-primary-darkest: #5D3E00;
+        --dbim-primary-dark: #916100;
+        --dbim-bg-page: #FFFFFF;
+        --dbim-text-body: #150202;
+        --dbim-link-color: #0D6EFD;
+        --dbim-gray-03: #606060;
+        --dbim-status-error: #DC3545;
     }
+    .dashboard-table { width: 60%; margin: 50px auto 0; font-family: "Noto Sans", sans-serif !important; line-height: 1.5; color: var(--dbim-text-body); background-color: var(--dbim-bg-page); }
+    .dashboard-table, .dashboard-table th, .dashboard-table td { border: 1px solid var(--dbim-gray-03); text-align: center; }
+    .dashboard-table .tableHead { background-color: var(--dbim-primary-darkest); color: var(--dbim-bg-page); padding: 8px; }
+    .dashboard-table h1 { margin: 0; font-family: "Noto Sans", sans-serif !important; font-size: 24px; font-weight: bold; line-height: 1.3; color: inherit; }
+    .dashboard-table .tableSubHead { font-size: 20px; font-weight: bold; }
+    .dashboard-table .tableSubHead a { display: block; padding: 8px; color: var(--dbim-link-color); text-decoration: underline; }
+    .dashboard-table .tableSubHead a:hover { color: var(--dbim-primary-dark); }
+    .dashboard-table .tableSubHead a:focus { outline: 3px solid var(--dbim-primary-darkest); outline-offset: -3px; }
+    .dashboard-table .pending { font-size: 20px; color: var(--dbim-status-error); }
 
-    table, th, td {
-        border: 1px solid black;
-        text-align: center;
-    }
-
-    .tableHead {
-        background-color: #DDA73A;
-        font-size: 24px;
-        font-family: "Noto Sans", sans-serif !important;
-        font-weight: bold;
-    }
-
-    .tableSubHead {
-        font-size: 20px;
-        font-family: "Noto Sans", sans-serif !important;
-        font-weight: bold;
-        color: Green;
+    @@media screen and (max-width: 767px) {
+        .dashboard-table { width: 100%; }
+        .dashboard-table h1 { font-size: 20px; }
+        .dashboard-table .tableSubHead, .dashboard-table .pending { font-size: 16px; }
     }
 </style>
 <input type="hidden" id="hdnAdvId" value="@ViewBag.noticeId" />
-<center>
-    <table>
+<div>
+    <table class="dashboard-table" role="presentation">
         <thead>
             <tr>
                 <th colspan="2">
                     @if (ViewBag.Photo != "/content/img/passport-photo1.png" && ViewBag.finalSubmit != "Yes")
                     {
-                        <label style="color:Red; font-size:20px;">Pending for final submission</label>
+                        <span class="pending">Pending for final submission</span>
                     }
                 </th>
             </tr>
             <tr>
                 <th colspan="2" class="tableHead" style="text-transform:uppercase">
-                    @ViewBag.Name
+                    <h1>@ViewBag.Name</h1>
                     @*<a href="../InterviewLetterNew139/@ViewBag.noticeId">.</a>*@
 
                     
@@ -129,6 +130,7 @@
 
 
         <tr>*@
+            <tr>
             @if (ViewBag.finalSubmit == "Yes" && ViewBag.Admitflag == false) //Model.RollNo!=null && !string.IsNullOrEmpty(Model.ExamTime))
             {
 
@@ -193,11 +195,11 @@
             @if (ViewBag.Photo != "/content/img/passport-photo1.png")
             {
                 <tr>
-                    <td><img src="@ViewBag.Photo" width="100px" /></td>
-                    <td><img src="@ViewBag.Signature" width="100px" /></td>
+                    <td><img src="@ViewBag.Photo" width="100" alt="Candidate photograph" /></td>
+                    <td><img src="@ViewBag.Signature" width="100" alt="Candidate signature" /></td>
                 </tr>
             }
         </tbody>
 
     </table>
-</center>
+</div>

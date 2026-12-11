@@ -1,61 +1,73 @@
 ﻿@model Hindustancopperlimited.Models.Vw_Applicationdetails
 
-@*<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">*@
-
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Acknowledgement Report</title>
     <style type="text/css">
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            color: #000;
-            font-size: 12px;
+        /* DBIM v3.0 palette */
+        :root {
+            --dbim-primary-darkest: #5D3E00;
+            --dbim-primary-dark: #916100;
+            --dbim-primary-lightest: #FFEECC;
+            --dbim-bg-page: #FFFFFF;
+            --dbim-text-body: #150202;
+            --dbim-link-color: #0D6EFD;
+            --dbim-gray-03: #606060;
+        }
+        body { font-family: "Noto Sans", sans-serif !important; color: var(--dbim-text-body); background-color: var(--dbim-bg-page); font-size: 14px; line-height: 1.5; }
+        h1, h2, h3 { padding: 2px; margin: 2px; line-height: 1.3; font-weight: bold; }
+        h1 { font-size: 36px; color: var(--dbim-primary-darkest); }
+        h2 { font-size: 24px; }
+        h3 { font-size: 20px; margin: 0 0 8px; }
+        a { color: var(--dbim-link-color); text-decoration: underline; }
+        a:hover { color: var(--dbim-primary-dark); }
+        a:focus-visible, .btn-primary:focus-visible { outline: 3px solid var(--dbim-primary-darkest); outline-offset: 2px; }
+        .text { display: block; width: 100%; padding: 4px 12px; font-size: 14px; font-weight: 400; line-height: 1.44; text-align: left; }
+        .slip { box-sizing: border-box; max-width: 814px; margin: auto; padding: 5px; border: solid 2px var(--dbim-primary-dark); }
+        .letterhead { width: 100%; border-collapse: collapse; border: 3px double var(--dbim-primary-darkest); }
+        .letterhead td { text-align: center; padding: 2px; border: 1px solid var(--dbim-gray-03); color: var(--dbim-primary-darkest); }
+        .ref { margin: 2px; font-size: 16px; font-weight: bold; }
+        .content { margin: 1em 0; }
+        .post td { padding: 2px; vertical-align: top; }
+        .details { width: 100%; border-collapse: collapse; }
+        .details th, .details td { border: 1px solid var(--dbim-gray-03); padding: 4px 6px; text-align: left; vertical-align: top; font-weight: normal; overflow-wrap: anywhere; }
+        .details th { width: 183px; }
+        .details td.sno { width: 30px; text-align: right; }
+        .details td.sep { width: 8px; font-weight: bold; }
+        .note-title { font-size: 16px; }
+        .btn-primary { font-family: "Noto Sans", sans-serif !important; font-size: 14px; font-weight: 600; min-height: 44px; padding: 8px 24px; color: var(--dbim-bg-page); background-color: var(--dbim-primary-dark); border: 2px solid var(--dbim-primary-dark); border-radius: 4px; cursor: pointer; }
+        .btn-primary:hover { background-color: var(--dbim-primary-darkest); border-color: var(--dbim-primary-darkest); }
+
+        @@media screen and (max-width: 600px) {
+            h1 { font-size: 24px; }
+            h2 { font-size: 20px; }
+            h3 { font-size: 16px; }
+            .ref, .note-title { font-size: 14px; }
+            .details th { width: auto; }
         }
 
-        h1, h2, h3, h4 {
-            padding: 2px;
-            margin: 2px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        h2 {
-            font-size: 14px;
-        }
-
-        a {
-            text-decoration: none;
-            color: #F00;
-        }
-
-        .text {
-            display: block;
-            width: 100%;
-            padding: 4px 12px;
-            font-size: 14px;
-            font-weight: 400;
-            line-height: 1.44;
-            text-align: left;
-        }
-
-        .btn-primary {
-            color: #fff;
-            background-color: #5D3E00;
-            border-color: transparent;
+        @@media print {
+            body { font-size: 12px; }
+            h1 { font-size: 24px; }
+            h2 { font-size: 16px; }
+            h3, .ref, .note-title { font-size: 14px; }
+            .details th, .details td { padding: 2px 4px; }
+            .btn-primary { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
     </style>
     <script src="@Url.Content("~/Content/js/jquery-1.10.2.min.js")"></script>
 </head>
 
 <body>
-    <div style="width:800px; margin:auto; padding:5px; border:solid 2px #5D3E00">
-        <div align="center">
-            <table cellspacing="1" cellpadding="2" bgcolor="#606060" width="100%" style="border-style:double; border-color:Maroon">
+    <main class="slip">
+        <div>
+            <table class="letterhead" role="presentation">
                 <tr>
-                    <td width="89" align="center" bgcolor="#FFFFFF"><img src="@Url.Content("~/Content/img/logo.png")" width="66" height="93" alt="HCL Logo" /></td>
-                    <td width="620" align="center" bgcolor="#FFFFFF" style="color:#5D3E00">
+                    <td width="89"><img src="@Url.Content("~/Content/img/logo.png")" width="66" height="93" alt="Hindustan Copper Limited logo" /></td>
+                    <td>
                         <h1>
                             Hindustan Copper Limited<br />
                         </h1>
@@ -69,21 +81,21 @@
                 </tr>
             </table>
         </div>
-        <div align="center" style="padding-top:15px; padding-bottom:20px ">
+        <div style="text-align:center; padding-top:15px; padding-bottom:20px">
             <h2><u>ONLINE ACKNOWLEDGEMENT SLIP</u></h2>
-            <h2><u>Notice No. : @ViewBag.noticeNo</u></h2>
+            <p class="ref"><u>Notice No. : @ViewBag.noticeNo</u></p>
             @* <h2>Executive Recruitment 2019</h2>	*@
-            <h4>Acknowledgement No.:- @ViewBag.acknowledgementNo</h4>
-            <h2>Registration No.:- @ViewBag.candidateRegistrationId</h2>
-            <h2>Application No.:-@Html.DisplayFor(model => model.strApplicationNo, null, new { @class = "form-control" })</h2>
+            <p class="ref">Acknowledgement No.:- @ViewBag.acknowledgementNo</p>
+            <p class="ref">Registration No.:- @ViewBag.candidateRegistrationId</p>
+            <p class="ref">Application No.:-@Html.DisplayFor(model => model.strApplicationNo, null, new { @class = "form-control" })</p>
         </div>
         <b>Dear <span style="text-transform:uppercase"> @Html.DisplayFor(model => model.strApplicantName, null, new { @class = "form-control" })</span>,</b>
-        <p class=MsoNormal>
+        <div class="content">
             Your
             Application against advertisement has been successfully submitted. The
             acknowledgement no. is given above which may be quoted as reference for all
             future correspondence. Relevant details provided by you are under.<br />&nbsp;
-            <table border="0" cellspacing="0" cellpadding="2">
+            <table class="post" role="presentation">
                 @*<tr>
                         <td><strong>Discipline</strong> </td>
                         <td><strong>:</strong></td>
@@ -95,78 +107,74 @@
                     <td> @Html.DisplayFor(model => model.Postname, null, new { @class = "form-control" }) (@Html.DisplayFor(model => model.DisciplineName, null, new { @class = "form-control" }))</td>
                 </tr>
             </table>&nbsp;<br />
-            <strong> Personal Details :- </strong>
-            <div align=center>
-                <table width="100%" border="0" cellpadding="2" cellspacing="1" bgcolor="#666666">
+            <h3 id="personal-details">Personal Details :-</h3>
+            <div>
+                <table class="details" aria-labelledby="personal-details">
                     <tr>
-                        <td width="30" align="left" bgcolor="#FFFFFF">1</td>
-                        <td align="left" bgcolor="#FFFFFF">Date of Birth</td>
-                        <td width="8" align="left" bgcolor="#FFFFFF"><strong>:</strong></td>
-                        <td width="478" align="left" bgcolor="#FFFFFF">@Html.DisplayFor(model => model.dtDOB, new { @class = "form-control" })</td>
+                        <td class="sno">1</td>
+                        <th scope="row">Date of Birth</th>
+                        <td class="sep">:</td>
+                        <td>@Html.DisplayFor(model => model.dtDOB, new { @class = "form-control" })</td>
                     </tr>
                     <tr>
-                        <td align="left" bgcolor="#FFFFFF">2</td>
-                        <td align="left" bgcolor="#FFFFFF">Gender</td>
-                        <td align="left" bgcolor="#FFFFFF"><strong>:</strong></td>
-                        <td align="left" bgcolor="#FFFFFF">@Html.DisplayFor(model => model.strGender, new { @class = "form-control" })</td>
+                        <td class="sno">2</td>
+                        <th scope="row">Gender</th>
+                        <td class="sep">:</td>
+                        <td>@Html.DisplayFor(model => model.strGender, new { @class = "form-control" })</td>
                     </tr>
                     <tr>
-                        <td align="left" bgcolor="#FFFFFF">3</td>
-                        <td align="left" bgcolor="#FFFFFF">Category</td>
-                        <td align="left" bgcolor="#FFFFFF"><strong>:</strong></td>
-                        <td align="left" bgcolor="#FFFFFF">
+                        <td class="sno">3</td>
+                        <th scope="row">Category</th>
+                        <td class="sep">:</td>
+                        <td>
                             @Html.DisplayFor(model => model.strCategory, new { @class = "form-control" })
 
                         </td>
                     </tr>
                     <tr>
-                        <td align="left" bgcolor="#FFFFFF">4</td>
-                        <td align="left" bgcolor="#FFFFFF">Correspondence Address</td>
-                        <td align="left" bgcolor="#FFFFFF"><strong>:</strong></td>
-                        <td align="left" bgcolor="#FFFFFF">@Html.DisplayFor(model => model.strCorrespondenceAddress, new { @class = "form-control" })</td>
+                        <td class="sno">4</td>
+                        <th scope="row">Correspondence Address</th>
+                        <td class="sep">:</td>
+                        <td>@Html.DisplayFor(model => model.strCorrespondenceAddress, new { @class = "form-control" })</td>
                     </tr>
                     <tr>
-                        <td align="left" bgcolor="#FFFFFF">5</td>
-                        <td align="left" bgcolor="#FFFFFF">District</td>
-                        <td width="8" align="left" bgcolor="#FFFFFF"><strong>:</strong></td>
-                        <td align="left" bgcolor="#FFFFFF">@Html.DisplayFor(model => model.strDistrict, new { @class = "form-control" })</td>
+                        <td class="sno">5</td>
+                        <th scope="row">District</th>
+                        <td class="sep">:</td>
+                        <td>@Html.DisplayFor(model => model.strDistrict, new { @class = "form-control" })</td>
                     </tr>
                     <tr>
-                        <td align="left" bgcolor="#FFFFFF">6</td>
-                        <td width=183 align="left" bgcolor="#FFFFFF">State</td>
-                        <td align="left" bgcolor="#FFFFFF"><strong>:</strong></td>
-                        <td align="left" bgcolor="#FFFFFF">@Html.DisplayFor(model => model.strState, new { @class = "form-control" })</td>
+                        <td class="sno">6</td>
+                        <th scope="row">State</th>
+                        <td class="sep">:</td>
+                        <td>@Html.DisplayFor(model => model.strState, new { @class = "form-control" })</td>
                     </tr>
                     <tr>
-                        <td align="left" bgcolor="#FFFFFF">7</td>
-                        <td width=183 align="left" bgcolor="#FFFFFF">Pin code</td>
-                        <td align="left" bgcolor="#FFFFFF"><strong>:</strong></td>
-                        <td align="left" bgcolor="#FFFFFF">@Html.DisplayFor(model => model.strPin, new { @class = "form-control" })</td>
+                        <td class="sno">7</td>
+                        <th scope="row">Pin code</th>
+                        <td class="sep">:</td>
+                        <td>@Html.DisplayFor(model => model.strPin, new { @class = "form-control" })</td>
                     </tr>
                     <tr>
-                        <td align="left" bgcolor="#FFFFFF">8</td>
-                        <td width=183 align="left" bgcolor="#FFFFFF">Nearest Railway Station</td>
-                        <td align="left" bgcolor="#FFFFFF"><strong>:</strong></td>
-                        <td align="left" bgcolor="#FFFFFF">@Html.DisplayFor(model => model.strNearestRailwaystation, new { @class = "form-control" })</td>
+                        <td class="sno">8</td>
+                        <th scope="row">Nearest Railway Station</th>
+                        <td class="sep">:</td>
+                        <td>@Html.DisplayFor(model => model.strNearestRailwaystation, new { @class = "form-control" })</td>
                     </tr>
                     <tr>
-                        <td align="left" bgcolor="#FFFFFF">
-                            9
-                        </td>
-                        <td width=183 align="left" bgcolor="#FFFFFF">
-                            Email-Id
-                        </td>
-                        <td align="left" bgcolor="#FFFFFF"><strong>:</strong></td>
-                        <td align="left" bgcolor="#FFFFFF">
+                        <td class="sno">9</td>
+                        <th scope="row">Email-Id</th>
+                        <td class="sep">:</td>
+                        <td>
                             @Html.DisplayFor(model => model.strEmail, new { @class = "form-control" })
                         </td>
                     </tr>
 
                     <tr>
-                        <td align="left" bgcolor="#FFFFFF">10</td>
-                        <td width=183 align="left" bgcolor="#FFFFFF">Payment Details</td>
-                        <td align="left" bgcolor="#FFFFFF"><strong>:</strong></td>
-                        <td align="left" bgcolor="#FFFFFF"> @ViewBag.paymentDetails </td>
+                        <td class="sno">10</td>
+                        <th scope="row">Payment Details</th>
+                        <td class="sep">:</td>
+                        <td> @ViewBag.paymentDetails </td>
                     </tr>
 
 
@@ -174,27 +182,26 @@
                 </table>
             </div>
 
-            </br>
-            </br>
-            </br>
-            </br>
-        </p>
+            <br />
+            <br />
+            <br />
+            <br />
+        </div>
         <p class=MsoBodyText>
             <b>
-                <span style='font-size:12.0pt;font-family: "Noto Sans", sans-serif !important;'>
+                <span class="note-title">
                     Note
                     to Candidate:-
                 </span>
             </b>
         </p>
         <p class=MsoBodyText>
-            <span style='font-size:10.0pt;font-family: "Noto Sans", sans-serif !important;'>
+            <span>
                 Any
                 amendment / corrigendum / modification in respect of recruitment through this
                 Advertisement shall <u>only</u> be communicated through the Company’s website
             </span><a href="http://www.hindustancopper.com">
-                <span style='font-size:10.0pt;font-family:
-"Noto Sans", sans-serif !important;'>www.hindustancopper.com</span>
+                <span>www.hindustancopper.com</span>
             </a>. Hence, candidates
             are advised to keep themselves updated by visiting the website from time to
             time for updates, etc.
@@ -210,23 +217,24 @@
         <p class=MsoNormal>
             <strong>
                 This is a system generated
-                acknowledgement and does not require signature.</span></b>
+                acknowledgement and does not require signature.
             </strong>
         </p>
-    </div>
+    </main>
 
 
     <div style="text-align:center; padding-top:12px">
         <button type="button" id="dashboard" class="btn btn-primary" onclick="location.href = '../DashboardNewLogin/@Url.RequestContext.RouteData.Values["id"]';" value="Submit" name="strSubmit">Dashboard</button>
     </div>
 
-</body>
-</html>
-
-
-<script type="text/javascript">
+    <script type="text/javascript">
 
     window.print();
 
     window.onafterprint = afterPrint;
 </script>
+
+</body>
+</html>
+
+
