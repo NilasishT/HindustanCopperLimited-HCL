@@ -50,11 +50,189 @@
     <meta property="og:description" content="@(ViewData["OgDescription"] ?? ViewData["MetaDescription"] ?? "Hindustan Copper Limited (HCL) is India’s leading copper producer, engaged in copper mining, beneficiation, smelting, refining and downstream products.")" />
 
 
+    <style type="text/css">
+        /* Looks and alignment only. Delete this block to get the old design back. */
+        body {
+            font-family: "Noto Sans", Arial, sans-serif;
+            color: #150202;
+        }
+
+        /* Header: logo, title and links on one line */
+        .main-header .topBarHcl2 {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+            padding: 8px 16px;
+        }
+
+        .main-header .topBarHcl2left {
+            float: none;
+            width: auto;
+            flex: 0 0 auto;
+        }
+
+            .main-header .topBarHcl2left img {
+                max-height: 70px;
+                width: auto;
+            }
+
+        .main-header .topBarHcl2right {
+            display: flex;
+            flex: 1 1 400px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            float: none;
+            width: auto;
+            gap: 12px;
+        }
+
+            .main-header .topBarHcl2right > div {
+                padding-top: 0 !important;
+            }
+
+        #topBarHclHedT {
+            margin: 0;
+            font-size: 24px;
+            font-weight: bold;
+            line-height: 1.3;
+            color: #5D3E00;
+        }
+
+        .main-header .breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            background: transparent;
+        }
+
+            .main-header .breadcrumb > li + li:before {
+                content: none;
+            }
+
+            .main-header .breadcrumb a {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 40px;
+                min-height: 40px;
+                padding: 6px 14px;
+                border: 1px solid #C6C6C6;
+                border-radius: 6px;
+                color: #5D3E00;
+                font-weight: 600;
+            }
+
+                .main-header .breadcrumb a:hover {
+                    background: #FFEECC;
+                    border-color: #916100;
+                    text-decoration: none;
+                }
+
+        .main-header .dbim--icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Page content */
+        .content-wrapper .form-group {
+            margin-bottom: 16px;
+        }
+
+        .content-wrapper .control-label {
+            font-weight: 600;
+        }
+
+        .content-wrapper input.form-control, .content-wrapper select.form-control {
+            min-height: 40px;
+        }
+
+        .content-wrapper .form-control {
+            border-color: #8E8E8E;
+            border-radius: 4px;
+        }
+
+        .content-wrapper .btn {
+            min-height: 40px;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .content-wrapper .btn-xs, .content-wrapper .btn-sm {
+            min-height: 0;
+            padding: 4px 10px;
+        }
+
+        .content-wrapper .btn-primary, .content-wrapper .btn-primary:focus {
+            background-color: #916100;
+            border-color: #916100;
+            color: #FFFFFF;
+        }
+
+            .content-wrapper .btn-primary:hover {
+                background-color: #5D3E00;
+                border-color: #5D3E00;
+            }
+
+        .content-wrapper .well, .content-wrapper .card {
+            border: 1px solid #C6C6C6;
+            border-radius: 8px;
+        }
+
+        .content-wrapper .table > thead > tr > th {
+            background: #5D3E00;
+            color: #FFFFFF;
+            vertical-align: middle;
+        }
+
+        .content-wrapper .table > tbody > tr > td {
+            vertical-align: middle;
+        }
+
+        .content-wrapper a:focus, .content-wrapper .form-control:focus, .content-wrapper .btn:focus, .main-header a:focus {
+            outline: 3px solid #916100;
+            outline-offset: 2px;
+        }
+
+        @@media print {
+            .content-wrapper .table > thead > tr > th {
+                background: #FFFFFF;
+                color: #150202;
+            }
+        }
+        .headerHCL {
+            min-height: unset;
+        }
+        .main-sidebar {
+            margin-top: 0;
+            padding-top: 120px;
+            width: 260px;
+        }
+        body ul.sidebar-menu li a:hover, body .sidebar-menu li a:focus {
+            outline: 0;
+        }
+        .main-sidebar {
+            background-color: var(--dbim-primary-lightest) !important;
+        }
+        .content-wrapper {
+            margin-left: 260px;
+            padding: 120px 10px 10px 10px;
+        }
+        .wrapHCL {
+            width: 100%;
+            margin: 0 auto;
+        }
+    </style>
 </head>
 <body>
     <script type="text/javascript">window.onload = date_time('date_time');</script>
     <div class="sidebar-mini">
-        <div class="wrapper w">
+        <div class="wrapper AdminDashboard">
 
 
             <header class="main-header hidden-print">
@@ -72,11 +250,11 @@
                                 <div class="topBarHcl2right">
 
                                     <div style="float:left; padding-top:20px">
-                                        <h1 id="topBarHclHedT" style="font-size:14">@ViewBag.Title</h1>
+                                        <h1 id="topBarHclHedT" style="padding-left:0;">@ViewBag.Title</h1>
                                     </div>
                                     <div style="float:right; padding-top:22px">
                                         <ul class="breadcrumb">
-                                           
+
                                             <li><a href="/Admin/Dashboard"><img class="dbim--icon" src="/Content/icon/Arrow_Backward.svg" alt="Arrow_Backward"></a></li>
                                             <li><a href="@Url.Action("Dashboard", "Admin")" aria-label="Home"><img class="dbim--icon" src="/Content/icon/TownHome.svg" alt="Office"></a></li>
 
@@ -149,10 +327,10 @@
 
             <aside class="main-sidebar hidden-print">
                 <section class="sidebar">
-                    <div class="user-panel">
+                    @*<div class="user-panel">
 
 
-                    </div>
+                    </div>*@
 
 
                     <!-- Sidebar Menu-->
@@ -168,18 +346,18 @@
 
 
             <div class="content-wrapper">
-                <div class="page-title">
-                    <div>
+                <!--<div class="page-title">
+                    <div>-->
 
                         @*<h1>&nbsp;</h1>*@<!--susanta Nandi-->
 
-                    </div>
+                    <!--</div>
 
 
 
                 </div>
                 <div class="row mt-20">
-                </div>
+                </div>-->
 
                 @RenderBody()
 
