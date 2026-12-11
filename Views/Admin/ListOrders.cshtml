@@ -30,131 +30,138 @@
 </style>
 
 <div class="col-lg-12">
-    <div class="well bs-component">
+    <div class="row">
         @using (@Html.BeginForm("ListOrders", "Admin", FormMethod.Post))
-        {  
-            
-            
-            
- if (Session["UserType"].ToString() != "Region")
- {
-   <div class="col-lg-12" style="text-align:right">
-      @Html.ActionLink("Downlad Data in CSV", "DownloadListOrderincsv", null, new { @class = "btn btn-primary", id = "myLink" })   
-      @Html.ActionLink("Downlad Data in PDF", "PdfCustomerOrder", null, new { @class = "btn btn-primary", id = "myNewLink" })
-  </div> 
-            <br />
-            <br />
-            <br />
-            <br />
-            <fieldset>
-            
-                <div class="form-group">
-                    @*<div class="col-lg-3">
-                    </div>*@
-                   <div class="col-lg-3">
-                  <div class="well bs-component">
-                   <div class="form-horizontal">
+        {
+
+
+
+            if (Session["UserType"].ToString() != "Region")
+            {
+                <br />
+                <br />
+                <div class="col-lg-12">
+                    @Html.ActionLink("Downlad Data in CSV", "DownloadListOrderincsv", null, new { @class = "btn btn-primary", id = "myLink" })
+                    @Html.ActionLink("Downlad Data in PDF", "PdfCustomerOrder", null, new { @class = "btn btn-primary", id = "myNewLink" })
+                </div>
+                <br />
+                <br />
+                <br />
+                <br />
+
+                <div class="card cardAdmin" style=" background: #fff; margin-left: 15px; margin-right: 15px;">
                     <fieldset>
-                        <label>
-                            Select the Status Type</label>
-                            <div class="form-group">
-                          <div class="col-lg-10">
-                            @Html.DropDownList("str_OrderStatus", new List<SelectListItem> {
-                                              new SelectListItem {Text="Approved",Value="Approved"},
-                                              new SelectListItem {Text="Rejected",Value="Rejected"},
-                                              new SelectListItem {Text="Pending",Value="Pending"},
-                                                                       }, "All", new { @class = "form-control" })
+
+                        <div class="form-group">
+                            @*<div class="col-lg-3">
+                            </div>*@
+                            <div class="col-lg-3">
+                                <div class="">
+                                    <div class="form-horizontal">
+                                        <fieldset>
+                                            <label>
+                                                Select the Status Type
+                                            </label>
+                                            <div class="form-group">
+                                                <div class="col-lg-10">
+                                                    @Html.DropDownList("str_OrderStatus", new List<SelectListItem> {
+                                                                      new SelectListItem {Text="Approved",Value="Approved"},
+                                                                      new SelectListItem {Text="Rejected",Value="Rejected"},
+                                                                      new SelectListItem {Text="Pending",Value="Pending"},
+                                                                                               }, "All", new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
                                 </div>
+                            </div>
+                            @*shoumya*@
+                            <div class="col-lg-2">
+                                <div class="">
+                                    <div class="form-horizontal">
+
+                                        <label>From Date</label>
+
+                                        <div class="form-group">
+                                            <div class="col-lg-11">
+
+                                                @*<input id="dtDate1"  name="dtDate1"  class="form-control input-append Date " >*@
+
+                                                @Html.TextBox("dtDate1", null, new { @class = "form-control date" })
+
+                                            </div>
+                                            <label>&</label>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-lg-2">
+                                <div class="">
+                                    <div class="form-horizontal">
+
+                                        <label>To Date</label>
+
+                                        <div class="form-group">
+                                            <div class="col-lg-12">
+                                                @*<input id="dtDate2"  name="dtDate2"  class="form-control input-append Date " >*@
+                                                @Html.TextBox("dtDate2", null, new { @class = "form-control date" })
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="col-lg-4">
+                                <div class="">
+                                    <div class="form-horizontal">
+
+                                        <label>Select Organisation</label>
+
+                                        <div class="form-group">
+                                            <div class="col-lg-12">
+                                                @Html.DropDownList("nameOfComapany", null, "All", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-1">
+                                <div class="">
+                                    <div class="form-horizontal">
+                                        <label></label>
+                                        <div class="form-group">
+                                            <div class="col-lg-8" style="padding-top:5px">
+
+                                                <input type="submit" value="Search" id="search" class="btn btn-primary" />
+                                                @* <input type="image" src="~/Content/img/search1.png" alt="Submit" width="100" height="48">*@
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                      </fieldset>
-                   </div>
-                  </div>
+                    </fieldset>
                 </div>
-                  @*shoumya*@
-                  <div class="col-lg-2">
-                  <div class="well bs-component">
-                   <div class="form-horizontal">
-                    
-                         <label>From Date</label>
-                         
-                         <div class="form-group">
-                          <div class="col-lg-11" >
-                          
-                           @*<input id="dtDate1"  name="dtDate1"  class="form-control input-append Date " >*@
 
-                           @Html.TextBox("dtDate1", null, new { @class = "form-control date" })
-                           
-                          </div>
-                          <label>&</label>
-                        </div>
-                        
-                   </div>
-                  </div>
-                  
-                </div>
-                  <div class="col-lg-2">
-                  <div class="well bs-component">
-                   <div class="form-horizontal">
-                    
-                         <label>To Date</label>
-                         
-                         <div class="form-group">
-                          <div class="col-lg-12">                            
-                           @*<input id="dtDate2"  name="dtDate2"  class="form-control input-append Date " >*@
-                           @Html.TextBox("dtDate2", null, new { @class = "form-control date" })
-
-                          </div>
-                        </div>
-                        
-                   </div>
-                  </div>
-                </div>
+            }
 
 
-                 <div class="col-lg-2">
-                  <div class="well bs-component">
-                   <div class="form-horizontal">
-                    
-                         <label>Select Organisation</label>
-                         
-                         <div class="form-group">
-                          <div class="col-lg-12">                            
-                           @Html.DropDownList("nameOfComapany", null, "All", new { @class = "form-control" })
-                          </div>
-                        </div>
-                        
-                   </div>
-                  </div>
-                </div>
-
-                   <div class="col-lg-3">
-                  <div class="well bs-component">
-                   <div class="form-horizontal">
-                    <label></label>
-                     <div class="form-group">
-                          <div class="col-lg-8" style="padding-top:5px">      
-                           
-                        <input type="submit" value="Search" id="search" class="btn btn-primary"  />
-                       @* <input type="image" src="~/Content/img/search1.png" alt="Submit" width="100" height="48">*@
-                        
-                       </div>
-                        </div>
-                        
-                   </div>
-                  </div>
-                </div> 
-                    </div>
-                </fieldset>
- }
-            
-            
             <div class="row">
                 @*<div class="col-md-12" style="text-align:right"><span style="color:#DC3545; font-size:14px; padding-left:65%"> (*) Fields are Mandatory </span></div>*@
                 <div>
-                    <div class="card">
-                        <div class="row">
+                    <div class="">
+                        <div class="">
                             <div class="col-lg-12">
-                                <div class="well bs-component">
+                                <div class="card cardAdmin" style=" background: #fff; margin-left: 15px; margin-right: 15px;">
                                     <div class="form-horizontal">
                                         <fieldset>
                                             <div class="form-group">
@@ -165,7 +172,7 @@
                                                         <thead>
                                                             <tr>
                                                                 <th style="display:none">
-                                                                
+
                                                                 </th>
                                                                 <th>
                                                                     Details
@@ -220,21 +227,21 @@
                                                                 </th>
                                                             </tr>
                                                         </thead>
-                                                       @* <tbody>
+                                                        @* <tbody>
                                                             @foreach (var item in Model)
                                                             {
-                                                                
+
                                                                 <tr>
                                                                     <td style="display: none">@item.Pk_intOrderID
                                                                     </td>
                                                                     <td> @Html.ActionLink("Details", "EditOrder", new { id = item.Pk_intOrderID })</td>
-                                                                  
+
                                                                     <td><input class='clickMeAppeared' type='checkbox' id="chkAppeared_@item.Pk_intOrderID" name="chkAppeared" /></td>
-                                                                    
-                                                                   
-                                                                   
+
+
+
                                                                     <td>
-                                                                        @item.tmRealBookingTime.Value.ToString("dd-MMM-yyyy hh:mm:ss tt") 
+                                                                        @item.tmRealBookingTime.Value.ToString("dd-MMM-yyyy hh:mm:ss tt")
                                                                     </td>
                                                                     <td>
                                                                         @item.strOrganisationName
@@ -262,36 +269,36 @@
                                                                     </td>
                                                                     <td>
                                                                         @item.str_OrderStatus
-                                                                        
+
                                                                     </td>
                                                                     <td>
                                                                         <input id="str_bookingbasicprice_@item.Pk_intOrderID" type="text" value= @item.str_bookingbasicprice name="str_bookingbasicprice">
-                                                                     
-                                                                         
+
+
                                                                     </td>
-                                                                     
+
                                                                     <td>
                                                                         <input id="str_bookingproductaccept_@item.Pk_intOrderID" type="text" value= @item.str_bookingproductaccept name="str_bookingproductaccept">
-                                                                       
+
                                                                     </td>
 
                                                                     @if (@item.str_bookingquantityaccept != null)
                                                                     {
                                                                     <td>
                                                                         <input id="str_bookingquantityaccept_@item.Pk_intOrderID" type="text" value= @item.str_bookingquantityaccept name="str_bookingquantityaccept">
-                                                                        
+
                                                                     </td>
                                                                     }
                                                                     else
                                                                     {
                                                                              <td><input id="str_bookingquantityaccept_@item.Pk_intOrderID" type="text" name="str_bookingquantityaccept" value=@item.fltBookedQuantity></td>
                                                                     }
-                                                                     
+
                                                                      @if (@item.str_bookingquantityaccept != null)
                                                                      {
                                                                     <td>
                                                                         <input id="str_OrderStatusRemarks_@item.Pk_intOrderID" type="text" value= @item.str_OrderStatusRemarks  name="str_OrderStatusRemarks"/>
-                                                                        
+
                                                                     </td>
                                                                      }
                                                                      else
@@ -299,7 +306,7 @@
                                                                       <td><input id="str_OrderStatusRemarks_@item.Pk_intOrderID" type="text" name="str_OrderStatusRemarks"></td>
                                                                      }
                                                                 </tr>
-                                                                
+
                                                             }
                                                         </tbody>*@
                                                     </table>
@@ -313,15 +320,16 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-8 col-lg-offset-4">
+            <div class="col-lg-12">
                 @if (Session["UserType"].ToString() != "Region")
                 {
-                      <button type="button" class="btn btn-primary" id="btnSubmit" >
-                    Approve</button>
+                    <button type="button" class="btn btn-primary" id="btnSubmit">
+                        Approve
+                    </button>
                 }
-                     
+
             </div>
-   
+
         }
         <script type="text/javascript">
 
@@ -332,15 +340,15 @@
             $(document).ready(function () {
                 $("#nameOfComapany").chosen({ allow_single_deselect: true });
 
-//                var tblsampleTableScrolling = document.getElementById("sampleTableListOrder");
-//                var m = $("#sampleTableListOrder > tbody > tr").length
-//                alert(m);
-//                for (j = 1; j <= m; j++) {
-//                    var PId = tblsampleTableScrolling.rows[j].cells[0].innerHTML;
-//                    $("#str_bookingbasicprice_" + PId).numeric(true, 2);
-//                    $("#str_bookingproductaccept_" + PId).numeric(true, 2);
+                //                var tblsampleTableScrolling = document.getElementById("sampleTableListOrder");
+                //                var m = $("#sampleTableListOrder > tbody > tr").length
+                //                alert(m);
+                //                for (j = 1; j <= m; j++) {
+                //                    var PId = tblsampleTableScrolling.rows[j].cells[0].innerHTML;
+                //                    $("#str_bookingbasicprice_" + PId).numeric(true, 2);
+                //                    $("#str_bookingproductaccept_" + PId).numeric(true, 2);
 
-//                }
+                //                }
 
                 $("#btnSubmit").click(function () {
 
@@ -401,7 +409,7 @@
             });
         </script>
 
-     <script type="text/javascript">
+        <script type="text/javascript">
          $(document).ready(function () {
 
              //$('#sampleTableListOrder input[type=text]').attr("disabled", true);
@@ -424,7 +432,7 @@
 
                      $('td', row).eq(14).numeric();
                      $('td', row).eq(15).numeric();
-                     $('td', row).eq(16).numeric();                    
+                     $('td', row).eq(16).numeric();
 
 
                      if (data.tmRealBookingTime != null) {
@@ -551,8 +559,8 @@
              var dtDate1 = $('#dtDate1').val(); // get the textbox value
              var dtDate2 = $('#dtDate2').val(); // get the textbox value
 
-             var url = $(this).attr('href') + '?str_OrderStatus=' + str_OrderStatus + '&nameOfComapany=' + nameOfComapany + '&dtDate1=' + dtDate1 + '&dtDate2=' + dtDate2; // build new url            
-             location.href = url; // redirect             
+             var url = $(this).attr('href') + '?str_OrderStatus=' + str_OrderStatus + '&nameOfComapany=' + nameOfComapany + '&dtDate1=' + dtDate1 + '&dtDate2=' + dtDate2; // build new url
+             location.href = url; // redirect
              return false; // cancel default redirect
          });
 
@@ -562,8 +570,8 @@
              var dtDate1 = $('#dtDate1').val(); // get the textbox value
              var dtDate2 = $('#dtDate2').val(); // get the textbox value
 
-             var url = $(this).attr('href') + '?str_OrderStatus=' + str_OrderStatus + '&nameOfComapany=' + nameOfComapany + '&dtDate1=' + dtDate1 + '&dtDate2=' + dtDate2; // build new url            
-             location.href = url; // redirect             
+             var url = $(this).attr('href') + '?str_OrderStatus=' + str_OrderStatus + '&nameOfComapany=' + nameOfComapany + '&dtDate1=' + dtDate1 + '&dtDate2=' + dtDate2; // build new url
+             location.href = url; // redirect
              return false; // cancel default redirect
          });
 
@@ -574,6 +582,6 @@
 
 
 
-    </script>
+        </script>
 
 
