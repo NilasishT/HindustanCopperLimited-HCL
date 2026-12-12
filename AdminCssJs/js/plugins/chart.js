@@ -3163,7 +3163,7 @@
 			angleLineWidth : 1,
 
 			//String - Point label font declaration
-			pointLabelFontFamily : "'Arial'",
+			//pointLabelFontFamily : "'Arial'",
 
 			//String - Point label font weight
 			pointLabelFontStyle : "normal",
