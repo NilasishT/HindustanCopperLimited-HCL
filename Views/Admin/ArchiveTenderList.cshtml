@@ -6,47 +6,42 @@
     //Layout = "~/Views/Shared/Datatable.cshtml";
 }
                 <div class="col-lg-12">
-                  <div class="well bs-component">
+                  <div class="">
 
 @using (Html.BeginForm())
 {
-     <div class="form-group">
-     <div class="col-lg-7">
-   
-    </div>
     
-    
-    </div>
-    <br />
-    <br />
     
      <fieldset>
                         
                          
                          <div class="form-group">
-                         <div class="col-lg-3">
-                         </div>
-                          <div class="col-lg-6">
-                           <label>Select the HCL Plant/Unit</label>
-                            @* @Html.DropDownList("Fk_intUnitId", null, "All", new { @class = "form-control"})*@
 
-                              @if (Session["UserType"].ToString() == "Super Admin")
-                        {
-                           @Html.DropDownList("Fk_intUnitId", null, "All", new { @class = "form-control" })
-                        }
-                          else
-                          {
-                              @Html.DropDownList("Fk_intUnitId", null, new { @class = "form-control" })
-                          }
-                             
-                             
-                             
-                             <br />
-                           <input type="submit" value="Search" id="search" class="btn btn-primary" />
-                          </div>
-                         
-                        </div>
-  </fieldset>
+                             <div class="card cardAdmin">
+                                 <div class="row">
+                                     <div class="col-lg-6">
+                                         <label>Select the HCL Plant/Unit</label>
+                                         @* @Html.DropDownList("Fk_intUnitId", null, "All", new { @class = "form-control"})*@
+
+                                         @if (Session["UserType"].ToString() == "Super Admin")
+                                         {
+                                             @Html.DropDownList("Fk_intUnitId", null, "All", new { @class = "form-control" })
+                                         }
+                                         else
+                                         {
+                                             @Html.DropDownList("Fk_intUnitId", null, new { @class = "form-control" })
+                                         }
+
+
+
+                                         <br />
+                                         <input type="submit" value="Search" id="search" class="btn btn-primary" />
+                                     </div>
+
+                                 </div>
+                             </div>
+                         </div>
+</fieldset>
 
     
 
@@ -56,8 +51,8 @@
    <div>
         
         <div class="row" >
-          <div class="col-md-18">
-            <div class="card">
+          <div class="col-md-12">
+            <div class="card cardAdmin">
               <div class="card-body">
                 <table id="sampleTableArchiveTender" class="table table-hover table-bordered" >
                   <thead>
@@ -82,7 +77,7 @@
                   
                     <td>@{ sno++; }
                             @sno </td>
-                     <td> <a style="color:#DDA73A" href="JavaScript:newPopup('/Admin/TenderListforDetails/@item.pk_intTenderId');"> @item.strEnquiryNo</td>  
+                     <td> <a style="color:#C6C6C6" href="JavaScript:newPopup('/Admin/TenderListforDetails/@item.pk_intTenderId');"> @item.strEnquiryNo</td>  
                       <td> @item.strEnquiryTitle</td>                    
                       <td> @item.dtEnquiryDate.Value.ToString("dd-MMM-yyyy")</td>                      
                     
