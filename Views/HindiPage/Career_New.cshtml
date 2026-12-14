@@ -175,8 +175,8 @@
     <div>
         <div style=" display: block;">
 
-            <div class="pull-right nav">
-                <!--<ul class="login-srch-box">-->
+            <!--<div class="pull-right nav">
+                <ul class="login-srch-box">-->
 
                     @* <li><a href="@Url.Content("~/Content/How to Apply-Apprentices.pdf?a=10")" title="login" class="newButton" style="width:300px;" target="_blank">How to Fill the Online Application Form</a> </li>*@
 
@@ -185,12 +185,12 @@
 
                     @*<li><a href="@Url.Content("~/Content/HowToApply10.10.2024.pdf")" title="login" class="newButton" style="width:400px;" target="_blank">How to Fill Online Form : Advt. No.: Estt./1/2023/2024-25</a></li>*@
 
-                <!--</ul>-->
-            </div>
+                <!--</ul>
+            </div>-->
 
-            <div class="col--lg--12">
+            <div class="col-lg-12">
                 <h1>कैरियर</h1>
-                <div class="" style="">
+                <div class="" style=" max-width: 100%;">
                     @using (Html.BeginForm())
                     {
                         <fieldset>
@@ -353,7 +353,14 @@
                                                                                     // @Html.ActionLink("ऑनलाइन आवेदन करें", "CandidateLogin/" + item.Pk_employmentid, "RecruitmentNew", null, new { @class = "newButton" })
 
 
-                                                                                    if (item.Pk_employmentid == 141)
+
+                                                                                    if (item.Pk_employmentid == 144)
+                                                                                    {
+
+                                                                                        Session["ActiveId" + item.Pk_employmentid] = item.Pk_employmentid; @Html.ActionLink("लॉगिन करें", "CandidateLogin/" + item.Pk_employmentid, "RecruitmentFixed", null, new { @class = "newButton" })
+                                                                                    }
+
+                                                                                    else if (item.Pk_employmentid == 141)
                                                                                     {
 
                                                                                         Session["ActiveId" + item.Pk_employmentid] = item.Pk_employmentid;
@@ -448,7 +455,17 @@
                                                                                 if (@item.ifGraduateApprentice == false && @item.ifITI == false)
                                                                                 {
 
-                                                                                    if (item.Pk_employmentid == 141)
+
+
+
+                                                                                    if (item.Pk_employmentid == 144)
+                                                                                    {
+
+                                                                                        Session["ActiveId" + item.Pk_employmentid] = item.Pk_employmentid;
+                                                                                        @Html.ActionLink("लॉगिन करें", "CandidateLogin/" + item.Pk_employmentid, "RecruitmentFixed", null, new { @class = "newButton" })
+                                                                                    }
+
+                                                                                    else if (item.Pk_employmentid == 141)
                                                                                     {
 
                                                                                         Session["ActiveId" + item.Pk_employmentid] = item.Pk_employmentid;
@@ -835,12 +852,12 @@
                                                                     <td>
                                                                         @*@if (current < @item.dtexpirydate)
                                 {
-
+                                    <img src="@Url.Content("~/Content/img/New.gif")">
                                 }*@
                                                                         @*@if (current < @item.dtexpirydate)*@
                                                                         @if (current < CloseDate)
                                                                         {
-
+                                                                            @*<img src="@Url.Content("~/Content/img/New.gif")" alt="New">*@
                                                                             <img src="/Content/icon/NEW.png" alt="New" loading="lazy" decoding="async" class="hcl-news-icon">
                                                                         }
                                                                     </td>
