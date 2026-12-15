@@ -105,7 +105,152 @@
 
 
 <style>
+    /* Existing Desktop CSS (Unchanged) */
     .dbim-icon {
         filter: brightness(0) invert(1);
+    }
+
+    /* Desktop Safe Overflow Protection (Does not alter existing sizes/styles) */
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .login-content img.img-responsive {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .login-head img.dbim--icon,
+    .semibold-text img.dbim--icon {
+        width: 18px;
+        height: 18px;
+        vertical-align: middle;
+        margin-right: 6px;
+    }
+
+    .btn img.dbim-icon {
+        width: 18px;
+        height: 18px;
+        vertical-align: middle;
+        margin-left: 6px;
+    }
+
+    /* Tablet & Mobile Responsive Only (768px and below) */
+    @@media screen and (max-width: 768px) {
+        .login-content {
+            width: 100%;
+            padding: 20px 15px;
+            box-sizing: border-box;
+        }
+
+        .login-content .logo {
+            width: 100%;
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+
+        .login-content .logo h1 {
+            font-size: 24px;
+            line-height: 1.3;
+        }
+
+        /* Responsive Login Box */
+        .login-content .login-box {
+            width: 100% !important;
+            max-width: 420px !important;
+            min-width: unset !important;
+            min-height: 490px;
+            height: auto !important;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
+        .login-content .login-box .login-form,
+        .login-content .login-box .forget-form {
+            width: 100% !important;
+            padding: 25px 20px !important;
+            box-sizing: border-box;
+        }
+
+        /* Captcha Block Fixes (Overrides inline font-size:30px & width:20% height:10%) */
+        .login-form center > div[style*="font-size:30px"] {
+            font-size: 22px !important;
+            width: 100%;
+            line-height: 1.4;
+        }
+
+        .login-form center > div[style*="font-size:30px"] label.control-label {
+            display: block;
+            font-size: 14px;
+            margin-top: 8px;
+            margin-bottom: 6px;
+        }
+
+        .login-form center > div[style*="font-size:30px"] p {
+            margin: 10px 0 0;
+        }
+
+        .login-form center > div[style*="font-size:30px"] a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            min-height: 44px;
+        }
+
+        .login-form center > div[style*="font-size:30px"] img[alt="reCAPTCHA"] {
+            width: 42px !important;
+            height: auto !important;
+            max-width: 100%;
+        }
+
+        /* Touch-Friendly Inputs & Buttons (Prevents iOS zoom) */
+        .login-box .form-control {
+            width: 100%;
+            min-height: 44px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .login-box .btn-block {
+            width: 100%;
+            min-height: 44px;
+        }
+
+        /* Error Message (@ViewBag.Message) */
+        .login-form div[style*="color:#DC3545"] {
+            margin-top: 12px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+    }
+
+    /* Extra Small Mobile Screens (480px and below) */
+    @@media screen and (max-width: 480px) {
+        .login-content {
+            padding: 15px 10px;
+        }
+
+        .login-content .logo h1 {
+            font-size: 20px;
+        }
+
+        .login-content .login-box {
+            min-height: 470px;
+        }
+
+        .login-content .login-box .login-form,
+        .login-content .login-box .forget-form {
+            padding: 20px 16px !important;
+        }
+
+        .login-head {
+            font-size: 19px !important;
+        }
+
+        .login-form center > div[style*="font-size:30px"] {
+            font-size: 20px !important;
+        }
     }
 </style>
