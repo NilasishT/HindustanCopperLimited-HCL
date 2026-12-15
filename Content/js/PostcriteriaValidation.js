@@ -578,7 +578,7 @@ function BindAgeRelax() {
             if (i == 0) {
                 ele.closest('fieldset').show();
             }
-            var jj = '<div style="padding: 10px; border: 1px solid lightgray;">';
+            var jj = '<div style="padding: 10px; border: 1px solid light#606060;">';
             jj += '    <div class="row">';
             jj += '        <div class="col-md-8">';
             jj += '            <label>' + v + '</label>';
@@ -592,7 +592,7 @@ function BindAgeRelax() {
         });
     }
     if ($('#str_pwd').val() != null) {
-        var jj = '<div style="padding: 10px; border: 1px solid lightgray;">';
+        var jj = '<div style="padding: 10px; border: 1px solid light#606060;">';
         jj += '    <div class="row">';
         jj += '        <div class="col-md-8">';
         jj += '            <label>PWD</label>';
@@ -605,7 +605,7 @@ function BindAgeRelax() {
         ele.append(jj);
     }
     if ($('#strExServicemen').val() == 'Yes') {
-        var jj = '<div style="padding: 10px; border: 1px solid lightgray;">';
+        var jj = '<div style="padding: 10px; border: 1px solid light#606060;">';
         jj += '    <div class="row">';
         jj += '        <div class="col-md-8">';
         jj += '            <label>Ex-Servicemen</label>';
