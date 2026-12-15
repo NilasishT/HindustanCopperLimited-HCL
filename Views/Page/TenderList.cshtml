@@ -444,7 +444,7 @@
 
                                                                 </td>*@
 
-                                                            <td style="text-align: @(item.strEnquiryNo != null && item.strEnquiryNo.ToString().Trim().Equals("NA", StringComparison.OrdinalIgnoreCase) ? "left" : "right");">
+                                                            <td style="text-align: @(item.strEnquiryNo != null && item.strEnquiryNo.ToString().Trim().Equals("NA", StringComparison.OrdinalIgnoreCase) ? "left" : "left");">
 
                                                                 <a style="color: #0D6EFD; text-decoration: none;"
                                                                    onmouseover="this.style.textDecoration='underline'"
@@ -495,7 +495,7 @@
                                                             </td>
 
                                                             <!-- Estimated Value -->
-                                                            <td style="text-align:right;">
+                                                            <td style="text-align:@(item.numCostofTender.HasValue && item.numCostofTender.Value != 0.00m ? "right" : "left");">
 
                                                                 @if (item.numCostofTender.HasValue)
                                                                 {
