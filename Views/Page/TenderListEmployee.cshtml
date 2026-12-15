@@ -1,5 +1,114 @@
 ﻿@model List<Hindustancopperlimited.Models.vw_TendetList>
 
+<style>
+    a.details {
+        text-decoration: none !important;
+        color: #0D6EFD !important;
+    }
+
+        a.details:hover {
+            text-decoration: underline !important;
+        }
+        /* Desktop & General Table Styling */
+table[bgcolor="#C6C6C6"] {
+  width: 100% !important;
+  max-width: 100%;
+  border-collapse: collapse;
+  box-sizing: border-box;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+table[bgcolor="#C6C6C6"] td {
+  padding: 8px 10px;
+  border: 1px solid #C6C6C6;
+  vertical-align: top;
+}
+
+/* Nested tables (Pre-Qualification, Tender, Corrigendum & Addendum downloads) */
+table[bgcolor="#C6C6C6"] table {
+  width: 100% !important;
+  border-collapse: collapse;
+}
+
+table[bgcolor="#C6C6C6"] table td {
+  border: none !important;
+  padding: 4px 6px;
+}
+
+/* Links & Images inside content */
+table[bgcolor="#C6C6C6"] a {
+  display: inline-block;
+  padding: 4px 0;
+  word-break: break-word;
+}
+
+table[bgcolor="#C6C6C6"] img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tablet & Mobile Responsive (768px and below) */
+@@media screen and (max-width: 768px) {
+  table[bgcolor="#C6C6C6"],
+  table[bgcolor="#C6C6C6"] > tbody,
+  table[bgcolor="#C6C6C6"] > tbody > tr,
+  table[bgcolor="#C6C6C6"] > tbody > tr > td {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+  }
+
+  /* Row card styling on mobile */
+  table[bgcolor="#C6C6C6"] > tbody > tr {
+    margin-bottom: 10px;
+    border: 1px solid #C6C6C6;
+    background-color: #FFFFFF;
+  }
+
+  table[bgcolor="#C6C6C6"] > tbody > tr > td {
+    border: none !important;
+    border-bottom: 1px solid #EEEEEE !important;
+    padding: 8px 12px !important;
+  }
+
+  table[bgcolor="#C6C6C6"] > tbody > tr > td:last-child {
+    border-bottom: none !important;
+  }
+
+  /* Fix inline right-aligned EMD & Signature on mobile */
+  table[bgcolor="#C6C6C6"] td[style*="text-align: right"],
+  table[bgcolor="#C6C6C6"] td[style*="text-align:right"],
+  table[bgcolor="#C6C6C6"] div[align="right"] {
+    text-align: left !important;
+    padding-right: 0 !important;
+  }
+
+  /* Hide empty spacer cells on mobile */
+  table[bgcolor="#C6C6C6"] > tbody > tr > td:empty {
+    display: none !important;
+  }
+
+  /* Nested tables inside mobile view */
+  table[bgcolor="#C6C6C6"] table,
+  table[bgcolor="#C6C6C6"] table tbody,
+  table[bgcolor="#C6C6C6"] table tr {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  table[bgcolor="#C6C6C6"] table td {
+    display: inline-block !important;
+    width: auto !important;
+    padding: 4px 6px 4px 0 !important;
+  }
+}
+
+</style>
+
 @using (Html.BeginForm())
 {
 
@@ -70,7 +179,7 @@
     <td height="22" bgcolor="#FFFFFF"  class="blackbold">&nbsp;Closing Date</td>
     <td height="22" align="Cender" bgcolor="#FFFFFF"  class="content">&nbsp;@item.dtClosingDate.ToString("dd-MMM-yyyy h:mm tt")</td>
     <td height="22" bgcolor="#FFFFFF" class="blackbold">&nbsp;EMD(Rs.) </td>
-    <td height="22" bgcolor="#FFFFFF" class="content">&nbsp;@item.numEarnestMoney</td>
+    <td style="text-align: right;" height="22" bgcolor="#FFFFFF" class="content">&nbsp;@item.numEarnestMoney</td>
   </tr>
   
   <tr>
