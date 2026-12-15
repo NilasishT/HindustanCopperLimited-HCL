@@ -640,7 +640,7 @@ namespace Hindustancopperlimited.Controllers
 
             string email = frm["strEmail"].ToString();
             DateTime DOB = Convert.ToDateTime(frm["dtDOB"]);
-            var CandidateRegistratio = PshCommon.DynamicSql<tbl_mst_CandidateRegistrationForRecruitment>("Select * from tbl_mst_CandidateRegistrationForRecruitment_139", null, null, false).data.Where(x => x.strEmail.ToLower() == email.ToLower()).FirstOrDefault();// && x.dtDOB == DOB).FirstOrDefault();
+            var CandidateRegistratio = PshCommon.DynamicSql<tbl_mst_CandidateRegistrationForRecruitment>("Select * from tbl_mst_CandidateRegistrationForRecruitment_144", null, null, false).data.Where(x => x.strEmail.ToLower() == email.ToLower()).FirstOrDefault();// && x.dtDOB == DOB).FirstOrDefault();
             //var CandidateRegistratio = objContext.tbl_mst_CandidateRegistrationForRecruitment.Where(x => x.strEmail == email && x.dtDOB == DOB).FirstOrDefault();
 
             if (CandidateRegistratio == null)
