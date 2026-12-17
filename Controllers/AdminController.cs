@@ -5949,29 +5949,34 @@ namespace Hindustancopperlimited.Controllers
 
             string imagepath = null;
             string imagepath1 = null;
+            string folder = Server.MapPath("~/Upload/Notice/");
 
-            if (str_upload.ContentLength > 0)
+            if (str_upload != null && str_upload.ContentLength > 0)
             {
                 var fileExtension = Path.GetExtension(str_upload.FileName);
-                var AutoGenFileName = "CORRIGENDUM_Notice" + "-" + System.DateTime.Now.Ticks.ToString();
-                var path = Path.Combine(Server.MapPath("~/Upload/Notice/"), AutoGenFileName + fileExtension);
+                var fileName = "CORRIGENDUM_Notice_EN-" + Guid.NewGuid().ToString("N") + fileExtension;
+                var path = Path.Combine(folder, fileName);
                 str_upload.SaveAs(path);
-                string fl = path.Substring(path.LastIndexOf("\\"));
-                string[] split = fl.Split('\\');
-                string newpath = split[1];
-                imagepath = "~/Upload/Notice/" + newpath;
+                //string fl = path.Substring(path.LastIndexOf("\\"));
+                //string[] split = fl.Split('\\');
+                //string newpath = split[1];
+                imagepath = "~/Upload/Notice/" + fileName;
                 tbl_mst_NoticeCorrigendum.str_upload = imagepath;
             }
-            if (str_uploadhindi.ContentLength > 0)
+
+            if (str_uploadhindi != null && str_uploadhindi.ContentLength > 0)
             {
                 var fileExtension = Path.GetExtension(str_uploadhindi.FileName);
-                var AutoGenFileName = "CORRIGENDUM_Notice" + "-" + System.DateTime.Now.Ticks.ToString();
-                var path = Path.Combine(Server.MapPath("~/Upload/Notice/"), AutoGenFileName + fileExtension);
+                // var AutoGenFileName = "CORRIGENDUM_Notice" + "-" + System.DateTime.Now.Ticks.ToString();
+                //var path = Path.Combine(Server.MapPath("~/Upload/Notice/"), AutoGenFileName + fileExtension);
+                var fileName = "CORRIGENDUM_Notice_HI-" + Guid.NewGuid().ToString("N") + fileExtension;
+                var path = Path.Combine(folder, fileName);
                 str_uploadhindi.SaveAs(path);
-                string fl = path.Substring(path.LastIndexOf("\\"));
-                string[] split = fl.Split('\\');
-                string newpath = split[1];
-                imagepath1 = "~/Upload/Notice/" + newpath;
+                //string fl = path.Substring(path.LastIndexOf("\\"));
+                //string[] split = fl.Split('\\');
+                //string newpath = split[1];
+
+                imagepath1 = "~/Upload/Notice/" + fileName;
                 tbl_mst_NoticeCorrigendum.str_uploadhindi = imagepath1;
             }
 
@@ -5981,10 +5986,22 @@ namespace Hindustancopperlimited.Controllers
             var MineType1 = Utility.getMimeFromFile(imagepath1);
             if (MineType != "Invalied" && MineType1 != "Invalied")
             {
+                var updateDate = objemployment.tbl_employmentnotice.Where(x => x.Pk_employmentid == Id).FirstOrDefault();
+
+
+                if (updateDate == null)
+                {
+                    System.IO.File.Delete(Server.MapPath(imagepath));
+                    System.IO.File.Delete(Server.MapPath(imagepath1));
+                    ViewBag.Message = "Notice not found.";
+                    return View();
+                }
+
+
                 objNoticeCorrigendum.tbl_mst_NoticeCorrigendum.Add(tbl_mst_NoticeCorrigendum);
                 objNoticeCorrigendum.SaveChanges();
                 //Update Notice dtClosingDate
-                var updateDate = objemployment.tbl_employmentnotice.Where(x => x.Pk_employmentid == Id).FirstOrDefault();
+                //var updateDate = objemployment.tbl_employmentnotice.Where(x => x.Pk_employmentid == Id).FirstOrDefault();
                 updateDate.dtclosedate = Convert.ToDateTime(tbl_mst_NoticeCorrigendum.dt_closingextenddate);
                 updateDate.dtexpirydate = Convert.ToDateTime(tbl_mst_NoticeCorrigendum.dt_noticeextenddate);
                 objemployment.Entry(updateDate).State = EntityState.Modified;
@@ -5994,8 +6011,8 @@ namespace Hindustancopperlimited.Controllers
             else
             {
                 //File extention rename
-                System.IO.File.Delete(MineType);
-                System.IO.File.Delete(MineType1);
+                System.IO.File.Delete(Server.MapPath(imagepath));
+                System.IO.File.Delete(Server.MapPath(imagepath1));
                 ViewBag.Message = "Invalied file...";
             }
             return View();
