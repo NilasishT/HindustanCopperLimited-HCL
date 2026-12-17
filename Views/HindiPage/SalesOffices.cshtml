@@ -259,7 +259,17 @@
             padding: 12px;
         }
     }
+    /* DBIM: Leaflet map colour overrides */
 
+    /* Map attribution text */
+    .leaflet-control-attribution {
+        color: var(--dbim-text-body) !important;
+    }
+
+    /* Leaflet map links */
+    .leaflet-container a {
+        color: var(--dbim-link-color) !important;
+    }
 </style>
 
 <div class="colmidl policy-container">
@@ -294,7 +304,7 @@
             </tr>
             <tr class="office-row">
                 <td><p class="tblcol2h">फ़ोन</p></td>
-                <td>
+                <td style="text-align:right;">
                     <p class="tblcol2t">
                         <a href="tel:03322832226" class="policy-link" style="font-size: 14px;" aria-label="मुख्य व्यवसायिक कार्यालय को कॉल करें 033-22832226">033-22832226</a>
                     </p>
@@ -324,7 +334,7 @@
             </tr>
             <tr class="office-row">
                 <td><p class="tblcol2h">फ़ोन</p></td>
-                <td>
+                <td style="text-align:right;">
                     <p class="tblcol2t">
                         <a href="tel:01122445010" class="policy-link" style="font-size: 14px;" aria-label="दिल्ली कार्यालय को कॉल करें 011-22445010">011-22445010</a>
                     </p>
@@ -464,7 +474,21 @@
 
 <link rel="stylesheet"
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+    /* DBIM v3 - Leaflet colour compliance */
 
+    /* Attribution and map control text */
+    #nearestOfficeMap .leaflet-control-attribution,
+    #nearestOfficeMap .leaflet-control-scale-line {
+        color: var(--dbim-text-body) !important;
+    }
+
+        /* Attribution hyperlinks */
+        #nearestOfficeMap .leaflet-control-attribution a,
+        #nearestOfficeMap .leaflet-container a {
+            color: #0D6EFD !important;
+        }
+</style>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>

@@ -1,6 +1,10 @@
 ﻿@model IEnumerable<Hindustancopperlimited.Models.tbl_Quarterly_Report>
 @{
-    ViewBag.Title = "Quarterly Performance Report";
+    
+    ViewBag.Title = "Quarterly Performance Report | Hindustan Copper Limited";
+    ViewBag.MetaDescription = "Hindustan Copper Limited (HCL) is India’s leading copper producer, engaged in copper mining, beneficiation, smelting, refining and downstream products.";
+    ViewBag.MetaKeywords = "Hindustan Copper Limited, HCL, copper producer, copper mining, copper beneficiation, copper smelting, copper refining, copper products, copper cathodes, copper concentrates, copper rods, Ministry of Mines, HCL India.";
+
     Layout = "~/Views/Shared/WebsitePage.cshtml";
 }
 
@@ -46,9 +50,9 @@
                 </tr>
                 <tr>
                     <td class="subhead2" width="45%" height="41">Particulars (Crore Rs.)</td>
-                    <td class="subhead2" align="center">Q1 (@ViewBag.strCurrentSession)<br />(Unaudited)</td>
-                    <td class="subhead2" align="center">Q1 ((@ViewBag.strLastSession))<br />(Limited Review)</td>
-                    <td class="subhead2">Change %</td>
+                    <td class="subhead2 text-left" align="center">Q1 (@ViewBag.strCurrentSession)<br />(Unaudited)</td>
+                    <td class="subhead2 text-left" align="center">Q1 ((@ViewBag.strLastSession))<br />(Limited Review)</td>
+                    <td class="subhead2 text-left">Change %</td>
                 </tr>
 
                 @foreach (var all in @ViewBag.ParticularMaster)
@@ -60,7 +64,7 @@
                     var Quter4 = Model.Where(x => x.ItemId == @all.ParticularId && x.numYear == LastSessiont && x.QuarterId == 1).FirstOrDefault();
                     <tr>
                         <td class="subhead2" width="45%" height="41">@all.ParticularDesc </td>
-                        <td class="tblcol2tr">
+                        <td class="tblcol2tr text-left">
                             @if (Quter3 != null)
                             {
                                 @Math.Round(Convert.ToDecimal(@Quter3.numSalesData), 2)
@@ -68,7 +72,7 @@
                             }
                         </td>
 
-                        <td class="tblcol2tr">
+                        <td class="tblcol2tr text-left">
                             @if (Quter4 != null)
                             {
                                 @Math.Round(Convert.ToDecimal(@Quter4.numSalesData), 2)
@@ -76,7 +80,7 @@
                             }
                         </td>
 
-                        <td class="tblcol2tr">
+                        <td class="tblcol2tr text-left">
                             @if (Quter3 != null && Quter4 != null)
                             {
                                 var change = ((Convert.ToDouble(@Quter3.numSalesData) - Convert.ToDouble(@Quter4.numSalesData)) * 100) / Convert.ToDouble(@Quter4.numSalesData);
@@ -87,22 +91,22 @@
 
                 }
 
-                <tr><td colspan="4" style="height:40px; text-align:right; vertical-align:middle;"><a href="@Url.Action("FirstQuaterly", "Page")" style="color:#916100;"><strong>Details >></strong></a></td></tr>
+                <tr><td colspan="4" style="height:40px; text-align:left; vertical-align:middle;"><a href="@Url.Action("FirstQuaterly", "Page")" style="color:#916100;"><strong>Details >></strong></a></td></tr>
 
                 <tr>
                     <th colspan="4" style="padding-top:10px; padding-bottom:10px;">Second Quarter (July @ViewBag.strCurrentYears to Sept @ViewBag.strCurrentYears)</th>
                 </tr>
                 <tr>
                     <td class="subhead2" width="45%" height="41">Particulars (Crore Rs.)</td>
-                    <td class="subhead2" align="center">
+                    <td class="subhead2 text-left" >
                         Q2 (@ViewBag.strCurrentSessions)<br />
                         (Unaudited)
                     </td>
-                    <td class="subhead2" align="center">
+                    <td class="subhead2 text-left" >
                         Q2 (@ViewBag.strLastSessions)<br />
                         (Limited Review)
                     </td>
-                    <td class="subhead2">Change %</td>
+                    <td class="subhead2 text-left">Change %</td>
                 </tr>
 
 
@@ -115,21 +119,21 @@
                     var Quter4 = Model.Where(x => x.ItemId == @all.ParticularId && x.numYear == LastSessiont && x.QuarterId == 2).FirstOrDefault();
                     <tr>
                         <td class="subhead2" width="45%" height="28">@all.ParticularDesc</td>
-                        <td class="tblcol2tr">
+                        <td class="tblcol2tr text-left">
                             @if (Quter3 != null)
                             {
                                 @Math.Round(Convert.ToDecimal(@Quter3.numSalesData), 2)
                                 // @Quter3.numSalesData;
                             }
                         </td>
-                        <td class="tblcol2tr">
+                        <td class="tblcol2tr text-left">
                             @if (Quter4 != null)
                             {
                                 @Math.Round(Convert.ToDecimal(@Quter4.numSalesData), 2)
                                 //@Quter4.numSalesData;
                             }
                         </td>
-                        <td class="tblcol2tr">
+                        <td class="tblcol2tr text-left">
                             @if (Quter3 != null && Quter4 != null)
                             {
                                 var change = ((Convert.ToDouble(@Quter3.numSalesData) - Convert.ToDouble(@Quter4.numSalesData)) * 100) / Convert.ToDouble(@Quter4.numSalesData);
@@ -142,16 +146,16 @@
 
 
 
-                <tr><td colspan="4" style="height:40px; text-align:right; vertical-align:middle;"><a href="@Url.Action("SecondQuaterly", "Page")" style="color:#916100;"><strong>Details >></strong></a></td></tr>
+                <tr><td colspan="4" style="height:40px; text-align:left; vertical-align:middle;"><a href="@Url.Action("SecondQuaterly", "Page")" style="color:#916100;"><strong>Details >></strong></a></td></tr>
 
                 <tr>
                     <th colspan="4" style="padding-top:10px; padding-bottom:10px;">Third Quarter (Oct @ViewBag.strCurrentYeart to Dec @ViewBag.strCurrentYeart)</th>
                 </tr>
                 <tr>
                     <td class="subhead2" width="45%" height="41">Particulars (Crore Rs.)</td>
-                    <td class="subhead2" align="center">Q3 (@ViewBag.strCurrentSessiont)<br />(Unaudited)</td>
-                    <td class="subhead2" align="center">Q3 (@ViewBag.strLastSessiont)<br />(Limited Review)</td>
-                    <td class="subhead2">Change %</td>
+                    <td class="subhead2 text-left" >Q3 (@ViewBag.strCurrentSessiont)<br />(Unaudited)</td>
+                    <td class="subhead2 text-left">Q3 (@ViewBag.strLastSessiont)<br />(Limited Review)</td>
+                    <td class="subhead2 text-left">Change %</td>
                 </tr>
 
                 @foreach (var all in @ViewBag.ParticularMaster)
@@ -163,21 +167,21 @@
                     var Quter4 = Model.Where(x => x.ItemId == @all.ParticularId && x.numYear == LastSessiont && x.QuarterId == 3).FirstOrDefault();
                     <tr>
                         <td class="subhead2" width="45%" height="28">@all.ParticularDesc</td>
-                        <td class="tblcol2tr">
+                        <td class="tblcol2tr text-left">
                             @if (Quter3 != null)
                             {
                                 @Math.Round(Convert.ToDecimal(@Quter3.numSalesData), 2)
                                 // @Quter3.numSalesData;
                             }
                         </td>
-                        <td class="tblcol2tr">
+                        <td class="tblcol2tr text-left">
                             @if (Quter4 != null)
                             {
                                 @Math.Round(Convert.ToDecimal(@Quter4.numSalesData), 2)
                                 //@Quter4.numSalesData;
                             }
                         </td>
-                        <td class="tblcol2tr">
+                        <td class="tblcol2tr text-left">
                             @if (Quter3 != null && Quter4 != null)
                             {
                                 var change = ((Convert.ToDouble(@Quter3.numSalesData) - Convert.ToDouble(@Quter4.numSalesData)) * 100) / Convert.ToDouble(@Quter4.numSalesData);
@@ -188,16 +192,16 @@
                 }
 
 
-                <tr><td colspan="4" style="height:40px; text-align:right; vertical-align:middle;"><a href="@Url.Action("ThirdQuaterly", "Page")" style="color:#916100;"><strong>Details >></strong></a></td></tr>
+                <tr><td colspan="4" style="height:40px; text-align:left; vertical-align:middle;"><a href="@Url.Action("ThirdQuaterly", "Page")" style="color:#916100;"><strong>Details >></strong></a></td></tr>
 
                 <tr>
                     <th colspan="4" style="padding-top:10px; padding-bottom:10px;">Fourth Quarter (Jan @Convert.ToInt32(@ViewBag.strCurrentYearf + 1) to Mar @Convert.ToInt32(@ViewBag.strCurrentYearf + 1))</th>
                 </tr>
                 <tr>
                     <td class="subhead2" width="45%" height="41">Particulars (Crore Rs.)</td>
-                    <td class="subhead2" align="center">Q4 (@ViewBag.strCurrentSessionf)<br />(Unaudited)</td>
-                    <td class="subhead2" align="center">Q4 (@ViewBag.strLastSessionf)<br />(Limited Review)</td>
-                    <td class="subhead2">Change %</td>
+                    <td class="subhead2 text-left">Q4 (@ViewBag.strCurrentSessionf)<br />(Unaudited)</td>
+                    <td class="subhead2 text-left">Q4 (@ViewBag.strLastSessionf)<br />(Limited Review)</td>
+                    <td class="subhead2 text-left">Change %</td>
                 </tr>
 
                 @foreach (var all in @ViewBag.ParticularMaster)
@@ -210,21 +214,21 @@
 
                     <tr>
                         <td class="subhead2" width="45%" height="28">@all.ParticularDesc</td>
-                        <td class="tblcol2tr">
+                        <td class="tblcol2tr text-left">
                             @if (Quter3 != null)
                             {
                                 @Math.Round(Convert.ToDecimal(@Quter3.numSalesData), 2)
                                 // @Quter3.numSalesData;
                             }
                         </td>
-                        <td class="tblcol2tr">
+                        <td class="tblcol2tr text-left">
                             @if (Quter4 != null)
                             {
                                 @Math.Round(Convert.ToDecimal(@Quter4.numSalesData), 2)
                                 //@Quter4.numSalesData;
                             }
                         </td>
-                        <td class="tblcol2tr">
+                        <td class="tblcol2tr text-left">
                             @if (Quter3 != null && Quter4 != null)
                             {
                                 var change = ((Convert.ToDouble(@Quter3.numSalesData) - Convert.ToDouble(@Quter4.numSalesData)) * 100) / Convert.ToDouble(@Quter4.numSalesData);
@@ -234,7 +238,7 @@
                     </tr>
                 }
 
-                <tr><td colspan="4" style="height:40px; text-align:right; vertical-align:middle;"><a href="@Url.Action("FourthQuaterly", "Page")" style="color:#916100;"><strong>Details >></strong></a></td></tr>
+                <tr><td colspan="4" style="height:40px; text-align:left; vertical-align:middle;"><a href="@Url.Action("FourthQuaterly", "Page")" style="color:#916100;"><strong>Details >></strong></a></td></tr>
 
             </table>
         </div>

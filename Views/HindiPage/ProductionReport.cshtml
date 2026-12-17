@@ -18,11 +18,11 @@
                 <th colspan="5" style="padding-top:10px; padding-bottom:10px;">First Quarter (Apr @ViewBag.strCurrentYear to Jun @ViewBag.strCurrentYear)</th>
             </tr>
             <tr class="tablebg" style="height:30px;">
-                <td class="subhead2" width="30%" height="41" align="center">Item Description</td>
-                <td class="subhead2" width="10%" align="center">Unit</td>
-                <td class="subhead2" align="center">Q1 (@ViewBag.strCurrentSession)</td>
-                <td class="subhead2" align="center">Q1 (@ViewBag.strLastSession)</td>
-                <td class="subhead2" align="center">Change %</td>
+                <th class="subhead2" width="30%" height="41" style="text-align: center;">Item Description</th>
+                <th class="subhead2" width="10%" style="text-align: center;">Unit</th>
+                <th class="subhead2" style="text-align: center;">Q1 (@ViewBag.strCurrentSession)</th>
+                <th class="subhead2" style="text-align: center;">Q1 (@ViewBag.strLastSession)</th>
+                <th class="subhead2" style="text-align: center;">Change %</th>
             </tr>
 
             @foreach (var all in @ViewBag.ParticularMaster)
@@ -34,9 +34,9 @@
                 var Quter4 = Model.Where(x => x.ItemId == @all.ParticularId && x.numYear == LastSessiont && x.QuarterId == 1).FirstOrDefault();
                 <tr>
                     <td class="subhead2" width="30%" height="30">@all.ParticularDesc</td>
-                    <td class="tblcol2t" align="left">@all.strUnit</td>
+                    <td class="tblcol2t" style="text-align: left;">@all.strUnit</td>
 
-                    <td class="tblcol2tr">
+                    <td style="text-align: right;" class="tblcol2tr">
                         @if (Quter3 != null)
                         {
                             @Math.Round(Convert.ToDecimal(@Quter3.numSalesData), 2)
@@ -44,7 +44,7 @@
                         }
                     </td>
 
-                    <td class="tblcol2tr">
+                    <td style="text-align: right;" class="tblcol2tr">
                         @if (Quter4 != null)
                         {
                             @Math.Round(Convert.ToDecimal(@Quter4.numSalesData), 2)
@@ -52,7 +52,7 @@
                         }
                     </td>
 
-                    <td class="tblcol2tr">
+                    <td style="text-align: right;" class="tblcol2tr">
                         @if (Quter3 != null && Quter4 != null)
                         {
                             var change = ((Convert.ToDouble(@Quter3.numSalesData) - Convert.ToDouble(@Quter4.numSalesData)) * 100) / Convert.ToDouble(@Quter4.numSalesData);
@@ -69,11 +69,11 @@
                 <th colspan="5" style="padding-top:10px; padding-bottom:10px;">Second Quarter (July @ViewBag.strCurrentYears to Sept @ViewBag.strCurrentYears)</th>
             </tr>
             <tr class="tablebg" style="height:30px;">
-                <td class="subhead2" width="30%" height="41" align="center">Item Description</td>
-                <td class="subhead2" width="10%" align="center">Unit</td>
-                <td class="subhead2" align="center">Q2 (@ViewBag.strCurrentSessions)</td>
-                <td class="subhead2" align="center">Q2 (@ViewBag.strLastSessions)</td>
-                <td class="subhead2" align="center">Change %</td>
+                <th class="subhead2" width="30%" height="41" style="text-align: center;">Item Description</th>
+                <th class="subhead2" width="10%" style="text-align: center;">Unit</th>
+                <th class="subhead2" style="text-align: center;">Q2 (@ViewBag.strCurrentSessions)</th>
+                <th class="subhead2" style="text-align: center;">Q2 (@ViewBag.strLastSessions)</th>
+                <th class="subhead2" style="text-align: center;">Change %</th>
             </tr>
 
 
@@ -87,9 +87,9 @@
                 var Quter4 = Model.Where(x => x.ItemId == @all.ParticularId && x.numYear == LastSessiont && x.QuarterId == 2).FirstOrDefault();
                 <tr>
                     <td class="subhead2" width="30%" height="30">@all.ParticularDesc</td>
-                    <td class="tblcol2t" align="left">@all.strUnit</td>
+                    <td class="tblcol2t" style="text-align: left;">@all.strUnit</td>
 
-                    <td class="tblcol2tr">
+                    <td style="text-align: right;" class="tblcol2tr">
                         @if (Quter3 != null)
                         {
                             @Math.Round(Convert.ToDecimal(@Quter3.numSalesData), 2)
@@ -97,7 +97,7 @@
                         }
                     </td>
 
-                    <td class="tblcol2tr">
+                    <td style="text-align: right;" class="tblcol2tr">
                         @if (Quter4 != null)
                         {
                             @Math.Round(Convert.ToDecimal(@Quter4.numSalesData), 2)
@@ -105,7 +105,7 @@
                         }
                     </td>
 
-                    <td class="tblcol2tr">
+                    <td style="text-align: right;" class="tblcol2tr">
                         @if (Quter3 != null && Quter4 != null)
                         {
                             var change = ((Convert.ToDouble(@Quter3.numSalesData) - Convert.ToDouble(@Quter4.numSalesData)) * 100) / Convert.ToDouble(@Quter4.numSalesData);
@@ -124,11 +124,11 @@
                 <th colspan="5" style="padding-top:10px; padding-bottom:10px;">Third Quarter (Oct @ViewBag.strCurrentYeart to Dec @ViewBag.strCurrentYeart)</th>
             </tr>
             <tr class="tablebg" style="height:30px;">
-                <td class="subhead2" width="30%" height="41" align="center">Item Description</td>
-                <td class="subhead2" width="10%" align="center">Unit</td>
-                <td class="subhead2" align="center">Q3 (@ViewBag.strCurrentSessiont)</td>
-                <td class="subhead2" align="center">Q3 (@ViewBag.strLastSessiont)</td>
-                <td class="subhead2" align="center">Change %</td>
+                <th class="subhead2" width="30%" height="41" style="text-align: center;">Item Description</th>
+                <th class="subhead2" width="10%" style="text-align: center;">Unit</th>
+                <th class="subhead2" style="text-align: center;">Q3 (@ViewBag.strCurrentSessiont)</th>
+                <th class="subhead2" style="text-align: center;">Q3 (@ViewBag.strLastSessiont)</th>
+                <th class="subhead2" style="text-align: center;">Change %</th>
             </tr>
 
             @foreach (var all in @ViewBag.ParticularMaster)
@@ -140,9 +140,9 @@
                 var Quter4 = Model.Where(x => x.ItemId == @all.ParticularId && x.numYear == LastSessiont && x.QuarterId == 3).FirstOrDefault();
                 <tr>
                     <td class="subhead2" width="30%" height="30">@all.ParticularDesc</td>
-                    <td class="tblcol2t" align="left">@all.strUnit</td>
+                    <td class="tblcol2t" style="text-align: left;">@all.strUnit</td>
 
-                    <td class="tblcol2tr">
+                    <td style="text-align: right;" class="tblcol2tr">
                         @if (Quter3 != null)
                         {
                             @Math.Round(Convert.ToDecimal(@Quter3.numSalesData), 2)
@@ -150,7 +150,7 @@
                         }
                     </td>
 
-                    <td class="tblcol2tr">
+                    <td style="text-align: right;" class="tblcol2tr">
                         @if (Quter4 != null)
                         {
                             @Math.Round(Convert.ToDecimal(@Quter4.numSalesData), 2)
@@ -158,7 +158,7 @@
                         }
                     </td>
 
-                    <td class="tblcol2tr">
+                    <td style="text-align: right;" class="tblcol2tr">
                         @if (Quter3 != null && Quter4 != null)
                         {
                             var change = ((Convert.ToDouble(@Quter3.numSalesData) - Convert.ToDouble(@Quter4.numSalesData)) * 100) / Convert.ToDouble(@Quter4.numSalesData);
@@ -178,11 +178,11 @@
             </tr>
 
             <tr class="tablebg" style="height:30px;">
-                <td class="subhead2" width="30%" height="41" align="center">Item Description</td>
-                <td class="subhead2" width="10%" align="center">Unit</td>
-                <td class="subhead2" align="center">Q4 (@ViewBag.strCurrentSessionf)</td>
-                <td class="subhead2" align="center">Q4 (@ViewBag.strLastSessionf)</td>
-                <td class="subhead2" align="center">Change %</td>
+                <th class="subhead2" width="30%" height="41" style="text-align: center;">Item Description</th>
+                <th class="subhead2" width="10%" style="text-align: center;">Unit</th>
+                <th class="subhead2" style="text-align: center;">Q4 (@ViewBag.strCurrentSessionf)</th>
+                <th class="subhead2" style="text-align: center;">Q4 (@ViewBag.strLastSessionf)</th>
+                <th class="subhead2" style="text-align: center;">Change %</th>
             </tr>
 
             @foreach (var all in @ViewBag.ParticularMaster)
@@ -194,9 +194,9 @@
                 var Quter4 = Model.Where(x => x.ItemId == @all.ParticularId && x.numYear == LastSessiont && x.QuarterId == 4).FirstOrDefault();
                 <tr>
                     <td class="subhead2" width="30%" height="30">@all.ParticularDesc</td>
-                    <td class="tblcol2t" align="left">@all.strUnit</td>
+                    <td class="tblcol2t" style="text-align: left;">@all.strUnit</td>
 
-                    <td class="tblcol2tr">
+                    <td style="text-align: right;" class="tblcol2tr">
                         @if (Quter3 != null)
                         {
                             @Math.Round(Convert.ToDecimal(@Quter3.numSalesData), 2)
@@ -204,7 +204,7 @@
                         }
                     </td>
 
-                    <td class="tblcol2tr">
+                    <td style="text-align: right;" class="tblcol2tr">
                         @if (Quter4 != null)
                         {
                             @Math.Round(Convert.ToDecimal(@Quter4.numSalesData), 2)
@@ -212,7 +212,7 @@
                         }
                     </td>
 
-                    <td class="tblcol2tr">
+                    <td style="text-align: right;" class="tblcol2tr">
                         @if (Quter3 != null && Quter4 != null)
                         {
                             var change = ((Convert.ToDouble(@Quter3.numSalesData) - Convert.ToDouble(@Quter4.numSalesData)) * 100) / Convert.ToDouble(@Quter4.numSalesData);
