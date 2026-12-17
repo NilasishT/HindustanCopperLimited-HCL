@@ -2943,6 +2943,15 @@
             gap: 10px;
             margin-top: 16px;
         }
+        #regionSelect {
+            width: 100%;
+            max-width: 525px;
+            min-height: 40px;
+            padding: 8px 12px;
+            border: 1px solid #C6C6C6;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
     </style>
 
 </head>
@@ -3582,6 +3591,7 @@
                             <option value="gujarat|jhagadia">गुजरात (झगड़िया)</option>
                         </select>
                         <a class="ux4g-btn" href="#filterModule" id="regionGo">सूचनाएँ दिखाएँ</a>
+                        <button type="button" class="ux4g-btn" id="NearestH_HCLReset"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="रीसेट"> रीसेट</button>
                     </div>
                     <p id="nearestResult" role="status" aria-live="polite">निकटतम इकाई देखने के लिए क्षेत्र चुनें या स्थान की अनुमति दें।</p>
                     <div class="hcl-chips" aria-label="ट्रेंडिंग">
@@ -5303,6 +5313,15 @@
             item.addEventListener('mouseenter', function () {
                 if (!header.classList.contains('gx-tablet')) { closeMenus(); closePopups(); }
             });
+        });
+    </script>
+    <script>
+        document.getElementById('NearestH_HCLReset').addEventListener('click', function () {
+            var regionSelect = document.getElementById('regionSelect');
+            if (regionSelect) {
+                regionSelect.value = '';
+                regionSelect.dispatchEvent(new Event('change'));
+            }
         });
     </script>
 </body>
