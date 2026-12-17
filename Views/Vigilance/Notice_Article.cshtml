@@ -32,14 +32,14 @@
                         <th style="padding-top:6px; padding-bottom:6px; text-align:center;">Reference Document / Link</th>
                     </tr>
 
-                    @foreach (var item in Model)
+                    @*@foreach (var item in Model)
                     {
                         <tr>
                             <td class="tblcol2t text-left" height="24" align="center">
                                 @item.strSubjectdfsEnglish
                             </td>
 
-                            <td class="tblcol2t" height="24"  align="center">
+                            <td class="tblcol2t" height="24" align="center">
                                 @if (!string.IsNullOrEmpty(item.strFileEnglish) || !string.IsNullOrEmpty(item.strFileHindi))
                                 {
                                     <a href="@item.strFileEnglish.Replace("~", "../..")" target="_blank">Download</a>
@@ -52,8 +52,33 @@
                                 }
                             </td>
                         </tr>
-                    }
+                    }*@
 
+                    @foreach (var item in Model)
+                    {
+                        var hasDownload = !string.IsNullOrEmpty(item.strFileEnglish) || !string.IsNullOrEmpty(item.strFileHindi);
+                        var hasLink = !string.IsNullOrEmpty(item.linkFileEnglish) || !string.IsNullOrEmpty(item.linkFileHindi);
+                        var fileUrl = !string.IsNullOrEmpty(item.strFileEnglish) ? item.strFileEnglish.Replace("~", "../..") : "";
+
+                        <tr>
+                            <td class="tblcol2t text-left" height="24" align="center">
+                                @item.strSubjectdfsEnglish
+                            </td>
+
+                            <td class="tblcol2t @(hasDownload ? "text-left" : "text-center")" height="24" align="@(hasDownload ? "left" : "center")">
+                                @if (hasDownload)
+                                {
+                                    <a href="@fileUrl" target="_blank">Download</a>
+                                }
+                                @if (hasLink)
+                                {
+                                    <a href="javascript:void(0);" data-toggle="modal" data-target="#leaveWebsiteModal" data-link="@item.linkFileEnglish">
+                                        <img class="dbim--icon" src="/Content/icon/External_Link.svg" alt="External_Link">
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
 
 
                     @* <tr>
