@@ -12,30 +12,34 @@
 
         <div id="viewTable">
             <table width="100%" cellpadding="0" cellspacing="0">
-
-                <tr>
-                    <th colspan="3" style="padding-top:6px; padding-bottom:6px;">पूर्व कर्मचारी कॉर्नर</th>
-                </tr>
-                <tr>
-                    <th style="padding-top:6px; padding-bottom:6px; width:65%;">समाचार हेडलाइन</th>
-                    <th style="padding-top:6px; padding-bottom:6px;">संदर्भ दस्तावेज़</th>
-                    <th style="padding-top:6px; padding-bottom:6px;">संदर्भ संपर्क</th>
-                </tr>
-
-                @foreach (var item in Model)
-                {
-
+                <caption style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+                    पूर्व कर्मचारी कॉर्नर
+                </caption>
+                <thead>
                     <tr>
-                        <td class="tblcol2t" height="24">@item.strSubjectdfshindi</td>
-                        <td class="tblcol2t" height="24"><a href=@item.strFileHindi.Replace("~", "../..") target="_blank">Download</a></td>
-                        <td class="tblcol2t text-center" height="24"><a href="#" aria-label="Visit Website"><img class="dbim--icon" src="/Content/icon/External_Link.svg" alt="External_Link"></a></td>
+                        <th colspan="3" scope="colgroup" style="padding-top:6px; padding-bottom:6px;">पूर्व कर्मचारी कॉर्नर</th>
                     </tr>
-                }
+                    <tr>
+                        <th scope="col" style="padding-top:6px; padding-bottom:6px; width:65%;">समाचार हेडलाइन</th>
+                        <th scope="col" style="padding-top:6px; padding-bottom:6px;">संदर्भ दस्तावेज़</th>
+                        <th scope="col" style="padding-top:6px; padding-bottom:6px;">संदर्भ संपर्क</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
 
-
+                        <tr>
+                            <td class="tblcol2t" height="24">@item.strSubjectdfshindi</td>
+                            <td class="tblcol2t" height="24"><a href=@item.strFileHindi.Replace("~", "../..") target="_blank">Download</a></td>
+                            <td class="tblcol2t text-center" height="24"><a href="#" aria-label="Visit Website"><img class="dbim--icon" src="/Content/icon/External_Link.svg" alt="External_Link"></a></td>
+                        </tr>
+                    }
+                </tbody>
             </table>
 
         </div>
+
 
 
     </div>

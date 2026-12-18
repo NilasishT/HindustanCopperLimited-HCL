@@ -263,6 +263,121 @@
         }
 </style>
 
+
+<style>
+    .ext-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 9999;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 35px;
+    }
+
+        .ext-modal-overlay.is-open {
+            display: flex;
+        }
+
+    .ext-modal-box {
+        background: var(--dbim-bg-page);
+        width: 92%;
+        max-width: 560px;
+        border: 1px solid var(--dbim-gray-01);
+        border-radius: 4px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        padding: 12px 24px 24px;
+        position: relative;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--dbim-bg-surface);
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+    }
+
+        .ext-modal-header h4 {
+            margin: 10px 0 0 0;
+            font-size: 16px !important;
+            font-weight: bold;
+            color: var(--dbim-primary-dark);
+        }
+
+    .ext-modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        margin-top: -6px;
+        margin-right: -12px;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        font-size: 22px !important;
+        line-height: 1;
+        color: var(--dbim-text-body);
+        cursor: pointer;
+        padding: 0;
+    }
+
+        .ext-modal-close:hover {
+            background-color: var(--dbim-primary-lightest);
+            color: var(--dbim-primary-dark);
+        }
+
+        .ext-modal-close:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+
+    .ext-modal-body {
+        font-size: 14px !important;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-proceed {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--dbim-primary-dark);
+        color: var(--dbim-bg-page);
+        border: 1px solid var(--dbim-primary-dark);
+        border-radius: 4px;
+        padding: 0 18px;
+        height: 44px;
+        min-height: 44px;
+        min-width: 44px;
+        font-size: 14px !important;
+        font-weight: bold;
+        line-height: 1;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+        .ext-modal-proceed:hover {
+            background-color: var(--dbim-primary-darkest);
+            border-color: var(--dbim-primary-darkest);
+            color: var(--dbim-bg-page);
+        }
+
+        .ext-modal-proceed:active,
+        .ext-modal-proceed:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+</style>
+
+
 <nav class="colleft" aria-label="एचसीएल साइडबार">
     <div class="sliderw">
         <ul class="sidebar-menu">
@@ -288,17 +403,33 @@
                 <input type="text" id="contactSearchInput" class="search-box-input" placeholder="शहर या कार्यालय का नाम दर्ज करें..." oninput="filterContactsList()" aria-describedby="contactSearchStatus" autocomplete="off" />
                 <button style="margin: 0;" type="button" class="btn-share" id="ContactUsHReset"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="रीसेट"> रीसेट</button>
             </div>
-            
+
             <p id="contactSearchStatus" class="sr-only" role="status" aria-live="polite"></p>
         </div>
         <div role="group" aria-labelledby="sharePageLabel">
             <span id="sharePageLabel" style="display: block; font-weight: bold; margin-right: 5px; font-size: 13px;">पेज साझा करें:</span>
-            <a href="https://www.facebook.com/sharer/sharer.php?u=@pageUrl" target="_blank" class="btn-share" rel="noopener noreferrer" aria-label="फेसबुक: इस संपर्क पेज को साझा करें (नए टैब में खुलता है)">फेसबुक</a>
-            <a href="https://twitter.com/intent/tweet?url=@pageUrl&amp;text=@pageTitle" target="_blank" class="btn-share" rel="noopener noreferrer" aria-label="ट्विटर: इस संपर्क पेज को साझा करें (नए टैब में खुलता है)">ट्विटर</a>
+            <a href="https://www.facebook.com/hindcopper/" target="_blank" class="btn-share external-alert-link" rel="noopener noreferrer" aria-label="फेसबुक: इस संपर्क पेज को साझा करें (नए टैब में खुलता है)">फेसबुक</a>
+            <a href="https://twitter.com/copper_ltd" target="_blank" class="btn-share external-alert-link" rel="noopener noreferrer" aria-label="ट्विटर: इस संपर्क पेज को साझा करें (नए टैब में खुलता है)">ट्विटर</a>
             <button type="button" onclick="copyContactPageLink()" class="btn-share" style="cursor:pointer;" aria-label="लिंक कॉपी करें: इस संपर्क पेज का लिंक">लिंक कॉपी करें</button>
             <span id="copyStatus" role="status" aria-live="polite"></span>
         </div>
     </div>
+
+    <div id="externalLinkModal" class="ext-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="extModalTitle">
+        <div class="ext-modal-box">
+            <div class="ext-modal-header">
+                <h4 id="extModalTitle">चेतावनी</h4>
+                <button type="button" id="extModalCloseBtn" class="ext-modal-close" aria-label="Close alert">&times;</button>
+            </div>
+            <div class="ext-modal-body">
+                आपको बाहरी वेबसाइट पर भेजा जा रहा है। क्या आप सुनिश्चित हैं?
+            </div>
+            <div>
+                <button type="button" id="extModalProceedBtn" class="ext-modal-proceed">हाँ, आगे बढ़ें</button>
+            </div>
+        </div>
+    </div>
+
 
     <!-- स्थान-आधारित कार्यालय सुझाव -->
     <section id="officeRecommendations"
@@ -910,7 +1041,7 @@
     document.getElementById('ContactUsHReset').addEventListener('click', function () {
         var searchInput = document.getElementById('contactSearchInput');
         if (searchInput) {
-            searchInput.value = ''; 
+            searchInput.value = '';
         }
 
         if (typeof filterContactsList === 'function') {
@@ -918,6 +1049,62 @@
         }
     });
 </script>
+
+<script>
+    (function () {
+        var modal = document.getElementById('externalLinkModal');
+        var proceedBtn = document.getElementById('extModalProceedBtn');
+        var closeBtn = document.getElementById('extModalCloseBtn');
+        var pendingUrl = '';
+        var lastTrigger = null;
+
+        modal.setAttribute('tabindex', '-1');
+
+        function openExternalModal(url, triggerEl) {
+            pendingUrl = url;
+            lastTrigger = triggerEl;
+            modal.classList.add('is-open');
+            modal.focus({ preventScroll: true });
+        }
+
+        function closeExternalModal() {
+            modal.classList.remove('is-open');
+            pendingUrl = '';
+            if (lastTrigger) {
+                lastTrigger.focus();
+            }
+        }
+
+        document.querySelectorAll('.external-alert-link').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                openExternalModal(this.href, this);
+            });
+        });
+
+        proceedBtn.addEventListener('click', function () {
+            if (pendingUrl) {
+                window.open(pendingUrl, '_blank', 'noopener,noreferrer');
+            }
+            closeExternalModal();
+        });
+
+        closeBtn.addEventListener('click', closeExternalModal);
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeExternalModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+                closeExternalModal();
+            }
+        });
+    })();
+</script>
+
 
 <style>
     /* #region My Lists, Filters, and Sorting */
@@ -1172,6 +1359,7 @@
             min-height: 44px;
         }
     }
+
     html body button#findNearestOfficeBtn:hover {
         background-color: var(--dbim-primary-darkest) !important;
     }
