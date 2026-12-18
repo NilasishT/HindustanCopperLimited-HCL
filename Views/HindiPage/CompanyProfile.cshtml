@@ -522,6 +522,122 @@
     }
 </style>
 
+<style>
+    .ext-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 9999;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 35px;
+    }
+
+        .ext-modal-overlay.is-open {
+            display: flex;
+        }
+
+    .ext-modal-box {
+        background: var(--dbim-bg-page);
+        width: 92%;
+        max-width: 560px;
+        border: 1px solid var(--dbim-gray-01);
+        border-radius: 4px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        padding: 12px 24px 24px;
+        position: relative;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--dbim-bg-surface);
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+    }
+
+        .ext-modal-header h4 {
+            margin: 10px 0 0 0;
+            font-size: 16px !important;
+            font-weight: bold;
+            color: var(--dbim-primary-dark);
+        }
+
+    .ext-modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        margin-top: -6px;
+        margin-right: -12px;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        font-size: 22px !important;
+        line-height: 1;
+        color: var(--dbim-text-body);
+        cursor: pointer;
+        padding: 0;
+    }
+
+        .ext-modal-close:hover {
+            background-color: var(--dbim-primary-lightest);
+            color: var(--dbim-primary-dark);
+        }
+
+        .ext-modal-close:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+
+    .ext-modal-body {
+        font-size: 14px !important;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-proceed {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--dbim-primary-dark);
+        color: var(--dbim-bg-page);
+        border: 1px solid var(--dbim-primary-dark);
+        border-radius: 4px;
+        padding: 0 18px;
+        height: 44px;
+        min-height: 44px;
+        min-width: 44px;
+        font-size: 14px !important;
+        font-weight: bold;
+        line-height: 1;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+        .ext-modal-proceed:hover {
+            background-color: var(--dbim-primary-darkest);
+            border-color: var(--dbim-primary-darkest);
+            color: var(--dbim-bg-page);
+        }
+
+
+        .ext-modal-proceed:active,
+        .ext-modal-proceed:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+</style>
+
+
+
 <div class="colmidl">
 
     <nav aria-label="ब्रेडक्रंब" style="margin-bottom: 15px; font-size: 14px; padding: 5px 0;">
@@ -539,9 +655,24 @@
         </div>
         <div>
             <span style="font-weight: bold; margin-right: 5px; font-size: 13px; display: block; margin-bottom: 5px;">पेज साझा करें:</span>
-            <a href="https://facebook.com" target="_blank" class="btn-share" rel="noopener" aria-label="इस प्रोफ़ाइल पेज को फेसबुक पर साझा करें">फेसबुक</a>
-            <a href="https://twitter.com" target="_blank" class="btn-share" rel="noopener" aria-label="इस प्रोफ़ाइल पेज को ट्विटर पर साझा करें">ट्विटर</a>
+            <a href="https://facebook.com" target="_blank" class="btn-share external-alert-link" rel="noopener noreferrer" aria-label="इस प्रोफ़ाइल पेज को फेसबुक पर साझा करें">फेसबुक</a>
+            <a href="https://twitter.com" target="_blank" class="btn-share external-alert-link" rel="noopener noreferrer" aria-label="इस प्रोफ़ाइल पेज को ट्विटर पर साझा करें">ट्विटर</a>
             <button onclick="navigator.clipboard.writeText(window.location.href); alert('प्रोफ़ाइल पेज का लिंक कॉपी हो गया!');" class="btn-share" style="cursor:pointer;" aria-label="पेज का लिंक कॉपी करें">लिंक कॉपी करें</button>
+        </div>
+    </div>
+
+    <div id="externalLinkModal" class="ext-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="extModalTitle">
+        <div class="ext-modal-box">
+            <div class="ext-modal-header">
+                <h4 id="extModalTitle">चेतावनी</h4>
+                <button type="button" id="extModalCloseBtn" class="ext-modal-close" aria-label="Close alert">&times;</button>
+            </div>
+            <div class="ext-modal-body">
+                आपको बाहरी वेबसाइट पर भेजा जा रहा है। क्या आप सुनिश्चित हैं?
+            </div>
+            <div>
+                <button type="button" id="extModalProceedBtn" class="ext-modal-proceed">हाँ, आगे बढ़ें</button>
+            </div>
         </div>
     </div>
 
@@ -723,15 +854,15 @@
                 </button>
 
                 @*<p class="journey-group-label">संपर्क करें या प्रतिक्रिया भेजें</p>
-                <ul class="journey-service-links">
-                    <li><a class="journey-service-link" href="@Url.Action("ContactUs", "HindiPage")" target="_blank" rel="noopener">संपर्क अनुरोध भेजें<span class="journey-sr"> (नए टैब में खुलेगा)</span></a></li>
-                    <li><a class="journey-service-link" href="@Url.Action("Feedback", "HindiPage")" target="_blank" rel="noopener">अपनी प्रतिक्रिया दें<span class="journey-sr"> (नए टैब में खुलेगा)</span></a></li>
-                </ul>
-                <p class="journey-note">
-                    लॉगिन की आवश्यकता नहीं है। अपना ई-मेल पता या फ़ोन नंबर दर्ज करें, ताकि HCL
-                    आपको उत्तर दे सके। इस सेवा में ऑनलाइन स्थिति ट्रैकिंग उपलब्ध नहीं है। यदि कोई
-                    उत्तर दिया जाएगा, तो वह आपके दिए गए संपर्क विवरण पर भेजा जाएगा।
-                </p>*@
+                    <ul class="journey-service-links">
+                        <li><a class="journey-service-link" href="@Url.Action("ContactUs", "HindiPage")" target="_blank" rel="noopener">संपर्क अनुरोध भेजें<span class="journey-sr"> (नए टैब में खुलेगा)</span></a></li>
+                        <li><a class="journey-service-link" href="@Url.Action("Feedback", "HindiPage")" target="_blank" rel="noopener">अपनी प्रतिक्रिया दें<span class="journey-sr"> (नए टैब में खुलेगा)</span></a></li>
+                    </ul>
+                    <p class="journey-note">
+                        लॉगिन की आवश्यकता नहीं है। अपना ई-मेल पता या फ़ोन नंबर दर्ज करें, ताकि HCL
+                        आपको उत्तर दे सके। इस सेवा में ऑनलाइन स्थिति ट्रैकिंग उपलब्ध नहीं है। यदि कोई
+                        उत्तर दिया जाएगा, तो वह आपके दिए गए संपर्क विवरण पर भेजा जाएगा।
+                    </p>*@
 
             </div>
 
@@ -1178,6 +1309,61 @@
         }
         filterProfileData();
     });
+</script>
+
+<script>
+    (function () {
+        var modal = document.getElementById('externalLinkModal');
+        var proceedBtn = document.getElementById('extModalProceedBtn');
+        var closeBtn = document.getElementById('extModalCloseBtn');
+        var pendingUrl = '';
+        var lastTrigger = null;
+
+        modal.setAttribute('tabindex', '-1');
+
+        function openExternalModal(url, triggerEl) {
+            pendingUrl = url;
+            lastTrigger = triggerEl;
+            modal.classList.add('is-open');
+            modal.focus({ preventScroll: true });
+        }
+
+        function closeExternalModal() {
+            modal.classList.remove('is-open');
+            pendingUrl = '';
+            if (lastTrigger) {
+                lastTrigger.focus();
+            }
+        }
+
+        document.querySelectorAll('.external-alert-link').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                openExternalModal(this.href, this);
+            });
+        });
+
+        proceedBtn.addEventListener('click', function () {
+            if (pendingUrl) {
+                window.open(pendingUrl, '_blank', 'noopener,noreferrer');
+            }
+            closeExternalModal();
+        });
+
+        closeBtn.addEventListener('click', closeExternalModal);
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeExternalModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+                closeExternalModal();
+            }
+        });
+    })();
 </script>
 
 <style>
