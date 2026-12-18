@@ -8,28 +8,53 @@
 
 
 <style>
-    .hcl-404-wrapper {
-        background: var(--dbim-bg-page);
+    /*DBIM*/
+    :root {
+        /* =========================================
+             DBIM v3 Primary Palette (Cinnamon Red)
+             ========================================= */
+        --dbim-primary-darkest: #5D3E00; /* Top Bar, Footer, Table Header, H1 */
+        --dbim-primary-dark: #916100; /* Key Colour: Buttons, CTAs */
+        --dbim-primary-medium: #DDA73A; /* Accents & Active States */
+        --dbim-primary-light: #F4D390; /* Subtle Highlights */
+        --dbim-primary-lightest: #FFEECC; /* Menu Bar Background */
+        /* =========================================
+             DBIM v3 Functional Palette
+             ========================================= */
+        --dbim-bg-page: #FFFFFF; /* Page Background & Text on Dark */
+        --dbim-bg-surface: #EBEAEA; /* Card/Box Background & Outlines */
+        --dbim-text-body: #150202; /* Standard Body Text */
+        --dbim-emblem-dark: #000000; /* National Emblem on Light BG */
+        --dbim-link-color: #0D6EFD; /* Hyperlinks */
+        /* Neutral Grays */
+        --dbim-gray-01: #C6C6C6; /* Borders & Dividers */
+        --dbim-gray-02: #8E8E8E; /* Muted Text / Placeholders */
+        --dbim-gray-03: #606060; /* Secondary Text / Captions */
+        /* Status & Alerts */
+        --dbim-status-success: #198754; /* Success */
+        --dbim-status-warning: #FFC107; /* Warning */
+        --dbim-status-error: #DC3545; /* Error */
+        --dbim-status-info: #0D6EFD; /* Info */
+    }
+
+    html body #totalCol .hcl-404-wrapper {
         width: 100%;
         min-height: 65vh;
-        padding: 55px 15px;
-        box-sizing: border-box;
+        padding: clamp(20px, 5vw, 56px) clamp(12px, 3vw, 20px);
         display: flex;
         align-items: center;
         justify-content: center;
         text-align: center;
     }
 
-    .hcl-404-content {
+    html body #totalCol .hcl-404-content {
         width: 100%;
         max-width: 1100px;
-        min-height: 350px;
+        min-height: 360px;
         margin: 0 auto;
-        padding: 55px 35px;
-        box-sizing: border-box;
-        background: var(--dbim-bg-surface);
-        border: 1px solid var(--dbim-gray-01);
-        border-top: 5px solid var(--dbim-primary-darkest);
+        padding: clamp(32px, 6vw, 64px) clamp(16px, 5vw, 40px);
+        background: var(--dbim-primary-lightest);
+        border: 1px solid var(--dbim-primary-light);
         border-radius: 6px;
         display: flex;
         flex-direction: column;
@@ -37,64 +62,56 @@
         align-items: center;
     }
 
-    .hcl-404-number {
-        font-size: 110px;
+    html body #totalCol .hcl-404-number {
+        margin: 0;
+        font-size: clamp(80px, 16vw, 150px) !important;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: 6px;
+        color: var(--dbim-primary-dark);
+    }
+
+    html body #totalCol .hcl-404-title {
+        margin: 12px 0 0;
+        font-size: clamp(26px, 4.5vw, 40px) !important;
         font-weight: 700;
         line-height: 1.2;
-        color: var(--dbim-primary-darkest);
-        margin: 0;
-        letter-spacing: 5px;
+        color: var(--dbim-primary-darkest) !important;
     }
 
     .hcl-404-description {
-        color: var(--dbim-gray-03);
-        font-size: 17px;
+        max-width: 56ch;
+        margin: 16px 0 30px;
+        font-size: clamp(15px, 2vw, 17px);
         line-height: 1.7;
-        margin: 15px 0 28px;
+        color: var(--dbim-text-body);
     }
 
-    .hcl-404-actions {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-    .hcl-404-btn {
+    html body #totalCol .hcl-404-btn {
         display: inline-block;
-        padding: 12px 24px;
+        padding: 12px 28px;
         border-radius: 4px;
         font-size: 15px;
         font-weight: 600;
+        line-height: 1.4;
         text-decoration: none !important;
         transition: background-color 0.2s ease;
     }
 
-    .hcl-404-home {
+    html body #totalCol .hcl-404-home {
         background: var(--dbim-primary-dark);
         color: var(--dbim-bg-page) !important;
         border: 1px solid var(--dbim-primary-dark);
     }
 
-        .hcl-404-home:hover,
-        .hcl-404-home:focus {
-            background: var(--dbim-primary-darkest);
-            color: var(--dbim-bg-page) !important;
-        }
-
-    .hcl-404-search {
-        background: var(--dbim-primary-lightest);
-        color: var(--dbim-primary-darkest) !important;
-        border: 1px solid var(--dbim-primary-dark);
+    html body #totalCol .hcl-404-home:hover,
+    html body #totalCol .hcl-404-home:focus {
+        background: var(--dbim-primary-darkest);
+        border-color: var(--dbim-primary-darkest);
+        color: var(--dbim-bg-page) !important;
     }
 
-        .hcl-404-search:hover,
-        .hcl-404-search:focus {
-            background: var(--dbim-primary-medium);
-            color: var(--dbim-text-body) !important;
-        }
-
-    .hcl-404-btn:focus {
+    html body #totalCol .hcl-404-btn:focus-visible {
         outline: 3px solid var(--dbim-link-color);
         outline-offset: 3px;
     }
@@ -102,45 +119,41 @@
     @@media (max-width: 576px) {
         .hcl-404-wrapper {
             min-height: 55vh;
-            padding: 30px 12px;
         }
 
         .hcl-404-content {
             min-height: 300px;
-            padding: 30px 15px;
         }
 
         .hcl-404-number {
-            font-size: 70px;
-        }
-
-        
-
-        .hcl-404-actions {
-            flex-direction: column;
-            width: 100%;
+            letter-spacing: 3px;
         }
 
         .hcl-404-btn {
             width: 100%;
-            box-sizing: border-box;
+            text-align: center;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .hcl-404-btn {
+            transition: none;
         }
     }
 </style>
 
 
+
 <div class="hcl-404-wrapper">
     <div class="hcl-404-content">
-        <p class="hcl-404-number" aria-hidden="true">404</p>
-        <h1 class="titile">Page Not Found</h1>
+        <div class="hcl-404-number" aria-hidden="true">404</div>
+        <h1 class="hcl-404-title">Page Not Found</h1>
         <p class="hcl-404-description">
             Sorry! The page you are looking for may have been removed,
             had its name changed, or is temporarily unavailable.
         </p>
         <div class="hcl-404-actions">
-            @Html.ActionLink("Go Back To Home",  "Index", "Home", null,  new { @class = "hcl-404-btn hcl-404-home" })
-
-            @Html.ActionLink( "Search Website", "Search","Page", null, new { @class = "hcl-404-btn hcl-404-search" })
+            <a href="/" class="hcl-404-btn hcl-404-home">Back To Home</a>
         </div>
     </div>
 </div>
