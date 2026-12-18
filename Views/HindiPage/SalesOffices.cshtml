@@ -281,6 +281,9 @@
             <input type="text" id="officeSearch" class="search-input" placeholder="शहर या कार्यालय का नाम लिखें..." onkeyup="filterOfficesTable()" aria-label="कार्यालय खोजें" />
         </div>
         <div>
+            <button type="button" class="btn-share" id="SalesOfficeHReset" style="margin-top: 28px;margin-right: 349px !important;"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="रीसेट"> रीसेट</button>
+        </div>
+        <div>
             <span style="display: block; font-weight: bold; margin-right: 5px; font-size: 13px;">पेज शेयर करें:</span>
             <a href="https://facebook.com" target="_blank" class="btn-share" rel="noopener" aria-label="फेसबुक पर शेयर करें">फेसबुक</a>
             <a href="https://twitter.com" target="_blank" class="btn-share" rel="noopener" aria-label="ट्विटर पर शेयर करें">ट्विटर</a>
@@ -1041,5 +1044,18 @@
         });
 
     })();
+</script>
+<script>
+    document.getElementById('SalesOfficeHReset').addEventListener('click', function () {
+        var officeSearch = document.getElementById('officeSearch');
+        if (officeSearch) {
+            officeSearch.value = ''; // Clears the text box
+        }
+
+        // Re-runs the table filter so all office rows reappear
+        if (typeof filterOfficesTable === 'function') {
+            filterOfficesTable();
+        }
+    });
 </script>
 
