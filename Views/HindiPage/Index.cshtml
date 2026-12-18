@@ -618,7 +618,6 @@
                                                                 <blockquote>
                                                                     <div class="row">
                                                                         <div class="col-sm-3 col-xs-4 text-center">
-                                                                            @* BEAS: width/height remove kora hoyeche, aspect ratio thik rakhar jonno *@
                                                                             <a href="@events.strAwardFile.Replace("~", "../..").Replace(" ", "%20")" target="_blank" rel="noopener">
                                                                                 <img class="awardedImage"
                                                                                      src="@Url.Action("Thumb", "Page", new { src = (string)events.strAwardFile, w = 300, h = 300 })"
@@ -626,12 +625,10 @@
                                                                             </a>
                                                                         </div>
                                                                         <div class="col-sm-9 col-xs-8">
-                                                                            <p class="events_awarded">@events.strSubjectdfsHindi</p>
-                                                                            <p class="events_awarded_P">@events.strDescriptiondfsHindi</p>
+                                                                            <p lang="@LanguageHelper.DetectLanguage((string)events.strSubjectdfsHindi)" class="events_awarded">@events.strSubjectdfsHindi</p>
+                                                                            <p lang="@LanguageHelper.DetectLanguage((string)events.strDescriptiondfsHindi)" class="events_awarded_P">@events.strDescriptiondfsHindi</p>
                                                                             <small>
-                                                                                @*<a href="@Url.Action("Award", "HindiPage")" class=" btn btn-default text-center"> अधिक पढ़ें </a>*@
-                                                                                <button type="button"
-                                                                                        class="btn btn-default read-more-default"
+                                                                                <button type="button" class="btn btn-default read-more-default"
                                                                                         onclick="window.location.href='@Url.Action("Award", "HindiPage")'">
                                                                                     उपलब्धि और पुरस्कार
                                                                                 </button>
@@ -647,7 +644,6 @@
                                                                 <blockquote>
                                                                     <div class="row">
                                                                         <div class="col-sm-3 col-xs-4 text-center">
-                                                                            @* BEAS: width/height remove kora hoyeche, aspect ratio thik rakhar jonno *@
                                                                             <a href="@events.strAwardFile.Replace("~", "../..").Replace(" ", "%20")" target="_blank" rel="noopener">
                                                                                 <img class="awardedImage"
                                                                                      src="@Url.Action("Thumb", "Page", new { src = (string)events.strAwardFile, w = 300, h = 300 })"
@@ -655,10 +651,10 @@
                                                                             </a>
                                                                         </div>
                                                                         <div class="col-sm-9 col-xs-8">
-                                                                            <p class="events_awarded">@events.strSubjectdfsHindi</p>
-                                                                            <p class="events_awarded_P">@events.strDescriptiondfsHindi</p>
+                                                                            <p lang="@LanguageHelper.DetectLanguage((string)events.strSubjectdfsHindi)" class="events_awarded">@events.strSubjectdfsHindi</p>
+                                                                            <p lang="@LanguageHelper.DetectLanguage((string)events.strDescriptiondfsHindi)" class="events_awarded_P">@events.strDescriptiondfsHindi</p>
                                                                             <small>
-                                                                                @*<a href="@Url.Action("Award", "HindiPage")" class=" btn btn-default text-center"> अधिक पढ़ें </a>*@
+                                                                                
                                                                                 <button type="button"
                                                                                         class="btn btn-default read-more-default"
                                                                                         onclick="window.location.href='@Url.Action("Award", "HindiPage")'">
@@ -1025,42 +1021,13 @@
         }
     </style>
 
-    <script>
-        //document.getElementsByTagName('body')[0].onclick = function () {
-        //    if (document.getElementById('hindu-popup').classList.value.indexOf('popup-show') >= 0) {
-        //        document.getElementById('hindu-popup').classList.remove('popup-show');
-        //    }
-
-        //}
-        //document.getElementsByTagName('body')[0].onclick = function () {
-        //    if (document.getElementById('Vedio-popup').classList.value.indexOf('popup-show') >= 0) {
-        //        document.getElementById('Vedio-popup').classList.remove('popup-show');
-        //    }
-
-        //}
-        //$('html').on('click', function () {
-        //    if ($('#hindu-popup').hasClass('popup-show'))
-        //        $('#hindu-popup').removeClass('popup-show');
-        //})
-
-
-        //$('html').on('click', function () {
-        //    if ($('#Vedio-popup').hasClass('popup-show'))
-        //        $('#Vedio-popup').removeClass('popup-show');
-        //})
-    </script>
-
     <script type="text/javascript">
-
-
         function newPopup(url) {
             var h = 700;
             var w = 900;
             var y = window.outerHeight / 2 + window.screenY - (h / 2)
             var x = window.outerWidth / 2 + window.screenX - (w / 2)
             popupWindow = window.open(url, "Tender List", 'toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=yes, resizable=no, copyhistory=no, width=' + w + ', height=' + h + ', top=' + y + ', left=' + x);
-
-            //popupWindow = window.open(url, 'popUpWindow', 'height=500,width=800,left=10,top=10,resizable=yes,scrollbars=yes,toolbar=yes,menubar=no,location=no,directories=no,status=yes')
         }
     </script>
 
