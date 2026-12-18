@@ -24,32 +24,34 @@
 
             <div id="viewTable">
                 <table width="100%" cellpadding="0" cellspacing="0">
-
-
-                    <tr>
-                        <th colspan="2" style="padding-top:6px; padding-bottom:6px;">Resignation of Directors</th>
-                    </tr>
-
-                    @foreach (var item in Model)
-                    {
-                        if (item.strEnglishFileUpload != null)
+                    <caption style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0;">
+                        Resignation of Directors
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" colspan="2" style="padding-top:6px; padding-bottom:6px;">Resignation of Directors</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
                         {
-                            <tr> <td class="tblcol2t" height="24"><a href=@item.strEnglishFileUpload.Replace("~", "../..") target="_blank">  @item.strEnglishText</a></td> </tr>
+                            if (item.strEnglishFileUpload != null)
+                            {
+                                <tr> <td class="tblcol2t" height="24"><a href=@item.strEnglishFileUpload.Replace("~", "../..") target="_blank">  @item.strEnglishText</a></td> </tr>
+                            }
+                            else
+                            {
+                                <tr>  <td class="tblcol2t" height="24"><a href="#">  @item.strEnglishText</a></td> </tr>
+                            }
                         }
-                        else
-                        {
-                            <tr>  <td class="tblcol2t" height="24"><a href="#">  @item.strEnglishText</a></td> </tr>
-                        }
-                    }
 
-                    <tr>
-                        <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/Resig_VKS_13042015.pdf")" target="_blank">13.4.2015 - Resignation of Shri V K Srivastava, Independent Director</a></td>
-                    </tr>
+                        <tr>
+                            <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/Resig_VKS_13042015.pdf")" target="_blank">13.4.2015 - Resignation of Shri V K Srivastava, Independent Director</a></td>
+                        </tr>
+                    </tbody>
                 </table>
-
-
-
             </div>
+
 
         </div>
     </div>
