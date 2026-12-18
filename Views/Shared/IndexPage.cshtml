@@ -2921,6 +2921,118 @@
     </style>
 
 
+    <style>
+        .ext-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 9999;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 35px;
+        }
+
+            .ext-modal-overlay.is-open {
+                display: flex;
+            }
+
+        .ext-modal-box {
+            background: var(--dbim-bg-page);
+            width: 92%;
+            max-width: 560px;
+            border: 1px solid var(--dbim-gray-01);
+            border-radius: 4px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            padding: 12px 24px 24px;
+            position: relative;
+            color: var(--dbim-text-body);
+        }
+
+        .ext-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--dbim-bg-surface);
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+        }
+
+            .ext-modal-header h4 {
+                margin: 10px 0 0 0;
+                font-size: 16px !important;
+                font-weight: bold;
+                color: var(--dbim-primary-dark);
+            }
+
+        .ext-modal-close {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            min-height: 44px;
+            margin-top: -6px;
+            margin-right: -12px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            font-size: 22px !important;
+            line-height: 1;
+            color: var(--dbim-text-body);
+            cursor: pointer;
+            padding: 0;
+        }
+
+            .ext-modal-close:hover {
+                background-color: var(--dbim-primary-lightest);
+                color: var(--dbim-primary-dark);
+            }
+
+            .ext-modal-close:focus-visible {
+                outline: 2px solid var(--dbim-link-color);
+                outline-offset: 2px;
+            }
+
+        .ext-modal-body {
+            font-size: 14px !important;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: var(--dbim-text-body);
+        }
+
+        .ext-modal-proceed {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--dbim-primary-dark);
+            color: var(--dbim-bg-page);
+            border: 1px solid var(--dbim-primary-dark);
+            border-radius: 4px;
+            padding: 0 18px;
+            height: 44px;
+            min-height: 44px;
+            min-width: 44px;
+            font-size: 14px !important;
+            font-weight: bold;
+            line-height: 1;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+            .ext-modal-proceed:hover {
+                background-color: var(--dbim-primary-darkest);
+                border-color: var(--dbim-primary-darkest);
+                color: var(--dbim-bg-page);
+            }
+
+            .ext-modal-proceed:active,
+            .ext-modal-proceed:focus-visible {
+                outline: 2px solid var(--dbim-link-color);
+                outline-offset: 2px;
+            }
+    </style>
 </head>
 <body>
 
@@ -3408,9 +3520,9 @@
             </marquee>
         </div>*@
 
-    
+
         @{Html.RenderAction("TopNews", "Home");}
-  
+
 
         <!-- ===== UX4G: Filter & sort for lists / tables ===== -->
         <section class="hcl-toolbar" id="filterModule" aria-labelledby="filterHeading">
@@ -3473,19 +3585,7 @@
 
             <div class="wrap" style=" display: block; flex-direction: unset; width: 90%;">
 
-                @*@RenderBody()*@
-
-                @{
-                    var bodyHtml = RenderBody().ToHtmlString();
-
-                    var processedHtml = DownloadHtmlProcessor.Process(
-                        bodyHtml,
-                        new HttpContextWrapper(HttpContext.Current)
-                    );
-                }
-
-                @Html.Raw(processedHtml)
-
+                @RenderBody()
             </div>
 
             <!--end Wrap-->
@@ -3508,15 +3608,15 @@
             </section>
 
             <!--<section class="hcl-section" id="history" aria-labelledby="histHeading">
-            <h2 style="margin-bottom: 20px;" class="hcl-title" id="histHeading">Our History &amp; Journey</h2>-->
+        <h2 style="margin-bottom: 20px;" class="hcl-title" id="histHeading">Our History &amp; Journey</h2>-->
             @*<p class="hcl-sub">From incorporation to India's only vertically integrated copper producer.</p>*@
             @* TODO: add further dated milestones (plant commissioning, expansions, awards) as <li> items below *@
             <!--<ol class="hcl-journey">
-                <li><span class="yr">9 Nov 1967</span><p>Hindustan Copper Limited incorporated as a Government of India enterprise under the Ministry of Mines.</p></li>
-                <li><span class="yr">Growth years</span><p>Mining and processing operations built up across Rajasthan, Madhya Pradesh and Jharkhand.</p></li>
-                <li><span class="yr">Integrated producer</span><p>Mining, beneficiation, smelting, refining and casting into saleable copper products.</p></li>
-                <li><span class="yr">Today</span><p>Expanding mining capacity and serving industry with copper cathode, CC rod and allied products.</p></li>
-            </ol>-->
+            <li><span class="yr">9 Nov 1967</span><p>Hindustan Copper Limited incorporated as a Government of India enterprise under the Ministry of Mines.</p></li>
+            <li><span class="yr">Growth years</span><p>Mining and processing operations built up across Rajasthan, Madhya Pradesh and Jharkhand.</p></li>
+            <li><span class="yr">Integrated producer</span><p>Mining, beneficiation, smelting, refining and casting into saleable copper products.</p></li>
+            <li><span class="yr">Today</span><p>Expanding mining capacity and serving industry with copper cathode, CC rod and allied products.</p></li>
+        </ol>-->
             <!--</section>-->
             <section class="hcl-section" id="history" aria-labelledby="histHeading">
                 <h2 style="margin-bottom: 20px;" class="hcl-title" id="histHeading">Our History &amp; Journey</h2>
@@ -3593,16 +3693,33 @@
         <section class="hcl-zone hcl-share share-bar" aria-labelledby="shareHeading">
             <h2 id="shareHeading">Share this page</h2>
             <div class="ux4g-row">
-                <a class="ux4g-btn fb" id="shFb" href="https://www.facebook.com/hindcopper/" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
-                <a class="ux4g-btn tw" id="shTw" href="https://twitter.com/copper_ltd" target="_blank" rel="noopener noreferrer" aria-label="Share on X (Twitter)"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
-                <a class="ux4g-btn li" id="shLi" href="https://www.linkedin.com/company/96686711/admin/feed/posts/" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
-                <a class="ux4g-btn wa" id="shWa" href="https://api.whatsapp.com/send/?text=Hindustan+Copper+Limited+%7C+India%E2%80%99s+Leading+Copper+Producer+https%3A%2F%2Fhcl.beas.in%2FHome&type=custom_url&app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp"><img class="dbim-icon" src="~/Content/icon/WhatsApp.svg" alt="WhatsApp" /></a>
-                <a class="ux4g-btn ml" id="shMl" href="mailto:?subject=Check%20this%20out&body=I%20thought%20you%20might%20find%20this%20useful." aria-label="Share by email"><img class="dbim-icon" src="~/Content/icon/Email.svg" alt="Email" /></a>
+                <a class="ux4g-btn fb external-alert-link" id="shFb" href="https://www.facebook.com/hindcopper/" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
+                <a class="ux4g-btn tw external-alert-link" id="shTw" href="https://twitter.com/copper_ltd" target="_blank" rel="noopener noreferrer" aria-label="Share on X (Twitter)"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
+                <a class="ux4g-btn li external-alert-link" id="shLi" href="https://www.linkedin.com/company/96686711/admin/feed/posts/" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
+                <a class="ux4g-btn wa external-alert-link" id="shWa" href="https://api.whatsapp.com/send/?text=Hindustan+Copper+Limited+%7C+India%E2%80%99s+Leading+Copper+Producer+https%3A%2F%2Fhcl.beas.in%2FHome&type=custom_url&app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp"><img class="dbim-icon" src="~/Content/icon/WhatsApp.svg" alt="WhatsApp" /></a>
+                <a class="ux4g-btn ml external-alert-link" id="shMl" href="mailto:?subject=Check%20this%20out&body=I%20thought%20you%20might%20find%20this%20useful." aria-label="Share by email"><img class="dbim-icon" src="~/Content/icon/Email.svg" alt="Email" /></a>
                 <button type="button" class="ux4g-btn" id="shCopy" aria-label="Copy page link"><img class="dbim-icon" src="~/Content/icon/Links.svg" alt="Links" /> Copy link</button>
                 <span id="copyStatus" role="status" aria-live="polite"></span>
             </div>
         </section>
         <!-- End Company Profile -->
+
+
+        <div id="externalLinkModal" class="ext-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="extModalTitle">
+            <div class="ext-modal-box">
+                <div class="ext-modal-header">
+                    <h4 id="extModalTitle">Alert</h4>
+                    <button type="button" id="extModalCloseBtn" class="ext-modal-close" aria-label="Close alert">&times;</button>
+                </div>
+                <div class="ext-modal-body">
+                    You are being redirected to the external website. Are you sure?
+                </div>
+                <div>
+                    <button type="button" id="extModalProceedBtn" class="ext-modal-proceed">Yes, Proceed</button>
+                </div>
+            </div>
+        </div>
+
     </main>
 
     <!-- Footer Logo Bar Section -->
@@ -3924,7 +4041,7 @@
 
         })();
     </script>
-    
+
 
     <script>
 
@@ -5214,5 +5331,63 @@
             }
         });
     </script>
+
+
+    <script>
+        (function () {
+            var modal = document.getElementById('externalLinkModal');
+            var proceedBtn = document.getElementById('extModalProceedBtn');
+            var closeBtn = document.getElementById('extModalCloseBtn');
+            var pendingUrl = '';
+            var lastTrigger = null;
+
+            modal.setAttribute('tabindex', '-1');
+
+            function openExternalModal(url, triggerEl) {
+                pendingUrl = url;
+                lastTrigger = triggerEl;
+                modal.classList.add('is-open');
+                modal.focus({ preventScroll: true });
+            }
+
+            function closeExternalModal() {
+                modal.classList.remove('is-open');
+                pendingUrl = '';
+                if (lastTrigger) {
+                    lastTrigger.focus();
+                }
+            }
+
+            document.querySelectorAll('.external-alert-link').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    openExternalModal(this.href, this);
+                });
+            });
+
+            proceedBtn.addEventListener('click', function () {
+                if (pendingUrl) {
+                    window.open(pendingUrl, '_blank', 'noopener,noreferrer');
+                }
+                closeExternalModal();
+            });
+
+            closeBtn.addEventListener('click', closeExternalModal);
+
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) {
+                    closeExternalModal();
+                }
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+                    closeExternalModal();
+                }
+            });
+        })();
+    </script>
+
+
 </body>
 </html>
