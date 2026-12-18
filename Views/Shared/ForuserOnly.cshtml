@@ -1419,7 +1419,19 @@
         <div id="totalCol" style="margin-top:150px">
             <div class="wrap">
 
-                @RenderBody()
+                @*@RenderBody()*@
+
+                @{
+                    var bodyHtml = RenderBody().ToHtmlString();
+
+                    var processedHtml = DownloadHtmlProcessor.Process(
+                        bodyHtml,
+                        new HttpContextWrapper(HttpContext.Current)
+                    );
+                }
+
+                @Html.Raw(processedHtml)
+
             </div>
 
             <!--end Wrap-->
