@@ -1798,7 +1798,19 @@
         <div id="totalCol">
             <div class="wrap" style=" display: block; flex-direction: unset; width: 90%;">
 
-                @RenderBody()
+                @*@RenderBody()*@
+
+                @{
+                    var bodyHtml = RenderBody().ToHtmlString();
+
+                    var processedHtml = DownloadHtmlProcessor.Process(
+                        bodyHtml,
+                        new HttpContextWrapper(HttpContext.Current)
+                    );
+                }
+
+                @Html.Raw(processedHtml)
+
             </div>
 
             <!--end Wrap-->
