@@ -18,63 +18,66 @@
    @Html.Partial("~\\Views\\Shared\\SideBarMenu_InvestorRelations_Hindi.cshtml")
 
 
-     <div class="colmidl">
-         <h1 class="titile">अध्यक्ष का भाषण</h1>
-    
+    <div class="colmidl">
+        <h1 class="titile">अध्यक्ष का भाषण</h1>
+
         <div id="viewTable">
             <table width="100%" cellpadding="0" cellspacing="0">
-
-                <tr>
-                    <th colspan="2" style="padding-top:6px; padding-bottom:6px;">अध्यक्ष का भाषण</th>
-                </tr>
-
-                @foreach (var item in Model)
-                {
-                    if (item.strHindiFileUpload != null)
+                <caption style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+                    अध्यक्ष का भाषण
+                </caption>
+                <thead>
+                    <tr>
+                        <th colspan="2" scope="colgroup" style="padding-top:6px; padding-bottom:6px;">अध्यक्ष का भाषण</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
                     {
-                        <tr> <td class="tblcol2t" height="24"><a href=@item.strHindiFileUpload.Replace("~", "../..") target="_blank">  @item.strHindiText</a></td>   </tr>
+                        if (item.strHindiFileUpload != null)
+                        {
+                            <tr> <td class="tblcol2t" height="24"><a href=@item.strHindiFileUpload.Replace("~", "../..") target="_blank">  @item.strHindiText</a></td>   </tr>
+                        }
+                        else
+                        {
+                            <tr>  <td class="tblcol2t" height="24"><a href="#">  @item.strHindiText</a></td></tr>
+                        }
                     }
-                    else
-                    {
-                        <tr>  <td class="tblcol2t" height="24"><a href="#">  @item.strHindiText</a></td></tr>
-                    }
-                }
-                <tr>
-                    <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/59वीं वार्षिक आम बैठक में अध्_यक्षीय अभिभाषण.pdf")" target="_blank">59वीं वार्षिक आम बैठक में अध्‍यक्षीय अभिभाषण</a></td>
-                </tr>
-                <tr>
-                    <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/58वीं वार्षिक आम बैठक में अध्‍यक्षीय अभिभाषण.pdf")" target="_blank">58वीं वार्षिक आम बैठक में अध्‍यक्षीय अभिभाषण</a></td>
-                </tr>
+                    <tr>
+                        <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/59वीं वार्षिक आम बैठक में अध्_यक्षीय अभिभाषण.pdf")" target="_blank">59वीं वार्षिक आम बैठक में अध्‍यक्षीय अभिभाषण</a></td>
+                    </tr>
+                    <tr>
+                        <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/58वीं वार्षिक आम बैठक में अध्‍यक्षीय अभिभाषण.pdf")" target="_blank">58वीं वार्षिक आम बैठक में अध्‍यक्षीय अभिभाषण</a></td>
+                    </tr>
 
-                <tr>
-                    <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/हिन्‍दी अध्‍यक्षीय भाषण - 57वां वार्षिक आम बैठक.pdf")" target="_blank">57वीं वार्षिक आम बैठक में अध्‍यक्षीय अभिभाषण</a></td>
-                </tr>
+                    <tr>
+                        <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/हिन्‍दी अध्‍यक्षीय भाषण - 57वां वार्षिक आम बैठक.pdf")" target="_blank">57वीं वार्षिक आम बैठक में अध्‍यक्षीय अभिभाषण</a></td>
+                    </tr>
 
-                <tr>
-                    <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/56-वें वार्षिक आम बैठक पर अध्यक्ष महोदय का भाषण.pdf")" target="_blank">56-वें वार्षिक आम बैठक पर अध्यक्ष महोदय का भाषण</a></td>
-                </tr>
+                    <tr>
+                        <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/56-वें वार्षिक आम बैठक पर अध्यक्ष महोदय का भाषण.pdf")" target="_blank">56-वें वार्षिक आम बैठक पर अध्यक्ष महोदय का भाषण</a></td>
+                    </tr>
 
-                <tr>
-                    <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/55th AGM Speech in Hindi.pdf")" target="_blank">55-वें वार्षिक आम बैठक पर अध्यक्ष महोदय का भाषण</a></td>
-                </tr>
+                    <tr>
+                        <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/55th AGM Speech in Hindi.pdf")" target="_blank">55-वें वार्षिक आम बैठक पर अध्यक्ष महोदय का भाषण</a></td>
+                    </tr>
 
-                <tr>
-                    <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/Chairman's Speech at 54th AGM Hindi.pdf")" target="_blank">54-वें वार्षिक आम बैठक पर अध्यक्ष महोदय का भाषण</a></td>
-                </tr>
+                    <tr>
+                        <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/Chairman's Speech at 54th AGM Hindi.pdf")" target="_blank">54-वें वार्षिक आम बैठक पर अध्यक्ष महोदय का भाषण</a></td>
+                    </tr>
 
-                <tr>
-                    <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/AGM _2018_CMD_Speech_Hindi.pdf")" target="_blank">51 वें एजीएम में अध्यक्ष का भाषण</a></td>
-                </tr>
+                    <tr>
+                        <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/AGM _2018_CMD_Speech_Hindi.pdf")" target="_blank">51 वें एजीएम में अध्यक्ष का भाषण</a></td>
+                    </tr>
 
-
-
-                <tr>
-                    <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/CMD_49th_AGM.pdf")" target="_blank">49 वें एजीएम में अध्यक्ष का भाषण</a></td>
-                </tr>
+                    <tr>
+                        <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/CMD_49th_AGM.pdf")" target="_blank">49 वें एजीएम में अध्यक्ष का भाषण</a></td>
+                    </tr>
+                </tbody>
             </table>
+        </div>
 
-       </div>
-       </div>
+    </div>
         
         </div>
         
