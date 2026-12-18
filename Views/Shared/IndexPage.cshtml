@@ -18,44 +18,6 @@
     <!-- Canonical Tag -->
     <link rel="canonical" href="@Request.Url.GetLeftPart(UriPartial.Path)" />
 
-    @*@{
-            var authority = Request.Url.GetLeftPart(UriPartial.Authority);
-            var controllerObj = ViewContext.RouteData.Values["controller"];
-            var actionObj = ViewContext.RouteData.Values["action"];
-            var currentController = controllerObj != null ? controllerObj.ToString() : "Home";
-            var currentAction = actionObj != null ? actionObj.ToString() : "Index";
-
-            string enUrl;
-            string hiUrl;
-
-            if (currentController.Equals("HindiPage", StringComparison.OrdinalIgnoreCase))
-            {
-                var targetEnController = currentAction.Equals("Index", StringComparison.OrdinalIgnoreCase) ? "Home" : "Page";
-                enUrl = authority + Url.Action(currentAction, targetEnController);
-                hiUrl = authority + Url.Action(currentAction, "HindiPage");
-            }
-            else if (currentController.Equals("HindiVigilance", StringComparison.OrdinalIgnoreCase))
-            {
-                var targetEnAction = currentAction.Equals("HindiProfile_of_CVO_HCL", StringComparison.OrdinalIgnoreCase)
-                    ? "Profile_of_CVO_HCL"
-                    : currentAction;
-                enUrl = authority + Url.Action(targetEnAction, "Vigilance");
-                hiUrl = authority + Url.Action(currentAction, "HindiVigilance");
-            }
-            else if (currentController.Equals("Vigilance", StringComparison.OrdinalIgnoreCase))
-            {
-                var targetHiAction = currentAction.Equals("Profile_of_CVO_HCL", StringComparison.OrdinalIgnoreCase)
-                    ? "HindiProfile_of_CVO_HCL"
-                    : currentAction;
-                enUrl = authority + Url.Action(currentAction, "Vigilance");
-                hiUrl = authority + Url.Action(targetHiAction, "HindiVigilance");
-            }
-            else
-            {
-                enUrl = authority + Url.Action(currentAction, currentController);
-                hiUrl = authority + Url.Action(currentAction, "HindiPage");
-            }
-        }*@
 
     @{
         var authority = Request.Url.GetLeftPart(UriPartial.Authority);
@@ -3437,17 +3399,18 @@
         </nav>
 
         @*<div id="runningText">
-                <marquee align="middle" behavior="scroll" direction="left" onmouseover="javascript:this.stop()" onmouseout="javascript:this.start()" scrollamount="4" scrolldelay="1" style="margin-top:10px;">
-                <a href="#">&nbsp;
-                NIT for Operation and Maintenance of Surda Mine & Mosaboni Concentrator Plant </a>
-                &nbsp; &nbsp;|&nbsp; &nbsp;
+            <marquee align="middle" behavior="scroll" direction="left" onmouseover="javascript:this.stop()" onmouseout="javascript:this.start()" scrollamount="4" scrolldelay="1" style="margin-top:10px;">
+            <a href="#">&nbsp;
+            NIT for Operation and Maintenance of Surda Mine & Mosaboni Concentrator Plant </a>
+            &nbsp; &nbsp;|&nbsp; &nbsp;
 
-                <a href="#">NIT for Operation and Maintenance of Surda Mine & Mosaboni Concentrator Plant </a>
-                </marquee>
-            </div>*@
+            <a href="#">NIT for Operation and Maintenance of Surda Mine & Mosaboni Concentrator Plant </a>
+            </marquee>
+        </div>*@
 
-
+    
         @{Html.RenderAction("TopNews", "Home");}
+  
 
         <!-- ===== UX4G: Filter & sort for lists / tables ===== -->
         <section class="hcl-toolbar" id="filterModule" aria-labelledby="filterHeading">
@@ -3752,16 +3715,204 @@
     <script src="@Url.Content("~/AdminCssJs/js/essential-plugins.js")"></script>
     <script src="@Url.Content("~/AdminCssJs/js/bootstrap.min.js")"></script>
     <script src="@Url.Content("~/AdminCssJs/js/plugins/pace.min.js")"></script>
-    @*<script src="@Url.Content("~/AdminCssJs/js/plugins/pace.min.js")"></script>*@
     <script src="@Url.Content("~/AdminCssJs/js/main.js")"></script>
     <script src="@Url.Content("~/AdminCssJs/js/plugins/jquery.dataTables.min.js")"></script>
     <script src="@Url.Content("~/AdminCssJs/js/plugins/dataTables.bootstrap.min.js")"></script>
     <script src="@Url.Content("~/Content/js/jquery.number.js?a=5")"></script>
-    <script src="@Url.Content("~/Content/js/jquery.marquee.js?a=5")"></script>
     <script src="@Url.Content("~/Content/js/redirect.confirm.js?a=5")"></script>
+    <script src="@Url.Content("~/Content/js/jquery.marquee.js?a=5")"></script>
 
+    <script>
+        (function () {
 
+            var isPaused = false;
 
+            $(document)
+                .off('click.hclNewsTicker', '#newsTickerToggle')
+                .on('click.hclNewsTicker', '#newsTickerToggle', function (e) {
+
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    var $button = $(this);
+                    var $ticker = $('.hcl-news-ticker');
+
+                    if (!$ticker.length) {
+                        console.error('News ticker not found.');
+                        return;
+                    }
+
+                    if (!isPaused) {
+
+                        $ticker.marquee('pause');
+                        isPaused = true;
+
+                        $button.addClass('is-playing')
+                            .attr('aria-label', 'Play news ticker')
+                            .attr('title', 'Play news ticker')
+                            .attr('aria-pressed', 'true');
+
+                    } else {
+
+                        $ticker.marquee('resume');
+                        isPaused = false;
+
+                        $button.removeClass('is-playing')
+                            .attr('aria-label', 'Pause news ticker')
+                            .attr('title', 'Pause news ticker')
+                            .attr('aria-pressed', 'false');
+                    }
+
+                });
+
+        })();
+    </script>
+    <script>
+        (function () {
+
+            var isCarouselPaused = false;
+
+            $(document)
+                .off('click.hclNewsCarousel', '#hclNewsCarouselToggle')
+                .on('click.hclNewsCarousel', '#hclNewsCarouselToggle', function (e) {
+
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    var $button = $(this);
+                    var $carousel = $('#quote-carousel');
+
+                    if (!$carousel.length) {
+                        console.error('HCL news carousel not found.');
+                        return;
+                    }
+
+                    if (!isCarouselPaused) {
+
+                        $carousel.carousel('pause');
+                        isCarouselPaused = true;
+
+                        $button.addClass('is-playing')
+                            .attr({
+                                'aria-label': 'Play HCL news carousel',
+                                'title': 'Play HCL news carousel',
+                                'aria-pressed': 'true'
+                            });
+
+                    } else {
+
+                        $carousel.carousel('cycle');
+                        isCarouselPaused = false;
+
+                        $button.removeClass('is-playing')
+                            .attr({
+                                'aria-label': 'Pause HCL news carousel',
+                                'title': 'Pause HCL news carousel',
+                                'aria-pressed': 'false'
+                            });
+                    }
+
+                });
+
+        })();
+    </script>
+    <script>
+        (function () {
+
+            var isAwardsPaused = false;
+
+            $(document)
+                .off('click.hclAwardsCarousel', '#hclAwardsCarouselToggle')
+                .on('click.hclAwardsCarousel', '#hclAwardsCarouselToggle', function (e) {
+
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    var $button = $(this);
+                    var $carousel = $('#quote-carouse');
+
+                    if (!$carousel.length) {
+                        console.error('Achievement and Awards carousel not found.');
+                        return;
+                    }
+
+                    if (!isAwardsPaused) {
+
+                        $carousel.carousel('pause');
+                        isAwardsPaused = true;
+
+                        $button.addClass('is-playing')
+                            .attr({
+                                'aria-label': 'Play Achievement and Awards carousel',
+                                'title': 'Play Achievement and Awards carousel',
+                                'aria-pressed': 'true'
+                            });
+
+                    } else {
+
+                        $carousel.carousel('cycle');
+                        isAwardsPaused = false;
+
+                        $button.removeClass('is-playing')
+                            .attr({
+                                'aria-label': 'Pause Achievement and Awards carousel',
+                                'title': 'Pause Achievement and Awards carousel',
+                                'aria-pressed': 'false'
+                            });
+                    }
+
+                });
+
+        })();
+    </script>
+    <script>
+        (function () {
+
+            $(document)
+                .off('click.hclBanner', '#hclBannerToggle')
+                .on('click.hclBanner', '#hclBannerToggle', function (e) {
+
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    var $button = $(this);
+                    var $gallery = $('#captioned-gallery');
+
+                    if (!$gallery.length) {
+                        console.error('Banner slideshow not found.');
+                        return;
+                    }
+
+                    var isPaused = $gallery.hasClass('is-paused');
+
+                    if (!isPaused) {
+
+                        $gallery.addClass('is-paused');
+
+                        $button.addClass('is-playing')
+                            .attr({
+                                'aria-label': 'Play banner slideshow',
+                                'title': 'Play banner slideshow',
+                                'aria-pressed': 'true'
+                            });
+
+                    } else {
+
+                        $gallery.removeClass('is-paused');
+
+                        $button.removeClass('is-playing')
+                            .attr({
+                                'aria-label': 'Pause banner slideshow',
+                                'title': 'Pause banner slideshow',
+                                'aria-pressed': 'false'
+                            });
+                    }
+
+                });
+
+        })();
+    </script>
+    
 
     <script>
 

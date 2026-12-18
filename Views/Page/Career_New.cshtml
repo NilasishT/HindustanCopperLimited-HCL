@@ -140,34 +140,35 @@
 
 
     <div id="runningText" class="notice-marquee">
-
         <div class="notice-marquee-content">
-
             <a href="https://hindustancopper.com/Content/Admin/AnnouncementFiles/2980a3ae-6773-4d9a-bbe6-b59e8c9d607d.pdf"
                target="_blank"
                rel="noopener noreferrer">
                 Notice Regarding Fraudulent Recruitment
             </a>
-
             <span class="notice-gap"></span>
-
             <a href="https://hindustancopper.com/Content/Admin/AnnouncementFiles/Result Notice.pdf"
                target="_blank"
                rel="noopener noreferrer">
                 Declaration of Result of Written Test for Supervisory (E0 Grade) Posts.
             </a>
-
             <span class="notice-gap"></span>
-
             <a href="https://hindustancopper.com/Content/Admin/AnnouncementFiles/fixed tenure basis.pdf"
                target="_blank"
                rel="noopener noreferrer">
                 Notice regarding Recruitment Notification for appointment on Fixed Tenure Basis
             </a>
-
         </div>
-
     </div>
+
+    <button type="button"
+            id="noticeMarqueeToggle"
+            class="hcl-news-toggle"
+            aria-label="Pause notice marquee"
+            aria-pressed="false"
+            title="Pause notice marquee">
+        <span class="ticker-pause-icon" aria-hidden="true"></span>
+    </button>
 
     <div>
 
@@ -175,9 +176,9 @@
 
             <div class="pull-right nav">
                 @*<ul class="login-srch-box">
-                <li><a href="@Url.Content("~/Content/HowToApply28.05.2025.pdf")" title="login" class="newButton" style="width:400px;" target="_blank">How to Fill Online Form : Advt. No.: HCL/KCC/HR/Trade Appt/2025</a></li>
+                        <li><a href="@Url.Content("~/Content/HowToApply28.05.2025.pdf")" title="login" class="newButton" style="width:400px;" target="_blank">How to Fill Online Form : Advt. No.: HCL/KCC/HR/Trade Appt/2025</a></li>
 
-            </ul>*@
+                    </ul>*@
 
 
             </div>
@@ -497,7 +498,7 @@
                                                                         @*@if (current < @item.dtexpirydate)*@
                                                                         @if (current <= NewCloseDate)
                                                                         {
-                                                                           
+
                                                                             <img src="/Content/icon/NEW.png" alt="New" loading="lazy" decoding="async" class="hcl-news-icon">
                                                                         }
                                                                     </td>
@@ -532,5 +533,59 @@
         });
     });
 </script>
+<style>
+    .notice-marquee-content.is-paused {
+        animation-play-state: paused !important;
+    }
 
+    #noticeMarqueeToggle {
+        flex-shrink: 0;
+    }
+</style>
+
+<script>
+    (function () {
+
+        $(document)
+            .off('click.hclNoticeMarquee', '#noticeMarqueeToggle')
+            .on('click.hclNoticeMarquee', '#noticeMarqueeToggle', function (e) {
+
+                e.preventDefault();
+                e.stopPropagation();
+
+                var $button = $(this);
+                var $marqueeContent = $('#runningText .notice-marquee-content');
+
+                if (!$marqueeContent.length) {
+                    console.error('Notice marquee content not found.');
+                    return;
+                }
+
+                if (!$marqueeContent.hasClass('is-paused')) {
+
+                    $marqueeContent.addClass('is-paused');
+
+                    $button.addClass('is-playing')
+                        .attr({
+                            'aria-label': 'Play notice marquee',
+                            'title': 'Play notice marquee',
+                            'aria-pressed': 'true'
+                        });
+
+                } else {
+
+                    $marqueeContent.removeClass('is-paused');
+
+                    $button.removeClass('is-playing')
+                        .attr({
+                            'aria-label': 'Pause notice marquee',
+                            'title': 'Pause notice marquee',
+                            'aria-pressed': 'false'
+                        });
+                }
+
+            });
+
+    })();
+</script>
 

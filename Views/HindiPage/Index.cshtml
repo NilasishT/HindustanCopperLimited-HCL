@@ -238,6 +238,16 @@
                                 </figure>
 
                             </figure>
+
+                            <!-- Play/Pause Button -->
+                            <button type="button"
+                                    id="hclBannerToggle"
+                                    class="hcl-news-toggle"
+                                    aria-label="Pause banner slideshow"
+                                    aria-pressed="false"
+                                    title="Pause banner slideshow">
+                                <span class="ticker-pause-icon" aria-hidden="true"></span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -351,102 +361,6 @@
                     </div>
                 </section>
 
-                @*<section id="eventsNew">
-                        <div class="row">
-                            <div class="col-lg-12 col-sm-12">
-                                <div class="container">
-                                    <div class="row">
-                                        <div class="col-lg-12 col-md-12">
-                                            <div class="title_area">
-                                                <h2 class="title_two">एचसीएल न्यूज़</h2>
-                                            </div>
-                                            <div class="container">
-                                                <div class="row">
-                                                    <div class='col-md-offset-2 col-md-8 text-center'>
-                                                    </div>
-                                                </div>
-                                                <div class="carousel slide" id="quote-carousel">
-                                                    <ol class="carousel-indicators">
-                                                        @foreach (var events in ViewBag.Events)
-                                                        {
-                                                            if (countEvent == 0)
-                                                            {
-                                                                <li data-target="#quote-carousel" data-slide-to="0" class="active" role="button" tabindex="0" aria-label="एचसीएल न्यूज़ स्लाइड 1 दिखाएं" aria-current="true"></li>
-                                                            }
-                                                            else
-                                                            {
-                                                                <li data-target="#quote-carousel" data-slide-to="@countEvent" role="button" tabindex="0" aria-label="एचसीएल न्यूज़ स्लाइड @(countEvent + 1) दिखाएं"></li>
-                                                            }
-                                                            countEvent++;
-                                                        }
-                                                    </ol>
-
-
-                                                    <div class="carousel-inner eventsHeight">
-                                                        @foreach (var events in ViewBag.Events)
-                                                        {
-                                                            if (count == 0)
-                                                            {
-                                                                <div class="item active">
-                                                                    <blockquote>
-                                                                        <div class="row">
-                                                                            <div class="col-sm-3 col-xs-4 text-center">
-                                                                                <img class="eventsImage" src="@events.strImageFileEnglish.Replace("~", "../..").Replace(" ", "%20")" alt="@events.strSubjectdfsHindi">
-
-                                                                            </div>
-                                                                            <div class="col-sm-9 col-xs-8">
-                                                                                <p class="events_awarded">@events.strSubjectdfsHindi</p>
-                                                                                <p class="events_awarded_P">@events.strDescriptiondfsHindi</p>
-                                                                                <small>
-                                                                                    <button type="button"
-                                                                                            class="btn btn-default read-more-default"
-                                                                                            onclick="window.location.href='@Url.Action("Events", "HindiPage")'">
-                                                                                        एचसीएल न्यूज़
-                                                                                    </button>
-                                                                                </small>
-                                                                            </div>
-                                                                        </div>
-                                                                    </blockquote>
-                                                                </div>
-                                                            }
-                                                            else
-                                                            {
-                                                                <div class="item">
-                                                                    <blockquote>
-                                                                        <div class="row">
-                                                                            <div class="col-sm-3 col-xs-4 text-center">
-                                                                                <img class="eventsImage" src="@events.strImageFileEnglish.Replace("~", "../..").Replace(" ", "%20")" alt="@events.strSubjectdfsHindi">
-                                                                            </div>
-                                                                            <div class="col-sm-9 col-xs-8">
-                                                                                <p class="events_awarded">@events.strSubjectdfsHindi</p>
-                                                                                <p class="events_awarded_P">@events.strDescriptiondfsHindi</p>
-                                                                                <small>
-                                                                                    <button type="button"
-                                                                                            class="btn btn-default read-more-default"
-                                                                                            onclick="window.location.href='@Url.Action("Events", "HindiPage")'">
-                                                                                        एचसीएल न्यूज़
-                                                                                    </button>
-                                                                                </small>
-                                                                            </div>
-                                                                        </div>
-                                                                    </blockquote>
-                                                                </div>
-                                                            }
-                                                            count++;
-                                                        }
-
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>*@
-
-
-
 
                 <section id="eventsNew">
                     <div class="row">
@@ -454,7 +368,6 @@
                             <div class="container">
                                 <div class="row">
                                     <div class="col-lg-12 col-md-12">
-
                                         <div class="title_area">
                                             <h2 class="title_two">एचसीएल समाचार</h2>
                                         </div>
@@ -476,9 +389,18 @@
                                                         aria-label="समाचार 4"></li>
                                                 </ol>
 
+                                                <!-- Play/Pause Button -->
+                                                <button type="button"
+                                                        id="hclNewsCarouselToggle"
+                                                        class="hcl-news-toggle"
+                                                        aria-label="Pause HCL news carousel"
+                                                        aria-pressed="false"
+                                                        title="Pause HCL news carousel">
+                                                    <span class="ticker-pause-icon" aria-hidden="true"></span>
+                                                </button>
+
                                                 <!-- News Content -->
                                                 <div class="carousel-inner eventsHeight">
-
                                                     <!-- समाचार 1 -->
                                                     <div class="item active">
                                                         <blockquote>
@@ -604,6 +526,15 @@
                                                         countAwards++;
                                                     }
                                                 </ol>
+
+                                                <button type="button"
+                                                        id="hclAwardsCarouselToggle"
+                                                        class="hcl-news-toggle"
+                                                        aria-label="Pause Achievement and Awards carousel"
+                                                        aria-pressed="false"
+                                                        title="Pause Achievement and Awards carousel">
+                                                    <span class="ticker-pause-icon" aria-hidden="true"></span>
+                                                </button>
                                                 <div class="carousel-inner awardedHeight">
 
 
@@ -654,7 +585,7 @@
                                                                             <p lang="@LanguageHelper.DetectLanguage((string)events.strSubjectdfsHindi)" class="events_awarded">@events.strSubjectdfsHindi</p>
                                                                             <p lang="@LanguageHelper.DetectLanguage((string)events.strDescriptiondfsHindi)" class="events_awarded_P">@events.strDescriptiondfsHindi</p>
                                                                             <small>
-                                                                                
+
                                                                                 <button type="button"
                                                                                         class="btn btn-default read-more-default"
                                                                                         onclick="window.location.href='@Url.Action("Award", "HindiPage")'">
@@ -1078,4 +1009,12 @@
             })();
     </script>
 
+    <style>
+        #captioned-gallery.is-paused .slider {
+            animation-play-state: paused !important;
+        }
 
+        #captioned-gallery:not(.is-paused) .slider {
+            animation-play-state: running;
+        }
+    </style>
