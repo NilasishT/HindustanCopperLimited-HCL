@@ -530,10 +530,11 @@
     </nav>
 
     <div class="profile-utility-bar" role="region" aria-label="फ़िल्टर, भाषा और साझा करें">
-        <div class="utility-group">
-            <div>
-                <label for="profileSearchInput" style="font-weight: bold; margin-right: 5px; font-size: 13px; display: block; margin-bottom: 5px;">प्रोफ़ाइल सामग्री खोजें:</label>
+        <div style="display: flex; flex-direction: column; align-items: flex-start;">
+            <label for="profileSearchInput" style="font-weight: bold; margin-right: 5px; font-size: 13px; display: block; margin-bottom: 5px;">प्रोफ़ाइल सामग्री खोजें:</label>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
                 <input type="text" id="profileSearchInput" class="search-box-input" placeholder="कीवर्ड या वर्ष दर्ज करें..." onkeyup="filterProfileData()" aria-label="प्रोफ़ाइल सामग्री या टाइमलाइन की घटनाएँ खोजें" />
+                <button style="margin: 0;" type="button" class="btn-share" id="ProfileContentHReset"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="रीसेट"> रीसेट</button>
             </div>
         </div>
         <div>
@@ -1171,39 +1172,74 @@
 
 </div>
 <script>
+    ////function filterProfileData() {
+    ////    var input = document.getElementById("profileSearchInput");
+    ////    var filter = input.value.toUpperCase();
+
+    ////    var timelineRows = document.getElementsByClassName("timeline-row");
+    ////    for (var i = 0; i < timelineRows.length; i++) {
+    ////        var row = timelineRows[i];
+    ////        var text = row.textContent || row.innerText;
+    ////        if (text.toUpperCase().indexOf(filter) > -1) {
+    ////            row.style.display = "";
+    ////        } else {
+    ////            row.style.display = "none";
+    ////        }
+    ////    }
+
+    ////    var cards = document.getElementsByClassName("searchable-section");
+    ////    for (var j = 0; j < cards.length; j++) {
+    ////        var card = cards[j];
+    ////        var cardText = card.textContent || card.innerText;
+    ////        if (filter === "") {
+    ////            card.style.display = "";
+    ////        } else if (cardText.toUpperCase().indexOf(filter) > -1) {
+    ////            card.style.display = "";
+    ////        } else {
+    ////            var visibleRows = card.querySelectorAll("tr:not([style*='display: none'])");
+    ////            if (visibleRows.length > 0 && card.querySelector("table")) {
+    ////                card.style.display = "";
+    ////            } else {
+    ////                card.style.display = "none";
+    ////            }
+    ////        }
+    ////    }
+    ////}
+
     function filterProfileData() {
         var input = document.getElementById("profileSearchInput");
-        var filter = input.value.toUpperCase();
+        var filter = input.value.toUpperCase().trim();
 
-        var timelineRows = document.getElementsByClassName("timeline-row");
-        for (var i = 0; i < timelineRows.length; i++) {
-            var row = timelineRows[i];
-            var text = row.textContent || row.innerText;
-            if (text.toUpperCase().indexOf(filter) > -1) {
-                row.style.display = "";
-            } else {
-                row.style.display = "none";
-            }
-        }
+        // 1. Filter individual rows in BOTH Timeline and Key Leadership tables
+        var tableRows = document.querySelectorAll(".timeline-row, .leadership-table tbody tr");
+        tableRows.forEach(function (row) {
+            var text = (row.textContent || row.innerText).toUpperCase();
+            row.style.display = (filter === "" || text.indexOf(filter) > -1) ? "" : "none";
+        });
 
+        // 2. Filter each .searchable-section card
         var cards = document.getElementsByClassName("searchable-section");
         for (var j = 0; j < cards.length; j++) {
             var card = cards[j];
-            var cardText = card.textContent || card.innerText;
-            if (filter === "") {
-                card.style.display = "";
-            } else if (cardText.toUpperCase().indexOf(filter) > -1) {
+            var cardText = (card.textContent || card.innerText).toUpperCase();
+
+            if (filter === "" || cardText.indexOf(filter) > -1) {
                 card.style.display = "";
             } else {
-                var visibleRows = card.querySelectorAll("tr:not([style*='display: none'])");
-                if (visibleRows.length > 0 && card.querySelector("table")) {
-                    card.style.display = "";
-                } else {
-                    card.style.display = "none";
-                }
+                card.style.display = "none";
             }
         }
     }
+</script>
+
+<script>
+    document.getElementById('ProfileContentHReset').addEventListener('click', function () {
+        var searchInput = document.getElementById('profileSearchInput');
+        if (searchInput) {
+            searchInput.value = '';
+        }
+        filterProfileData();
+    });
 </script>
 
 <style>
