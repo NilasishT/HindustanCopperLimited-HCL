@@ -8,6 +8,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <!-- Preload main background image -->
+    <link rel="preload" as="image" href="@Url.Content("~/Content/img/bg.jpg")" fetchpriority="high">
+
     <!-- GIGW Compliant Favicon Declaration -->
     <link rel="shortcut icon" href="@Url.Content("~/favicon.ico")" type="image/x-icon" />
     <link rel="icon" href="@Url.Content("~/favicon.ico")" type="image/x-icon" />
@@ -2942,6 +2945,16 @@
             gap: 10px;
             margin-top: 16px;
         }
+
+        #regionSelect {
+            width: 100%;
+            max-width: 485px;
+            min-height: 40px;
+            padding: 8px 12px;
+            border: 1px solid #C6C6C6;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
     </style>
 
 
@@ -3575,6 +3588,7 @@
                             <option value="gujarat|jhagadia">Gujarat (Jhagadia)</option>
                         </select>
                         <a class="ux4g-btn" href="#filterModule" id="regionGo">Find HCL units</a>
+                        <button type="button" class="ux4g-btn" id="NearestHCLReset"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="Revert"> Reset</button>
                     </div>
                     <p id="nearestResult" role="status" aria-live="polite">Select a region or allow location to see the nearest unit.</p>
                     <div class="hcl-chips" aria-label="Trending">
@@ -5024,6 +5038,16 @@
             item.addEventListener('mouseenter', function () {
                 if (!header.classList.contains('gx-tablet')) { closeMenus(); closePopups(); }
             });
+        });
+    </script>
+
+    <script>
+        document.getElementById('NearestHCLReset').addEventListener('click', function () {
+            var regionSelect = document.getElementById('regionSelect');
+            if (regionSelect) {
+                regionSelect.value = '';
+                regionSelect.dispatchEvent(new Event('change'));
+            }
         });
     </script>
 </body>
