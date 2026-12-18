@@ -1,31 +1,146 @@
-﻿
-@{
-    ViewBag.Title = "NotFound";
+﻿@{
+    ViewBag.Title = "Page Not Found | Hindustan Copper Limited";
+    ViewBag.MetaDescription = "Hindustan Copper Limited (HCL) is India’s leading copper producer, engaged in copper mining, beneficiation, smelting, refining and downstream products.";
+    ViewBag.MetaKeywords = "Hindustan Copper Limited, HCL, copper producer, copper mining, copper beneficiation, copper smelting, copper refining, copper products, copper cathodes, copper concentrates, copper rods, Ministry of Mines, HCL India.";
+
     Layout = "~/Views/Shared/WebsitePage.cshtml";
 }
 
-<div style="background-color: #5D3E00; color:Black; height: 10px;">
-</div>
-<div style="background-color: #F5F5DC; color:Black; height: 170px;">
-    <div style=" padding:20px;">
-        <h3>
-            Application Error:
-        </h3>
-        <h4>
-            Sorry, The Page, You are Looking for is not found.
-        </h4>
-        <h6>@Html.ActionLink("Go Back To Home Page", "Index", "Home")</h6>
-        <br />
-        <br />
+
+<style>
+    .hcl-404-wrapper {
+        background: var(--dbim-bg-page);
+        width: 100%;
+        min-height: 65vh;
+        padding: 55px 15px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hcl-404-content {
+        width: 100%;
+        max-width: 1100px;
+        min-height: 350px;
+        margin: 0 auto;
+        padding: 55px 35px;
+        box-sizing: border-box;
+        background: var(--dbim-bg-surface);
+        border: 1px solid var(--dbim-gray-01);
+        border-top: 5px solid var(--dbim-primary-darkest);
+        border-radius: 6px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .hcl-404-number {
+        font-size: 110px;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--dbim-primary-darkest);
+        margin: 0;
+        letter-spacing: 5px;
+    }
+
+    .hcl-404-description {
+        color: var(--dbim-gray-03);
+        font-size: 17px;
+        line-height: 1.7;
+        margin: 15px 0 28px;
+    }
+
+    .hcl-404-actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hcl-404-btn {
+        display: inline-block;
+        padding: 12px 24px;
+        border-radius: 4px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none !important;
+        transition: background-color 0.2s ease;
+    }
+
+    .hcl-404-home {
+        background: var(--dbim-primary-dark);
+        color: var(--dbim-bg-page) !important;
+        border: 1px solid var(--dbim-primary-dark);
+    }
+
+        .hcl-404-home:hover,
+        .hcl-404-home:focus {
+            background: var(--dbim-primary-darkest);
+            color: var(--dbim-bg-page) !important;
+        }
+
+    .hcl-404-search {
+        background: var(--dbim-primary-lightest);
+        color: var(--dbim-primary-darkest) !important;
+        border: 1px solid var(--dbim-primary-dark);
+    }
+
+        .hcl-404-search:hover,
+        .hcl-404-search:focus {
+            background: var(--dbim-primary-medium);
+            color: var(--dbim-text-body) !important;
+        }
+
+    .hcl-404-btn:focus {
+        outline: 3px solid var(--dbim-link-color);
+        outline-offset: 3px;
+    }
+
+    @@media (max-width: 576px) {
+        .hcl-404-wrapper {
+            min-height: 55vh;
+            padding: 30px 12px;
+        }
+
+        .hcl-404-content {
+            min-height: 300px;
+            padding: 30px 15px;
+        }
+
+        .hcl-404-number {
+            font-size: 70px;
+        }
+
+        
+
+        .hcl-404-actions {
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .hcl-404-btn {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+</style>
+
+
+<div class="hcl-404-wrapper">
+    <div class="hcl-404-content">
+        <p class="hcl-404-number" aria-hidden="true">404</p>
+        <h1 class="titile">Page Not Found</h1>
+        <p class="hcl-404-description">
+            Sorry! The page you are looking for may have been removed,
+            had its name changed, or is temporarily unavailable.
+        </p>
+        <div class="hcl-404-actions">
+            @Html.ActionLink("Go Back To Home",  "Index", "Home", null,  new { @class = "hcl-404-btn hcl-404-home" })
+
+            @Html.ActionLink( "Search Website", "Search","Page", null, new { @class = "hcl-404-btn hcl-404-search" })
+        </div>
     </div>
 </div>
-<div style="background-color: #5D3E00; color: White; height: 10px;">
-
-</div>
-
-<div style="color: White; height: 10px;">
-
-</div>
-
-@*survi*@
-

@@ -33,6 +33,7 @@ namespace Hindustancopperlimited.Controllers
             errorInfo.Description = "An unexpected error occured on our website. The website administrator has been notified.";
             return PartialView(errorInfo);
         }
+        
         public ActionResult BadRequest()
         {
             ErrorInfo errorInfo = new ErrorInfo();
@@ -42,10 +43,18 @@ namespace Hindustancopperlimited.Controllers
         }
         public ActionResult NotFound()
         {
-            ErrorInfo errorInfo = new ErrorInfo();
-            errorInfo.Message = "We are sorry, the page you requested cannot be found.";
-            errorInfo.Description = "The URL may be misspelled or the page you're looking for is no longer available.";
-            return PartialView("Error", errorInfo);
+            //ErrorInfo errorInfo = new ErrorInfo();
+            //errorInfo.Message = "We are sorry, the page you requested cannot be found.";
+            //errorInfo.Description = "The URL may be misspelled or the page you're looking for is no longer available.";
+            //return PartialView("Error", errorInfo);
+            Response.StatusCode = 404;
+            Response.TrySkipIisCustomErrors = true;
+            Response.Cache.SetCacheability(
+                System.Web.HttpCacheability.NoCache
+            );
+            Response.Cache.SetNoStore();
+
+            return View("~/Views/Shared/NotFound.cshtml");
         }
 
         public ActionResult Forbidden()
