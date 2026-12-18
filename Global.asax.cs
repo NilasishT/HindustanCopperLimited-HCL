@@ -71,86 +71,61 @@ namespace Hindustancopperlimited
             HttpContext.Current.Response.AddHeader("Referrer-Policy", "strict-origin-when-cross-origin");
             // 1. Strict-Transport-Security (HSTS) - Forces HTTPS for 1 year
             HttpContext.Current.Response.AddHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
-            // 2. Content-Security-Policy (CSP) - Whitelists your fonts, scripts, and local content safely
-            // Cloudflare Insights is allowed through static.cloudflareinsights.com
-
-            ////HttpContext.Current.Response.AddHeader(
-            ////    "Content-Security-Policy",
-            ////    "default-src 'self'; " +
-            ////    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com; " +
-            ////    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; " +
-            ////    "font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; " +
-            ////    "img-src 'self' data: https:;"
-            ////);
-
-
-            ////HttpContext.Current.Response.AddHeader(
-            ////    "Content-Security-Policy",
-            ////    "default-src 'self'; " +
-            ////    "script-src 'self' 'unsafe-inline' 'unsafe-eval' " +
-            ////        "https://static.cloudflareinsights.com " +
-            ////        "https://unpkg.com; " +
-            ////    "style-src 'self' 'unsafe-inline' " +
-            ////        "https://fonts.googleapis.com " +
-            ////        "https://cdnjs.cloudflare.com " +
-            ////        "https://unpkg.com; " +
-            ////    "font-src 'self' https://fonts.gstatic.com " +
-            ////        "https://cdnjs.cloudflare.com data:; " +
-            ////    "img-src 'self' data: https:; " +
-            ////    "connect-src 'self' https://*.tile.openstreetmap.org https://unpkg.com;"
-            ////);
-
+           
             HttpContext.Current.Response.AddHeader(
                 "Content-Security-Policy",
                 "default-src 'self'; " +
-
                 "script-src 'self' 'unsafe-inline' 'unsafe-eval' " +
                 "https://static.cloudflareinsights.com " +
                 "https://unpkg.com " +
                 "https://cse.google.com " +
                 "https://www.google.com; " +
-
                 "style-src 'self' 'unsafe-inline' " +
                 "https://fonts.googleapis.com " +
                 "https://cdnjs.cloudflare.com " +
                 "https://unpkg.com; " +
-
                 "font-src 'self' https://fonts.gstatic.com " +
                 "https://cdnjs.cloudflare.com data:; " +
-
                 "img-src 'self' data: https:; " +
-
                 "connect-src 'self' " +
                 "https://*.tile.openstreetmap.org " +
                 "https://unpkg.com " +
                 "https://cse.google.com " +
                 "https://www.google.com;"
             );
-
-
-            ////HttpContext.Current.Response.AddHeader(
-            ////    "Content-Security-Policy",
-            ////    "default-src 'self'; " +
-            ////    "script-src 'self' 'unsafe-inline' 'unsafe-eval' " +
-            ////    "https://static.cloudflareinsights.com " +
-            ////    "https://translate.google.com " +
-            ////    "https://translate.googleapis.com " +
-            ////    "https://translate-pa.googleapis.com; " +
-            ////    "style-src 'self' 'unsafe-inline' " +
-            ////    "https://fonts.googleapis.com " +
-            ////    "https://cdnjs.cloudflare.com " +
-            ////    "https://translate.googleapis.com " +
-            ////    "https://www.gstatic.com; " +
-            ////    "font-src 'self' https://fonts.gstatic.com " +
-            ////    "https://cdnjs.cloudflare.com data:; " +
-            ////    "img-src 'self' data: https:; " +
-            ////    "connect-src 'self' " +
-            ////    "https://translate.googleapis.com " +
-            ////    "https://translate-pa.googleapis.com; " +
-            ////    "frame-src 'self' https://translate.google.com;"
-            ////);
-
             //Note:-Added By Beas
         }
+
+        
+        protected void Application_Error()
+        {
+            HttpContext context = HttpContext.Current;
+            if (context == null) return;
+            Exception exception = Server.GetLastError();
+            if (exception == null) return;
+            HttpException httpException = exception as HttpException;
+            bool missingParameter = exception is ArgumentException && exception.Message.IndexOf( "parameters dictionary contains a null entry",
+                StringComparison.OrdinalIgnoreCase) >= 0;
+            bool isNotFound = (httpException != null && httpException.GetHttpCode() == 404) || missingParameter;
+            Server.ClearError();
+            Response.Clear();
+            Response.TrySkipIisCustomErrors = true;
+            Response.SuppressFormsAuthenticationRedirect = true;
+            Response.Cache.SetCacheability(HttpCacheability.NoCache);
+            Response.Cache.SetNoStore();
+            if (isNotFound)
+            {
+                Response.StatusCode = 404;
+                Response.Redirect("~/Error/NotFound", false);
+            }
+            else
+            {
+                Response.StatusCode = 500;
+                Response.Redirect("~/Error/Error", false);
+            }
+            context.ApplicationInstance.CompleteRequest();
+        }
+
+
     }
 }
