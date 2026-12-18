@@ -205,24 +205,30 @@
                 color: #150202;
             }
         }
+
         .headerHCL {
             min-height: unset;
         }
+
         .main-sidebar {
             margin-top: 0;
             padding-top: 120px;
             width: 260px;
         }
+
         body ul.sidebar-menu li a:hover, body .sidebar-menu li a:focus {
             outline: 0;
         }
+
         .main-sidebar {
             background-color: var(--dbim-primary-lightest) !important;
         }
+
         .content-wrapper {
             margin-left: 260px;
             padding: 120px 10px 10px 10px;
         }
+
         .wrapHCL {
             width: 100%;
             margin: 0 auto;
@@ -330,7 +336,7 @@
                     @*<div class="user-panel">
 
 
-                    </div>*@
+                        </div>*@
 
 
                     <!-- Sidebar Menu-->
@@ -347,11 +353,9 @@
 
             <div class="content-wrapper">
                 <!--<div class="page-title">
-                    <div>-->
-
-                        @*<h1>&nbsp;</h1>*@<!--susanta Nandi-->
-
-                    <!--</div>
+                <div>-->
+                @*<h1>&nbsp;</h1>*@<!--susanta Nandi-->
+                <!--</div>
 
 
 
@@ -359,7 +363,18 @@
                 <div class="row mt-20">
                 </div>-->
 
-                @RenderBody()
+                @*@RenderBody()*@
+
+                @{
+                    var bodyHtml = RenderBody().ToHtmlString();
+
+                    var processedHtml = DownloadHtmlProcessor.Process(
+                        bodyHtml,
+                        new HttpContextWrapper(HttpContext.Current)
+                    );
+                }
+
+                @Html.Raw(processedHtml)
 
             </div>
 
