@@ -21,45 +21,54 @@
 
 <div class="colmidl">
     <h1 class="titile">
-        घोषणा</h1>
+        घोषणा
+    </h1>
 
     <div id="viewTable">
         <table width="100%" cellpadding="0" cellspacing="0">
-            <tr>
-                <th style="padding-top: 6px; padding-bottom: 6px; width: 65%;">
-                    घोषणा
-                </th>
-                <th style="padding-top: 6px; padding-bottom: 6px;">
-                    संदर्भ दस्तावेज़
-                </th>
-                <th style="padding-top: 6px; padding-bottom: 6px;">
-                    संदर्भ लिंक
-                </th>
-            </tr>
-            @foreach (var item in Model)
-            {
-
+            <caption style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+                घोषणाएँ एवं संदर्भ दस्तावेज
+            </caption>
+            <thead>
                 <tr>
-                    <td class="tblcol2t" height="24">
-                        <a href="@Url.Action("AnnouncementOffer/" + @item.Pk_intNewsID, "HindiPage")">@item.strSubjectdfshindi</a>
-                    </td>
-                    <td class="tblcol2t" height="24" align="left">
-                        <a href="@item.strFileHindi.Replace("~", "../..") target="_blank">डाउनलोड </a>
-                    </td>
-                    <td class="tblcol2t" height="24" align="center">
-                        <a aria-label="Reference Link" href="@Url.Action("AnnouncementOffer/" + @item.Pk_intNewsID, "HindiPage")"><img class="dbim--icon" src="/Content/icon/External_Link.svg" alt="External_Link"></a>
-                    </td>
+                    <th scope="col" style="padding-top: 6px; padding-bottom: 6px; width: 65%;">
+                        घोषणा
+                    </th>
+                    <th scope="col" style="padding-top: 6px; padding-bottom: 6px;">
+                        संदर्भ दस्तावेज़
+                    </th>
+                    <th scope="col" style="padding-top: 6px; padding-bottom: 6px;">
+                        संदर्भ लिंक
+                    </th>
                 </tr>
-            }
-            @*  <tr>
-        <td class="tblcol2t" height="24"><a href="@Url.Action("AnnouncementOffer", "Page")">Offer of HCL Shares to its Emp..........</a></td>
-        <td class="tblcol2t" height="24"><a href="@Url.Content("~/Content/Admin/AnnouncementFiles/Employee_Share_Issue.pdf")"  target="_blank">Employee_Share_Issue.pdf</a></td>
-        <td class="tblcol2t" height="24"><a href="#"><img class="dbim--icon" src="/Content/icon/External_Link.svg" alt="External_Link"></a></td>
-        </tr>*@ @*<tr>
-        <td class="tblcol2t" height="24"><a href="@Url.Action("AnnouncementGromis", "Page")">GROMIS FOR SEPARATED EMPLOYEES</a></td>
-        <td class="tblcol2t" height="24"><a href="@Url.Content("~/Content/Admin/AnnouncementFiles/GROMIS_Ex_Emp.pdf")"  target="_blank">GROMIS_Ex_Emp.pdf</a></td>
-        <td class="tblcol2t" height="24"><a href="#"><img class="dbim--icon" src="/Content/icon/External_Link.svg" alt="External_Link"></a></td>
-        </tr>*@
-        </table>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+
+                    <tr>
+                        <td class="tblcol2t" height="24">
+                            <a href="@Url.Action("AnnouncementOffer/" + @item.Pk_intNewsID, "HindiPage")">@item.strSubjectdfshindi</a>
+                        </td>
+                        <td class="tblcol2t" height="24" align="left">
+                            <a href="@item.strFileHindi.Replace("~", "../..") target="_blank">डाउनलोड </a>
+                        </td>
+                        <td class="tblcol2t" height="24" align="center">
+                            <a aria-label="Reference Link" href="@Url.Action("AnnouncementOffer/" + @item.Pk_intNewsID, "HindiPage")"><img class="dbim--icon" src="/Content/icon/External_Link.svg" alt="External_Link"></a>
+                        </td>
+                    </tr>
+                }
+                @*  <tr>
+                    <td class="tblcol2t" height="24"><a href="@Url.Action("AnnouncementOffer", "Page")">Offer of HCL Shares to its Emp..........</a></td>
+                    <td class="tblcol2t" height="24"><a href="@Url.Content("~/Content/Admin/AnnouncementFiles/Employee_Share_Issue.pdf")"  target="_blank">Employee_Share_Issue.pdf</a></td>
+                    <td class="tblcol2t" height="24"><a href="#"><img class="dbim--icon" src="/Content/icon/External_Link.svg" alt="External_Link"></a></td>
+                    </tr>*@ @*<tr>
+                    <td class="tblcol2t" height="24"><a href="@Url.Action("AnnouncementGromis", "Page")">GROMIS FOR SEPARATED EMPLOYEES</a></td>
+                    <td class="tblcol2t" height="24"><a href="@Url.Content("~/Content/Admin/AnnouncementFiles/GROMIS_Ex_Emp.pdf")"  target="_blank">GROMIS_Ex_Emp.pdf</a></td>
+                    <td class="tblcol2t" height="24"><a href="#"><img class="dbim--icon" src="/Content/icon/External_Link.svg" alt="External_Link"></a></td>
+                    </tr>*@
+                </tbody>
+            </table>
+        </div>
+
     </div>
-</div>
