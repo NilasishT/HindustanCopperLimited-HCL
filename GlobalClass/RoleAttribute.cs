@@ -73,8 +73,8 @@ namespace Hindustancopperlimited.GlobalClass
             if (controllerName.ToLower() == "itiapplicationmcp") return;
             if (controllerName.ToLower() == "recruitmentfixed") return;
             if (controllerName.ToLower() == "recruitmentkcc") return;
+            if (controllerName.Equals("Error", StringComparison.OrdinalIgnoreCase)) return;
 
-            
             if (userId == null)
             {
                 filterContext.Result = new RedirectToRouteResult(new RouteValueDictionary { { "controller", "Home" }, { "action", "Index" } }).WithNotification(NotificationStatus.Error, "Access Denied or Session Expired");
