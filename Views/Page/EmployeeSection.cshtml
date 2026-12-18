@@ -7,7 +7,19 @@
 }
 @Html.Partial("~/Views/Shared/Page/About.cshtml")
 
+<style>
+    .forgot-password-link {
+        color: #0D6EFD !important;
+        font-size: large;
+        text-decoration: none !important;
+        margin-left: 10px;
+    }
 
+        .forgot-password-link:hover,
+        .forgot-password-link:focus {
+            text-decoration: underline !important;
+        }
+</style>
 
 <div class="colmidl">
     <h1 class="titile">
@@ -16,7 +28,7 @@
 
 
 
-   
+
 
 
 
@@ -37,16 +49,16 @@
 
                     <div class="form-group">
                         <label class="col-lg-4 control-label">Employee Code<span style="color: #DC3545"> (*)</span></label>
-                        <div class="col-lg-3">
-                            <input aria-label="Employee Code" type="text" placeholder="EMPLOYEE CODE" id="EmpCd" name="EmpCd" autofocus
+                        <div class="col-lg-4">
+                            <input aria-label="Employee Code" type="text" placeholder="Enter Employee Code" id="EmpCd" name="EmpCd" autofocus
                                    class="form-control" required>
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label class="col-lg-4 control-label">Password <span style="color: #DC3545"> (*)</span></label>
-                        <div class="col-lg-3">
-                            <input aria-label="Password" type="password" placeholder="Password" id="Password" name="Password" autocomplete="off" class="form-control"
+                        <div class="col-lg-4">
+                            <input aria-label="Password" type="password" placeholder="Enter Password" id="Password" name="Password" autocomplete="off" class="form-control"
                                    required>
                         </div>
                     </div>
@@ -57,7 +69,7 @@
                         <center>
                             <div style="font-size:30px; text-align:center;" class="col-lg-4 col-lg-offset-4">
                                 @HttpContext.Current.Session["query"].ToString()  = ?
-                                <input aria-label="Answer" type="text" placeholder="Answer" name="answer" class="form-control" required>
+                                <input aria-label="Answer" type="text" placeholder="Enter Correct Answer" name="answer" class="form-control" required>
                                 <p><a href="@Url.Action("EmployeeSection", "Page")" title="Click for a new shape"> <img alt="Click for a new shape" style="width: 64px; height: 64px; margin: 0; padding: 0" src="/Content/images/recaptcha.png" /></a></p>
                             </div>
                         </center>
@@ -72,9 +84,11 @@
                             <button type="submit" class="btn btn-primary" style="background-color:#916100">Log in</button>
 
 
+                            <button type="button" class="btn-share" id="EmployeeSectionReset"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="Revert"> Reset</button>
+
 
                             @* <button type="reset" class="btn btn-default">Cancel</button>*@
-                            <a href="@Url.Action("ForgotPassword")" style="color: #0D6EFD; font-size: large; font-style: inherit"> Forgot Password ?</a>
+                            <a href="@Url.Action("ForgotPassword")" class="forgot-password-link"> Forgot Password ?</a>
 
                         </div>
                         <div class="col-lg-6 col-lg-offset-4" style="font-size:medium; color:#DC3545"><b>@ViewBag.Message</b></div>
@@ -89,3 +103,19 @@
 
 
 </div>
+
+<script>
+    document.getElementById('EmployeeSectionReset').addEventListener('click', function () {
+        var empCd = document.getElementById('EmpCd');
+        var password = document.getElementById('Password');
+        var captchaAnswer = document.querySelector('input[name="answer"]');
+        var errorMsg = document.querySelector('.col-lg-6.col-lg-offset-4[style*="color:#DC3545"]');
+
+        if (empCd) empCd.value = '';
+        if (password) password.value = '';
+        if (captchaAnswer) captchaAnswer.value = '';
+        if (errorMsg) errorMsg.innerHTML = '';
+
+        if (empCd) empCd.focus();
+    });
+</script>

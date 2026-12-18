@@ -36,10 +36,20 @@
 
     </div>
     </nav>
-    <div class="colmidl">
-        <h1 class="titile">Awards</h1>
-        <div id="viewTable">
-            <table id="sampleTable" width="100%" cellpadding="0" cellspacing="0" class="table table-hover table-bordered">
+<div class="colmidl">
+    <h1 class="titile">Awards</h1>
+    <div id="viewTable">
+        <table id="sampleTable" width="100%" cellpadding="0" cellspacing="0" class="table table-hover table-bordered">
+            <caption style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0;">
+                Awards and Achievements
+            </caption>
+            <thead>
+                <tr>
+                    <th scope="col">Award Description</th>
+                    <th scope="col">Award Image</th>
+                </tr>
+            </thead>
+            <tbody>
                 @foreach (var item in Model)
                 {
                     <tr>
@@ -48,13 +58,15 @@
                             <p class="tblcol2t"> @item.strDescriptiondfsEnglish</p>
                         </td>
                         <td class="plantrcol">
-                        <p style="text-align:center;">
-                            <img src="@item.strAwardFile.Replace("~", "../..")" alt="Read details about @item.strSubjectdfsEnglish"> 
+                            <p style="text-align:center;">
+                                <img src="@item.strAwardFile.Replace("~", "../..")" alt="Read details about @item.strSubjectdfsEnglish">
                             </p>
                         </td>
 
                     </tr>
                 }
-            </table>
-        </div>
+            </tbody>
+        </table>
     </div>
+
+</div>

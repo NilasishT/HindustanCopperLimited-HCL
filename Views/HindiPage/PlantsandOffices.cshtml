@@ -276,7 +276,7 @@
                 <input type="text" id="plantSearchInput" class="search-box-input" placeholder="संयंत्र का नाम खोजें..." onkeyup="filterPlants()" aria-label="Search plant name" />
             </div>
             <div>
-                <button type="button" class="btn-share" id="NearestHCLReset" style="margin-top: 25px;"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="रीसेट"> रीसेट</button>
+                <button type="button" class="btn-share" id="PlantOfficeReset" style="margin-top: 28px;"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="रीसेट"> रीसेट</button>
             </div>
         </div>
 
@@ -443,4 +443,20 @@
                     }
                 }
             }
+</script>
+<script>
+    document.getElementById('PlantOfficeReset').addEventListener('click', function () {
+        var stateFilter = document.getElementById('stateFilter');
+        var searchInput = document.getElementById('plantSearchInput');
+
+        if (stateFilter) {
+            stateFilter.value = 'ALL';
+        }
+        if (searchInput) {
+            searchInput.value = '';
+        }
+        if (typeof filterPlants === 'function') {
+            filterPlants();
+        }
+    });
 </script>

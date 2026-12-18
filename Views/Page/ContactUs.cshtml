@@ -283,9 +283,14 @@
     <div class="contact-utility-bar" role="region" aria-label="Filters and Sharing">
         <div>
             <label for="contactSearchInput" style="display:block; font-weight: bold; margin-right: 5px; font-size: 13px;">Search Contact:</label>
-            <input type="text" id="contactSearchInput" class="search-box-input" placeholder="Type City or Office Name..." oninput="filterContactsList()" aria-describedby="contactSearchStatus" autocomplete="off" />
+            <div style="display:flex; gap: 10px">
+                <input style="max-height: 44px;" type="text" id="contactSearchInput" class="search-box-input" placeholder="Type City or Office Name..." oninput="filterContactsList()" aria-describedby="contactSearchStatus" autocomplete="off" />
+                <button style="margin: 0;" type="button" class="btn-share" id="ContactUsReset"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="Revert"> Reset</button>
+            </div>
+
             <p id="contactSearchStatus" class="sr-only" role="status" aria-live="polite"></p>
         </div>
+
         <div role="group" aria-labelledby="sharePageLabel">
             <span id="sharePageLabel" style="display: block; font-weight: bold; margin-right: 5px; font-size: 13px;">Share Page:</span>
             <a href="https://www.facebook.com/sharer/sharer.php?u=@pageUrl" target="_blank" class="btn-share" rel="noopener noreferrer" aria-label="Facebook: share this Contact page (opens in a new tab)">Facebook</a>
@@ -373,6 +378,12 @@
         <div id="div2">
             <table id="contactDataTable">
                 <caption class="sr-only">Hindustan Copper Limited office, mine and plant contact details</caption>
+                <thead style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0;">
+                    <tr>
+                        <th scope="col">Office / Unit Name</th>
+                        <th scope="col">Address and Contact Details</th>
+                    </tr>
+                </thead>
                 <tbody>
                     <tr class="header-group-row">
                         <th colspan="2" scope="rowgroup" class="section-title"><h2>CORPORATE OFFICE</h2></th>
@@ -479,6 +490,7 @@
             </table>
         </div>
     </div>
+
 
 
     <!-- Web Information Manager -->
@@ -913,6 +925,20 @@
     }
 </script>
 
+<script>
+    document.getElementById('ContactUsReset').addEventListener('click', function () {
+        var searchInput = document.getElementById('contactSearchInput');
+        if (searchInput) {
+            searchInput.value = '';
+        }
+
+        if (typeof filterContactsList === 'function') {
+            filterContactsList();
+        }
+    });
+</script>
+
+
 <style>
     /* #region My Lists, Filters, and Sorting */
     .sidebar-menu {
@@ -1167,6 +1193,7 @@
             min-height: 44px;
         }
     }
+
     html body button#findNearestOfficeBtn:hover {
         background-color: var(--dbim-primary-darkest) !important;
     }

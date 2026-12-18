@@ -284,7 +284,11 @@
     <div class="contact-utility-bar" role="region" aria-label="खोजें और साझा करें">
         <div>
             <label for="contactSearchInput" style="display: block; font-weight: bold; margin-right: 5px; font-size: 13px;">संपर्क खोजें:</label>
-            <input type="text" id="contactSearchInput" class="search-box-input" placeholder="शहर या कार्यालय का नाम दर्ज करें..." oninput="filterContactsList()" aria-describedby="contactSearchStatus" autocomplete="off" />
+            <div style="display:flex; gap: 10px">
+                <input type="text" id="contactSearchInput" class="search-box-input" placeholder="शहर या कार्यालय का नाम दर्ज करें..." oninput="filterContactsList()" aria-describedby="contactSearchStatus" autocomplete="off" />
+                <button style="margin: 0;" type="button" class="btn-share" id="ContactUsHReset"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="रीसेट"> रीसेट</button>
+            </div>
+            
             <p id="contactSearchStatus" class="sr-only" role="status" aria-live="polite"></p>
         </div>
         <div role="group" aria-labelledby="sharePageLabel">
@@ -901,6 +905,20 @@
         }
     }
 </script>
+
+<script>
+    document.getElementById('ContactUsHReset').addEventListener('click', function () {
+        var searchInput = document.getElementById('contactSearchInput');
+        if (searchInput) {
+            searchInput.value = ''; 
+        }
+
+        if (typeof filterContactsList === 'function') {
+            filterContactsList();
+        }
+    });
+</script>
+
 <style>
     /* #region My Lists, Filters, and Sorting */
     .sidebar-menu {

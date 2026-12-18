@@ -292,7 +292,8 @@ namespace Hindustancopperlimited.Controllers
 
         public ActionResult EmployeeSection()
         {
-            return View();
+            //return View();
+            return RedirectToAction("EmployeeSection", "Page");
         }
 
         public ActionResult Achievements()
