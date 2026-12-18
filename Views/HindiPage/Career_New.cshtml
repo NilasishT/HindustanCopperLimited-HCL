@@ -55,34 +55,35 @@
 <main role="main" style=" margin: 0 auto;">
 
     <div id="runningText" class="notice-marquee">
-
         <div class="notice-marquee-content">
-
             <a href="https://hindustancopper.com/Content/Admin/AnnouncementFiles/2980a3ae-6773-4d9a-bbe6-b59e8c9d607d.pdf"
                target="_blank"
                rel="noopener noreferrer">
                 Notice Regarding Fraudulent Recruitment
             </a>
-
             <span class="notice-gap"></span>
-
             <a href="https://hindustancopper.com/Content/Admin/AnnouncementFiles/Result Notice.pdf"
                target="_blank"
                rel="noopener noreferrer">
                 Declaration of Result of Written Test for Supervisory (E0 Grade) Posts.
             </a>
-
             <span class="notice-gap"></span>
-
             <a href="https://hindustancopper.com/Content/Admin/AnnouncementFiles/fixed tenure basis.pdf"
                target="_blank"
                rel="noopener noreferrer">
                 Notice regarding Recruitment Notification for appointment on Fixed Tenure Basis
             </a>
-
         </div>
-
     </div>
+
+    <button type="button"
+            id="noticeMarqueeToggle"
+            class="hcl-news-toggle"
+            aria-label="Pause notice marquee"
+            aria-pressed="false"
+            title="Pause notice marquee">
+        <span class="ticker-pause-icon" aria-hidden="true"></span>
+    </button>
 
 
     <style>
@@ -177,15 +178,14 @@
 
             <!--<div class="pull-right nav">
                 <ul class="login-srch-box">-->
+            @* <li><a href="@Url.Content("~/Content/How to Apply-Apprentices.pdf?a=10")" title="login" class="newButton" style="width:300px;" target="_blank">How to Fill the Online Application Form</a> </li>*@
 
-                    @* <li><a href="@Url.Content("~/Content/How to Apply-Apprentices.pdf?a=10")" title="login" class="newButton" style="width:300px;" target="_blank">How to Fill the Online Application Form</a> </li>*@
+            @*<li><a href="@Url.Content("~/Content/HowToApply-GET-2022.pdf?a=10")" title="login" class="newButton" style="width:300px;" target="_blank">How to Fill GET Online Application Form</a> </li>*@
+            @*<li><a href="@Url.Content("~/Content/How To Apply document(REC).pdf")" title="login" class="newButton" style="width:400px;" target="_blank">How to Fill Online Form : Advertisement No.HCL/KCC/HR/Rectt/22/01  </a></li>*@
 
-                    @*<li><a href="@Url.Content("~/Content/HowToApply-GET-2022.pdf?a=10")" title="login" class="newButton" style="width:300px;" target="_blank">How to Fill GET Online Application Form</a> </li>*@
-                    @*<li><a href="@Url.Content("~/Content/How To Apply document(REC).pdf")" title="login" class="newButton" style="width:400px;" target="_blank">How to Fill Online Form : Advertisement No.HCL/KCC/HR/Rectt/22/01  </a></li>*@
+            @*<li><a href="@Url.Content("~/Content/HowToApply10.10.2024.pdf")" title="login" class="newButton" style="width:400px;" target="_blank">How to Fill Online Form : Advt. No.: Estt./1/2023/2024-25</a></li>*@
 
-                    @*<li><a href="@Url.Content("~/Content/HowToApply10.10.2024.pdf")" title="login" class="newButton" style="width:400px;" target="_blank">How to Fill Online Form : Advt. No.: Estt./1/2023/2024-25</a></li>*@
-
-                <!--</ul>
+            <!--</ul>
             </div>-->
 
             <div class="col-lg-12">
@@ -224,6 +224,7 @@
                                                                 DateTime CloseDate = Convert.ToDateTime(item.dtclosedate);
                                                                 DateTime NewCloseDate = Convert.ToDateTime(Convert.ToDateTime(item.dtclosedate).ToString("yyyy-MM-dd") + " 23:59:00");
                                                                 <tr>
+
                                                                     <!-- <td style="visibility:hidden">@item.Pk_employmentid</td> -->
                                                                     <td>@item.Empnoticeno</td>
                                                                     <td>@item.EmpdetailHindi</td>
@@ -253,76 +254,76 @@
 
                                                                     @*<td style="text-align:center">
 
-                                @if (Session["loginType"] == null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid == 22)
-                                {
-                                    @Html.ActionLink("ऑनलाइन आवेदन करें", "CandidateLogin/" + item.Pk_employmentid, "RecruitmentCareer", null, new { @class = "newButton" })
-                                }
-                                else if (@item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid == 22)
-                                {
-                                    @Html.ActionLink("लॉगिन करें", "CandidateLogin/" + item.Pk_employmentid, "RecruitmentCareer", null, new { @class = "newButton" })
-                                }
-                                else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid == 22)
-                                {
-                                    @Html.ActionLink("ऑनलाइन आवेदन करें", "CandidatePersonalDetails/" + item.Pk_employmentid, "RecruitmentCareer", null, new { @class = "newButton" })
-                                }
+                                                                            @if (Session["loginType"] == null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid == 22)
+                                                                            {
+                                                                                @Html.ActionLink("ऑनलाइन आवेदन करें", "CandidateLogin/" + item.Pk_employmentid, "RecruitmentCareer", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (@item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid == 22)
+                                                                            {
+                                                                                @Html.ActionLink("लॉगिन करें", "CandidateLogin/" + item.Pk_employmentid, "RecruitmentCareer", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid == 22)
+                                                                            {
+                                                                                @Html.ActionLink("ऑनलाइन आवेदन करें", "CandidatePersonalDetails/" + item.Pk_employmentid, "RecruitmentCareer", null, new { @class = "newButton" })
+                                                                            }
 
 
 
 
-                                @if (Session["loginType"] == null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
-                                {
-                                    @Html.ActionLink("ऑनलाइन आवेदन करें", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
-                                }
-                                else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
-                                {
-                                    @Html.ActionLink("लॉगिन करें", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
-                                }
-                                else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
-                                {
-                                    @Html.ActionLink("ऑनलाइन आवेदन करें", "CandidatePersonalDetails/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
-                                }
+                                                                            @if (Session["loginType"] == null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
+                                                                            {
+                                                                                @Html.ActionLink("ऑनलाइन आवेदन करें", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
+                                                                            {
+                                                                                @Html.ActionLink("लॉगिन करें", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
+                                                                            {
+                                                                                @Html.ActionLink("ऑनलाइन आवेदन करें", "CandidatePersonalDetails/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
+                                                                            }
 
 
-                                else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifITI == true)
-                                {
-                                    @Html.ActionLink("ऑनलाइन आवेदन करें", "Login/" + item.Pk_employmentid, "ITIApplicationmcp", null, new { @class = "newButton" })
-                                }
-                                else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifITI == true)
-                                {
-                                    @Html.ActionLink("लॉगिन करें", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
-                                }
-                                else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifITI == true)
-                                {
-                                    @Html.ActionLink("लॉगिन करें", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
-                                }
-                                else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifITI == true)
-                                {
-                                    @Html.ActionLink("ऑनलाइन आवेदन करें", "Dashboard/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
-                                }
+                                                                            else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifITI == true)
+                                                                            {
+                                                                                @Html.ActionLink("ऑनलाइन आवेदन करें", "Login/" + item.Pk_employmentid, "ITIApplicationmcp", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifITI == true)
+                                                                            {
+                                                                                @Html.ActionLink("लॉगिन करें", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifITI == true)
+                                                                            {
+                                                                                @Html.ActionLink("लॉगिन करें", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifITI == true)
+                                                                            {
+                                                                                @Html.ActionLink("ऑनलाइन आवेदन करें", "Dashboard/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
+                                                                            }
 
-                                //@if(item.dtstartdate>=DateTime.Now && item.dtexpirydate)
-                                else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == true)
-                                {
-                                    @Html.ActionLink("ऑनलाइन आवेदन करें", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
-                                }
-                                else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == true)
-                                {
-                                    @Html.ActionLink("लॉगिन करें", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
-                                }
-                                else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == true)
-                                {
-                                    @Html.ActionLink("लॉगिन करें", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
-                                }
-                                else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == true)
-                                {
-                                    @Html.ActionLink("ऑनलाइन आवेदन करें", "Dashboard/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
-                                }
+                                                                            //@if(item.dtstartdate>=DateTime.Now && item.dtexpirydate)
+                                                                            else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == true)
+                                                                            {
+                                                                                @Html.ActionLink("ऑनलाइन आवेदन करें", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == true)
+                                                                            {
+                                                                                @Html.ActionLink("लॉगिन करें", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == true)
+                                                                            {
+                                                                                @Html.ActionLink("लॉगिन करें", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && (current >= @item.dtstartdate && current <= @item.dtclosedate) && @item.ifGraduateApprentice == true)
+                                                                            {
+                                                                                @Html.ActionLink("ऑनलाइन आवेदन करें", "Dashboard/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
+                                                                            }
 
-                                else if (@item.strEmploymentType == "Offline")
-                                {
-                                    <a class="newButton" href=@item.Strupload.Replace("~", "../..") target="_blank">ऑफ़लाइन आवेदन करें</a>
-                                }
-                            </td>*@
+                                                                            else if (@item.strEmploymentType == "Offline")
+                                                                            {
+                                                                                <a class="newButton" href=@item.Strupload.Replace("~", "../..") target="_blank">ऑफ़लाइन आवेदन करें</a>
+                                                                            }
+                                                                        </td>*@
 
 
 
@@ -332,18 +333,18 @@
 
 
                                                                             @*if (item.Pk_employmentid == 99)
-                                    {
-                                        @Html.ActionLink("लॉगिन करें", "CandidateLogin/" + item.Pk_employmentid, "RecruitmentNew", null, new { @class = "newButton" })
+                                                                                {
+                                                                                    @Html.ActionLink("लॉगिन करें", "CandidateLogin/" + item.Pk_employmentid, "RecruitmentNew", null, new { @class = "newButton" })
 
 
-                                    }
-                                    else if (current >= StartDate && current >= NewCloseDate)
-                                    {
-                                        Session["ActiveId1"] = item.Pk_employmentid;
-                                        @Html.ActionLink("लॉगिन करें", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
+                                                                                }
+                                                                                else if (current >= StartDate && current >= NewCloseDate)
+                                                                                {
+                                                                                    Session["ActiveId1"] = item.Pk_employmentid;
+                                                                                    @Html.ActionLink("लॉगिन करें", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
 
 
-                                    }*@
+                                                                                }*@
 
                                                                             if (current >= StartDate && current <= NewCloseDate)
                                                                             {
@@ -401,12 +402,12 @@
 
 
                                                                                     @*else
-                                            {
-                                                Session["DeActiveId"] = item.Pk_employmentid;
-                                                @Html.ActionLink("ऑनलाइन आवेदन करें", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
+                                                                                        {
+                                                                                            Session["DeActiveId"] = item.Pk_employmentid;
+                                                                                            @Html.ActionLink("ऑनलाइन आवेदन करें", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
 
 
-                                            }*@
+                                                                                        }*@
                                                                                     // @Html.ActionLink("ऑनलाइन आवेदन करें", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
                                                                                 }
 
@@ -555,305 +556,305 @@
                                                                         }
 
                                                                         @*@if (Session["loginType"] == null && @item.strEmploymentType == "Online" && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid == 22)
-                                    {
-                                        if (current >= StartDate && current <= CloseDate)
-                                        {
-                                            @Html.ActionLink("@if (@item.strEmploymentType == "Online")
-                                {
-                                    if (current >= StartDate && current <= NewCloseDate)
-                                    {
-                                        if (@item.ifGraduateApprentice == false && @item.ifITI == false)
-                                        {
-                                            @Html.ActionLink("Apply Online", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
-                                        }
-                                        else if (@item.ifGraduateApprentice == true)
-                                        {
-                                            @Html.ActionLink("Apply Online", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
-                                        }
-                                        else if (@item.ifITI == true)
-                                        {
-                                            @Html.ActionLink("Apply Online", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
-                                        }
-                                    }
-                                    else if (current <= StartDate)
-                                    {
-                                        <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
-                                    }
-                                    else
-                                    {
-                                        if (@item.ifGraduateApprentice == false && @item.ifITI == false)
-                                        {
-                                            @Html.ActionLink("Login", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
-                                        }
-                                        else if (@item.ifGraduateApprentice == true)
-                                        {
-                                            @Html.ActionLink("Login", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
-                                        }
-                                        else if (@item.ifITI == true)
-                                        {
-                                            @Html.ActionLink("Login", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
-                                        }
-                                    }
-                                }
-                                else
-                                {
-                                    if (current >= StartDate && current <= NewCloseDate)
-                                    {
-                                        <a class="newButton" href=@item.Strupload.Replace("~", "../..") target="_blank">Apply Offline</a>
-                                    }
-                                    else if (current <= StartDate)
-                                    {
-                                        <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
-                                    }
-                                }", "CandidateLogin/" + item.Pk_employmentid, "RecruitmentCareer", null, new { @class = "newButton" })
-                                        }
-                                        else if (current <= StartDate)
-                                        {
-                                            <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
-                                        }
-                                    }
-                                    else if (@item.strEmploymentType == "Online" && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid == 22)
-                                    {
-                                        if (current >= StartDate && current <= CloseDate)
-                                        {
-                                            @Html.ActionLink("लॉगिन करें", "CandidateLogin/" + item.Pk_employmentid, "RecruitmentCareer", null, new { @class = "newButton" })
-                                        }
-                                        else if (current <= StartDate)
-                                        {
-                                            <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
-                                        }
+                                                                                {
+                                                                                    if (current >= StartDate && current <= CloseDate)
+                                                                                    {
+                                                                                        @Html.ActionLink("@if (@item.strEmploymentType == "Online")
+                                                                            {
+                                                                                if (current >= StartDate && current <= NewCloseDate)
+                                                                                {
+                                                                                    if (@item.ifGraduateApprentice == false && @item.ifITI == false)
+                                                                                    {
+                                                                                        @Html.ActionLink("Apply Online", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                    else if (@item.ifGraduateApprentice == true)
+                                                                                    {
+                                                                                        @Html.ActionLink("Apply Online", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                    else if (@item.ifITI == true)
+                                                                                    {
+                                                                                        @Html.ActionLink("Apply Online", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                }
+                                                                                else if (current <= StartDate)
+                                                                                {
+                                                                                    <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
+                                                                                }
+                                                                                else
+                                                                                {
+                                                                                    if (@item.ifGraduateApprentice == false && @item.ifITI == false)
+                                                                                    {
+                                                                                        @Html.ActionLink("Login", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                    else if (@item.ifGraduateApprentice == true)
+                                                                                    {
+                                                                                        @Html.ActionLink("Login", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                    else if (@item.ifITI == true)
+                                                                                    {
+                                                                                        @Html.ActionLink("Login", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                            else
+                                                                            {
+                                                                                if (current >= StartDate && current <= NewCloseDate)
+                                                                                {
+                                                                                    <a class="newButton" href=@item.Strupload.Replace("~", "../..") target="_blank">Apply Offline</a>
+                                                                                }
+                                                                                else if (current <= StartDate)
+                                                                                {
+                                                                                    <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
+                                                                                }
+                                                                            }", "CandidateLogin/" + item.Pk_employmentid, "RecruitmentCareer", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                    else if (current <= StartDate)
+                                                                                    {
+                                                                                        <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
+                                                                                    }
+                                                                                }
+                                                                                else if (@item.strEmploymentType == "Online" && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid == 22)
+                                                                                {
+                                                                                    if (current >= StartDate && current <= CloseDate)
+                                                                                    {
+                                                                                        @Html.ActionLink("लॉगिन करें", "CandidateLogin/" + item.Pk_employmentid, "RecruitmentCareer", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                    else if (current <= StartDate)
+                                                                                    {
+                                                                                        <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
+                                                                                    }
 
-                                    }
-                                    else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid == 22)
-                                    {
-                                        if (current >= StartDate && current <= CloseDate)
-                                        {
-                                            @Html.ActionLink("ऑनलाइन आवेदन करें", "CandidatePersonalDetails/" + item.Pk_employmentid, "RecruitmentCareer", null, new { @class = "newButton" })
-                                        }
-                                        else if (current <= StartDate)
-                                        {
-                                            <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
-                                        }
-                                    }
+                                                                                }
+                                                                                else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid == 22)
+                                                                                {
+                                                                                    if (current >= StartDate && current <= CloseDate)
+                                                                                    {
+                                                                                        @Html.ActionLink("ऑनलाइन आवेदन करें", "CandidatePersonalDetails/" + item.Pk_employmentid, "RecruitmentCareer", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                    else if (current <= StartDate)
+                                                                                    {
+                                                                                        <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
+                                                                                    }
+                                                                                }
 
 
-                                    @if (Session["loginType"] == null && @item.strEmploymentType == "Online" && current < @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
-                                    {
-                                        if (current >= item.dtstartdate && current <= item.dtclosedate)
-                                        {
-                                            @Html.ActionLink("ऑनलाइन आवेदन करें", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
+                                                                                @if (Session["loginType"] == null && @item.strEmploymentType == "Online" && current < @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
+                                                                                {
+                                                                                    if (current >= item.dtstartdate && current <= item.dtclosedate)
+                                                                                    {
+                                                                                        @Html.ActionLink("ऑनलाइन आवेदन करें", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
 
-                                        }
-                                        else if (current <= item.dtstartdate)
-                                        {
-                                            <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
-                                        }
-                                    }
-                                    else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
-                                    {
-                                        if (current >= StartDate && current <= CloseDate)
-                                        {
-                                            @Html.ActionLink("लॉगिन करें", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                    else if (current <= item.dtstartdate)
+                                                                                    {
+                                                                                        <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
+                                                                                    }
+                                                                                }
+                                                                                else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
+                                                                                {
+                                                                                    if (current >= StartDate && current <= CloseDate)
+                                                                                    {
+                                                                                        @Html.ActionLink("लॉगिन करें", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
 
-                                        }
-                                        else if (current <= StartDate)
-                                        {
-                                            <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
-                                        }
-                                    }
-                                    else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
-                                    {
-                                        if (current >= StartDate && current <= CloseDate)
-                                        {
-                                            @Html.ActionLink("ऑनलाइन आवेदन करें", "CandidatePersonalDetails/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
-                                        }
-                                        else if (current <= StartDate)
-                                        {
-                                            <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
-                                        }
-                                    }
-                                    else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && @item.ifITI == true)
-                                    {
-                                        if (current >= StartDate && current <= CloseDate)
-                                        {
-                                            @Html.ActionLink("ऑनलाइन आवेदन करें", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
-                                        }
-                                        else if (current <= StartDate)
-                                        {
-                                            <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
-                                        }
-                                    }
-                                    else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && @item.ifITI == true)
-                                    {
-                                        if (current >= StartDate && current <= CloseDate)
-                                        {
-                                            @Html.ActionLink("लॉगिन करें", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
-                                        }
-                                        else if (current <= StartDate)
-                                        {
-                                            <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
-                                        }
-                                    }
-                                    else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && @item.ifITI == true)
-                                    {
-                                        if (current >= StartDate && current <= CloseDate)
-                                        {
-                                            @Html.ActionLink("लॉगिन करें", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
-                                        }
-                                        else if (current <= StartDate)
-                                        {
-                                            <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
-                                        }
-                                    }
-                                    else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && @item.ifITI == true)
-                                    {
-                                        if (current >= StartDate && current <= CloseDate)
-                                        {
-                                            @Html.ActionLink("ऑनलाइन आवेदन करें", "Dashboard/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
-                                        }
-                                        else if (current <= StartDate)
-                                        {
-                                            <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
-                                        }
-                                    }
-                                    else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && @item.ifGraduateApprentice == true)
-                                    {
-                                        if (current >= StartDate && current <= CloseDate)
-                                        {
-                                            @Html.ActionLink("ऑनलाइन आवेदन करें", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
-                                        }
-                                        else if (current <= StartDate)
-                                        {
-                                            <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
-                                        }
-                                    }
-                                    else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && current > @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == true)
-                                    {
-                                        if (current >= StartDate && current <= CloseDate)
-                                        {
-                                            @Html.ActionLink("लॉगिन करें", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
-                                        }
-                                        else if (current <= item.dtstartdate)
-                                        {
-                                            <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
-                                        }
-                                    }
-                                    else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && current > @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == true)
-                                    {
-                                        if (current >= StartDate && current <= CloseDate)
-                                        {
-                                            @Html.ActionLink("लॉगिन करें", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
-                                        }
-                                        else if (current <= item.dtstartdate)
-                                        {
-                                            <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
-                                        }
-                                    }
-                                    else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && current >= StartDate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == true)
-                                    {
-                                        if (current >= StartDate && current <= CloseDate)
-                                        {
-                                            @Html.ActionLink("ऑनलाइन आवेदन करें", "Dashboard/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
-                                        }
-                                        else if (current <= StartDate)
-                                        {
-                                            <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
-                                        }
-                                    }
-                                    else if (@item.strEmploymentType == "Offline")
-                                    {
-                                        <a class="newButton" href=@item.Strupload.Replace("~", "../..") target="_blank">ऑफ़लाइन आवेदन करें</a>
-                                    }*@
+                                                                                    }
+                                                                                    else if (current <= StartDate)
+                                                                                    {
+                                                                                        <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
+                                                                                    }
+                                                                                }
+                                                                                else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
+                                                                                {
+                                                                                    if (current >= StartDate && current <= CloseDate)
+                                                                                    {
+                                                                                        @Html.ActionLink("ऑनलाइन आवेदन करें", "CandidatePersonalDetails/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                    else if (current <= StartDate)
+                                                                                    {
+                                                                                        <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
+                                                                                    }
+                                                                                }
+                                                                                else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && @item.ifITI == true)
+                                                                                {
+                                                                                    if (current >= StartDate && current <= CloseDate)
+                                                                                    {
+                                                                                        @Html.ActionLink("ऑनलाइन आवेदन करें", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                    else if (current <= StartDate)
+                                                                                    {
+                                                                                        <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
+                                                                                    }
+                                                                                }
+                                                                                else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && @item.ifITI == true)
+                                                                                {
+                                                                                    if (current >= StartDate && current <= CloseDate)
+                                                                                    {
+                                                                                        @Html.ActionLink("लॉगिन करें", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                    else if (current <= StartDate)
+                                                                                    {
+                                                                                        <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
+                                                                                    }
+                                                                                }
+                                                                                else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && @item.ifITI == true)
+                                                                                {
+                                                                                    if (current >= StartDate && current <= CloseDate)
+                                                                                    {
+                                                                                        @Html.ActionLink("लॉगिन करें", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                    else if (current <= StartDate)
+                                                                                    {
+                                                                                        <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
+                                                                                    }
+                                                                                }
+                                                                                else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && @item.ifITI == true)
+                                                                                {
+                                                                                    if (current >= StartDate && current <= CloseDate)
+                                                                                    {
+                                                                                        @Html.ActionLink("ऑनलाइन आवेदन करें", "Dashboard/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                    else if (current <= StartDate)
+                                                                                    {
+                                                                                        <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
+                                                                                    }
+                                                                                }
+                                                                                else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && @item.ifGraduateApprentice == true)
+                                                                                {
+                                                                                    if (current >= StartDate && current <= CloseDate)
+                                                                                    {
+                                                                                        @Html.ActionLink("ऑनलाइन आवेदन करें", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                    else if (current <= StartDate)
+                                                                                    {
+                                                                                        <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
+                                                                                    }
+                                                                                }
+                                                                                else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && current > @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == true)
+                                                                                {
+                                                                                    if (current >= StartDate && current <= CloseDate)
+                                                                                    {
+                                                                                        @Html.ActionLink("लॉगिन करें", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                    else if (current <= item.dtstartdate)
+                                                                                    {
+                                                                                        <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
+                                                                                    }
+                                                                                }
+                                                                                else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && current > @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == true)
+                                                                                {
+                                                                                    if (current >= StartDate && current <= CloseDate)
+                                                                                    {
+                                                                                        @Html.ActionLink("लॉगिन करें", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                    else if (current <= item.dtstartdate)
+                                                                                    {
+                                                                                        <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
+                                                                                    }
+                                                                                }
+                                                                                else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && current >= StartDate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == true)
+                                                                                {
+                                                                                    if (current >= StartDate && current <= CloseDate)
+                                                                                    {
+                                                                                        @Html.ActionLink("ऑनलाइन आवेदन करें", "Dashboard/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
+                                                                                    }
+                                                                                    else if (current <= StartDate)
+                                                                                    {
+                                                                                        <span> Starts on : @item.dtstartdate.Value.ToString("dd-MM-yyyy hh:mm tt")  </span>
+                                                                                    }
+                                                                                }
+                                                                                else if (@item.strEmploymentType == "Offline")
+                                                                                {
+                                                                                    <a class="newButton" href=@item.Strupload.Replace("~", "../..") target="_blank">ऑफ़लाइन आवेदन करें</a>
+                                                                                }*@
                                                                         @*@if (Session["loginType"] == null && @item.strEmploymentType == "Online" && current < @item.dtclosedate && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid == 22)
-                                {
-                                    @Html.ActionLink("Apply Online", "CandidateLogin/" + item.Pk_employmentid, "RecruitmentCareer", null, new { @class = "newButton" })
-                                }
-                                else if (@item.strEmploymentType == "Online" && current > @item.dtclosedate && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid == 22)
-                                {
-                                    @Html.ActionLink("Login Here", "CandidateLogin/" + item.Pk_employmentid, "RecruitmentCareer", null, new { @class = "newButton" })
-                                }
-                                else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && current < @item.dtclosedate && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid == 22)
-                                {
-                                    @Html.ActionLink("Apply Online", "CandidatePersonalDetails/" + item.Pk_employmentid, "RecruitmentCareer", null, new { @class = "newButton" })
-                                }
+                                                                            {
+                                                                                @Html.ActionLink("Apply Online", "CandidateLogin/" + item.Pk_employmentid, "RecruitmentCareer", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (@item.strEmploymentType == "Online" && current > @item.dtclosedate && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid == 22)
+                                                                            {
+                                                                                @Html.ActionLink("Login Here", "CandidateLogin/" + item.Pk_employmentid, "RecruitmentCareer", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && current < @item.dtclosedate && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid == 22)
+                                                                            {
+                                                                                @Html.ActionLink("Apply Online", "CandidatePersonalDetails/" + item.Pk_employmentid, "RecruitmentCareer", null, new { @class = "newButton" })
+                                                                            }
 
 
 
-                                @if (Session["loginType"] == null && @item.strEmploymentType == "Online" && current >= @item.dtstartdate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
-                                {
-                                    @Html.ActionLink("Apply Online", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
-                                }
-                                else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && current > @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
-                                {
-                                    @Html.ActionLink("Login Here", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
-                                }
-                                else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && current >= @item.dtstartdate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
-                                {
-                                    @Html.ActionLink("Apply Online", "CandidatePersonalDetails/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
-                                }
-                                else if (@item.strEmploymentType == "Online" && current < @item.dtstartdate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
-                                {
-                                    <span> Starts on : @item.dtstartdate.Value.ToString("tt")  </span>
-                                }
+                                                                            @if (Session["loginType"] == null && @item.strEmploymentType == "Online" && current >= @item.dtstartdate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
+                                                                            {
+                                                                                @Html.ActionLink("Apply Online", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && current > @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
+                                                                            {
+                                                                                @Html.ActionLink("Login Here", "CandidateLogin/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && current >= @item.dtstartdate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
+                                                                            {
+                                                                                @Html.ActionLink("Apply Online", "CandidatePersonalDetails/" + item.Pk_employmentid, "Recruitment", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (@item.strEmploymentType == "Online" && current < @item.dtstartdate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == false && @item.ifITI == false && @item.Pk_employmentid > 22)
+                                                                            {
+                                                                                <span> Starts on : @item.dtstartdate.Value.ToString("tt")  </span>
+                                                                            }
 
 
 
 
-                                else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && current >= @item.dtstartdate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifITI == true)
-                                {
-                                    @Html.ActionLink("Apply Online", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
-                                }
-                                else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && current > @item.dtclosedate.Value.AddDays(1) && @item.ifITI == true)
-                                {
-                                    @Html.ActionLink("Login Here", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
-                                }
-                                else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && current > @item.dtclosedate.Value.AddDays(1) && @item.ifITI == true)
-                                {
-                                    @Html.ActionLink("Login Here", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
-                                }
-                                else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && current >= @item.dtstartdate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifITI == true)
-                                {
-                                    @Html.ActionLink("Apply Online", "Dashboard/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
-                                }
-                                else if (@item.strEmploymentType == "Online" && current < @item.dtstartdate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifITI == true)
-                                {
-                                    <span> Starts on : @item.dtstartdate.Value.ToString("tt")  </span>
-                                }
+                                                                            else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && current >= @item.dtstartdate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifITI == true)
+                                                                            {
+                                                                                @Html.ActionLink("Apply Online", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && current > @item.dtclosedate.Value.AddDays(1) && @item.ifITI == true)
+                                                                            {
+                                                                                @Html.ActionLink("Login Here", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && current > @item.dtclosedate.Value.AddDays(1) && @item.ifITI == true)
+                                                                            {
+                                                                                @Html.ActionLink("Login Here", "Login/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && current >= @item.dtstartdate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifITI == true)
+                                                                            {
+                                                                                @Html.ActionLink("Apply Online", "Dashboard/" + item.Pk_employmentid, "ITIApplication", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (@item.strEmploymentType == "Online" && current < @item.dtstartdate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifITI == true)
+                                                                            {
+                                                                                <span> Starts on : @item.dtstartdate.Value.ToString("tt")  </span>
+                                                                            }
 
 
 
-                                else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && current >= @item.dtstartdate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == true)
-                                {
-                                    @Html.ActionLink("Apply Online", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
-                                }
-                                else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && current > @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == true)
-                                {
-                                    @Html.ActionLink("Login Here", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
-                                }
-                                else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && current > @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == true)
-                                {
-                                    @Html.ActionLink("Login Here", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
-                                }
-                                else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && current >= @item.dtstartdate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == true)
-                                {
-                                    @Html.ActionLink("Apply Online", "Dashboard/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
-                                }
+                                                                            else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && current >= @item.dtstartdate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == true)
+                                                                            {
+                                                                                @Html.ActionLink("Apply Online", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (Session["loginType"] == null && @item.strEmploymentType == "Online" && current > @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == true)
+                                                                            {
+                                                                                @Html.ActionLink("Login Here", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && current > @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == true)
+                                                                            {
+                                                                                @Html.ActionLink("Login Here", "Login/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
+                                                                            }
+                                                                            else if (Session["loginType"] != null && @item.strEmploymentType == "Online" && current >= @item.dtstartdate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == true)
+                                                                            {
+                                                                                @Html.ActionLink("Apply Online", "Dashboard/" + item.Pk_employmentid, "GraduateApprentice", null, new { @class = "newButton" })
+                                                                            }
 
-                                else if (@item.strEmploymentType == "Online" && current < @item.dtstartdate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == true && @item.ifITI == false && @item.Pk_employmentid > 22)
-                                {
-                                    <span> Starts on : @item.dtstartdate.Value.ToString("tt")  </span>
-                                }
+                                                                            else if (@item.strEmploymentType == "Online" && current < @item.dtstartdate && current < @item.dtclosedate.Value.AddDays(1) && @item.ifGraduateApprentice == true && @item.ifITI == false && @item.Pk_employmentid > 22)
+                                                                            {
+                                                                                <span> Starts on : @item.dtstartdate.Value.ToString("tt")  </span>
+                                                                            }
 
-                                else if (@item.strEmploymentType == "Offline")
-                                {
-                                    <a class="newButton" href=@item.Strupload.Replace("~", "../..") target="_blank">Apply Offline</a>
-                                }*@
+                                                                            else if (@item.strEmploymentType == "Offline")
+                                                                            {
+                                                                                <a class="newButton" href=@item.Strupload.Replace("~", "../..") target="_blank">Apply Offline</a>
+                                                                            }*@
                                                                     </td>
                                                                     <td>
                                                                         @*@if (current < @item.dtexpirydate)
-                                {
-                                    <img src="@Url.Content("~/Content/img/New.gif")">
-                                }*@
+                                                                            {
+                                                                                <img src="@Url.Content("~/Content/img/New.gif")">
+                                                                            }*@
                                                                         @*@if (current < @item.dtexpirydate)*@
                                                                         @if (current < CloseDate)
                                                                         {
@@ -890,4 +891,63 @@
                 "order": [[0, "desc"]]
             });
         });
+</script>
+<style>
+    .notice-marquee-content.is-paused {
+        animation-play-state: paused !important;
+    }
+
+    #noticeMarqueeToggle {
+        flex-shrink: 0;
+    }
+</style>
+
+<script>
+  
+
+    (function () {
+
+        $(document)
+            .off('click.hclNoticeMarquee', '#noticeMarqueeToggle')
+            .on('click.hclNoticeMarquee', '#noticeMarqueeToggle', function (e) {
+
+                e.preventDefault();
+                e.stopPropagation();
+
+                var $button = $(this);
+                var $marqueeContent = $('#runningText .notice-marquee-content');
+
+                if (!$marqueeContent.length) {
+                    console.error('Notice marquee content not found.');
+                    return;
+                }
+
+                var isPaused = $marqueeContent.hasClass('is-paused');
+
+                if (!isPaused) {
+
+                    $marqueeContent.addClass('is-paused');
+
+                    $button.addClass('is-playing')
+                        .attr({
+                            'aria-label': 'Play notice marquee',
+                            'title': 'Play notice marquee',
+                            'aria-pressed': 'true'
+                        });
+
+                } else {
+
+                    $marqueeContent.removeClass('is-paused');
+
+                    $button.removeClass('is-playing')
+                        .attr({
+                            'aria-label': 'Pause notice marquee',
+                            'title': 'Pause notice marquee',
+                            'aria-pressed': 'false'
+                        });
+                }
+
+            });
+
+    })();
 </script>
