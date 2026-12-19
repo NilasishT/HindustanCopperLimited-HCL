@@ -268,6 +268,12 @@
         <meta name="keywords" content="Hindustan Copper Limited, HCL, copper producer, copper mining, copper beneficiation, copper smelting, copper refining, copper products, copper cathodes, copper concentrates, copper rods, Ministry of Mines, HCL India" />*@
 
     <title>@(ViewData["Title"] ?? "हिंदुस्तान कॉपर लिमिटेड | भारत का अग्रणी तांबा उत्पादक")</title>
+
+    @if (Request.Url.AbsolutePath == "/" || Request.Url.AbsolutePath.Equals("/Home", StringComparison.OrdinalIgnoreCase) || Request.Url.AbsolutePath.Equals("/Home/Index", StringComparison.OrdinalIgnoreCase))
+    {
+        <link rel="preload" as="image" href="/Content/img/bg.jpg" fetchpriority="high">
+    }
+
     <meta name="description" content="@(ViewData["MetaDescription"] ?? "हिंदुस्तान कॉपर लिमिटेड (एचसीएल) भारत की अग्रणी तांबा उत्पादक कंपनी है, जो तांबे के खनन, संकेंद्रण, प्रगलन, परिशोधन और डाउनस्ट्रीम उत्पादों के क्षेत्र में कार्यरत है।")" />
     <meta name="keywords" content="@(ViewData["MetaKeywords"] ?? "हिंदुस्तान कॉपर लिमिटेड, एचसीएल, तांबा उत्पादक, तांबा खनन, तांबा संकेंद्रण, तांबा प्रगलन, तांबा परिशोधन, तांबा उत्पाद, तांबा कैथोड, तांबा सांद्रण, तांबा छड़ें, खान मंत्रालय, एचसीएल भारत, Hindustan Copper Limited, HCL, Copper Producer, Copper Mining, Copper Beneficiation, Copper Smelting, Copper Refining, Copper Products, Copper Cathodes, Copper Concentrates, Copper Rods, Ministry of Mines, HCL India.")" />
 
@@ -2907,6 +2913,7 @@
             gap: 10px;
             margin-top: 16px;
         }
+
         #regionSelect {
             width: 100%;
             max-width: 525px;
