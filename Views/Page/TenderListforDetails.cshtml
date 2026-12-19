@@ -181,28 +181,56 @@ table[bgcolor="#C6C6C6"] img {
 
 
 
+        
+        @functions {
+            // Returns "hi" when most letters are Devanagari, otherwise "en"
+            static string LangOf(string text)
+            {
+                if (string.IsNullOrEmpty(text)) { return "en"; }
+                int dev = 0, letters = 0;
+                foreach (char c in text)
+                {
+                    if (c >= '\u0900' && c <= '\u097F') { dev++; letters++; }
+                    else if (char.IsLetter(c)) { letters++; }
+                }
+                return (letters > 0 && dev * 2 > letters) ? "hi" : "en";
+            }
+        }
+
         <table width="100%" border="0" cellpadding="5" cellspacing="1" bgcolor="#C6C6C6">
+            <caption class="sr-only">Tender details</caption>
+            <colgroup>
+                <col style="width:154px" />
+                <col />
+                <col style="width:107px" />
+                <col style="width:168px" />
+                <col style="width:92px" />
+                <col style="width:95px" />
+            </colgroup>
+
             @if (TempData["totValue"] == "0")
             {
                 <tr>
                     <td colspan="6" align="center" bgcolor="#FFFFFF" class="content">
                         <span class="orangetext" style="color:#916100; font-weight:bold">
                             <font color="#0D6EFD">
-                                <b style="color: var(--dbim-primary-medium) !important">Notice: The Corrigendum, if any shall be given only at our website www.hindustancopper.com</b>
+                                <b lang="en" style="color: var(--dbim-primary-medium) !important">Notice: The Corrigendum, if any shall be given only at our website www.hindustancopper.com</b>
+                            </font>
                         </span><br>
                         <span class="orangetext">
                             <br>
                             <br>
+                        </span>
                     </td>
                 </tr>
 
                 if (TempData["Verify"] == "NO")
                 {
-                    <tr><td bgcolor="#DC3545"><span class="subhead2" style="font-size:20px">Vendor registration approval is pending by administrator.</span></td></tr>
+                    <tr><td colspan="6" bgcolor="#DC3545"><span class="subhead2" lang="en" style="font-size:20px">Vendor registration approval is pending by administrator.</span></td></tr>
                 }
                 else
                 {
-                    <tr><td bgcolor="#DC3545"><span class="subhead2" style="font-size:20px">This tender not loaded to you.</span></td></tr>
+                    <tr><td colspan="6" bgcolor="#DC3545"><span class="subhead2" lang="en" style="font-size:20px">This tender not loaded to you.</span></td></tr>
                 }
             }
 
@@ -216,34 +244,28 @@ table[bgcolor="#C6C6C6"] img {
                     <td colspan="6" align="center" bgcolor="#FFFFFF" class="content">
                         <span class="orangetext" style="color:#916100; font-weight:bold">
 
-                            <h1 style="color: var(--dbim-primary-darkest) !important">@item.strUnitName</h1> <br>
-                            <h2 style="color: var(--dbim-primary-darkest) !important"><span class="blackbold">@item.strUnitAddress</span></h2><br>
-                            <h3 style="color: var(--dbim-primary-darkest) !important"><span class="Bodyblack">@item.strContactInfo</span></h3><br>
+                            <h1 lang="@LangOf(item.strUnitName)" style="color: var(--dbim-primary-darkest) !important">@item.strUnitName</h1> <br>
+                            <h2 lang="@LangOf(item.strUnitAddress)" style="color: var(--dbim-primary-darkest) !important"><span class="blackbold">@item.strUnitAddress</span></h2><br>
+                            <h3 lang="@LangOf(item.strContactInfo)" style="color: var(--dbim-primary-darkest) !important"><span class="Bodyblack">@item.strContactInfo</span></h3><br>
                             <br>
                             <font color="#0D6EFD">
-                                <b style="color: var(--dbim-primary-medium) !important">Notice: The Corrigendum, if any shall be given only at our website www.hindustancopper.com</b>
+                                <b lang="en" style="color: var(--dbim-primary-medium) !important">Notice: The Corrigendum, if any shall be given only at our website www.hindustancopper.com</b>
+                            </font>
                         </span><br>
                         <span class="orangetext">
                             <br>
                             <br>
+                        </span>
                     </td>
                 </tr>
 
                 <tr>
-                    <td height="25" colspan="6" bgcolor="#FFFFFF"><span class="subhead2" style="color:#916100"><u>@item.strTenderType Tender Details :</u></span> </td>
-                </tr>
-                <tr class="blackbold">
-                    <td width="154" bgcolor="#FFFFFF">&nbsp;</td>
-                    <td align="middle" bgcolor="#FFFFFF">&nbsp;</td>
-                    <td width="107" bgcolor="#FFFFFF">&nbsp;</td>
-                    <td width="168" align="middle" bgcolor="#FFFFFF">&nbsp;</td>
-                    <td width="92" align="middle" bgcolor="#FFFFFF">&nbsp;</td>
-                    <td width="95" align="middle" bgcolor="#FFFFFF">&nbsp;</td>
+                    <th scope="colgroup" height="25" colspan="6" bgcolor="#FFFFFF" style="text-align:left; font-weight:normal"><span class="subhead2" style="color:#916100"><u><span lang="@LangOf(item.strTenderType)">@item.strTenderType</span> Tender Details :</u></span> </th>
                 </tr>
                 <tr>
-                    <td height="22" bgcolor="#FFFFFF" class="blackbold"> &nbsp;Enquiry No.</td>
+                    <th scope="row" height="22" bgcolor="#FFFFFF" class="blackbold" style="text-align:left"> &nbsp;Enquiry No.</th>
                     <td width="278" height="22" bgcolor="#FFFFFF" class="content">&nbsp;@item.strEnquiryNo</td>
-                    <td height="22" bgcolor="#FFFFFF" class="blackbold">&nbsp;Reference</td>
+                    <th scope="row" height="22" bgcolor="#FFFFFF" class="blackbold" style="text-align:left">&nbsp;Reference</th>
                     <td height="22" colspan="2" bgcolor="#FFFFFF" class="content">&nbsp;</td>
                     <!--<td>Bidder's Pre-Qualification </td>
                      <td align="middle"  class="blackbold"></td> -->
@@ -251,21 +273,21 @@ table[bgcolor="#C6C6C6"] img {
                 </tr>
 
                 <tr>
-                    <td height="22" bgcolor="#FFFFFF" class="blackbold">&nbsp;Enquiry Date</td>
+                    <th scope="row" height="22" bgcolor="#FFFFFF" class="blackbold" style="text-align:left">&nbsp;Enquiry Date</th>
                     <td height="22" bgcolor="#FFFFFF" class="content">&nbsp;@item.dtEnquiryDate.Value.ToString("dd-MMM-yyyy")</td>
-                    <td height="22" bgcolor="#FFFFFF" class="blackbold">&nbsp;Closing Date</td>
-                    <td height="22" align="Cender" bgcolor="#FFFFFF" class="content">&nbsp;@item.dtClosingDate.ToString("dd-MMM-yyyy h:mm tt")</td>
-                    <td height="22" bgcolor="#FFFFFF" class="blackbold">&nbsp;EMD(Rs.) </td>
+                    <th scope="row" height="22" bgcolor="#FFFFFF" class="blackbold" style="text-align:left">&nbsp;Closing Date</th>
+                    <td height="22" align="center" bgcolor="#FFFFFF" class="content">&nbsp;@item.dtClosingDate.ToString("dd-MMM-yyyy h:mm tt")</td>
+                    <th scope="row" height="22" bgcolor="#FFFFFF" class="blackbold" style="text-align:left">&nbsp;EMD(Rs.) </th>
                     <td style="text-align:right;" height="22" bgcolor="#FFFFFF" class="content">&nbsp;@item.numEarnestMoney</td>
                 </tr>
 
                 <tr>
-                    <td height="22" bgcolor="#FFFFFF" class="blackbold">&nbsp;Title</td>
-                    <td height="22" colspan="5" align="left" valign="top" bgcolor="#FFFFFF" class="content">&nbsp;@item.strEnquiryTitle</td>
+                    <th scope="row" height="22" bgcolor="#FFFFFF" class="blackbold" style="text-align:left">&nbsp;Title</th>
+                    <td height="22" colspan="5" align="left" valign="top" bgcolor="#FFFFFF" class="content" lang="@LangOf(item.strEnquiryTitle)">&nbsp;@item.strEnquiryTitle</td>
                 </tr>
 
                 <tr>
-                    <td height="22" colspan="6" valign="top" bgcolor="#FFFFFF" class="blackbold">&nbsp;Bidder's Pre Qualification</td>
+                    <th scope="colgroup" height="22" colspan="6" valign="top" bgcolor="#FFFFFF" class="blackbold" style="text-align:left">&nbsp;Bidder's Pre Qualification</th>
 
                     <!-- <td align="middle" valign="top">&nbsp;</td> -->
                 </tr>
@@ -273,11 +295,11 @@ table[bgcolor="#C6C6C6"] img {
 
                 <tr bgcolor="#FFFFFF" class="Content">
                     <td colspan="6" bgcolor="#FFFFFF">
-                        <table width="100%" border="0" class="content">
+                        <table width="100%" border="0" class="content" role="presentation">
 
                             <tr bgcolor="#FFFFFF" class="Content">
-                                <td width="4%" valign="top"><div></td>
-                                <td colspan="4">@item.strBiddersQualification</td>
+                                <td width="4%" valign="top"></td>
+                                <td colspan="4" lang="@LangOf(item.strBiddersQualification)">@item.strBiddersQualification</td>
                             </tr>
 
 
@@ -296,25 +318,26 @@ table[bgcolor="#C6C6C6"] img {
 
 
                 <tr>
-                    <td colspan="6" valign="top" bgcolor="#FFFFFF" class="blackbold">&nbsp;Bidding Instruction</td>
+                    <th scope="colgroup" colspan="6" valign="top" bgcolor="#FFFFFF" class="blackbold" style="text-align:left">&nbsp;Bidding Instruction</th>
                     <!-- 	<td align="middle" valign="top">&nbsp;</td> -->
                 </tr>
                 <tr bgcolor="#FFFFFF" class="Content">
-                    <td colspan="6" bgcolor="#FFFFFF">@item.strBiddingInstruction</td>
+                    <td colspan="6" bgcolor="#FFFFFF" lang="@LangOf(item.strBiddingInstruction)">@item.strBiddingInstruction</td>
                 </tr>
 
 
                 <tr class="body">
-                    <td colspan="2" bgcolor="#FFFFFF"><span class="blackbold">&nbsp;Download Tender Document</span></td>
+                    <th scope="row" colspan="2" bgcolor="#FFFFFF" style="text-align:left; font-weight:normal"><span class="blackbold">&nbsp;Download Tender Document</span></th>
                     <td colspan="2" bgcolor="#FFFFFF">
                         <table width="100%" border="0">
+                            <caption class="sr-only">Tender document downloads</caption>
 
                             @if (@TempData["UserID"] != null && @TempData["UserID"] != "")
                             {
                                 string fileName = @"C:/inetpub/vhosts/hindustancopper.com/httpdocs" + @item.strFilePath.Replace("~", "");
                                 FileInfo fi = new FileInfo(fileName);
                                 <tr>
-                                    <td width="10%" class="blackbold">&nbsp;1</td>
+                                    <th scope="row" width="10%" class="blackbold" style="text-align:left">&nbsp;1</th>
                                     <td width="90%" class="blackbold">&nbsp;<a href=@item.strFilePath.Replace("~", "../..") target="_blank">Download (@item.strFilePath.Split('.')[1]) (@fi.Length bytes) </a></td>
                                 </tr>
                             }
@@ -324,7 +347,7 @@ table[bgcolor="#C6C6C6"] img {
                                 string fileName = @"C:/inetpub/vhosts/hindustancopper.com/httpdocs" + @item.strFilePath.Replace("~", "");
                                 FileInfo fi = new FileInfo(fileName);
                                 <tr>
-                                    <td width="10%" class="blackbold">&nbsp;1.</td>
+                                    <th scope="row" width="10%" class="blackbold" style="text-align:left">&nbsp;1.</th>
                                     <td width="90%" class="blackbold">&nbsp; <a class="details" href="JavaScript:newPopup('/VendorRegistration/login');">Download (@item.strFilePath.Split('.')[1]) (@fi.Length bytes) </a></td>
                                 </tr>
                             }
@@ -334,7 +357,7 @@ table[bgcolor="#C6C6C6"] img {
                             @if (@item.strFilePath1 != null && @item.strFilePath1 != "")
                             {
                                 <tr>
-                                    <td width="10%" class="blackbold">&nbsp;2.</td>
+                                    <th scope="row" width="10%" class="blackbold" style="text-align:left">&nbsp;2.</th>
                                     @if (@TempData["UserID"] != null && @TempData["UserID"] != "")
                                     {
                                         <td width="90%" class="blackbold">&nbsp;<a href=@item.strFilePath1.Replace("~", "../..") target="_blank">Download</a></td>
@@ -350,7 +373,7 @@ table[bgcolor="#C6C6C6"] img {
                             @if (@item.strFilePath2 != null && @item.strFilePath2 != "")
                             {
                                 <tr>
-                                    <td width="10%" class="blackbold">&nbsp;3.</td>
+                                    <th scope="row" width="10%" class="blackbold" style="text-align:left">&nbsp;3.</th>
                                     @if (@TempData["UserID"] != null && @TempData["UserID"] != "")
                                     {
                                         <td width="90%" class="blackbold">&nbsp;<a href=@item.strFilePath2.Replace("~", "../..") target="_blank">Download</a></td>
@@ -366,7 +389,7 @@ table[bgcolor="#C6C6C6"] img {
                             @if (@item.strFilePath3 != null && @item.strFilePath3 != "")
                             {
                                 <tr>
-                                    <td width="10%" class="blackbold">&nbsp;4.</td>
+                                    <th scope="row" width="10%" class="blackbold" style="text-align:left">&nbsp;4.</th>
                                     @if (@TempData["UserID"] != null && @TempData["UserID"] != "")
                                     {
                                         <td width="90%" class="blackbold">&nbsp;<a href=@item.strFilePath3.Replace("~", "../..") target="_blank">Download</a></td>
@@ -381,7 +404,7 @@ table[bgcolor="#C6C6C6"] img {
                             @if (@item.strFilePath4 != null && @item.strFilePath4 != "")
                             {
                                 <tr>
-                                    <td width="10%" class="blackbold">&nbsp;5.</td>
+                                    <th scope="row" width="10%" class="blackbold" style="text-align:left">&nbsp;5.</th>
                                     @if (@TempData["UserID"] != null && @TempData["UserID"] != "")
                                     {
                                         <td width="90%" class="blackbold">&nbsp;<a href=@item.strFilePath4.Replace("~", "../..") target="_blank">Download</a></td>
@@ -407,9 +430,10 @@ table[bgcolor="#C6C6C6"] img {
                     int i = 1;
 
                     <tr class="body">
-                        <td colspan="2" bgcolor="#FFFFFF"><span class="blackbold">&nbsp;Download Corrigendum Document</span></td>
+                        <th scope="row" colspan="2" bgcolor="#FFFFFF" style="text-align:left; font-weight:normal"><span class="blackbold">&nbsp;Download Corrigendum Document</span></th>
                         <td colspan="2" bgcolor="#FFFFFF">
                             <table width="100%" border="0">
+                                <caption class="sr-only">Corrigendum document downloads</caption>
 
 
                                 @foreach (var Corrigendumfile in item.Corrigendum)
@@ -419,7 +443,7 @@ table[bgcolor="#C6C6C6"] img {
                                     if (@TempData["UserID"] != null && @TempData["UserID"] != "")
                                     {
                                         <tr>
-                                            <td width="10%" class="blackbold">&nbsp;@i</td>
+                                            <th scope="row" width="10%" class="blackbold" style="text-align:left">&nbsp;@i</th>
                                             <td width="90%" class="blackbold">&nbsp;<a href=@Corrigendumfile.Replace("~", "../..") target="_blank">Download</a></td>
                                         </tr>
                                     }
@@ -427,7 +451,7 @@ table[bgcolor="#C6C6C6"] img {
                                     else
                                     {
                                         <tr>
-                                            <td width="10%" class="blackbold">&nbsp;@i</td>
+                                            <th scope="row" width="10%" class="blackbold" style="text-align:left">&nbsp;@i</th>
                                             <td width="90%" class="blackbold">&nbsp; <a class="details" href="JavaScript:newPopup('/VendorRegistration/login');">Download</a></td>
                                         </tr>
                                     }
@@ -450,9 +474,10 @@ table[bgcolor="#C6C6C6"] img {
                     int ii = 1;
 
                     <tr class="body">
-                        <td colspan="2" bgcolor="#FFFFFF"><span class="blackbold">&nbsp;Download Addendum Document</span></td>
+                        <th scope="row" colspan="2" bgcolor="#FFFFFF" style="text-align:left; font-weight:normal"><span class="blackbold">&nbsp;Download Addendum Document</span></th>
                         <td colspan="2" bgcolor="#FFFFFF">
                             <table width="100%" border="0">
+                                <caption class="sr-only">Addendum document downloads</caption>
 
 
 
@@ -463,7 +488,7 @@ table[bgcolor="#C6C6C6"] img {
                                     if (@TempData["UserID"] != null && @TempData["UserID"] != "")
                                     {
                                         <tr>
-                                            <td width="10%" class="blackbold">&nbsp;@ii</td>
+                                            <th scope="row" width="10%" class="blackbold" style="text-align:left">&nbsp;@ii</th>
                                             <td width="90%" class="blackbold">&nbsp;<a href=@Addendum.Replace("~", "../..") target="_blank">Download</a></td>
                                         </tr>
                                     }
@@ -471,7 +496,7 @@ table[bgcolor="#C6C6C6"] img {
                                     else
                                     {
                                         <tr>
-                                            <td width="10%" class="blackbold">&nbsp;@ii</td>
+                                            <th scope="row" width="10%" class="blackbold" style="text-align:left">&nbsp;@ii</th>
                                             <td width="90%" class="blackbold">&nbsp; <a class="details" href="JavaScript:newPopup('/VendorRegistration/login');">Download</a></td>
                                         </tr>
                                     }
@@ -489,7 +514,7 @@ table[bgcolor="#C6C6C6"] img {
 
                 <tr>
                     <td height="35" colspan="6" bgcolor="#FFFFFF">
-                        <div align="right" style="padding-right:20px;">
+                        <div align="right" style="padding-right:20px;" lang="@LangOf(item.strSignature)">
                             <strong>
                                 @item.strSignature
                             </strong>
@@ -526,15 +551,15 @@ table[bgcolor="#C6C6C6"] img {
     <script type="text/javascript">
 
 
-        function newPopup(url) {
-            var h = 700;
-            var w = 900;
-            var y = window.outerHeight / 2 + window.screenY - (h / 2)
-            var x = window.outerWidth / 2 + window.screenX - (w / 2)
-            popupWindow = window.open(url, "Tender List", 'toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=yes, resizable=no, copyhistory=no, width=' + w + ', height=' + h + ', top=' + y + ', left=' + x);
+                function newPopup(url) {
+                    var h = 700;
+                    var w = 900;
+                    var y = window.outerHeight / 2 + window.screenY - (h / 2)
+                    var x = window.outerWidth / 2 + window.screenX - (w / 2)
+                    popupWindow = window.open(url, "Tender List", 'toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=yes, resizable=no, copyhistory=no, width=' + w + ', height=' + h + ', top=' + y + ', left=' + x);
 
-            //popupWindow = window.open(url, 'popUpWindow', 'height=500,width=800,left=10,top=10,resizable=yes,scrollbars=yes,toolbar=yes,menubar=no,location=no,directories=no,status=yes')
-        }
+                    //popupWindow = window.open(url, 'popUpWindow', 'height=500,width=800,left=10,top=10,resizable=yes,scrollbars=yes,toolbar=yes,menubar=no,location=no,directories=no,status=yes')
+                }
     </script>
 
 
