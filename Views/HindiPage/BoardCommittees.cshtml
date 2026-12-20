@@ -6,36 +6,29 @@
     Layout = "~/Views/Shared/HindiWebsitePage.cshtml";
 }
 <div id="totalCol">
-<div class="wrap">
-    @Html.Partial("~\\Views\\Shared\\SideBarMenu_InvestorRelations_Hindi.cshtml")
-       
- <div class="colmidl">
-     <h1 class="titile">बोर्ड की समितियां</h1>
-    
-        <div id="viewTable">
-         <ul>
-		 
-		  @foreach (var item in Model)
-       {
-           if (item.strHindiFileUpload != null)
-           {           
-           <li><span class="colmidlli"><a href=@item.strHindiFileUpload.Replace("~", "../..") target="_blank" style="color:#916100; font-weight: bold;">  @item.strHindiText</a></span></li>
-           }
-           else
-           {
-                  <li><span class="colmidlli"><a href="#" style="color:#916100; font-weight: bold;">  @item.strHindiText</a></span></li>
-           }
-       }
-	   
-        <li><span class="colmidlli"><a href="@Url.Content("~/Content/PDF/Hindi_Comm_Board.pdf")" target="_blank" style="color:#916100; font-weight: bold;">बोर्ड की समितियां</a></span></li>
-        </ul>
-        
-      
-        </div>
-        
-</div>
-</div>
+    <div class="wrap">
+        @Html.Partial("~\\Views\\Shared\\SideBarMenu_InvestorRelations_Hindi.cshtml")
 
-        
-        
+        <div class="colmidl">
+            <h1 class="titile">बोर्ड की समितियां</h1>
+
+            <div id="viewTable">
+                <ul>
+                    @foreach (var item in Model)
+                    {
+                        if (item.strHindiFileUpload != null)
+                        {
+                            <li><span class="colmidlli"><a href="@item.strHindiFileUpload.Replace("~", "../..")" target="_blank" rel="noopener noreferrer" style="color:#916100; font-weight: bold;">@item.strHindiText</a></span></li>
+                        }
+                        else
+                        {
+                            <li><span class="colmidlli"><a href="#" style="color:#916100; font-weight: bold;">@item.strHindiText</a></span></li>
+                        }
+                    }
+
+                    <li><span class="colmidlli"><a href="@Url.Content("~/Content/PDF/Hindi_Comm_Board.pdf")" target="_blank" rel="noopener noreferrer" style="color:#916100; font-weight: bold;">बोर्ड की समितियां</a></span></li>
+                </ul>
+            </div>
+        </div>
     </div>
+</div>

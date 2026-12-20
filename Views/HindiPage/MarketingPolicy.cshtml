@@ -5,20 +5,19 @@
 
     Layout = "~/Views/Shared/HindiWebsitePage.cshtml";
 }
+
 <div class="wrap">
     @Html.Partial("~/Views/Shared/HindiPage/Business.cshtml")
     <div class="colmidl">
         <h1 class="titile">विपणन नीति</h1>
 
         <div id="viewTable">
-
             <ul>
-
                 @foreach (var item in Model)
                 {
                     if (item.strHindiFileUpload != null)
                     {
-                        <li><span class="colmidlli"><a href=@item.strHindiFileUpload.Replace("~", "../..") target="_blank" style="color: #916100; font-weight: bold;">@item.strHindiText</a></span></li>
+                        <li><span class="colmidlli"><a href="@item.strHindiFileUpload.Replace("~", "../..")" target="_blank" rel="noopener noreferrer" style="color: #916100; font-weight: bold;">@item.strHindiText</a></span></li>
                     }
                     else
                     {
@@ -26,15 +25,9 @@
                     }
                 }
 
-                <li><span class="colmidlli"><a href="@Url.Content("~/Content/PDF/MP%20By-Products.pdf")" target="_blank" style="color: #916100; font-weight: bold;">बाय-प्रोडक्ट्स के लिए मार्केटिंग पॉलिसी</a></span></li>
-                <li><span class="colmidlli"><a href="#" target="_blank" style="color: #916100; font-weight: bold;">कॉपर उत्पाद के लिए विपणन नीति</a></span></li>
-
+                <li><span class="colmidlli"><a href="@Url.Content("~/Content/PDF/MP%20By-Products.pdf")" target="_blank" rel="noopener noreferrer" style="color: #916100; font-weight: bold;">बाय-प्रोडक्ट्स के लिए मार्केटिंग पॉलिसी</a></span></li>
+                <li><span class="colmidlli"><a href="#" target="_blank" rel="noopener noreferrer" style="color: #916100; font-weight: bold;">कॉपर उत्पाद के लिए विपणन नीति</a></span></li>
             </ul>
-
-
         </div>
-
-
     </div>
-
 </div>

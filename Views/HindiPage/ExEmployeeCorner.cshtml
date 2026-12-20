@@ -6,6 +6,8 @@
     Layout = "~/Views/Shared/HindiWebsitePage.cshtml";
 
 }
+
+
 <main role="main">
     <div class="colmidl" style=" margin: 0 auto; width: 75%; float: unset;">
         <h1 class="titile">पूर्व कर्मचारी कॉर्नर</h1>
@@ -28,20 +30,20 @@
                 <tbody>
                     @foreach (var item in Model)
                     {
-
                         <tr>
                             <td class="tblcol2t" height="24">@item.strSubjectdfshindi</td>
-                            <td class="tblcol2t" height="24"><a href=@item.strFileHindi.Replace("~", "../..") target="_blank">Download</a></td>
-                            <td class="tblcol2t text-center" height="24"><a href="#" aria-label="Visit Website"><img class="dbim--icon" src="/Content/icon/External_Link.svg" alt="External_Link"></a></td>
+                            <td class="tblcol2t" height="24">
+                                <a href="@item.strFileHindi.Replace("~", "../..")" target="_blank" rel="noopener noreferrer" lang="en">Download</a>
+                            </td>
+                            <td class="tblcol2t text-center" height="24">
+                                <a href="#" aria-label="वेबसाइट पर जाएं: @item.strSubjectdfshindi">
+                                    <img class="dbim--icon" src="/Content/icon/External_Link.svg" alt="">
+                                </a>
+                            </td>
                         </tr>
                     }
                 </tbody>
             </table>
-
         </div>
-
-
-
     </div>
 </main>
-

@@ -382,12 +382,13 @@
     <div class="sliderw">
         <ul class="sidebar-menu">
             <li class="sidebar-header">अन्य सूचनाएँ</li>
-            <li><a href="https://www.pgportal.gov.in/" target="_blank"><img class="dbim--icon" src="/Content/icon/Checklist.svg" alt="Public Grievance"><span>&nbsp;सार्वजनिक शिकायतें</span></a></li>
-            <li><a href="@Url.Action("RelatedLink", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Attachment.svg" alt="Related Links"><span>&nbsp;संबंधित लिंक</span></a></li>
-            <li><a href="@Url.Action("RIAct", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Pending_Actions.svg" alt="Right to Information Act"><span>&nbsp;सूचना अधिकार अधिनियम</span></a></li>
+            <li><a href="https://www.pgportal.gov.in/" target="_blank" rel="noopener noreferrer"><img class="dbim--icon" src="/Content/icon/Checklist.svg" alt=""><span>&nbsp;सार्वजनिक शिकायतें</span></a></li>
+            <li><a href="@Url.Action("RelatedLink", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Attachment.svg" alt=""><span>&nbsp;संबंधित लिंक</span></a></li>
+            <li><a href="@Url.Action("RIAct", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Pending_Actions.svg" alt=""><span>&nbsp;सूचना अधिकार अधिनियम</span></a></li>
         </ul>
     </div>
 </nav>
+
 
 <div class="colmidl">
     <h1 class="titile">हमसे संपर्क करें</h1>
@@ -401,7 +402,7 @@
             <label for="contactSearchInput" style="display: block; font-weight: bold; margin-right: 5px; font-size: 13px;">संपर्क खोजें:</label>
             <div style="display:flex; gap: 10px">
                 <input type="text" id="contactSearchInput" class="search-box-input" placeholder="शहर या कार्यालय का नाम दर्ज करें..." oninput="filterContactsList()" aria-describedby="contactSearchStatus" autocomplete="off" />
-                <button style="margin: 0;" type="button" class="btn-share" id="ContactUsHReset"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="रीसेट"> रीसेट</button>
+                <button style="margin: 0;" type="button" class="btn-share" id="ContactUsHReset"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt=""> रीसेट</button>
             </div>
 
             <p id="contactSearchStatus" class="sr-only" role="status" aria-live="polite"></p>
@@ -419,7 +420,7 @@
         <div class="ext-modal-box">
             <div class="ext-modal-header">
                 <h4 id="extModalTitle">चेतावनी</h4>
-                <button type="button" id="extModalCloseBtn" class="ext-modal-close" aria-label="Close alert">&times;</button>
+                <button type="button" id="extModalCloseBtn" class="ext-modal-close" aria-label="चेतावनी बंद करें">&times;</button>
             </div>
             <div class="ext-modal-body">
                 आपको बाहरी वेबसाइट पर भेजा जा रहा है। क्या आप सुनिश्चित हैं?
@@ -622,7 +623,7 @@
                     <tr class="contact-data-row">
                         <th scope="row" class="row-title"><h3>तलोजा कॉपर प्रोजेक्ट</h3></th>
                         <td>
-                            प्लॉट नंबर E-33 से E-36, MIDC क्षेत्र, डाकघर: तलोजा,<br>
+                            प्लॉट नंबर <span lang="en">E-33</span> से <span lang="en">E-36</span>, <span lang="en">MIDC</span> क्षेत्र, डाकघर: तलोजा,<br>
                             जिला: रायगढ़, महाराष्ट्र &ndash; 410208<br>
                             टेलीफोन नंबर: +91 (0) 22 2741 1912 <br>
                             फैक्स नंबर: 022 2741 2468 <br>
@@ -632,7 +633,7 @@
                     <tr class="contact-data-row">
                         <th scope="row" class="row-title"><h3>गुजरात कॉपर प्रोजेक्ट</h3></th>
                         <td>
-                            प्लॉट नंबर 747, GIDC एस्टेट<br>
+                            प्लॉट नंबर 747, <span lang="en">GIDC</span> एस्टेट<br>
                             डाकघर: झगड़िया<br>
                             जिला: भरूच<br>
                             गुजरात &ndash; 393 110<br>
@@ -1253,142 +1254,142 @@
 
 
 <script>
-    function filterContactsList() {
-        var input = document.getElementById("contactSearchInput");
-        var filter = input.value.toUpperCase();
-        var table = document.getElementById("contactDataTable");
-        var rows = table.getElementsByClassName("contact-data-row");
-        var headers = table.getElementsByClassName("header-group-row");
-        var shown = 0;
+        function filterContactsList() {
+            var input = document.getElementById("contactSearchInput");
+            var filter = input.value.toUpperCase();
+            var table = document.getElementById("contactDataTable");
+            var rows = table.getElementsByClassName("contact-data-row");
+            var headers = table.getElementsByClassName("header-group-row");
+            var shown = 0;
 
-        for (var i = 0; i < rows.length; i++) {
-            var row = rows[i];
-            var headerCell = row.getElementsByTagName("th");
-            var cells = row.getElementsByTagName("td");
-            if (cells.length >= 1) {
-                var cityName = headerCell.length ? (headerCell[0].textContent || headerCell[0].innerText) : "";
-                var detailsText = cells[0].textContent || cells[0].innerText;
-                var combinedText = (cityName + " " + detailsText).toUpperCase();
+            for (var i = 0; i < rows.length; i++) {
+                var row = rows[i];
+                var headerCell = row.getElementsByTagName("th");
+                var cells = row.getElementsByTagName("td");
+                if (cells.length >= 1) {
+                    var cityName = headerCell.length ? (headerCell[0].textContent || headerCell[0].innerText) : "";
+                    var detailsText = cells[0].textContent || cells[0].innerText;
+                    var combinedText = (cityName + " " + detailsText).toUpperCase();
 
-                if (combinedText.indexOf(filter) > -1) {
-                    row.style.display = "";
-                    shown++;
+                    if (combinedText.indexOf(filter) > -1) {
+                        row.style.display = "";
+                        shown++;
+                    } else {
+                        row.style.display = "none";
+                    }
+                }
+            }
+
+            for (var j = 0; j < headers.length; j++) {
+                var header = headers[j];
+                var nextElement = header.nextElementSibling;
+                var hasVisibleRow = false;
+
+                while (nextElement && !nextElement.classList.contains("header-group-row")) {
+                    if (nextElement.classList.contains("contact-data-row") && nextElement.style.display !== "none") {
+                        hasVisibleRow = true;
+                        break;
+                    }
+                    nextElement = nextElement.nextElementSibling;
+                }
+
+                if (hasVisibleRow || filter === "") {
+                    header.style.display = "";
                 } else {
-                    row.style.display = "none";
+                    header.style.display = "none";
                 }
             }
-        }
 
-        for (var j = 0; j < headers.length; j++) {
-            var header = headers[j];
-            var nextElement = header.nextElementSibling;
-            var hasVisibleRow = false;
-
-            while (nextElement && !nextElement.classList.contains("header-group-row")) {
-                if (nextElement.classList.contains("contact-data-row") && nextElement.style.display !== "none") {
-                    hasVisibleRow = true;
-                    break;
-                }
-                nextElement = nextElement.nextElementSibling;
-            }
-
-            if (hasVisibleRow || filter === "") {
-                header.style.display = "";
-            } else {
-                header.style.display = "none";
-            }
-        }
-
-        // स्क्रीन रीडर उपयोगकर्ताओं को परिणामों की संख्या बताना
-        var status = document.getElementById("contactSearchStatus");
-        if (status) {
-            status.textContent = filter === ""
-                ? ""
-                : (shown === 0 ? "कोई कार्यालय नहीं मिला।" : shown + " कार्यालय मिले।");
-        }
-    }
-
-    function copyContactPageLink() {
-        var status = document.getElementById("copyStatus");
-        function done(ok) {
+            // स्क्रीन रीडर उपयोगकर्ताओं को परिणामों की संख्या बताना
+            var status = document.getElementById("contactSearchStatus");
             if (status) {
-                status.textContent = ok ? "संपर्क पेज का लिंक कॉपी हो गया।" : "लिंक कॉपी नहीं हो सका। कृपया इसे एड्रेस बार से कॉपी करें।";
-            }
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(window.location.href).then(function () { done(true); }, function () { done(false); });
-        } else {
-            done(false);
-        }
-    }
-</script>
-
-<script>
-    document.getElementById('ContactUsHReset').addEventListener('click', function () {
-        var searchInput = document.getElementById('contactSearchInput');
-        if (searchInput) {
-            searchInput.value = '';
-        }
-
-        if (typeof filterContactsList === 'function') {
-            filterContactsList();
-        }
-    });
-</script>
-
-<script>
-    (function () {
-        var modal = document.getElementById('externalLinkModal');
-        var proceedBtn = document.getElementById('extModalProceedBtn');
-        var closeBtn = document.getElementById('extModalCloseBtn');
-        var pendingUrl = '';
-        var lastTrigger = null;
-
-        modal.setAttribute('tabindex', '-1');
-
-        function openExternalModal(url, triggerEl) {
-            pendingUrl = url;
-            lastTrigger = triggerEl;
-            modal.classList.add('is-open');
-            modal.focus({ preventScroll: true });
-        }
-
-        function closeExternalModal() {
-            modal.classList.remove('is-open');
-            pendingUrl = '';
-            if (lastTrigger) {
-                lastTrigger.focus();
+                status.textContent = filter === ""
+                    ? ""
+                    : (shown === 0 ? "कोई कार्यालय नहीं मिला।" : shown + " कार्यालय मिले।");
             }
         }
 
-        document.querySelectorAll('.external-alert-link').forEach(function (link) {
-            link.addEventListener('click', function (e) {
-                e.preventDefault();
-                openExternalModal(this.href, this);
+        function copyContactPageLink() {
+            var status = document.getElementById("copyStatus");
+            function done(ok) {
+                if (status) {
+                    status.textContent = ok ? "संपर्क पेज का लिंक कॉपी हो गया।" : "लिंक कॉपी नहीं हो सका। कृपया इसे एड्रेस बार से कॉपी करें।";
+                }
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(window.location.href).then(function () { done(true); }, function () { done(false); });
+            } else {
+                done(false);
+            }
+        }
+</script>
+
+<script>
+        document.getElementById('ContactUsHReset').addEventListener('click', function () {
+            var searchInput = document.getElementById('contactSearchInput');
+            if (searchInput) {
+                searchInput.value = '';
+            }
+
+            if (typeof filterContactsList === 'function') {
+                filterContactsList();
+            }
+        });
+</script>
+
+<script>
+        (function () {
+            var modal = document.getElementById('externalLinkModal');
+            var proceedBtn = document.getElementById('extModalProceedBtn');
+            var closeBtn = document.getElementById('extModalCloseBtn');
+            var pendingUrl = '';
+            var lastTrigger = null;
+
+            modal.setAttribute('tabindex', '-1');
+
+            function openExternalModal(url, triggerEl) {
+                pendingUrl = url;
+                lastTrigger = triggerEl;
+                modal.classList.add('is-open');
+                modal.focus({ preventScroll: true });
+            }
+
+            function closeExternalModal() {
+                modal.classList.remove('is-open');
+                pendingUrl = '';
+                if (lastTrigger) {
+                    lastTrigger.focus();
+                }
+            }
+
+            document.querySelectorAll('.external-alert-link').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    openExternalModal(this.href, this);
+                });
             });
-        });
 
-        proceedBtn.addEventListener('click', function () {
-            if (pendingUrl) {
-                window.open(pendingUrl, '_blank', 'noopener,noreferrer');
-            }
-            closeExternalModal();
-        });
-
-        closeBtn.addEventListener('click', closeExternalModal);
-
-        modal.addEventListener('click', function (e) {
-            if (e.target === modal) {
+            proceedBtn.addEventListener('click', function () {
+                if (pendingUrl) {
+                    window.open(pendingUrl, '_blank', 'noopener,noreferrer');
+                }
                 closeExternalModal();
-            }
-        });
+            });
 
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-                closeExternalModal();
-            }
-        });
-    })();
+            closeBtn.addEventListener('click', closeExternalModal);
+
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) {
+                    closeExternalModal();
+                }
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+                    closeExternalModal();
+                }
+            });
+        })();
 </script>
 
 
