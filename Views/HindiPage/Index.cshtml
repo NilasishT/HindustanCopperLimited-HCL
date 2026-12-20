@@ -238,9 +238,9 @@
                         <button type="button"
                                 id="hclBannerToggle"
                                 class="hcl-news-toggle"
-                                aria-label="Pause banner slideshow"
+                                aria-label="बैनर स्लाइडशो रोकें"
                                 aria-pressed="false"
-                                title="Pause banner slideshow">
+                                title="बैनर स्लाइडशो रोकें">
                             <span class="ticker-pause-icon" aria-hidden="true"></span>
                         </button>
                     </div>
@@ -259,35 +259,31 @@
                                         @foreach (var item in Model)
                                         {
                                             <li class="news-item">
-                                                <table>
-                                                    <tr>
-                                                        <td>
-                                                            @item.strSnippethindi <br />
-                                                            @if (@item.strType == "T")
-                                                            {
-                                                                @*<a class="text-warning pull-right" href="JavaScript:newPopup('/Page/TenderListforDetails/@item.pk_intTenderId');" aria-label="Read more about tender list page"> [अधिक पढ़ें]</a>*@
-                                                                <button type="button"
-                                                                        class="btn btn-default read-more-default"
-                                                                        onclick="newPopup('/Page/TenderListforDetails/@item.pk_intTenderId')">
-                                                                    निविदा सूची — विवरण देखें
-                                                                </button>
-                                                            }
-                                                            else
-                                                            {
-                                                                if (@item.strFileuploadhindi != null)
-                                                                {
-                                                                    @*<a class="text-warning pull-right" href=@item.strFileuploadhindi.Replace("~", "../..") target="_blank" aria-label="Read more about tender list page"> [अधिक पढ़ें]</a>*@
-                                                                    <button type="button"
-                                                                            class="btn btn-default read-more-default"
-                                                                            onclick="window.open('@item.strFileuploadhindi.Replace("~", "../..")', '_blank')">
-                                                                        निविदा सूची — दस्तावेज़ देखें
-                                                                    </button>
-                                                                }
+                                                <div class="tender-item-content">
+                                                    @item.strSnippethindi <br />
+                                                    @if (@item.strType == "T")
+                                                    {
+                                                        @*<a class="text-warning pull-right" href="JavaScript:newPopup('/Page/TenderListforDetails/@item.pk_intTenderId');" aria-label="Read more about tender list page"> [अधिक पढ़ें]</a>*@
+                                                        <button type="button"
+                                                                class="btn btn-default read-more-default"
+                                                                onclick="newPopup('/Page/TenderListforDetails/@item.pk_intTenderId')">
+                                                            निविदा सूची — विवरण देखें
+                                                        </button>
+                                                    }
+                                                    else
+                                                    {
+                                                        if (@item.strFileuploadhindi != null)
+                                                        {
+                                                            @*<a class="text-warning pull-right" href=@item.strFileuploadhindi.Replace("~", "../..") target="_blank" aria-label="Read more about tender list page"> [अधिक पढ़ें]</a>*@
+                                                            <button type="button"
+                                                                    class="btn btn-default read-more-default"
+                                                                    onclick="window.open('@item.strFileuploadhindi.Replace("~", "../..")', '_blank')">
+                                                                निविदा सूची — दस्तावेज़ देखें
+                                                            </button>
+                                                        }
 
-                                                            }
-                                                        </td>
-                                                    </tr>
-                                                </table>
+                                                    }
+                                                </div>
                                             </li>
                                         }
 
@@ -295,7 +291,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="panel-footer"><small>ईओआई = रुचि की अभिव्यक्ति (Expression of Interest)। आरएफक्यू = कोटेशन हेतु अनुरोध (Request for Quotation)।</small></div>
+                        <div class="panel-footer"><small>ईओआई = रुचि की अभिव्यक्ति (<span lang="en">Expression of Interest</span>)। आरएफक्यू = कोटेशन हेतु अनुरोध (<span lang="en">Request for Quotation</span>)।</small></div>
                     </div>
                 </div>
             </div>
@@ -388,9 +384,9 @@
                                             <button type="button"
                                                     id="hclNewsCarouselToggle"
                                                     class="hcl-news-toggle"
-                                                    aria-label="Pause HCL news carousel"
+                                                    aria-label="एचसीएल समाचार कैरोसेल रोकें"
                                                     aria-pressed="false"
-                                                    title="Pause HCL news carousel">
+                                                    title="एचसीएल समाचार कैरोसेल रोकें">
                                                 <span class="ticker-pause-icon" aria-hidden="true"></span>
                                             </button>
 
@@ -525,9 +521,9 @@
                                             <button type="button"
                                                     id="hclAwardsCarouselToggle"
                                                     class="hcl-news-toggle"
-                                                    aria-label="Pause Achievement and Awards carousel"
+                                                    aria-label="उपलब्धि और पुरस्कार कैरोसेल रोकें"
                                                     aria-pressed="false"
-                                                    title="Pause Achievement and Awards carousel">
+                                                    title="उपलब्धि और पुरस्कार कैरोसेल रोकें">
                                                 <span class="ticker-pause-icon" aria-hidden="true"></span>
                                             </button>
                                             <div class="carousel-inner awardedHeight">
@@ -547,7 +543,7 @@
                                                                         <a href="@events.strAwardFile.Replace("~", "../..").Replace(" ", "%20")" target="_blank" rel="noopener">
                                                                             <img class="awardedImage"
                                                                                  src="@Url.Action("Thumb", "Page", new { src = (string)events.strAwardFile, w = 300, h = 300 })"
-                                                                                 loading="lazy" decoding="async" alt="@events.strSubjectdfsEnglish">
+                                                                                 loading="lazy" decoding="async" alt="@events.strSubjectdfsHindi">
                                                                         </a>
                                                                     </div>
                                                                     <div class="col-sm-9 col-xs-8">
@@ -573,7 +569,7 @@
                                                                         <a href="@events.strAwardFile.Replace("~", "../..").Replace(" ", "%20")" target="_blank" rel="noopener">
                                                                             <img class="awardedImage"
                                                                                  src="@Url.Action("Thumb", "Page", new { src = (string)events.strAwardFile, w = 300, h = 300 })"
-                                                                                 loading="lazy" decoding="async" alt="@events.strSubjectdfsEnglish">
+                                                                                 loading="lazy" decoding="async" alt="@events.strSubjectdfsHindi">
                                                                         </a>
                                                                     </div>
                                                                     <div class="col-sm-9 col-xs-8">

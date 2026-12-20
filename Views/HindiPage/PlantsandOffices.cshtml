@@ -372,11 +372,11 @@
 <div class="colmidl plants-page-container">
     <h1 class="titile">संयंत्र एवं कार्यालय</h1>
 
-    <div class="filter-utility-bar" role="region" aria-label="Filters and Sharing">
+    <div class="filter-utility-bar" role="region" aria-label="फ़िल्टर और साझा करें">
         <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
             <div>
                 <label for="stateFilter" style="display: block; font-weight: bold; margin-right: 5px; font-size: 13px;">राज्य द्वारा फ़िल्टर करें:</label>
-                <select id="stateFilter" class="filter-select" onchange="filterPlants()" aria-label="State filter">
+                <select id="stateFilter" class="filter-select" onchange="filterPlants()">
                     <option value="ALL">सभी राज्य</option>
                     <option value="JHARKHAND">झारखण्ड</option>
                     <option value="RAJASTHAN">राजस्थान</option>
@@ -388,10 +388,10 @@
             <div>
                 <label for="plantSearchInput" style="display: block; font-weight: bold; margin-right: 5px; font-size: 13px;">पौधे के नाम से खोजें:</label>
 
-                <input type="text" id="plantSearchInput" class="search-box-input" placeholder="संयंत्र का नाम खोजें..." onkeyup="filterPlants()" aria-label="Search plant name" />
+                <input type="text" id="plantSearchInput" class="search-box-input" placeholder="संयंत्र का नाम खोजें..." onkeyup="filterPlants()" />
             </div>
             <div>
-                <button type="button" class="btn-share" id="PlantOfficeReset" style="margin-top: 28px;"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="रीसेट"> रीसेट</button>
+                <button type="button" class="btn-share" id="PlantOfficeReset" style="margin-top: 28px;"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt=""> रीसेट</button>
             </div>
         </div>
 
@@ -407,7 +407,7 @@
         <div class="ext-modal-box">
             <div class="ext-modal-header">
                 <h4 id="extModalTitle">चेतावनी</h4>
-                <button type="button" id="extModalCloseBtn" class="ext-modal-close" aria-label="Close alert">&times;</button>
+                <button type="button" id="extModalCloseBtn" class="ext-modal-close" aria-label="चेतावनी बंद करें">&times;</button>
             </div>
             <div class="ext-modal-body">
                 आपको बाहरी वेबसाइट पर भेजा जा रहा है। क्या आप सुनिश्चित हैं?
@@ -421,6 +421,13 @@
 
     <div id="viewTable" class="table-responsive-container">
         <table width="100%" id="plantsDataTable">
+            <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">संयंत्र एवं कार्यालय: पता, संपर्क विवरण और चित्र</caption>
+            <thead>
+                <tr>
+                    <th scope="col">संयंत्र / कार्यालय और संपर्क विवरण</th>
+                    <th scope="col">चित्र</th>
+                </tr>
+            </thead>
 
             <tr class="plant-item-row" data-state="JHARKHAND">
                 <td width="70%" class="plantlcol">
@@ -438,7 +445,7 @@
                         फोन – (06585) 225-768/492/873/869 400<br />
                         फैक्स – (06585) 225-806<br />
                         टेलिफोनिक कोड – हिन्दकॉपर, घाटशिला <br />
-                        ई-मेल – <a href="mailto:hcl_icc@hindustancopper.com" class="plant-direct-link" aria-label="Email Indian Copper Complex">hcl_icc@hindustancopper.com</a>
+                        ई-मेल – <a href="mailto:hcl_icc@hindustancopper.com" class="plant-direct-link" lang="en">hcl_icc@hindustancopper.com</a>
                     </p>
                 </td>
                 <td class="plantrcol">
@@ -462,7 +469,7 @@
                         फोन – (01593) 220-001/305/059<br />
                         फैक्स – (01593) 220-002/038<br />
                         टेलीफोनिक कोड – कॉपर, खेतड़ीनगर  <br />
-                        ई-मेल  –&nbsp; <a href="mailto:hcl_kcc@hindustancopper.com" class="plant-direct-link" aria-label="Email Khetri Copper Complex">hcl_kcc@hindustancopper.com</a>
+                        ई-मेल  –&nbsp; <a href="mailto:hcl_kcc@hindustancopper.com" class="plant-direct-link" lang="en">hcl_kcc@hindustancopper.com</a>
                     </p>
                 </td>
                 <td class="plantrcol">
@@ -488,7 +495,7 @@
                         फोन- (07637) 257-072/042/040/032/016<br />
                         फैक्स – (07637) 257038 / 032<br />
                         टेलीफोनिक कोड – हिन्दकॉपर, बालाघाट <br />
-                        ई-मेल – <a href="mailto:hcl_mcp@hindustancopper.com" class="plant-direct-link" aria-label="Email Malanjkhand Copper Project">hcl_mcp@hindustancopper.com</a>
+                        ई-मेल – <a href="mailto:hcl_mcp@hindustancopper.com" class="plant-direct-link" lang="en">hcl_mcp@hindustancopper.com</a>
                     </p>
                 </td>
                 <td class="plantrcol">
@@ -513,7 +520,7 @@
                         फोन – (022) 2741-2738/2740-2679<br />
                         फैक्स – (022) 2741-2468<br />
                         टेलीफोनिक कोड  – हिंदकोपर पैनवेल 410206<br />
-                        ई-मेल – <a href="mailto:hcl_tcp@hindustancopper.com" class="plant-direct-link" aria-label="Email Taloja Copper Project">hcl_tcp@hindustancopper.com</a>
+                        ई-मेल – <a href="mailto:hcl_tcp@hindustancopper.com" class="plant-direct-link" lang="en">hcl_tcp@hindustancopper.com</a>
                     </p>
                 </td>
                 <td class="plantrcol">
@@ -536,7 +543,7 @@
                         पोस्ट - झगड़िया<br />
                         जिला - भरूच<br />
                         गुजरात – 393110<br />
-                        ई-मेल – <a href="mailto:gcp@hindustancopper.com" class="plant-direct-link" aria-label="Email Gujarat Copper Project">gcp@hindustancopper.com</a>
+                        ई-मेल – <a href="mailto:gcp@hindustancopper.com" class="plant-direct-link" lang="en">gcp@hindustancopper.com</a>
                     </p>
                 </td>
                 <td class="plantrcol">
