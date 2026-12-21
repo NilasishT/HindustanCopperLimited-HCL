@@ -3202,8 +3202,23 @@
                 <form class="gx-search" action="/Page/Search" method="get" role="search">
                     <label for="gxSearchInput">इस वेबसाइट में खोजें</label>
                     <input type="search" id="gxSearchInput" name="q" placeholder="सूचनाएँ, निविदाएँ, सेवाएँ या पृष्ठ खोजें...">
+                    <button type="button" id="gxVoiceSearch" class="gx-voice-btn" aria-label="ध्वनि द्वारा खोज शुरू करें" title="ध्वनि द्वारा खोजें">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                            <path d="M5 10v2a7 7 0 0 0 14 0v-2"></path>
+                            <path d="M12 19v3"></path>
+                            <path d="M8 22h8"></path>
+                        </svg>
+                    </button>
+
+                    <span id="gxVoiceStatus" role="status" aria-live="polite"></span>
+
                     <button type="submit" aria-label="खोजें">
                         <img class="dbim--icon" src="~/Content/icon/Search.svg" alt="खोजें" title="खोजें" />
+                    </button>
+
+                    <button type="reset" aria-label="फ़िल्टर रीसेट" class="ux4g-btn-reset">
+                        फ़िल्टर रीसेट
                     </button>
                 </form>
 
@@ -3679,36 +3694,36 @@
 
             <div class="hcl-grid-2">
                 <!--<section class="hcl-card hcl-location" id="locationModule" aria-labelledby="locHeading">
-        <h2 id="locHeading">निकटतम एचसीएल इकाई खोजें</h2>
-        <p class="hcl-muted">वैकल्पिक। आपका स्थान केवल आपके ब्राउज़र में उपयोग किया जाता है।</p>
-        <div class="hcl-row">
-            <button type="button" class="ux4g-btn" id="btnNearest"><img class="dbim-icon" src="~/Content/icon/Location.svg" alt="Location" /> मेरा स्थान उपयोग करें</button>
-            <a class="hcl-btn-ghost" href="@Url.Action("PlantsandOffices", "HindiPage")">संयंत्र</a>
-            <a class="hcl-btn-ghost" href="@Url.Action("SalesOffices", "HindiPage")">कार्यालय</a>
-        </div>
-        <div class="hcl-row">
-            <label for="regionSelect" class="hcl-label hcl-label-block">अपना राज्य / क्षेत्र चुनें</label>
-            <select id="regionSelect">
-                <option value="">या अपना राज्य / क्षेत्र चुनें</option>-->
+                <h2 id="locHeading">निकटतम एचसीएल इकाई खोजें</h2>
+                <p class="hcl-muted">वैकल्पिक। आपका स्थान केवल आपके ब्राउज़र में उपयोग किया जाता है।</p>
+                <div class="hcl-row">
+                    <button type="button" class="ux4g-btn" id="btnNearest"><img class="dbim-icon" src="~/Content/icon/Location.svg" alt="Location" /> मेरा स्थान उपयोग करें</button>
+                    <a class="hcl-btn-ghost" href="@Url.Action("PlantsandOffices", "HindiPage")">संयंत्र</a>
+                    <a class="hcl-btn-ghost" href="@Url.Action("SalesOffices", "HindiPage")">कार्यालय</a>
+                </div>
+                <div class="hcl-row">
+                    <label for="regionSelect" class="hcl-label hcl-label-block">अपना राज्य / क्षेत्र चुनें</label>
+                    <select id="regionSelect">
+                        <option value="">या अपना राज्य / क्षेत्र चुनें</option>-->
                 @*<option value="west bengal|kolkata">पश्चिम बंगाल (कॉर्पोरेट कार्यालय)</option>*@
                 <!--<option value="rajasthan|khetri">राजस्थान (खेतड़ी)</option>
-                <option value="madhya pradesh|malanjkhand">मध्य प्रदेश (मलाजखंड)</option>
-                <option value="jharkhand|ghatsila|surda|mosaboni">झारखंड (घाटशिला)</option>
-                <option value="maharashtra|taloja">महाराष्ट्र (तलोजा)</option>
-                <option value="gujarat|jhagadia">गुजरात (झगड़िया)</option>
-            </select>
-            <a class="ux4g-btn" href="#filterModule" id="regionGo">सूचनाएँ दिखाएँ</a>
-            <button type="button" class="ux4g-btn" id="NearestH_HCLReset"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="रीसेट"> रीसेट</button>
-        </div>
-        <p id="nearestResult" role="status" aria-live="polite">निकटतम इकाई देखने के लिए क्षेत्र चुनें या स्थान की अनुमति दें।</p>
-        <div class="hcl-chips" aria-label="ट्रेंडिंग">
-            <span class="hcl-chip-label">ट्रेंडिंग</span>
-            <a href="@Url.Action("TenderList", "HindiPage")">नवीनतम निविदाएँ</a>
-            <a href="@Url.Action("Other", "HindiPage")">सूचनाएँ</a>
-            <a href="@Url.Action("PressRelease", "HindiPage")">प्रेस विज्ञप्तियाँ</a>
-            <a href="@Url.Action("Announcement", "HindiPage")">घोषणाएँ</a>
-        </div>
-    </section>-->
+                            <option value="madhya pradesh|malanjkhand">मध्य प्रदेश (मलाजखंड)</option>
+                            <option value="jharkhand|ghatsila|surda|mosaboni">झारखंड (घाटशिला)</option>
+                            <option value="maharashtra|taloja">महाराष्ट्र (तलोजा)</option>
+                            <option value="gujarat|jhagadia">गुजरात (झगड़िया)</option>
+                        </select>
+                        <a class="ux4g-btn" href="#filterModule" id="regionGo">सूचनाएँ दिखाएँ</a>
+                        <button type="button" class="ux4g-btn" id="NearestH_HCLReset"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="रीसेट"> रीसेट</button>
+                    </div>
+                    <p id="nearestResult" role="status" aria-live="polite">निकटतम इकाई देखने के लिए क्षेत्र चुनें या स्थान की अनुमति दें।</p>
+                    <div class="hcl-chips" aria-label="ट्रेंडिंग">
+                        <span class="hcl-chip-label">ट्रेंडिंग</span>
+                        <a href="@Url.Action("TenderList", "HindiPage")">नवीनतम निविदाएँ</a>
+                        <a href="@Url.Action("Other", "HindiPage")">सूचनाएँ</a>
+                        <a href="@Url.Action("PressRelease", "HindiPage")">प्रेस विज्ञप्तियाँ</a>
+                        <a href="@Url.Action("Announcement", "HindiPage")">घोषणाएँ</a>
+                    </div>
+                </section>-->
 
                 <section class="hcl-card hcl-location" id="locationModule" aria-labelledby="locHeading">
                     <h2 id="locHeading">निकटतम एचसीएल इकाई खोजें</h2>
@@ -3717,7 +3732,7 @@
                     </p>
                     <div class="hcl-row">
                         <button type="button" class="ux4g-btn" id="btnNearest">
-                            <img class="dbim-icon"  src="~/Content/icon/Location.svg" alt="स्थान" aria-hidden="true" />
+                            <img class="dbim-icon" src="~/Content/icon/Location.svg" alt="स्थान" aria-hidden="true" />
                             मेरा स्थान उपयोग करें
                         </button>
                         <a class="hcl-btn-ghost" href="@Url.Action("PlantsandOffices", "HindiPage")">संयंत्र</a>
@@ -3756,7 +3771,7 @@
                     <!-- इंटरैक्टिव मानचित्र का लिंक -->
                     <div class="hcl-row">
                         <a class="ux4g-btn" href="/HindiPage/ContactUs#hclOfficeMap">
-                            <img class="dbim-icon"  src="~/Content/icon/Location.svg" alt="स्थान" aria-hidden="true" />
+                            <img class="dbim-icon" src="~/Content/icon/Location.svg" alt="स्थान" aria-hidden="true" />
                             इंटरैक्टिव मानचित्र पर सभी एचसीएल स्थान देखें
                         </a>
                     </div>
@@ -3872,34 +3887,34 @@
 
             <!-- Right Section: Socials, Badges & Last Updated -->
             @*<div class="footer-right">
-            <h3 class="footer-heading">अपडेट प्राप्त करने के लिए सदस्यता लें</h3>
-            <div class="social-icons">
-                <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" target="_blank" class="soc_tooltip external-alert-link" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
-                <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" target="_blank" class="soc_tooltip external-alert-link" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
-                <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" target="_blank" class="soc_tooltip external-alert-link" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
-                <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" target="_blank" class="soc_tooltip external-alert-link" href="https://in.linkedin.com/company/hindustancopper"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
-            </div>
+                    <h3 class="footer-heading">अपडेट प्राप्त करने के लिए सदस्यता लें</h3>
+                    <div class="social-icons">
+                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" target="_blank" class="soc_tooltip external-alert-link" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
+                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" target="_blank" class="soc_tooltip external-alert-link" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
+                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" target="_blank" class="soc_tooltip external-alert-link" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
+                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" target="_blank" class="soc_tooltip external-alert-link" href="https://in.linkedin.com/company/hindustancopper"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
+                    </div>
 
-            <div class="gov-badges">
-                <a class="badge-box mygov external-alert-link" href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
-                    <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="eager" decoding="async">
-                </a>
-                <a class="badge-box indiagov external-alert-link" href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
-                    <img class="CI-33" src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="eager" decoding="async">
-                </a>
-            </div>
+                    <div class="gov-badges">
+                        <a class="badge-box mygov external-alert-link" href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
+                            <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="eager" decoding="async">
+                        </a>
+                        <a class="badge-box indiagov external-alert-link" href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
+                            <img class="CI-33" src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="eager" decoding="async">
+                        </a>
+                    </div>
 
-            <p class="last-updated"><strong>आगंतुक : </strong> @ApplicationInstance.Application["NoOfVisitors"]</p>
-            <p class="last-updated">
-                <strong>अंतिम अपडेट :</strong>
-                @if (ApplicationInstance.Application["lastUpdated"] != null)
-                {
-                    DateTime publishedDate = (DateTime)ApplicationInstance.Application["lastUpdated"];
+                    <p class="last-updated"><strong>आगंतुक : </strong> @ApplicationInstance.Application["NoOfVisitors"]</p>
+                    <p class="last-updated">
+                        <strong>अंतिम अपडेट :</strong>
+                        @if (ApplicationInstance.Application["lastUpdated"] != null)
+                        {
+                            DateTime publishedDate = (DateTime)ApplicationInstance.Application["lastUpdated"];
 
-                    @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
-                }
-            </p>
-        </div>*@
+                            @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
+                        }
+                    </p>
+                </div>*@
             <!-- Right Section: Socials, Badges & Last Updated -->
             <div class="footer-right">
 
@@ -5845,5 +5860,155 @@
         })();
     </script>
 
+    @*Voice Search*@
+    <script>
+        (function () {
+
+            'use strict';
+
+
+            function initVoiceSearch() {
+
+                var button = document.getElementById('gxVoiceSearch');
+
+                var input = document.getElementById('gxSearchInput');
+
+                var status = document.getElementById('gxVoiceStatus');
+
+
+                if (!button || !input || !status) return;
+
+
+                var SpeechRecognition =
+
+                    window.SpeechRecognition ||
+
+                    window.webkitSpeechRecognition;
+
+
+                if (!SpeechRecognition) {
+
+                    button.disabled = true;
+
+                    status.textContent = 'Voice search is not supported in this browser.';
+
+                    return;
+
+                }
+
+
+                var recognition = new SpeechRecognition();
+
+                var listening = false;
+
+
+                recognition.lang = 'en-IN';
+
+                recognition.continuous = false;
+
+                recognition.interimResults = false;
+
+                recognition.maxAlternatives = 1;
+
+
+                button.addEventListener('click', function () {
+
+                    if (listening) {
+
+                        recognition.stop();
+
+                        return;
+
+                    }
+
+
+                    try {
+
+                        recognition.start();
+
+                        listening = true;
+
+                        button.classList.add('is-listening');
+
+                        status.textContent = 'Listening... Please speak.';
+
+                    } catch (error) {
+
+                        status.textContent = 'Could not start microphone. Please try again.';
+
+                        resetButton();
+
+                    }
+
+                });
+
+
+                recognition.onresult = function (event) {
+
+                    var transcript = event.results[0][0].transcript.trim();
+
+
+                    if (transcript) {
+
+                        input.value = transcript;
+
+
+                        input.dispatchEvent(new Event('input', { bubbles: true }));
+
+                        input.dispatchEvent(new Event('change', { bubbles: true }));
+
+
+                        status.textContent =
+
+                            'Recognised: ' + transcript +
+
+                            '. Please click Search.';
+
+                    }
+
+                };
+
+
+                recognition.onerror = function (event) {
+
+                    status.textContent = 'Voice search error: ' + event.error;
+
+                    resetButton();
+
+                };
+
+
+                recognition.onend = function () {
+
+                    resetButton();
+
+                };
+
+
+                function resetButton() {
+
+                    listening = false;
+
+                    button.classList.remove('is-listening');
+
+                    button.setAttribute('aria-label', 'Start voice search');
+
+                }
+
+            }
+
+
+            if (document.readyState === 'loading') {
+
+                document.addEventListener('DOMContentLoaded', initVoiceSearch);
+
+            } else {
+
+                initVoiceSearch();
+
+            }
+
+        })();
+    </script>
 </body>
 </html>
