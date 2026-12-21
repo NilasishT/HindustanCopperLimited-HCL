@@ -1058,6 +1058,121 @@
                     white-space: nowrap;
                 }
     </style>
+
+    <style>
+        .ext-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 9999;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 35px;
+        }
+
+            .ext-modal-overlay.is-open {
+                display: flex;
+            }
+
+        .ext-modal-box {
+            background: var(--dbim-bg-page);
+            width: 92%;
+            max-width: 560px;
+            border: 1px solid var(--dbim-gray-01);
+            border-radius: 4px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            padding: 12px 24px 24px;
+            position: relative;
+            color: var(--dbim-text-body);
+        }
+
+        .ext-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--dbim-bg-surface);
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+        }
+
+            .ext-modal-header h4 {
+                margin: 10px 0 0 0;
+                font-size: 16px !important;
+                font-weight: bold;
+                color: var(--dbim-primary-dark);
+            }
+
+        .ext-modal-close {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            min-height: 44px;
+            margin-top: -6px;
+            margin-right: -12px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            font-size: 22px !important;
+            line-height: 1;
+            color: var(--dbim-text-body);
+            cursor: pointer;
+            padding: 0;
+        }
+
+            .ext-modal-close:hover {
+                background-color: var(--dbim-primary-lightest);
+                color: var(--dbim-primary-dark);
+            }
+
+            .ext-modal-close:focus-visible {
+                outline: 2px solid var(--dbim-link-color);
+                outline-offset: 2px;
+            }
+
+        .ext-modal-body {
+            font-size: 14px !important;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: var(--dbim-text-body);
+        }
+
+        .ext-modal-proceed {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--dbim-primary-dark);
+            color: var(--dbim-bg-page);
+            border: 1px solid var(--dbim-primary-dark);
+            border-radius: 4px;
+            padding: 0 18px;
+            height: 44px;
+            min-height: 44px;
+            min-width: 44px;
+            font-size: 14px !important;
+            font-weight: bold;
+            line-height: 1;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+            .ext-modal-proceed:hover {
+                background-color: var(--dbim-primary-darkest);
+                border-color: var(--dbim-primary-darkest);
+                color: var(--dbim-bg-page);
+            }
+
+            .ext-modal-proceed:active,
+            .ext-modal-proceed:focus-visible {
+                outline: 2px solid var(--dbim-link-color);
+                outline-offset: 2px;
+            }
+    </style>
+
+
 </head>
 <body>
 
@@ -1068,7 +1183,7 @@
         <div class="gx-topbar">
             <div class="gx-container gx-topbar-inner">
 
-                
+
 
                 <div class="gx-tools">
 
@@ -1206,8 +1321,8 @@
 
                 <div class="gx-logos">
                     @*<a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
-                <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
-            </a>*@
+                            <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
+                        </a>*@
 
                     <a class="gx-logo-link" href="@Url.Action("Index", "Home")" title="Hindustan Copper Limited - Home">
                         <img class="gx-logo" src="@Url.VersionedImage("~/Content/img/logo2.png")" alt="Hindustan Copper Limited" decoding="async">
@@ -1222,10 +1337,10 @@
                     </button>
                 </form>
                 @*<a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="Digital India">
-            <img src="~/Content/icon/Digital_India.svg" alt="Digital India" loading="lazy" decoding="async" style=" height: 84px;">
-        </a>*@
+                        <img src="~/Content/icon/Digital_India.svg" alt="Digital India" loading="lazy" decoding="async" style=" height: 84px;">
+                    </a>*@
 
-                <a class="gx--login--btn" href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
+                <a class="gx--login--btn external-alert-link" href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
                     <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
                 </a>
 
@@ -1586,22 +1701,22 @@
         <div class="dbim-container">
             <ul class="logo-list">
                 <li>
-                    <a href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
+                    <a class="external-alert-link" href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
                         <img class="CI-33" src="~/Content/icon/npi_logo_Blue.svg" alt="National Portal of India">
                     </a>
                 </li>
                 <li>
-                    <a href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
+                    <a class="external-alert-link" href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
                         <img src="~/Content/icon/My_Gov.svg" alt="MyGov">
                     </a>
                 </li>
                 <li>
-                    <a href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="Digital India">
+                    <a class="external-alert-link" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="Digital India">
                         <img src="~/Content/icon/Digital_India.svg" alt="Digital India">
                     </a>
                 </li>
                 <li>
-                    <a href="https://www.nic.in" target="_blank" rel="noopener noreferrer" title="National Informatics Centre">
+                    <a class="external-alert-link" href="https://www.nic.in" target="_blank" rel="noopener noreferrer" title="National Informatics Centre">
                         <img src="~/Content/icon/National_Informatics_Centre.svg" alt="National Informatics Centre">
                     </a>
                 </li>
@@ -1635,17 +1750,17 @@
             <div class="footer-right">
                 <h3 class="footer-heading">SUBSCRIBE FOR UPDATES</h3>
                 <div class="social-icons">
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" target="_blank" class="soc_tooltip" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" target="_blank" class="soc_tooltip" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" target="_blank" class="soc_tooltip" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
-                    @*<a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" class="soc_tooltip" href="https://www.linkedin.com/company/96686711/admin/feed/posts/"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>*@
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" target="_blank" class="soc_tooltip" href="https://in.linkedin.com/company/hindustancopper"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" target="_blank" class="soc_tooltip external-alert-link" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" target="_blank" class="soc_tooltip external-alert-link" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" target="_blank" class="soc_tooltip external-alert-link" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
+                    @*<a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" class="soc_tooltip external-alert-link" href="https://www.linkedin.com/company/96686711/admin/feed/posts/"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>*@
+                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" target="_blank" class="soc_tooltip external-alert-link" href="https://in.linkedin.com/company/hindustancopper"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
                 </div>
                 <div class="gov-badges">
-                    <a class="badge-box mygov" href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
+                    <a class="badge-box mygov external-alert-link" href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
                         <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="eager" decoding="async">
                     </a>
-                    <a class="badge-box indiagov" href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
+                    <a class="badge-box indiagov external-alert-link" href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
                         <img class="CI-33" src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="eager" decoding="async">
                     </a>
                 </div>
@@ -1665,7 +1780,23 @@
         <a class="scrollToTop" href="#" aria-label="Scroll to top"><img class="dbim--icon" src="../content/icon/Arrow_Downward.svg" alt="Scroll To Top" loading="lazy" decoding="async"></a>
     </footer>
 
-  
+
+    <div id="externalLinkModal" class="ext-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="extModalTitle">
+        <div class="ext-modal-box">
+            <div class="ext-modal-header">
+                <h4 id="extModalTitle">Alert</h4>
+                <button type="button" id="extModalCloseBtn" class="ext-modal-close" aria-label="Close alert">&times;</button>
+            </div>
+            <div class="ext-modal-body">
+                You are being redirected to the external website. Are you sure?
+            </div>
+            <div>
+                <button type="button" id="extModalProceedBtn" class="ext-modal-proceed">Yes, Proceed</button>
+            </div>
+        </div>
+    </div>
+
+
 
     <script src="@Url.Content("~/Content/js/jquery-last-min.js")"></script>
     <script type="text/javascript" src="@Url.Content("~/Content/js/jquery.bootstrap.newsbox.min.js")"></script>
@@ -2069,5 +2200,64 @@
             });
         });
     </script>
+
+
+    <script>
+        (function () {
+            var modal = document.getElementById('externalLinkModal');
+            var proceedBtn = document.getElementById('extModalProceedBtn');
+            var closeBtn = document.getElementById('extModalCloseBtn');
+            var pendingUrl = '';
+            var lastTrigger = null;
+
+            modal.setAttribute('tabindex', '-1');
+
+            function openExternalModal(url, triggerEl) {
+                pendingUrl = url;
+                lastTrigger = triggerEl;
+                modal.classList.add('is-open');
+                modal.focus({ preventScroll: true });
+            }
+
+            function closeExternalModal() {
+                modal.classList.remove('is-open');
+                pendingUrl = '';
+                if (lastTrigger) {
+                    lastTrigger.focus();
+                }
+            }
+
+            document.querySelectorAll('.external-alert-link').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    openExternalModal(this.href, this);
+                });
+            });
+
+            proceedBtn.addEventListener('click', function () {
+                if (pendingUrl) {
+                    window.open(pendingUrl, '_blank', 'noopener,noreferrer');
+                }
+                closeExternalModal();
+            });
+
+            closeBtn.addEventListener('click', closeExternalModal);
+
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) {
+                    closeExternalModal();
+                }
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+                    closeExternalModal();
+                }
+            });
+        })();
+    </script>
+
+
+
 </body>
 </html>
