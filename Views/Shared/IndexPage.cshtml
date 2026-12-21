@@ -6188,7 +6188,7 @@
 
     @*Voice Search*@
     <script>
-    (function () {
+        (function () {
 
             'use strict';
 
@@ -6294,64 +6294,6 @@
 
                 };
 
-
-    <script>
-        /* =========================================
-           REGION SEARCH FUNCTIONALITY
-           ========================================= */
-
-        (function () {
-
-            var regionOptions = document.getElementById('regionOptions');
-            var regionGo = document.getElementById('regionGo');
-
-            if (!regionOptions || !regionGo) return;
-
-            // Get Selected Regions
-            function getSelectedRegions() {
-
-                return Array.from(
-                    regionOptions.querySelectorAll(
-                        'input[type="checkbox"]:checked'
-                    )
-                ).map(function (checkbox) {
-                    return checkbox.value;
-                });
-            }
-
-            // Find HCL Units
-            regionGo.addEventListener('click', function (event) {
-
-                var selectedRegions = getSelectedRegions();
-
-                if (selectedRegions.length === 0) {
-
-                    event.preventDefault();
-
-                    var nearestResult = document.getElementById('nearestResult');
-
-                    if (nearestResult) {
-                        nearestResult.textContent =
-                            'Please select at least one State / Region.';
-                    }
-
-                    return;
-                }
-
-                // Convert selected regions into the existing search format
-                var searchTerms = selectedRegions.flatMap(function (region) {
-                    return region.split('|');
-                });
-
-                var keywordInput = document.getElementById('fltKeyword');
-
-                if (keywordInput) {
-                    keywordInput.value = searchTerms.join(' ');
-                }
-
-                // IMPORTANT:
-                // Your existing HCL search/filter function must execute here.
-            });
 
                 recognition.onerror = function (event) {
 
