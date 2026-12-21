@@ -2122,42 +2122,139 @@
             </div>
 
             <!-- Right Section: Socials, Badges & Last Updated -->
+            @*<div class="footer-right">
+            <h3 class="footer-heading">अपडेट प्राप्त करने के लिए सदस्यता लें</h3>
+            <div class="social-icons">
+                <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" target="_blank" class="soc_tooltip external-alert-link" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
+                <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" target="_blank" class="soc_tooltip external-alert-link" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
+                <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" target="_blank" class="soc_tooltip external-alert-link" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
+                <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" target="_blank" class="soc_tooltip external-alert-link" href="https://in.linkedin.com/company/hindustancopper"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
+            </div>
+
+            <div class="gov-badges">
+                <a class="badge-box mygov external-alert-link" href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
+                    <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="eager" decoding="async">
+                </a>
+                <a class="badge-box indiagov external-alert-link" href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
+                    <img class="CI-33" src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="eager" decoding="async">
+                </a>
+            </div>
+            <p class="last-updated"><strong>आगंतुक : </strong> @ApplicationInstance.Application["NoOfVisitors"]</p>
+            <p class="last-updated">
+                <strong>अंतिम अपडेट :</strong>
+                @if (ApplicationInstance.Application["lastUpdated"] != null)
+                {
+                    DateTime publishedDate = (DateTime)ApplicationInstance.Application["lastUpdated"];
+
+                    @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
+                }
+            </p>
+        </div>*@
+            <!-- Right Section: Socials, Badges & Last Updated -->
             <div class="footer-right">
+
                 <h3 class="footer-heading">अपडेट प्राप्त करने के लिए सदस्यता लें</h3>
 
                 <div class="social-icons">
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" target="_blank" class="soc_tooltip external-alert-link" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
 
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" target="_blank" class="soc_tooltip external-alert-link" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
+                    <!-- Twitter / X -->
+                    <a rel="noopener noreferrer"
+                       aria-label="ट्विटर"
+                       target="_blank"
+                       class="soc_tooltip external-alert-link"
+                       href="https://twitter.com/copper_ltd">
 
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" target="_blank" class="soc_tooltip external-alert-link" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
+                        <img class="dbim-icon"
+                             src="~/Content/icon/X.svg"
+                             alt="ट्विटर" />
+                    </a>
 
-                    @*<a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" class="soc_tooltip external-alert-link" href="https://www.linkedin.com/company/96686711/admin/feed/posts/"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>*@
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" target="_blank" class="soc_tooltip external-alert-link" href="https://in.linkedin.com/company/hindustancopper"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
+                    <!-- Instagram -->
+                    <a rel="noopener noreferrer"
+                       aria-label="इंस्टाग्राम"
+                       target="_blank"
+                       class="soc_tooltip external-alert-link"
+                       href="https://www.instagram.com/hindustancopper/">
+
+                        <img class="dbim-icon"
+                             src="~/Content/icon/Instagram.svg"
+                             alt="इंस्टाग्राम" />
+                    </a>
+
+                    <!-- Facebook -->
+                    <a rel="noopener noreferrer"
+                       aria-label="फेसबुक"
+                       target="_blank"
+                       class="soc_tooltip external-alert-link"
+                       href="https://www.facebook.com/hindcopper/">
+
+                        <img class="dbim-icon"
+                             src="~/Content/icon/Facebook.svg"
+                             alt="फेसबुक" />
+                    </a>
+
+                    <!-- LinkedIn -->
+                    <a rel="noopener noreferrer"
+                       aria-label="लिंक्डइन"
+                       target="_blank"
+                       class="soc_tooltip external-alert-link"
+                       href="https://in.linkedin.com/company/hindustancopper">
+
+                        <img class="dbim-icon"
+                             src="~/Content/icon/LinkedIn.svg"
+                             alt="लिंक्डइन" />
+                    </a>
+
                 </div>
 
                 <div class="gov-badges">
-                    <a class="badge-box mygov external-alert-link" href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
-                        <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="eager" decoding="async">
+
+                    <!-- MyGov -->
+                    <a class="badge-box mygov external-alert-link"
+                       href="https://mygov.in"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="माय गवर्नमेंट">
+
+                        <img src="~/Content/icon/My_Gov.svg"
+                             alt="माय गवर्नमेंट"
+                             loading="eager"
+                             decoding="async">
                     </a>
 
-                    <a class="badge-box indiagov external-alert-link" href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
-                        <img class="CI-33" src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="eager" decoding="async">
+                    <!-- National Portal of India -->
+                    <a class="badge-box indiagov external-alert-link"
+                       href="https://india.gov.in"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="भारत का राष्ट्रीय पोर्टल">
+
+                        <img class="CI-33"
+                             src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")"
+                             alt="भारत का राष्ट्रीय पोर्टल"
+                             loading="eager"
+                             decoding="async">
                     </a>
+
                 </div>
 
-                <p class="last-updated"><strong>आगंतुक : </strong> @ApplicationInstance.Application["NoOfVisitors"]</p>
+                <p class="last-updated">
+                    <strong>आगंतुक : </strong>
+                    @ApplicationInstance.Application["NoOfVisitors"]
+                </p>
 
-                @*<p class="last-updated"><strong>अंतिम अपडेट :</strong> @ApplicationInstance.Application["lastUpdated"]</p>*@
                 <p class="last-updated">
                     <strong>अंतिम अपडेट :</strong>
+
                     @if (ApplicationInstance.Application["lastUpdated"] != null)
                     {
-                        DateTime publishedDate = (DateTime)ApplicationInstance.Application["lastUpdated"];
+                        DateTime publishedDate =
+                            (DateTime)ApplicationInstance.Application["lastUpdated"];
 
                         @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
                     }
                 </p>
+
             </div>
         </div>
 
