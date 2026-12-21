@@ -217,6 +217,121 @@
     }
 </style>
 
+
+<style>
+    .ext-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 9999;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 35px;
+    }
+
+        .ext-modal-overlay.is-open {
+            display: flex;
+        }
+
+    .ext-modal-box {
+        background: var(--dbim-bg-page);
+        width: 92%;
+        max-width: 560px;
+        border: 1px solid var(--dbim-gray-01);
+        border-radius: 4px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        padding: 12px 24px 24px;
+        position: relative;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--dbim-bg-surface);
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+    }
+
+        .ext-modal-header h4 {
+            margin: 10px 0 0 0;
+            font-size: 16px !important;
+            font-weight: bold;
+            color: var(--dbim-primary-dark);
+        }
+
+    .ext-modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        margin-top: -6px;
+        margin-right: -12px;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        font-size: 22px !important;
+        line-height: 1;
+        color: var(--dbim-text-body);
+        cursor: pointer;
+        padding: 0;
+    }
+
+        .ext-modal-close:hover {
+            background-color: var(--dbim-primary-lightest);
+            color: var(--dbim-primary-dark);
+        }
+
+        .ext-modal-close:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+
+    .ext-modal-body {
+        font-size: 14px !important;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-proceed {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--dbim-primary-dark);
+        color: var(--dbim-bg-page);
+        border: 1px solid var(--dbim-primary-dark);
+        border-radius: 4px;
+        padding: 0 18px;
+        height: 44px;
+        min-height: 44px;
+        min-width: 44px;
+        font-size: 14px !important;
+        font-weight: bold;
+        line-height: 1;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+        .ext-modal-proceed:hover {
+            background-color: var(--dbim-primary-darkest);
+            border-color: var(--dbim-primary-darkest);
+            color: var(--dbim-bg-page);
+        }
+
+        .ext-modal-proceed:active,
+        .ext-modal-proceed:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+</style>
+
+
 <div class="col-lg-12">
 
     <h1>निविदा सूची</h1>
@@ -229,7 +344,7 @@
             <!-- External e-Procurement portal link -->
             <p style="font-weight:bold; text-align:right;">
                 निविदाएं निम्नलिखित ई-प्रोक्योरमेंट पोर्टल पर भी उपलब्ध हैं:
-                <a href="https://eprocure.gov.in/cppp/"
+                <a class="external-alert-link" href="https://eprocure.gov.in/cppp/"
                    style="color:#0D6EFD;"
                    target="_blank"
                    rel="noopener noreferrer">
@@ -386,6 +501,20 @@
 
 </div>
 
+<div id="externalLinkModal" class="ext-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="extModalTitle">
+    <div class="ext-modal-box">
+        <div class="ext-modal-header">
+            <h4 id="extModalTitle">चेतावनी</h4>
+            <button type="button" id="extModalCloseBtn" class="ext-modal-close" aria-label="Close alert">&times;</button>
+        </div>
+        <div class="ext-modal-body">
+            आपको बाहरी वेबसाइट पर भेजा जा रहा है। क्या आप सुनिश्चित हैं?
+        </div>
+        <div>
+            <button type="button" id="extModalProceedBtn" class="ext-modal-proceed">हाँ, आगे बढ़ें</button>
+        </div>
+    </div>
+</div>
 
 <!-- Popup dialog container retained for existing page compatibility -->
 <div id="dialog" style="display:none;">
@@ -405,34 +534,91 @@
 
 <script type="text/javascript">
 
-        // Opens the tender details in a separate browser window.
-        function newPopup(url) {
+    // Opens the tender details in a separate browser window.
+    function newPopup(url) {
 
-            var h = 700;
-            var w = 900;
+        var h = 700;
+        var w = 900;
 
-            var y = window.outerHeight / 2 +
-                window.screenY - (h / 2);
+        var y = window.outerHeight / 2 +
+            window.screenY - (h / 2);
 
-            var x = window.outerWidth / 2 +
-                window.screenX - (w / 2);
+        var x = window.outerWidth / 2 +
+            window.screenX - (w / 2);
 
-            var popupWindow = window.open(
-                url,
-                "TenderDetails",
-                'scrollbars=yes,resizable=yes,width=' + w +
-                ',height=' + h +
-                ',top=' + y +
-                ',left=' + x
-            );
+        var popupWindow = window.open(
+            url,
+            "TenderDetails",
+            'scrollbars=yes,resizable=yes,width=' + w +
+            ',height=' + h +
+            ',top=' + y +
+            ',left=' + x
+        );
 
-            // Fallback when the browser blocks the popup.
-            if (!popupWindow) {
+        // Fallback when the browser blocks the popup.
+        if (!popupWindow) {
 
-                window.location.href = url;
-
-            }
+            window.location.href = url;
 
         }
 
+    }
+
 </script>
+
+
+<script>
+    (function () {
+        var modal = document.getElementById('externalLinkModal');
+        var proceedBtn = document.getElementById('extModalProceedBtn');
+        var closeBtn = document.getElementById('extModalCloseBtn');
+        var pendingUrl = '';
+        var lastTrigger = null;
+
+        modal.setAttribute('tabindex', '-1');
+
+        function openExternalModal(url, triggerEl) {
+            pendingUrl = url;
+            lastTrigger = triggerEl;
+            modal.classList.add('is-open');
+            modal.focus({ preventScroll: true });
+        }
+
+        function closeExternalModal() {
+            modal.classList.remove('is-open');
+            pendingUrl = '';
+            if (lastTrigger) {
+                lastTrigger.focus();
+            }
+        }
+
+        document.querySelectorAll('.external-alert-link').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                openExternalModal(this.href, this);
+            });
+        });
+
+        proceedBtn.addEventListener('click', function () {
+            if (pendingUrl) {
+                window.open(pendingUrl, '_blank', 'noopener,noreferrer');
+            }
+            closeExternalModal();
+        });
+
+        closeBtn.addEventListener('click', closeExternalModal);
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeExternalModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+                closeExternalModal();
+            }
+        });
+    })();
+</script>
+
