@@ -2916,10 +2916,8 @@
 
         #regionSelect {
             width: 100%;
-            max-width: 525px;
+            max-width: 430px;
             min-height: 40px;
-            padding: 8px 12px;
-            border: 1px solid #C6C6C6;
             border-radius: 4px;
             box-sizing: border-box;
         }
@@ -3037,6 +3035,175 @@
                 outline: 2px solid var(--dbim-link-color);
                 outline-offset: 2px;
             }
+    </style>
+
+
+    <style>
+
+        /* =====================================================
+        HCL FILTER & SORT - DBIM V3
+        ===================================================== */
+
+
+        /* =========================================
+        Multi-select Dropdown Container
+        ========================================= */
+
+        .hcl-multiselect {
+            position: relative;
+            width: 100%;
+        }
+
+
+        /* =========================================
+        Multi-select Dropdown Button
+        ========================================= */
+
+        .hcl-multiselect-btn {
+            width: 100%;
+            min-height: 42px;
+            padding: 9px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background-color: #FFFFFF;
+            color: #150202;
+            border: 1px solid #916100;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: left;
+            font: inherit;
+        }
+
+            .hcl-multiselect-btn:hover {
+                background-color: #FFEECC;
+            }
+
+            .hcl-multiselect-btn:focus-visible {
+                outline: 2px solid #0D6EFD;
+                outline-offset: 3px;
+            }
+
+        .hcl-selected-text {
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+
+        /* =========================================
+        Multi-select Options Panel
+        ========================================= */
+
+        .hcl-multiselect-options {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            width: 100%;
+            min-width: 190px;
+            max-height: 230px;
+            overflow-y: auto;
+            padding: 8px 12px;
+            background-color: #FFFFFF;
+            color: #150202;
+            border: 1px solid #916100;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+        }
+
+            /* Respect HTML hidden attribute */
+
+            .hcl-multiselect-options[hidden] {
+                display: none;
+            }
+
+
+            /* =========================================
+        Multi-select Checkbox Labels
+        ========================================= */
+
+            .hcl-multiselect-options label {
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                padding: 9px 4px;
+                margin: 0;
+                color: #150202;
+                cursor: pointer;
+            }
+
+                .hcl-multiselect-options label:hover {
+                    background-color: #FFEECC;
+                }
+
+
+            /* =========================================
+        Checkbox Styling
+        ========================================= */
+
+            .hcl-multiselect-options input[type="checkbox"] {
+                width: 18px;
+                height: 18px;
+                accent-color: #916100;
+                flex-shrink: 0;
+                cursor: pointer;
+            }
+
+                .hcl-multiselect-options input[type="checkbox"]:focus-visible {
+                    outline: 2px solid #0D6EFD;
+                    outline-offset: 3px;
+                }
+
+
+
+        /* =========================================
+        Reset Filters Button
+        ========================================= */
+
+        #fltReset {
+            min-height: 42px;
+            padding: 9px 18px;
+        }
+
+
+        /* =========================================
+        Responsive Design
+        ========================================= */
+
+        @@media (max-width: 768px) {
+
+            .hcl-toolbar-inner {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .hcl-field {
+                width: 100%;
+                min-width: 100%;
+            }
+
+            .hcl-multiselect {
+                width: 100%;
+            }
+
+            .hcl-field-btn button {
+                width: 100%;
+            }
+        }
+
+
+        /* =========================================
+        Reduced Motion Accessibility
+        ========================================= */
+
+        @@media (prefers-reduced-motion: reduce) {
+
+            .hcl-apply-btn {
+                transition: none;
+            }
+        }
     </style>
 
 
@@ -3562,54 +3729,256 @@
         @{Html.RenderAction("TopNews", "Home");}
 
         <!-- ===== UX4G: Filter & sort for lists / tables ===== -->
+        @*<section class="hcl-toolbar" id="filterModule" aria-labelledby="filterHeading">
+                <div class="hcl-toolbar-inner">
+                    <div id="filterHeading"><img class="dbim--icon" src="/Content/icon/Checklist.svg" alt="Checklist"> फ़िल्टर और क्रमबद्ध करें</div>
+                    <div class="hcl-field">
+                        <label for="fltKeyword" class="hcl-label">कीवर्ड</label>
+                        <input type="text" id="fltKeyword" placeholder="कीवर्ड खोजें" autocomplete="off">
+                    </div>
+
+                    <div class="hcl-field">
+                        <label for="fltCategory" class="hcl-label">श्रेणी</label>
+                        <select id="fltCategory">
+                            <option value="">सभी श्रेणियाँ</option>
+                            <option value="tender">निविदाएँ</option>
+                            <option value="notice">सूचनाएँ</option>
+                            <option value="news">समाचार / प्रेस</option>
+                            <option value="document">दस्तावेज़</option>
+                        </select>
+                    </div>
+
+                    <div class="hcl-field">
+                        <label for="fltDept" class="hcl-label">विभाग</label>
+                        <select id="fltDept">
+                            <option value="">सभी विभाग</option>
+                            <option value="mining">खनन</option>
+                            <option value="finance">वित्त</option>
+                            <option value="hr">मानव संसाधन</option>
+                            <option value="legal">विधि</option>
+                            <option value="marketing">विपणन</option>
+                            <option value="vigilance">सतर्कता</option>
+                        </select>
+                    </div>
+
+                    <div class="hcl-field">
+                        <label for="fltSort" class="hcl-label">क्रमबद्ध करें</label>
+                        <select id="fltSort">
+                            <option value="default">डिफ़ॉल्ट क्रम</option>
+                            <option value="newest">दिनांक: नवीनतम पहले</option>
+                            <option value="oldest">दिनांक: पुराने पहले</option>
+                            <option value="az">शीर्षक: अ से ज्ञ</option>
+                            <option value="za">शीर्षक: ज्ञ से अ</option>
+                        </select>
+                    </div>
+
+                    <div class="hcl-field hcl-field-btn"><button type="button" class="ux4g-btn" id="fltReset"> रीसेट फ़िल्टर</button></div>
+                </div>
+                <p id="fltStatus" role="status" aria-live="polite" class="sr-only"></p>
+            </section>*@
+
+
+
+
+
         <section class="hcl-toolbar" id="filterModule" aria-labelledby="filterHeading">
+
             <div class="hcl-toolbar-inner">
-                <div id="filterHeading"><img class="dbim--icon" src="/Content/icon/Checklist.svg" alt="Checklist"> फ़िल्टर और क्रमबद्ध करें</div>
-                <div class="hcl-field">
-                    <label for="fltKeyword" class="hcl-label">कीवर्ड</label>
-                    <input type="text" id="fltKeyword" placeholder="कीवर्ड खोजें" autocomplete="off">
+
+                <!-- Heading -->
+                <div id="filterHeading">
+                    <img class="dbim--icon"
+                         src="/Content/icon/Checklist.svg"
+                         alt="">
+                    फ़िल्टर और क्रमबद्ध करें
                 </div>
 
+                <!-- Keyword -->
                 <div class="hcl-field">
-                    <label for="fltCategory" class="hcl-label">श्रेणी</label>
-                    <select id="fltCategory">
-                        <option value="">सभी श्रेणियाँ</option>
-                        <option value="tender">निविदाएँ</option>
-                        <option value="notice">सूचनाएँ</option>
-                        <option value="news">समाचार / प्रेस</option>
-                        <option value="document">दस्तावेज़</option>
-                    </select>
+
+                    <label for="fltKeyword" class="hcl-label">
+                        कीवर्ड
+                    </label>
+
+                    <input type="text"
+                           id="fltKeyword"
+                           placeholder="कीवर्ड खोजें"
+                           autocomplete="off">
+
                 </div>
 
+                <!-- Category Multi-select Dropdown -->
                 <div class="hcl-field">
-                    <label for="fltDept" class="hcl-label">विभाग</label>
-                    <select id="fltDept">
-                        <option value="">सभी विभाग</option>
-                        <option value="mining">खनन</option>
-                        <option value="finance">वित्त</option>
-                        <option value="hr">मानव संसाधन</option>
-                        <option value="legal">विधि</option>
-                        <option value="marketing">विपणन</option>
-                        <option value="vigilance">सतर्कता</option>
-                    </select>
+
+                    <label class="hcl-label" id="categoryLabel">
+                        श्रेणी
+                    </label>
+
+                    <div class="hcl-multiselect" id="fltCategory">
+
+                        <button type="button"
+                                class="hcl-multiselect-btn"
+                                aria-expanded="false"
+                                aria-controls="categoryOptions"
+                                aria-labelledby="categoryLabel categorySelectedText">
+
+                            <span class="hcl-selected-text"
+                                  id="categorySelectedText">
+                                सभी श्रेणियाँ
+                            </span>
+
+                            <span aria-hidden="true">&#9662;</span>
+
+                        </button>
+
+                        <div class="hcl-multiselect-options"
+                             id="categoryOptions"
+                             role="group"
+                             aria-labelledby="categoryLabel"
+                             hidden>
+
+                            <label>
+                                <input type="checkbox" value="tender">
+                                निविदाएँ
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="notice">
+                                सूचनाएँ
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="news">
+                                समाचार / प्रेस विज्ञप्तियाँ
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="document">
+                                दस्तावेज़
+                            </label>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
+                <!-- Department Multi-select Dropdown -->
                 <div class="hcl-field">
-                    <label for="fltSort" class="hcl-label">क्रमबद्ध करें</label>
+
+                    <label class="hcl-label" id="departmentLabel">
+                        विभाग
+                    </label>
+
+                    <div class="hcl-multiselect" id="fltDept">
+
+                        <button type="button"
+                                class="hcl-multiselect-btn"
+                                aria-expanded="false"
+                                aria-controls="departmentOptions"
+                                aria-labelledby="departmentLabel departmentSelectedText">
+
+                            <span class="hcl-selected-text"
+                                  id="departmentSelectedText">
+                                सभी विभाग
+                            </span>
+
+                            <span aria-hidden="true">&#9662;</span>
+
+                        </button>
+
+                        <div class="hcl-multiselect-options"
+                             id="departmentOptions"
+                             role="group"
+                             aria-labelledby="departmentLabel"
+                             hidden>
+
+                            <label>
+                                <input type="checkbox" value="mining">
+                                खनन
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="finance">
+                                वित्त
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="hr">
+                                मानव संसाधन
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="legal">
+                                विधि
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="marketing">
+                                विपणन
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="vigilance">
+                                सतर्कता
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Sort -->
+                <div class="hcl-field">
+
+                    <label for="fltSort" class="hcl-label">
+                        क्रमबद्ध करें
+                    </label>
+
                     <select id="fltSort">
+
                         <option value="default">डिफ़ॉल्ट क्रम</option>
                         <option value="newest">दिनांक: नवीनतम पहले</option>
-                        <option value="oldest">दिनांक: पुराने पहले</option>
+                        <option value="oldest">दिनांक: सबसे पुराना पहले</option>
                         <option value="az">शीर्षक: अ से ज्ञ</option>
                         <option value="za">शीर्षक: ज्ञ से अ</option>
+
                     </select>
+
                 </div>
 
-                <div class="hcl-field hcl-field-btn"><button type="button" class="ux4g-btn" id="fltReset"> रीसेट फ़िल्टर</button></div>
-            </div>
-            <p id="fltStatus" role="status" aria-live="polite" class="sr-only"></p>
-        </section>
+                <!-- Apply Filters -->
+                <div class="hcl-field hcl-field-btn">
 
+                    <button type="button"
+                            class="ux4g-btn"
+                            id="fltApply">
+                        फ़िल्टर लागू
+                    </button>
+
+                </div>
+
+                <!-- Reset Filters -->
+                <div class="hcl-field hcl-field-btn">
+
+                    <button type="button"
+                            class="ux4g-btn"
+                            id="fltReset">
+                        फ़िल्टर रीसेट
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Accessible status message -->
+            <p id="fltStatus"
+               role="status"
+               aria-live="polite"
+               class="sr-only"></p>
+
+        </section>
 
 
 
@@ -3741,28 +4110,81 @@
                         </a>
                     </div>
 
+
                     <div class="hcl-row">
-                        <label for="regionSelect" class="hcl-label hcl-label-block">
+
+                        <label class="hcl-label hcl-label-block" id="regionLabel">
                             अपना राज्य / क्षेत्र चुनें
                         </label>
-                        <select id="regionSelect">
-                            <option value="">या अपना राज्य / क्षेत्र चुनें</option>
-                            @*<option value="west bengal|kolkata">पश्चिम बंगाल (कॉर्पोरेट कार्यालय)</option>*@
-                            <option value="rajasthan|khetri">राजस्थान (खेतड़ी)</option>
-                            <option value="madhya pradesh|malanjkhand">मध्य प्रदेश (मलाजखंड)</option>
-                            <option value="jharkhand|ghatsila|surda|mosaboni">झारखंड (घाटशिला)</option>
-                            <option value="maharashtra|taloja">महाराष्ट्र (तलोजा)</option>
-                            <option value="gujarat|jhagadia">गुजरात (झगड़िया)</option>
-                        </select>
+
+                        <div class="hcl-multiselect" id="regionSelect">
+
+                            <button type="button"
+                                    class="hcl-multiselect-btn"
+                                    aria-expanded="false"
+                                    aria-controls="regionOptions"
+                                    aria-labelledby="regionLabel regionSelectedText">
+
+                                <span class="hcl-selected-text" id="regionSelectedText">
+                                    या अपना राज्य / क्षेत्र चुनें
+                                </span>
+
+                                <span aria-hidden="true">&#9662;</span>
+
+                            </button>
+
+                            <div class="hcl-multiselect-options"
+                                 id="regionOptions"
+                                 role="group"
+                                 aria-labelledby="regionLabel"
+                                 hidden>
+
+                                @*<label>
+                                        <input type="checkbox" value="west bengal|kolkata">
+                                        पश्चिम बंगाल (कॉर्पोरेट कार्यालय)
+                                    </label>*@
+
+                                <label>
+                                    <input type="checkbox" value="rajasthan|khetri">
+                                    राजस्थान (खेतड़ी)
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" value="madhya pradesh|malanjkhand">
+                                    मध्य प्रदेश (मलाजखंड)
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" value="jharkhand|ghatsila|surda|mosaboni">
+                                    झारखंड (घाटशिला)
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" value="maharashtra|taloja">
+                                    महाराष्ट्र (तलोजा)
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" value="gujarat|jhagadia">
+                                    गुजरात (झगड़िया)
+                                </label>
+
+                            </div>
+
+                        </div>
 
                         <a class="ux4g-btn" href="#filterModule" id="regionGo">
                             एचसीएल इकाइयाँ खोजें
                         </a>
 
-                        <button type="button" class="ux4g-btn" id="NearestH_HCLReset">
+                        <button type="button"
+                                class="ux4g-btn"
+                                id="NearestHCLReset">
                             फ़िल्टर रीसेट
                         </button>
+
                     </div>
+
 
                     <p id="nearestResult" role="status" aria-live="polite">
                         निकटतम इकाई देखने के लिए कोई क्षेत्र चुनें या अपने स्थान की अनुमति दें।
@@ -5857,6 +6279,227 @@
                     closeExternalModal();
                 }
             });
+        })();
+    </script>
+
+
+    <script>
+
+        /* =========================================
+           Multi-select Dropdown Behaviour
+           ========================================= */
+
+        (function () {
+
+            function initializeMultiSelect(container, defaultText) {
+
+                if (!container) return;
+
+                var button = container.querySelector('.hcl-multiselect-btn');
+                var options = container.querySelector('.hcl-multiselect-options');
+                var selectedText = container.querySelector('.hcl-selected-text');
+
+                if (!button || !options || !selectedText) return;
+
+                function updateText() {
+
+                    var checked = options.querySelectorAll(
+                        'input[type="checkbox"]:checked'
+                    );
+
+                    if (checked.length === 0) {
+                        selectedText.textContent = defaultText;
+                    }
+                    else if (checked.length === 1) {
+                        selectedText.textContent =
+                            checked[0].parentNode.textContent.trim();
+                    }
+                    else {
+                        selectedText.textContent =
+                            checked.length + ' selected';
+                    }
+                }
+
+                button.addEventListener('click', function () {
+
+                    var isOpen =
+                        button.getAttribute('aria-expanded') === 'true';
+
+                    button.setAttribute('aria-expanded', String(!isOpen));
+                    options.hidden = isOpen;
+
+                });
+
+                options.addEventListener('change', updateText);
+
+                document.addEventListener('click', function (event) {
+
+                    if (!container.contains(event.target)) {
+                        options.hidden = true;
+                        button.setAttribute('aria-expanded', 'false');
+                    }
+
+                });
+
+                options.addEventListener('keydown', function (event) {
+
+                    if (event.key === 'Escape') {
+                        options.hidden = true;
+                        button.setAttribute('aria-expanded', 'false');
+                        button.focus();
+                    }
+
+                });
+
+                updateText();
+
+                // Return reset function
+                return function () {
+
+                    options.querySelectorAll(
+                        'input[type="checkbox"]'
+                    ).forEach(function (checkbox) {
+                        checkbox.checked = false;
+                    });
+
+                    options.hidden = true;
+                    button.setAttribute('aria-expanded', 'false');
+
+                    updateText();
+                };
+            }
+
+
+            /* Initialize all three dropdowns */
+
+            var resetCategory = initializeMultiSelect(
+                document.getElementById('fltCategory'),
+                'All categories'
+            );
+
+            var resetDepartment = initializeMultiSelect(
+                document.getElementById('fltDept'),
+                'All departments'
+            );
+
+            var resetRegion = initializeMultiSelect(
+                document.getElementById('regionSelect'),
+                'Or Choose Your State / Region'
+            );
+
+
+            /* =========================================
+               Reset Multi-select Dropdowns
+               ========================================= */
+
+            function resetAllMultiSelects() {
+
+                if (resetCategory) resetCategory();
+
+                if (resetDepartment) resetDepartment();
+
+                if (resetRegion) resetRegion();
+
+            }
+
+
+            /* Filter Reset Button */
+
+            var filterReset = document.getElementById('fltReset');
+
+            if (filterReset) {
+                filterReset.addEventListener('click', resetAllMultiSelects);
+            }
+
+
+            /* Nearest HCL Reset Button */
+
+            var nearestReset = document.getElementById('NearestHCLReset');
+
+            if (nearestReset) {
+                nearestReset.addEventListener('click', function () {
+
+                    resetAllMultiSelects();
+
+                    var keyword = document.getElementById('fltKeyword');
+
+                    if (keyword) {
+                        keyword.value = '';
+                    }
+
+                    var nearestResult = document.getElementById('nearestResult');
+
+                    if (nearestResult) {
+                        nearestResult.textContent =
+                            'Select a region or allow location access to find the nearest HCL unit.';
+                    }
+
+                });
+            }
+
+        })();
+
+    </script>
+
+
+    <script>
+        /* =========================================
+           REGION SEARCH FUNCTIONALITY
+           ========================================= */
+
+        (function () {
+
+            var regionOptions = document.getElementById('regionOptions');
+            var regionGo = document.getElementById('regionGo');
+
+            if (!regionOptions || !regionGo) return;
+
+            // Get Selected Regions
+            function getSelectedRegions() {
+
+                return Array.from(
+                    regionOptions.querySelectorAll(
+                        'input[type="checkbox"]:checked'
+                    )
+                ).map(function (checkbox) {
+                    return checkbox.value;
+                });
+            }
+
+            // Find HCL Units
+            regionGo.addEventListener('click', function (event) {
+
+                var selectedRegions = getSelectedRegions();
+
+                if (selectedRegions.length === 0) {
+
+                    event.preventDefault();
+
+                    var nearestResult = document.getElementById('nearestResult');
+
+                    if (nearestResult) {
+                        nearestResult.textContent =
+                            'Please select at least one State / Region.';
+                    }
+
+                    return;
+                }
+
+                // Convert selected regions into the existing search format
+                var searchTerms = selectedRegions.flatMap(function (region) {
+                    return region.split('|');
+                });
+
+                var keywordInput = document.getElementById('fltKeyword');
+
+                if (keywordInput) {
+                    keywordInput.value = searchTerms.join(' ');
+                }
+
+                // IMPORTANT:
+                // Your existing HCL search/filter function must execute here.
+            });
+
         })();
     </script>
 
