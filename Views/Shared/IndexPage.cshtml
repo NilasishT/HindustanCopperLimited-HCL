@@ -3397,8 +3397,8 @@
                 </div>
             </div>
         </div>
-    
-        
+
+
     </header>
     <!-- #endregion -->
 
@@ -3657,18 +3657,57 @@
             </section>
 
             <div class="hcl-grid-2">
+                <!--<section class="hcl-card hcl-location" id="locationModule" aria-labelledby="locHeading">
+        <h2 id="locHeading">Find the nearest HCL unit</h2>
+        <p class="hcl-muted">Optional. Your location is used only in your browser.</p>
+        <div class="hcl-row">
+            <button type="button" class="ux4g-btn" id="btnNearest"><img class="dbim-icon" src="~/Content/icon/Location.svg" alt="Location" /> Use my location</button>
+            <a class="hcl-btn-ghost" href="@Url.Action("PlantsandOffices", "Page")">Plants</a>
+            <a class="hcl-btn-ghost" href="@Url.Action("SalesOffices", "Page")">Offices</a>
+        </div>
+        <div class="hcl-row">
+            <label for="regionSelect" class="hcl-label hcl-label-block">Choose your state / region</label>
+            <select id="regionSelect">
+                <option value="">Or choose your state / region</option>-->
+                @*<option value="west bengal|kolkata">West Bengal (Corporate Office)</option>*@
+                <!--<option value="rajasthan|khetri">Rajasthan (Khetri)</option>
+                <option value="madhya pradesh|malanjkhand">Madhya Pradesh (Malanjkhand)</option>
+                <option value="jharkhand|ghatsila|surda|mosaboni">Jharkhand (Ghatsila)</option>
+                <option value="maharashtra|taloja">Maharashtra (Taloja)</option>
+                <option value="gujarat|jhagadia">Gujarat (Jhagadia)</option>
+            </select>
+            <a class="ux4g-btn" href="#filterModule" id="regionGo">Find HCL units</a>
+            <button type="button" class="ux4g-btn" id="NearestHCLReset"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="Revert"> Reset</button>
+        </div>
+        <p id="nearestResult" role="status" aria-live="polite">Select a region or allow location to see the nearest unit.</p>
+        <div class="hcl-chips" aria-label="Trending">
+            <span class="hcl-chip-label">Trending</span>
+            <a href="@Url.Action("TenderList", "Page")">Latest Tenders</a>
+            <a href="@Url.Action("Other", "Page")">Notices</a>
+            <a href="@Url.Action("PressRelease", "Page")">Press Releases</a>
+            <a href="@Url.Action("Announcement", "Page")">Announcements</a>
+        </div>
+    </section>-->
+
                 <section class="hcl-card hcl-location" id="locationModule" aria-labelledby="locHeading">
-                    <h2 id="locHeading">Find the nearest HCL unit</h2>
-                    <p class="hcl-muted">Optional. Your location is used only in your browser.</p>
+                    <h2 id="locHeading">Find the Nearest HCL Unit</h2>
+                    <p class="hcl-muted">
+                        Optional. Your location is used only in your browser.
+                    </p>
                     <div class="hcl-row">
-                        <button type="button" class="ux4g-btn" id="btnNearest"><img class="dbim-icon" src="~/Content/icon/Location.svg" alt="Location" /> Use my location</button>
+                        <button type="button" class="ux4g-btn" id="btnNearest">
+                            <img class="dbim-icon"  src="~/Content/icon/Location.svg" alt="Location" aria-hidden="true" />
+                            Use My Location
+                        </button>
                         <a class="hcl-btn-ghost" href="@Url.Action("PlantsandOffices", "Page")">Plants</a>
                         <a class="hcl-btn-ghost" href="@Url.Action("SalesOffices", "Page")">Offices</a>
                     </div>
                     <div class="hcl-row">
-                        <label for="regionSelect" class="hcl-label hcl-label-block">Choose your state / region</label>
+                        <label for="regionSelect" class="hcl-label hcl-label-block">
+                            Choose Your State / Region
+                        </label>
                         <select id="regionSelect">
-                            <option value="">Or choose your state / region</option>
+                            <option value="">Or Choose Your State / Region</option>
                             @*<option value="west bengal|kolkata">West Bengal (Corporate Office)</option>*@
                             <option value="rajasthan|khetri">Rajasthan (Khetri)</option>
                             <option value="madhya pradesh|malanjkhand">Madhya Pradesh (Malanjkhand)</option>
@@ -3676,16 +3715,41 @@
                             <option value="maharashtra|taloja">Maharashtra (Taloja)</option>
                             <option value="gujarat|jhagadia">Gujarat (Jhagadia)</option>
                         </select>
-                        <a class="ux4g-btn" href="#filterModule" id="regionGo">Find HCL units</a>
-                        <button type="button" class="ux4g-btn" id="NearestHCLReset"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="Revert"> Reset</button>
+
+                        <a class="ux4g-btn" href="#filterModule" id="regionGo">
+                            Find HCL Units
+                        </a>
+                        <button type="button" class="ux4g-btn" id="NearestHCLReset">
+                            <img class="dbim-icon" src="/Content/icon/Revert.svg" alt="Revert" aria-hidden="true">
+                            Reset
+                        </button>
                     </div>
-                    <p id="nearestResult" role="status" aria-live="polite">Select a region or allow location to see the nearest unit.</p>
-                    <div class="hcl-chips" aria-label="Trending">
+
+                    <p id="nearestResult" role="status" aria-live="polite">
+                        Select a region or allow location access to find the nearest HCL unit.
+                    </p>
+
+                    <!-- Interactive Map Link -->
+                    <div class="hcl-row">
+                        <a class="ux4g-btn" href="/Page/ContactUs#hclOfficeMap">
+                            <img class="dbim-icon" src="~/Content/icon/Location.svg" alt="Location" aria-hidden="true" />
+                            View All HCL Locations on Interactive Map
+                        </a>
+                    </div>
+                    <div class="hcl-chips" aria-label="Popular Links">
                         <span class="hcl-chip-label">Trending</span>
-                        <a href="@Url.Action("TenderList", "Page")">Latest Tenders</a>
-                        <a href="@Url.Action("Other", "Page")">Notices</a>
-                        <a href="@Url.Action("PressRelease", "Page")">Press Releases</a>
-                        <a href="@Url.Action("Announcement", "Page")">Announcements</a>
+                        <a href="@Url.Action("TenderList", "Page")">
+                            Latest Tenders
+                        </a>
+                        <a href="@Url.Action("Other", "Page")">
+                            Notices
+                        </a>
+                        <a href="@Url.Action("PressRelease", "Page")">
+                            Press Releases
+                        </a>
+                        <a href="@Url.Action("Announcement", "Page")">
+                            Announcements
+                        </a>
                     </div>
                 </section>
 
@@ -3713,7 +3777,7 @@
                 <a class="ux4g-btn ml external-alert-link" id="shMl" href="mailto:?subject=Check%20this%20out&body=I%20thought%20you%20might%20find%20this%20useful." aria-label="Share by email"><img class="dbim-icon" src="~/Content/icon/Email.svg" alt="Email" /></a>
                 <button type="button" class="ux4g-btn" id="shCopy" aria-label="Copy page link"><img class="dbim-icon" src="~/Content/icon/Links.svg" alt="Links" /> Copy link</button>
                 <span id="copyStatus" role="status" aria-live="polite"></span>
-            </div> 
+            </div>
         </section>
         <!-- End Company Profile -->
 
@@ -3750,6 +3814,15 @@
         </div>
     </div>
 
+    @{
+        var helpUrl = Url.Content("~/UploadFile/HCL_Website_Usermanual.pdf");
+
+        var helpDetails = DownloadFileHelper.GetFileDetails(
+            Context.Server,
+            helpUrl,
+            Request.Url
+        );
+    }
 
 
     <footer class="site-footer" lang="en">
@@ -3760,7 +3833,13 @@
                 <ul class="links-grid">
                     <li><a href="@Url.Action("ArcrivedTenderList", "Page")"><span class="chevron">&rsaquo;</span> Archives</a></li>
                     <li><a href="@Url.Action("SiteMap", "Page")" target="_blank"><span class="chevron">&rsaquo;</span> Sitemap</a></li>
-                    <li><a href="../UploadFile/HCL_Website_Usermanual.pdf"><span class="chevron">&rsaquo;</span> Help</a></li>
+                    @*<li><a href="../UploadFile/HCL_Website_Usermanual.pdf"><span class="chevron">&rsaquo;</span> Help</a></li>*@
+                    <li>
+                        <a href="@helpUrl">
+                            <span class="chevron">&rsaquo;</span>
+                            Help (@helpDetails)
+                        </a>
+                    </li>
                     <li><a href="@Url.Action("ContactUs", "Page")"><span class="chevron">&rsaquo;</span> Contact Us</a></li>
                     <li><a href="@Url.Action("WebsitePolicies", "Home")"><span class="chevron">&rsaquo;</span> Website Policies</a></li>
                     <li><a href="@Url.Action("RelatedLink", "Page")"><span class="chevron">&rsaquo;</span> Related Links</a></li>
