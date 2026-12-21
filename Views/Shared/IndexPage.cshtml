@@ -2917,10 +2917,8 @@
 
         #regionSelect {
             width: 100%;
-            max-width: 485px;
+            max-width: 430px;
             min-height: 40px;
-            padding: 8px 12px;
-            border: 1px solid #C6C6C6;
             border-radius: 4px;
             box-sizing: border-box;
         }
@@ -3039,6 +3037,178 @@
                 outline-offset: 2px;
             }
     </style>
+
+
+    <style>
+
+             /* =====================================================
+        HCL FILTER & SORT - DBIM V3
+        ===================================================== */
+
+
+             /* =========================================
+        Multi-select Dropdown Container
+        ========================================= */
+
+             .hcl-multiselect {
+                 position: relative;
+                 width: 100%;
+             }
+
+
+             /* =========================================
+        Multi-select Dropdown Button
+        ========================================= */
+
+             .hcl-multiselect-btn {
+                 width: 100%;
+                 min-height: 42px;
+                 padding: 9px 12px;
+                 display: flex;
+                 justify-content: space-between;
+                 align-items: center;
+                 gap: 10px;
+                 background-color: #FFFFFF;
+                 color: #150202;
+                 border: 1px solid #916100;
+                 border-radius: 5px;
+                 cursor: pointer;
+                 text-align: left;
+                 font: inherit;
+             }
+
+                 .hcl-multiselect-btn:hover {
+                     background-color: #FFEECC;
+                 }
+
+                 .hcl-multiselect-btn:focus-visible {
+                     outline: 2px solid #0D6EFD;
+                     outline-offset: 3px;
+                 }
+
+             .hcl-selected-text {
+                 overflow: hidden;
+                 white-space: nowrap;
+                 text-overflow: ellipsis;
+             }
+
+
+             /* =========================================
+        Multi-select Options Panel
+        ========================================= */
+
+             .hcl-multiselect-options {
+                 position: absolute;
+                 top: calc(100% + 4px);
+                 left: 0;
+                 width: 100%;
+                 min-width: 190px;
+                 max-height: 230px;
+                 overflow-y: auto;
+                 padding: 8px 12px;
+                 background-color: #FFFFFF;
+                 color: #150202;
+                 border: 1px solid #916100;
+                 border-radius: 5px;
+                 box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+                 z-index: 1000;
+             }
+
+                 /* Respect HTML hidden attribute */
+
+                 .hcl-multiselect-options[hidden] {
+                     display: none;
+                 }
+
+
+                 /* =========================================
+        Multi-select Checkbox Labels
+        ========================================= */
+
+                 .hcl-multiselect-options label {
+                     display: flex;
+                     align-items: center;
+                     gap: 9px;
+                     padding: 9px 4px;
+                     margin: 0;
+                     color: #150202;
+                     cursor: pointer;
+                 }
+
+                     .hcl-multiselect-options label:hover {
+                         background-color: #FFEECC;
+                     }
+
+
+                 /* =========================================
+        Checkbox Styling
+        ========================================= */
+
+                 .hcl-multiselect-options input[type="checkbox"] {
+                     width: 18px;
+                     height: 18px;
+                     accent-color: #916100;
+                     flex-shrink: 0;
+                     cursor: pointer;
+                 }
+
+                     .hcl-multiselect-options input[type="checkbox"]:focus-visible {
+                         outline: 2px solid #0D6EFD;
+                         outline-offset: 3px;
+                     }
+
+
+            
+             /* =========================================
+        Reset Filters Button
+        ========================================= */
+
+             #fltReset {
+                 min-height: 42px;
+                 padding: 9px 18px;
+             }
+
+
+             /* =========================================
+        Responsive Design
+        ========================================= */
+
+             @@media (max-width: 768px) {
+
+                 .hcl-toolbar-inner {
+                     align-items: stretch;
+                     flex-direction: column;
+                 }
+
+                 .hcl-field {
+                     width: 100%;
+                     min-width: 100%;
+                 }
+
+                 .hcl-multiselect {
+                     width: 100%;
+                 }
+
+                 .hcl-field-btn button {
+                     width: 100%;
+                 }
+             }
+
+
+             /* =========================================
+        Reduced Motion Accessibility
+        ========================================= */
+
+             @@media (prefers-reduced-motion: reduce) {
+
+                 .hcl-apply-btn {
+                     transition: none;
+                 }
+             }
+    </style>
+
+
+
 </head>
 <body>
 
@@ -3541,52 +3711,253 @@
 
 
         <!-- ===== UX4G: Filter & sort for lists / tables ===== -->
+        @*<section class="hcl-toolbar" id="filterModule" aria-labelledby="filterHeading">
+                <div class="hcl-toolbar-inner">
+                    <div id="filterHeading"><img class="dbim--icon" src="/Content/icon/Checklist.svg" alt="Checklist"> Filter &amp; sort</div>
+                    <div class="hcl-field">
+                        <label for="fltKeyword" class="hcl-label">Keyword</label>
+                        <input type="text" id="fltKeyword" placeholder="Search keyword" autocomplete="off">
+                    </div>
+
+                    <div class="hcl-field">
+                        <label for="fltCategory" class="hcl-label">Category</label>
+                        <select id="fltCategory">
+                            <option value="">All categories</option>
+                            <option value="tender">Tenders</option>
+                            <option value="notice">Notices</option>
+                            <option value="news">News / Press</option>
+                            <option value="document">Documents</option>
+                        </select>
+                    </div>
+
+                    <div class="hcl-field">
+                        <label for="fltDept" class="hcl-label">Department</label>
+                        <select id="fltDept">
+                            <option value="">All departments</option>
+                            <option value="mining">Mining</option>
+                            <option value="finance">Finance</option>
+                            <option value="hr">HR</option>
+                            <option value="legal">Legal</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="vigilance">Vigilance</option>
+                        </select>
+                    </div>
+
+                    <div class="hcl-field">
+                        <label for="fltSort" class="hcl-label">Sort by</label>
+                        <select id="fltSort">
+                            <option value="default">Default order</option>
+                            <option value="newest">Date: newest first</option>
+                            <option value="oldest">Date: oldest first</option>
+                            <option value="az">Title: A to Z</option>
+                            <option value="za">Title: Z to A</option>
+                        </select>
+                    </div>
+
+                    <div class="hcl-field hcl-field-btn"><button type="button" class="ux4g-btn" id="fltReset"> Reset Filters</button></div>
+                </div>
+                <p id="fltStatus" role="status" aria-live="polite" class="sr-only"></p>
+            </section>*@
+
+
+
         <section class="hcl-toolbar" id="filterModule" aria-labelledby="filterHeading">
+
             <div class="hcl-toolbar-inner">
-                <div id="filterHeading"><img class="dbim--icon" src="/Content/icon/Checklist.svg" alt="Checklist"> Filter &amp; sort</div>
-                <div class="hcl-field">
-                    <label for="fltKeyword" class="hcl-label">Keyword</label>
-                    <input type="text" id="fltKeyword" placeholder="Search keyword" autocomplete="off">
+
+                <!-- Heading -->
+                <div id="filterHeading">
+                    <img class="dbim--icon"
+                         src="/Content/icon/Checklist.svg"
+                         alt="">
+                    Filter &amp; sort
                 </div>
 
+                <!-- Keyword -->
                 <div class="hcl-field">
-                    <label for="fltCategory" class="hcl-label">Category</label>
-                    <select id="fltCategory">
-                        <option value="">All categories</option>
-                        <option value="tender">Tenders</option>
-                        <option value="notice">Notices</option>
-                        <option value="news">News / Press</option>
-                        <option value="document">Documents</option>
-                    </select>
+
+                    <label for="fltKeyword" class="hcl-label">
+                        Keyword
+                    </label>
+
+                    <input type="text"
+                           id="fltKeyword"
+                           placeholder="Search keyword"
+                           autocomplete="off">
+
                 </div>
 
+                <!-- Category Multi-select Dropdown -->
                 <div class="hcl-field">
-                    <label for="fltDept" class="hcl-label">Department</label>
-                    <select id="fltDept">
-                        <option value="">All departments</option>
-                        <option value="mining">Mining</option>
-                        <option value="finance">Finance</option>
-                        <option value="hr">HR</option>
-                        <option value="legal">Legal</option>
-                        <option value="marketing">Marketing</option>
-                        <option value="vigilance">Vigilance</option>
-                    </select>
+
+                    <label class="hcl-label" id="categoryLabel">
+                        Category
+                    </label>
+
+                    <div class="hcl-multiselect" id="fltCategory">
+
+                        <button type="button"
+                                class="hcl-multiselect-btn"
+                                aria-expanded="false"
+                                aria-controls="categoryOptions"
+                                aria-labelledby="categoryLabel categorySelectedText">
+
+                            <span class="hcl-selected-text"
+                                  id="categorySelectedText">
+                                All categories
+                            </span>
+
+                            <span aria-hidden="true">&#9662;</span>
+
+                        </button>
+
+                        <div class="hcl-multiselect-options"
+                             id="categoryOptions"
+                             role="group"
+                             aria-labelledby="categoryLabel"
+                             hidden>
+
+                            <label>
+                                <input type="checkbox" value="tender">
+                                Tenders
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="notice">
+                                Notices
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="news">
+                                News / Press
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="document">
+                                Documents
+                            </label>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
+                <!-- Department Multi-select Dropdown -->
                 <div class="hcl-field">
-                    <label for="fltSort" class="hcl-label">Sort by</label>
+
+                    <label class="hcl-label" id="departmentLabel">
+                        Department
+                    </label>
+
+                    <div class="hcl-multiselect" id="fltDept">
+
+                        <button type="button"
+                                class="hcl-multiselect-btn"
+                                aria-expanded="false"
+                                aria-controls="departmentOptions"
+                                aria-labelledby="departmentLabel departmentSelectedText">
+
+                            <span class="hcl-selected-text"
+                                  id="departmentSelectedText">
+                                All departments
+                            </span>
+
+                            <span aria-hidden="true">&#9662;</span>
+
+                        </button>
+
+                        <div class="hcl-multiselect-options"
+                             id="departmentOptions"
+                             role="group"
+                             aria-labelledby="departmentLabel"
+                             hidden>
+
+                            <label>
+                                <input type="checkbox" value="mining">
+                                Mining
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="finance">
+                                Finance
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="hr">
+                                HR
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="legal">
+                                Legal
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="marketing">
+                                Marketing
+                            </label>
+
+                            <label>
+                                <input type="checkbox" value="vigilance">
+                                Vigilance
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Sort -->
+                <div class="hcl-field">
+
+                    <label for="fltSort" class="hcl-label">
+                        Sort by
+                    </label>
+
                     <select id="fltSort">
+
                         <option value="default">Default order</option>
                         <option value="newest">Date: newest first</option>
                         <option value="oldest">Date: oldest first</option>
                         <option value="az">Title: A to Z</option>
                         <option value="za">Title: Z to A</option>
+
                     </select>
+
                 </div>
 
-                <div class="hcl-field hcl-field-btn"><button type="button" class="ux4g-btn" id="fltReset"> Reset Filters</button></div>
+                <!-- Apply Filters -->
+                <div class="hcl-field hcl-field-btn">
+
+                    <button type="button"
+                            class="ux4g-btn"
+                            id="fltApply">
+                        Apply
+                    </button>
+
+                </div>
+
+                <!-- Reset Filters -->
+                <div class="hcl-field hcl-field-btn">
+
+                    <button type="button"
+                            class="ux4g-btn"
+                            id="fltReset">
+                        Reset Filters
+                    </button>
+
+                </div>
+
             </div>
-            <p id="fltStatus" role="status" aria-live="polite" class="sr-only"></p>
+
+            <!-- Accessible status message -->
+            <p id="fltStatus"
+               role="status"
+               aria-live="polite"
+               class="sr-only"></p>
+
         </section>
 
 
@@ -3661,36 +4032,36 @@
 
             <div class="hcl-grid-2">
                 <!--<section class="hcl-card hcl-location" id="locationModule" aria-labelledby="locHeading">
-        <h2 id="locHeading">Find the nearest HCL unit</h2>
-        <p class="hcl-muted">Optional. Your location is used only in your browser.</p>
-        <div class="hcl-row">
-            <button type="button" class="ux4g-btn" id="btnNearest"><img class="dbim-icon" src="~/Content/icon/Location.svg" alt="Location" /> Use my location</button>
-            <a class="hcl-btn-ghost" href="@Url.Action("PlantsandOffices", "Page")">Plants</a>
-            <a class="hcl-btn-ghost" href="@Url.Action("SalesOffices", "Page")">Offices</a>
-        </div>
-        <div class="hcl-row">
-            <label for="regionSelect" class="hcl-label hcl-label-block">Choose your state / region</label>
-            <select id="regionSelect">
-                <option value="">Or choose your state / region</option>-->
+                <h2 id="locHeading">Find the nearest HCL unit</h2>
+                <p class="hcl-muted">Optional. Your location is used only in your browser.</p>
+                <div class="hcl-row">
+                    <button type="button" class="ux4g-btn" id="btnNearest"><img class="dbim-icon" src="~/Content/icon/Location.svg" alt="Location" /> Use my location</button>
+                    <a class="hcl-btn-ghost" href="@Url.Action("PlantsandOffices", "Page")">Plants</a>
+                    <a class="hcl-btn-ghost" href="@Url.Action("SalesOffices", "Page")">Offices</a>
+                </div>
+                <div class="hcl-row">
+                    <label for="regionSelect" class="hcl-label hcl-label-block">Choose your state / region</label>
+                    <select id="regionSelect">
+                        <option value="">Or choose your state / region</option>-->
                 @*<option value="west bengal|kolkata">West Bengal (Corporate Office)</option>*@
                 <!--<option value="rajasthan|khetri">Rajasthan (Khetri)</option>
-                <option value="madhya pradesh|malanjkhand">Madhya Pradesh (Malanjkhand)</option>
-                <option value="jharkhand|ghatsila|surda|mosaboni">Jharkhand (Ghatsila)</option>
-                <option value="maharashtra|taloja">Maharashtra (Taloja)</option>
-                <option value="gujarat|jhagadia">Gujarat (Jhagadia)</option>
-            </select>
-            <a class="ux4g-btn" href="#filterModule" id="regionGo">Find HCL units</a>
-            <button type="button" class="ux4g-btn" id="NearestHCLReset"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="Revert"> Reset</button>
-        </div>
-        <p id="nearestResult" role="status" aria-live="polite">Select a region or allow location to see the nearest unit.</p>
-        <div class="hcl-chips" aria-label="Trending">
-            <span class="hcl-chip-label">Trending</span>
-            <a href="@Url.Action("TenderList", "Page")">Latest Tenders</a>
-            <a href="@Url.Action("Other", "Page")">Notices</a>
-            <a href="@Url.Action("PressRelease", "Page")">Press Releases</a>
-            <a href="@Url.Action("Announcement", "Page")">Announcements</a>
-        </div>
-    </section>-->
+                            <option value="madhya pradesh|malanjkhand">Madhya Pradesh (Malanjkhand)</option>
+                            <option value="jharkhand|ghatsila|surda|mosaboni">Jharkhand (Ghatsila)</option>
+                            <option value="maharashtra|taloja">Maharashtra (Taloja)</option>
+                            <option value="gujarat|jhagadia">Gujarat (Jhagadia)</option>
+                        </select>
+                        <a class="ux4g-btn" href="#filterModule" id="regionGo">Find HCL units</a>
+                        <button type="button" class="ux4g-btn" id="NearestHCLReset"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="Revert"> Reset</button>
+                    </div>
+                    <p id="nearestResult" role="status" aria-live="polite">Select a region or allow location to see the nearest unit.</p>
+                    <div class="hcl-chips" aria-label="Trending">
+                        <span class="hcl-chip-label">Trending</span>
+                        <a href="@Url.Action("TenderList", "Page")">Latest Tenders</a>
+                        <a href="@Url.Action("Other", "Page")">Notices</a>
+                        <a href="@Url.Action("PressRelease", "Page")">Press Releases</a>
+                        <a href="@Url.Action("Announcement", "Page")">Announcements</a>
+                    </div>
+                </section>-->
 
                 <section class="hcl-card hcl-location" id="locationModule" aria-labelledby="locHeading">
                     <h2 id="locHeading">Find the Nearest HCL Unit</h2>
@@ -3699,33 +4070,84 @@
                     </p>
                     <div class="hcl-row">
                         <button type="button" class="ux4g-btn" id="btnNearest">
-                            <img class="dbim-icon"  src="~/Content/icon/Location.svg" alt="Location" aria-hidden="true" />
+                            <img class="dbim-icon" src="~/Content/icon/Location.svg" alt="Location" aria-hidden="true" />
                             Use My Location
                         </button>
                         <a class="hcl-btn-ghost" href="@Url.Action("PlantsandOffices", "Page")">Plants</a>
                         <a class="hcl-btn-ghost" href="@Url.Action("SalesOffices", "Page")">Offices</a>
                     </div>
+
+
                     <div class="hcl-row">
-                        <label for="regionSelect" class="hcl-label hcl-label-block">
+
+                        <label class="hcl-label hcl-label-block" id="regionLabel">
                             Choose Your State / Region
                         </label>
-                        <select id="regionSelect">
-                            <option value="">Or Choose Your State / Region</option>
-                            @*<option value="west bengal|kolkata">West Bengal (Corporate Office)</option>*@
-                            <option value="rajasthan|khetri">Rajasthan (Khetri)</option>
-                            <option value="madhya pradesh|malanjkhand">Madhya Pradesh (Malanjkhand)</option>
-                            <option value="jharkhand|ghatsila|surda|mosaboni">Jharkhand (Ghatsila)</option>
-                            <option value="maharashtra|taloja">Maharashtra (Taloja)</option>
-                            <option value="gujarat|jhagadia">Gujarat (Jhagadia)</option>
-                        </select>
+
+                        <div class="hcl-multiselect" id="regionSelect">
+
+                            <button type="button"
+                                    class="hcl-multiselect-btn"
+                                    aria-expanded="false"
+                                    aria-controls="regionOptions"
+                                    aria-labelledby="regionLabel regionSelectedText">
+
+                                <span class="hcl-selected-text" id="regionSelectedText">
+                                    Or Choose Your State / Region
+                                </span>
+
+                                <span aria-hidden="true">&#9662;</span>
+
+                            </button>
+
+                            <div class="hcl-multiselect-options"
+                                 id="regionOptions"
+                                 role="group"
+                                 aria-labelledby="regionLabel"
+                                 hidden>
+
+                                <label>
+                                    <input type="checkbox" value="rajasthan|khetri">
+                                    Rajasthan (Khetri)
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" value="madhya pradesh|malanjkhand">
+                                    Madhya Pradesh (Malanjkhand)
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" value="jharkhand|ghatsila|surda|mosaboni">
+                                    Jharkhand (Ghatsila)
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" value="maharashtra|taloja">
+                                    Maharashtra (Taloja)
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" value="gujarat|jhagadia">
+                                    Gujarat (Jhagadia)
+                                </label>
+
+                            </div>
+
+                        </div>
 
                         <a class="ux4g-btn" href="#filterModule" id="regionGo">
                             Find HCL Units
                         </a>
-                        <button type="button" class="ux4g-btn" id="NearestHCLReset">
+
+                        <button type="button"
+                                class="ux4g-btn"
+                                id="NearestHCLReset">
                             Reset Filters
                         </button>
+
                     </div>
+
+
 
                     <p id="nearestResult" role="status" aria-live="polite">
                         Select a region or allow location access to find the nearest HCL unit.
@@ -3857,32 +4279,32 @@
             </div>
             <!-- Right Section: Socials, Badges & Last Updated -->
             @*<div class="footer-right">
-            <h3 class="footer-heading">SUBSCRIBE FOR UPDATES</h3>
-            <div class="social-icons">
-                <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" target="_blank" class="soc_tooltip external-alert-link" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
-                <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" target="_blank" class="soc_tooltip external-alert-link" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
-                <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" target="_blank" class="soc_tooltip external-alert-link" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
-                <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" target="_blank" class="soc_tooltip external-alert-link" href="https://in.linkedin.com/company/hindustancopper"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
-            </div>
-            <div class="gov-badges">
-                <a class="badge-box mygov external-alert-link" href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
-                    <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="eager" decoding="async">
-                </a>
-                <a class="badge-box indiagov external-alert-link" href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
-                    <img class="CI-33" src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="eager" decoding="async">
-                </a>
-            </div>
-            <p class="last-updated"><strong>Visitors : </strong> @ApplicationInstance.Application["NoOfVisitors"]</p>
-            <p class="last-updated">
-                <strong>Last Updated :</strong>
-                @if (ApplicationInstance.Application["lastUpdated"] != null)
-                {
-                    DateTime publishedDate = (DateTime)ApplicationInstance.Application["lastUpdated"];
+                    <h3 class="footer-heading">SUBSCRIBE FOR UPDATES</h3>
+                    <div class="social-icons">
+                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" target="_blank" class="soc_tooltip external-alert-link" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
+                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" target="_blank" class="soc_tooltip external-alert-link" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
+                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" target="_blank" class="soc_tooltip external-alert-link" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
+                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" target="_blank" class="soc_tooltip external-alert-link" href="https://in.linkedin.com/company/hindustancopper"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
+                    </div>
+                    <div class="gov-badges">
+                        <a class="badge-box mygov external-alert-link" href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
+                            <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="eager" decoding="async">
+                        </a>
+                        <a class="badge-box indiagov external-alert-link" href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
+                            <img class="CI-33" src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="eager" decoding="async">
+                        </a>
+                    </div>
+                    <p class="last-updated"><strong>Visitors : </strong> @ApplicationInstance.Application["NoOfVisitors"]</p>
+                    <p class="last-updated">
+                        <strong>Last Updated :</strong>
+                        @if (ApplicationInstance.Application["lastUpdated"] != null)
+                        {
+                            DateTime publishedDate = (DateTime)ApplicationInstance.Application["lastUpdated"];
 
-                    @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
-                }
-            </p>
-        </div>*@
+                            @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
+                        }
+                    </p>
+                </div>*@
 
             <!-- Right Section: Socials, Badges & Last Updated -->
             <div class="footer-right">
@@ -3928,15 +4350,15 @@
                     </a>
 
                     @*
-                <a rel="noopener noreferrer"
-                   aria-label="LinkedIn"
-                   class="soc_tooltip"
-                   href="https://www.linkedin.com/company/96686711/admin/feed/posts/">
+                        <a rel="noopener noreferrer"
+                           aria-label="LinkedIn"
+                           class="soc_tooltip"
+                           href="https://www.linkedin.com/company/96686711/admin/feed/posts/">
 
-                    <img class="dbim-icon"
-                         src="~/Content/icon/LinkedIn.svg"
-                         alt="LinkedIn" />
-                </a>
+                            <img class="dbim-icon"
+                                 src="~/Content/icon/LinkedIn.svg"
+                                 alt="LinkedIn" />
+                        </a>
                     *@
 
                     <!-- LinkedIn -->
@@ -5602,5 +6024,224 @@
     </script>
 
 
+    <script>
+
+        /* =========================================
+           Multi-select Dropdown Behaviour
+           ========================================= */
+
+        (function () {
+
+            function initializeMultiSelect(container, defaultText) {
+
+                if (!container) return;
+
+                var button = container.querySelector('.hcl-multiselect-btn');
+                var options = container.querySelector('.hcl-multiselect-options');
+                var selectedText = container.querySelector('.hcl-selected-text');
+
+                if (!button || !options || !selectedText) return;
+
+                function updateText() {
+
+                    var checked = options.querySelectorAll(
+                        'input[type="checkbox"]:checked'
+                    );
+
+                    if (checked.length === 0) {
+                        selectedText.textContent = defaultText;
+                    }
+                    else if (checked.length === 1) {
+                        selectedText.textContent =
+                            checked[0].parentNode.textContent.trim();
+                    }
+                    else {
+                        selectedText.textContent =
+                            checked.length + ' selected';
+                    }
+                }
+
+                button.addEventListener('click', function () {
+
+                    var isOpen =
+                        button.getAttribute('aria-expanded') === 'true';
+
+                    button.setAttribute('aria-expanded', String(!isOpen));
+                    options.hidden = isOpen;
+
+                });
+
+                options.addEventListener('change', updateText);
+
+                document.addEventListener('click', function (event) {
+
+                    if (!container.contains(event.target)) {
+                        options.hidden = true;
+                        button.setAttribute('aria-expanded', 'false');
+                    }
+
+                });
+
+                options.addEventListener('keydown', function (event) {
+
+                    if (event.key === 'Escape') {
+                        options.hidden = true;
+                        button.setAttribute('aria-expanded', 'false');
+                        button.focus();
+                    }
+
+                });
+
+                updateText();
+
+                // Return reset function
+                return function () {
+
+                    options.querySelectorAll(
+                        'input[type="checkbox"]'
+                    ).forEach(function (checkbox) {
+                        checkbox.checked = false;
+                    });
+
+                    options.hidden = true;
+                    button.setAttribute('aria-expanded', 'false');
+
+                    updateText();
+                };
+            }
+
+
+            /* Initialize all three dropdowns */
+
+            var resetCategory = initializeMultiSelect(
+                document.getElementById('fltCategory'),
+                'All categories'
+            );
+
+            var resetDepartment = initializeMultiSelect(
+                document.getElementById('fltDept'),
+                'All departments'
+            );
+
+            var resetRegion = initializeMultiSelect(
+                document.getElementById('regionSelect'),
+                'Or Choose Your State / Region'
+            );
+
+
+            /* =========================================
+               Reset Multi-select Dropdowns
+               ========================================= */
+
+            function resetAllMultiSelects() {
+
+                if (resetCategory) resetCategory();
+
+                if (resetDepartment) resetDepartment();
+
+                if (resetRegion) resetRegion();
+
+            }
+
+
+            /* Filter Reset Button */
+
+            var filterReset = document.getElementById('fltReset');
+
+            if (filterReset) {
+                filterReset.addEventListener('click', resetAllMultiSelects);
+            }
+
+
+            /* Nearest HCL Reset Button */
+
+            var nearestReset = document.getElementById('NearestHCLReset');
+
+            if (nearestReset) {
+                nearestReset.addEventListener('click', function () {
+
+                    resetAllMultiSelects();
+
+                    var keyword = document.getElementById('fltKeyword');
+
+                    if (keyword) {
+                        keyword.value = '';
+                    }
+
+                    var nearestResult = document.getElementById('nearestResult');
+
+                    if (nearestResult) {
+                        nearestResult.textContent =
+                            'Select a region or allow location access to find the nearest HCL unit.';
+                    }
+
+                });
+            }
+
+        })();
+
+    </script>
+
+
+    <script>
+        /* =========================================
+           REGION SEARCH FUNCTIONALITY
+           ========================================= */
+
+        (function () {
+
+            var regionOptions = document.getElementById('regionOptions');
+            var regionGo = document.getElementById('regionGo');
+
+            if (!regionOptions || !regionGo) return;
+
+            // Get Selected Regions
+            function getSelectedRegions() {
+
+                return Array.from(
+                    regionOptions.querySelectorAll(
+                        'input[type="checkbox"]:checked'
+                    )
+                ).map(function (checkbox) {
+                    return checkbox.value;
+                });
+            }
+
+            // Find HCL Units
+            regionGo.addEventListener('click', function (event) {
+
+                var selectedRegions = getSelectedRegions();
+
+                if (selectedRegions.length === 0) {
+
+                    event.preventDefault();
+
+                    var nearestResult = document.getElementById('nearestResult');
+
+                    if (nearestResult) {
+                        nearestResult.textContent =
+                            'Please select at least one State / Region.';
+                    }
+
+                    return;
+                }
+
+                // Convert selected regions into the existing search format
+                var searchTerms = selectedRegions.flatMap(function (region) {
+                    return region.split('|');
+                });
+
+                var keywordInput = document.getElementById('fltKeyword');
+
+                if (keywordInput) {
+                    keywordInput.value = searchTerms.join(' ');
+                }
+
+                // IMPORTANT:
+                // Your existing HCL search/filter function must execute here.
+            });
+
+        })();
+    </script>
 </body>
 </html>
