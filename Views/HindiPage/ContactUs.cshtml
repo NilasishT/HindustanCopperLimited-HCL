@@ -1254,142 +1254,142 @@
 
 
 <script>
-        function filterContactsList() {
-            var input = document.getElementById("contactSearchInput");
-            var filter = input.value.toUpperCase();
-            var table = document.getElementById("contactDataTable");
-            var rows = table.getElementsByClassName("contact-data-row");
-            var headers = table.getElementsByClassName("header-group-row");
-            var shown = 0;
+    function filterContactsList() {
+        var input = document.getElementById("contactSearchInput");
+        var filter = input.value.toUpperCase();
+        var table = document.getElementById("contactDataTable");
+        var rows = table.getElementsByClassName("contact-data-row");
+        var headers = table.getElementsByClassName("header-group-row");
+        var shown = 0;
 
-            for (var i = 0; i < rows.length; i++) {
-                var row = rows[i];
-                var headerCell = row.getElementsByTagName("th");
-                var cells = row.getElementsByTagName("td");
-                if (cells.length >= 1) {
-                    var cityName = headerCell.length ? (headerCell[0].textContent || headerCell[0].innerText) : "";
-                    var detailsText = cells[0].textContent || cells[0].innerText;
-                    var combinedText = (cityName + " " + detailsText).toUpperCase();
+        for (var i = 0; i < rows.length; i++) {
+            var row = rows[i];
+            var headerCell = row.getElementsByTagName("th");
+            var cells = row.getElementsByTagName("td");
+            if (cells.length >= 1) {
+                var cityName = headerCell.length ? (headerCell[0].textContent || headerCell[0].innerText) : "";
+                var detailsText = cells[0].textContent || cells[0].innerText;
+                var combinedText = (cityName + " " + detailsText).toUpperCase();
 
-                    if (combinedText.indexOf(filter) > -1) {
-                        row.style.display = "";
-                        shown++;
-                    } else {
-                        row.style.display = "none";
-                    }
-                }
-            }
-
-            for (var j = 0; j < headers.length; j++) {
-                var header = headers[j];
-                var nextElement = header.nextElementSibling;
-                var hasVisibleRow = false;
-
-                while (nextElement && !nextElement.classList.contains("header-group-row")) {
-                    if (nextElement.classList.contains("contact-data-row") && nextElement.style.display !== "none") {
-                        hasVisibleRow = true;
-                        break;
-                    }
-                    nextElement = nextElement.nextElementSibling;
-                }
-
-                if (hasVisibleRow || filter === "") {
-                    header.style.display = "";
+                if (combinedText.indexOf(filter) > -1) {
+                    row.style.display = "";
+                    shown++;
                 } else {
-                    header.style.display = "none";
+                    row.style.display = "none";
                 }
-            }
-
-            // स्क्रीन रीडर उपयोगकर्ताओं को परिणामों की संख्या बताना
-            var status = document.getElementById("contactSearchStatus");
-            if (status) {
-                status.textContent = filter === ""
-                    ? ""
-                    : (shown === 0 ? "कोई कार्यालय नहीं मिला।" : shown + " कार्यालय मिले।");
             }
         }
 
-        function copyContactPageLink() {
-            var status = document.getElementById("copyStatus");
-            function done(ok) {
-                if (status) {
-                    status.textContent = ok ? "संपर्क पेज का लिंक कॉपी हो गया।" : "लिंक कॉपी नहीं हो सका। कृपया इसे एड्रेस बार से कॉपी करें।";
+        for (var j = 0; j < headers.length; j++) {
+            var header = headers[j];
+            var nextElement = header.nextElementSibling;
+            var hasVisibleRow = false;
+
+            while (nextElement && !nextElement.classList.contains("header-group-row")) {
+                if (nextElement.classList.contains("contact-data-row") && nextElement.style.display !== "none") {
+                    hasVisibleRow = true;
+                    break;
                 }
+                nextElement = nextElement.nextElementSibling;
             }
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(window.location.href).then(function () { done(true); }, function () { done(false); });
+
+            if (hasVisibleRow || filter === "") {
+                header.style.display = "";
             } else {
-                done(false);
+                header.style.display = "none";
             }
         }
+
+        // स्क्रीन रीडर उपयोगकर्ताओं को परिणामों की संख्या बताना
+        var status = document.getElementById("contactSearchStatus");
+        if (status) {
+            status.textContent = filter === ""
+                ? ""
+                : (shown === 0 ? "कोई कार्यालय नहीं मिला।" : shown + " कार्यालय मिले।");
+        }
+    }
+
+    function copyContactPageLink() {
+        var status = document.getElementById("copyStatus");
+        function done(ok) {
+            if (status) {
+                status.textContent = ok ? "संपर्क पेज का लिंक कॉपी हो गया।" : "लिंक कॉपी नहीं हो सका। कृपया इसे एड्रेस बार से कॉपी करें।";
+            }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(window.location.href).then(function () { done(true); }, function () { done(false); });
+        } else {
+            done(false);
+        }
+    }
 </script>
 
 <script>
-        document.getElementById('ContactUsHReset').addEventListener('click', function () {
-            var searchInput = document.getElementById('contactSearchInput');
-            if (searchInput) {
-                searchInput.value = '';
-            }
+    document.getElementById('ContactUsHReset').addEventListener('click', function () {
+        var searchInput = document.getElementById('contactSearchInput');
+        if (searchInput) {
+            searchInput.value = '';
+        }
 
-            if (typeof filterContactsList === 'function') {
-                filterContactsList();
+        if (typeof filterContactsList === 'function') {
+            filterContactsList();
+        }
+    });
+</script>
+
+<script>
+    (function () {
+        var modal = document.getElementById('externalLinkModal');
+        var proceedBtn = document.getElementById('extModalProceedBtn');
+        var closeBtn = document.getElementById('extModalCloseBtn');
+        var pendingUrl = '';
+        var lastTrigger = null;
+
+        modal.setAttribute('tabindex', '-1');
+
+        function openExternalModal(url, triggerEl) {
+            pendingUrl = url;
+            lastTrigger = triggerEl;
+            modal.classList.add('is-open');
+            modal.focus({ preventScroll: true });
+        }
+
+        function closeExternalModal() {
+            modal.classList.remove('is-open');
+            pendingUrl = '';
+            if (lastTrigger) {
+                lastTrigger.focus();
+            }
+        }
+
+        document.querySelectorAll('.external-alert-link').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                openExternalModal(this.href, this);
+            });
+        });
+
+        proceedBtn.addEventListener('click', function () {
+            if (pendingUrl) {
+                window.open(pendingUrl, '_blank', 'noopener,noreferrer');
+            }
+            closeExternalModal();
+        });
+
+        closeBtn.addEventListener('click', closeExternalModal);
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeExternalModal();
             }
         });
-</script>
 
-<script>
-        (function () {
-            var modal = document.getElementById('externalLinkModal');
-            var proceedBtn = document.getElementById('extModalProceedBtn');
-            var closeBtn = document.getElementById('extModalCloseBtn');
-            var pendingUrl = '';
-            var lastTrigger = null;
-
-            modal.setAttribute('tabindex', '-1');
-
-            function openExternalModal(url, triggerEl) {
-                pendingUrl = url;
-                lastTrigger = triggerEl;
-                modal.classList.add('is-open');
-                modal.focus({ preventScroll: true });
-            }
-
-            function closeExternalModal() {
-                modal.classList.remove('is-open');
-                pendingUrl = '';
-                if (lastTrigger) {
-                    lastTrigger.focus();
-                }
-            }
-
-            document.querySelectorAll('.external-alert-link').forEach(function (link) {
-                link.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    openExternalModal(this.href, this);
-                });
-            });
-
-            proceedBtn.addEventListener('click', function () {
-                if (pendingUrl) {
-                    window.open(pendingUrl, '_blank', 'noopener,noreferrer');
-                }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) {
                 closeExternalModal();
-            });
-
-            closeBtn.addEventListener('click', closeExternalModal);
-
-            modal.addEventListener('click', function (e) {
-                if (e.target === modal) {
-                    closeExternalModal();
-                }
-            });
-
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-                    closeExternalModal();
-                }
-            });
-        })();
+            }
+        });
+    })();
 </script>
 
 
@@ -1653,13 +1653,16 @@
 </style>
 
 <style>
-    /* HCL Interactive Location Map */
+    /* =========================================
+       HCL INTERACTIVE LOCATION MAP - DBIM v3
+       ========================================= */
 
+    /* Main map section */
     .office-map-section {
         margin: 20px 0;
         padding: 18px;
         background-color: #EBEAEA;
-        border: 1px solid #C6C6C6;
+        border: 1px solid #DDA73A;
         border-left: 4px solid #916100;
         border-radius: 4px;
     }
@@ -1670,6 +1673,10 @@
             font-size: 20px;
         }
 
+        .office-map-section p {
+            color: #150202;
+        }
+
     /* Map container */
     #hclOfficeMap {
         width: 100%;
@@ -1677,12 +1684,13 @@
         min-height: 350px;
         position: relative;
         overflow: hidden;
-        border: 1px solid #C6C6C6;
+        border: 1px solid #DDA73A;
         border-radius: 4px;
         background-color: #EBEAEA;
         z-index: 1;
     }
 
+        /* Keyboard focus for map */
         #hclOfficeMap:focus-visible {
             outline: 3px solid #0D6EFD;
             outline-offset: 3px;
@@ -1690,39 +1698,100 @@
 
     /* Accessibility note */
     .map-accessibility-note {
+        color: #150202;
         font-size: 13px;
         margin-bottom: 0;
     }
 
+    /* Map loading/error status */
     #hclMapStatus {
+        color: #150202;
         margin-top: 8px;
         font-size: 13px;
     }
 
-    /* Map popup */
+    /* =========================================
+       LEAFLET POPUP
+       ========================================= */
+
     .hcl-map-popup h3 {
         color: #5D3E00;
         font-size: 15px;
         margin: 0 0 8px;
     }
 
+    .hcl-map-popup p {
+        color: #150202;
+    }
+
     .hcl-map-popup a {
         color: #0D6EFD;
         text-decoration: underline;
+        font-weight: 600;
     }
 
-    /* Permanent marker labels */
+        .hcl-map-popup a:hover,
+        .hcl-map-popup a:focus {
+            color: #5D3E00;
+            text-decoration: underline;
+        }
+
+        .hcl-map-popup a:focus-visible {
+            outline: 2px solid #0D6EFD;
+            outline-offset: 2px;
+        }
+
+    /* =========================================
+       LEAFLET POPUP CLOSE BUTTON
+       Contrast accessibility fix
+       ========================================= */
+
+    .leaflet-container a.leaflet-popup-close-button {
+        color: #150202 !important;
+        background-color: #EBEAEA;
+        opacity: 1;
+        font-weight: bold;
+    }
+
+        .leaflet-container a.leaflet-popup-close-button:hover,
+        .leaflet-container a.leaflet-popup-close-button:focus {
+            color: #5D3E00 !important;
+            background-color: #F4D390;
+            opacity: 1;
+        }
+
+        .leaflet-container a.leaflet-popup-close-button:focus-visible {
+            outline: 2px solid #0D6EFD;
+            outline-offset: 2px;
+        }
+
+    /* =========================================
+       PERMANENT MARKER LABELS
+       ========================================= */
+
     .leaflet-tooltip {
         font-weight: bold;
         color: #150202;
+        background-color: #FFFFFF;
         border: 1px solid #916100;
     }
 
-    /* Responsive map */
+    /* =========================================
+       RESPONSIVE MAP
+       ========================================= */
+
     @@media (max-width: 768px) {
         #hclOfficeMap {
             height: 350px;
             min-height: 300px;
         }
+
+        .office-map-section {
+            padding: 12px;
+        }
+
+            .office-map-section h2 {
+                font-size: 18px;
+            }
     }
 </style>

@@ -1590,14 +1590,18 @@
     }
 </style>
 
-<style>
-    /* HCL Interactive Location Map */
 
+<style>
+    /* =========================================
+       HCL INTERACTIVE LOCATION MAP - DBIM v3
+       ========================================= */
+
+    /* Main map section */
     .office-map-section {
         margin: 20px 0;
         padding: 18px;
         background-color: #EBEAEA;
-        border: 1px solid #C6C6C6;
+        border: 1px solid #DDA73A;
         border-left: 4px solid #916100;
         border-radius: 4px;
     }
@@ -1608,6 +1612,10 @@
             font-size: 20px;
         }
 
+        .office-map-section p {
+            color: #150202;
+        }
+
     /* Map container */
     #hclOfficeMap {
         width: 100%;
@@ -1615,12 +1623,13 @@
         min-height: 350px;
         position: relative;
         overflow: hidden;
-        border: 1px solid #C6C6C6;
+        border: 1px solid #DDA73A;
         border-radius: 4px;
         background-color: #EBEAEA;
         z-index: 1;
     }
 
+        /* Keyboard focus for map */
         #hclOfficeMap:focus-visible {
             outline: 3px solid #0D6EFD;
             outline-offset: 3px;
@@ -1628,39 +1637,100 @@
 
     /* Accessibility note */
     .map-accessibility-note {
+        color: #150202;
         font-size: 13px;
         margin-bottom: 0;
     }
 
+    /* Map loading/error status */
     #hclMapStatus {
+        color: #150202;
         margin-top: 8px;
         font-size: 13px;
     }
 
-    /* Map popup */
+    /* =========================================
+       LEAFLET POPUP
+       ========================================= */
+
     .hcl-map-popup h3 {
         color: #5D3E00;
         font-size: 15px;
         margin: 0 0 8px;
     }
 
+    .hcl-map-popup p {
+        color: #150202;
+    }
+
     .hcl-map-popup a {
         color: #0D6EFD;
         text-decoration: underline;
+        font-weight: 600;
     }
 
-    /* Permanent marker labels */
+        .hcl-map-popup a:hover,
+        .hcl-map-popup a:focus {
+            color: #5D3E00;
+            text-decoration: underline;
+        }
+
+        .hcl-map-popup a:focus-visible {
+            outline: 2px solid #0D6EFD;
+            outline-offset: 2px;
+        }
+
+    /* =========================================
+       LEAFLET POPUP CLOSE BUTTON
+       Contrast accessibility fix
+       ========================================= */
+
+    .leaflet-container a.leaflet-popup-close-button {
+        color: #150202 !important;
+        background-color: #EBEAEA;
+        opacity: 1;
+        font-weight: bold;
+    }
+
+        .leaflet-container a.leaflet-popup-close-button:hover,
+        .leaflet-container a.leaflet-popup-close-button:focus {
+            color: #5D3E00 !important;
+            background-color: #F4D390;
+            opacity: 1;
+        }
+
+        .leaflet-container a.leaflet-popup-close-button:focus-visible {
+            outline: 2px solid #0D6EFD;
+            outline-offset: 2px;
+        }
+
+    /* =========================================
+       PERMANENT MARKER LABELS
+       ========================================= */
+
     .leaflet-tooltip {
         font-weight: bold;
         color: #150202;
+        background-color: #FFFFFF;
         border: 1px solid #916100;
     }
 
-    /* Responsive map */
+    /* =========================================
+       RESPONSIVE MAP
+       ========================================= */
+
     @@media (max-width: 768px) {
         #hclOfficeMap {
             height: 350px;
             min-height: 300px;
         }
+
+        .office-map-section {
+            padding: 12px;
+        }
+
+            .office-map-section h2 {
+                font-size: 18px;
+            }
     }
 </style>
