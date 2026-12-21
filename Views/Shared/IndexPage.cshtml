@@ -3039,6 +3039,40 @@
                 outline-offset: 2px;
             }
     </style>
+
+    @*Voice search*@
+    <style>
+        .gx-search .gx-voice-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            min-height: 44px;
+            padding: 8px;
+            cursor: pointer;
+            color: #5D3E00;
+            background: #fff;
+            border: 1px solid #999;
+        }
+
+
+            .gx-search .gx-voice-btn:hover {
+                background: #f2f2f2;
+            }
+
+
+            .gx-search .gx-voice-btn.is-listening {
+                color: #fff;
+                background: #916100;
+            }
+
+
+        .gx-search #gxVoiceStatus {
+            display: block;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+    </style>
 </head>
 <body>
 
@@ -3198,9 +3232,10 @@
                 <form class="gx-search" action="/Page/Search" method="get" role="search">
                     <label for="gxSearchInput">Search this website</label>
                     <input type="search" id="gxSearchInput" name="q" placeholder="Search notices, tenders, services, or pages...">
+                    <!-- New voice search button -->
+                    <button type="button" id="gxVoiceSearch" class="gx-voice-btn" aria-label="Start voice search" title="Search by voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2"></path><path d="M12 19v3"></path><path d="M8 22h8"></path></svg></button><span id="gxVoiceStatus" role="status" aria-live="polite"></span>
                     <button type="submit" aria-label="Search">
                         <img class="dbim--icon" src="~/Content/icon/Search.svg" alt="Search" title="Search" />
-
                     </button>
                     <button type="reset" aria-label="Reset filters" class="ux4g-btn-reset">
                         Reset filters
@@ -3661,36 +3696,36 @@
 
             <div class="hcl-grid-2">
                 <!--<section class="hcl-card hcl-location" id="locationModule" aria-labelledby="locHeading">
-        <h2 id="locHeading">Find the nearest HCL unit</h2>
-        <p class="hcl-muted">Optional. Your location is used only in your browser.</p>
-        <div class="hcl-row">
-            <button type="button" class="ux4g-btn" id="btnNearest"><img class="dbim-icon" src="~/Content/icon/Location.svg" alt="Location" /> Use my location</button>
-            <a class="hcl-btn-ghost" href="@Url.Action("PlantsandOffices", "Page")">Plants</a>
-            <a class="hcl-btn-ghost" href="@Url.Action("SalesOffices", "Page")">Offices</a>
-        </div>
-        <div class="hcl-row">
-            <label for="regionSelect" class="hcl-label hcl-label-block">Choose your state / region</label>
-            <select id="regionSelect">
-                <option value="">Or choose your state / region</option>-->
+                <h2 id="locHeading">Find the nearest HCL unit</h2>
+                <p class="hcl-muted">Optional. Your location is used only in your browser.</p>
+                <div class="hcl-row">
+                    <button type="button" class="ux4g-btn" id="btnNearest"><img class="dbim-icon" src="~/Content/icon/Location.svg" alt="Location" /> Use my location</button>
+                    <a class="hcl-btn-ghost" href="@Url.Action("PlantsandOffices", "Page")">Plants</a>
+                    <a class="hcl-btn-ghost" href="@Url.Action("SalesOffices", "Page")">Offices</a>
+                </div>
+                <div class="hcl-row">
+                    <label for="regionSelect" class="hcl-label hcl-label-block">Choose your state / region</label>
+                    <select id="regionSelect">
+                        <option value="">Or choose your state / region</option>-->
                 @*<option value="west bengal|kolkata">West Bengal (Corporate Office)</option>*@
                 <!--<option value="rajasthan|khetri">Rajasthan (Khetri)</option>
-                <option value="madhya pradesh|malanjkhand">Madhya Pradesh (Malanjkhand)</option>
-                <option value="jharkhand|ghatsila|surda|mosaboni">Jharkhand (Ghatsila)</option>
-                <option value="maharashtra|taloja">Maharashtra (Taloja)</option>
-                <option value="gujarat|jhagadia">Gujarat (Jhagadia)</option>
-            </select>
-            <a class="ux4g-btn" href="#filterModule" id="regionGo">Find HCL units</a>
-            <button type="button" class="ux4g-btn" id="NearestHCLReset"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="Revert"> Reset</button>
-        </div>
-        <p id="nearestResult" role="status" aria-live="polite">Select a region or allow location to see the nearest unit.</p>
-        <div class="hcl-chips" aria-label="Trending">
-            <span class="hcl-chip-label">Trending</span>
-            <a href="@Url.Action("TenderList", "Page")">Latest Tenders</a>
-            <a href="@Url.Action("Other", "Page")">Notices</a>
-            <a href="@Url.Action("PressRelease", "Page")">Press Releases</a>
-            <a href="@Url.Action("Announcement", "Page")">Announcements</a>
-        </div>
-    </section>-->
+                            <option value="madhya pradesh|malanjkhand">Madhya Pradesh (Malanjkhand)</option>
+                            <option value="jharkhand|ghatsila|surda|mosaboni">Jharkhand (Ghatsila)</option>
+                            <option value="maharashtra|taloja">Maharashtra (Taloja)</option>
+                            <option value="gujarat|jhagadia">Gujarat (Jhagadia)</option>
+                        </select>
+                        <a class="ux4g-btn" href="#filterModule" id="regionGo">Find HCL units</a>
+                        <button type="button" class="ux4g-btn" id="NearestHCLReset"><img class="dbim-icon" src="/Content/icon/Revert.svg" alt="Revert"> Reset</button>
+                    </div>
+                    <p id="nearestResult" role="status" aria-live="polite">Select a region or allow location to see the nearest unit.</p>
+                    <div class="hcl-chips" aria-label="Trending">
+                        <span class="hcl-chip-label">Trending</span>
+                        <a href="@Url.Action("TenderList", "Page")">Latest Tenders</a>
+                        <a href="@Url.Action("Other", "Page")">Notices</a>
+                        <a href="@Url.Action("PressRelease", "Page")">Press Releases</a>
+                        <a href="@Url.Action("Announcement", "Page")">Announcements</a>
+                    </div>
+                </section>-->
 
                 <section class="hcl-card hcl-location" id="locationModule" aria-labelledby="locHeading">
                     <h2 id="locHeading">Find the Nearest HCL Unit</h2>
@@ -3699,7 +3734,7 @@
                     </p>
                     <div class="hcl-row">
                         <button type="button" class="ux4g-btn" id="btnNearest">
-                            <img class="dbim-icon"  src="~/Content/icon/Location.svg" alt="Location" aria-hidden="true" />
+                            <img class="dbim-icon" src="~/Content/icon/Location.svg" alt="Location" aria-hidden="true" />
                             Use My Location
                         </button>
                         <a class="hcl-btn-ghost" href="@Url.Action("PlantsandOffices", "Page")">Plants</a>
@@ -5482,6 +5517,155 @@
         })();
     </script>
 
+    @*Voice Search*@
+    <script>
+    (function () {
 
+            'use strict';
+
+
+            function initVoiceSearch() {
+
+                var button = document.getElementById('gxVoiceSearch');
+
+                var input = document.getElementById('gxSearchInput');
+
+                var status = document.getElementById('gxVoiceStatus');
+
+
+                if (!button || !input || !status) return;
+
+
+                var SpeechRecognition =
+
+                    window.SpeechRecognition ||
+
+                    window.webkitSpeechRecognition;
+
+
+                if (!SpeechRecognition) {
+
+                    button.disabled = true;
+
+                    status.textContent = 'Voice search is not supported in this browser.';
+
+                    return;
+
+                }
+
+
+                var recognition = new SpeechRecognition();
+
+                var listening = false;
+
+
+                recognition.lang = 'en-IN';
+
+                recognition.continuous = false;
+
+                recognition.interimResults = false;
+
+                recognition.maxAlternatives = 1;
+
+
+                button.addEventListener('click', function () {
+
+                    if (listening) {
+
+                        recognition.stop();
+
+                        return;
+
+                    }
+
+
+                    try {
+
+                        recognition.start();
+
+                        listening = true;
+
+                        button.classList.add('is-listening');
+
+                        status.textContent = 'Listening... Please speak.';
+
+                    } catch (error) {
+
+                        status.textContent = 'Could not start microphone. Please try again.';
+
+                        resetButton();
+
+                    }
+
+                });
+
+
+                recognition.onresult = function (event) {
+
+                    var transcript = event.results[0][0].transcript.trim();
+
+
+                    if (transcript) {
+
+                        input.value = transcript;
+
+
+                        input.dispatchEvent(new Event('input', { bubbles: true }));
+
+                        input.dispatchEvent(new Event('change', { bubbles: true }));
+
+
+                        status.textContent =
+
+                            'Recognised: ' + transcript +
+
+                            '. Please click Search.';
+
+                    }
+
+                };
+
+
+                recognition.onerror = function (event) {
+
+                    status.textContent = 'Voice search error: ' + event.error;
+
+                    resetButton();
+
+                };
+
+
+                recognition.onend = function () {
+
+                    resetButton();
+
+                };
+
+
+                function resetButton() {
+
+                    listening = false;
+
+                    button.classList.remove('is-listening');
+
+                    button.setAttribute('aria-label', 'Start voice search');
+
+                }
+
+            }
+
+
+            if (document.readyState === 'loading') {
+
+                document.addEventListener('DOMContentLoaded', initVoiceSearch);
+
+            } else {
+
+                initVoiceSearch();
+
+            }
+
+        })();
+    </script>
 </body>
 </html>
