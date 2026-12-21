@@ -539,7 +539,9 @@
                                                             </td>
 
                                                             <!-- Enquiry Number and Tender Details Link -->
-                                                            @*<td>
+                                                           
+
+                                                            @*<td style="text-align: @(item.strEnquiryNo != null && item.strEnquiryNo.ToString().Trim().Equals("NA", StringComparison.OrdinalIgnoreCase) ? "left" : "left");">
 
                                                                     <a style="color: #0D6EFD; text-decoration: none;"
                                                                        onmouseover="this.style.textDecoration='underline'"
@@ -559,27 +561,22 @@
 
                                                                 </td>*@
 
-                                                            <td style="text-align: @(item.strEnquiryNo != null && item.strEnquiryNo.ToString().Trim().Equals("NA", StringComparison.OrdinalIgnoreCase) ? "left" : "left");">
+                                                        <td data-order="@(item.strEnquiryNo != null ? item.strEnquiryNo.Trim() : "")" style="text-align: left;">
+                                                             <a style="color: #0D6EFD; text-decoration: none;"
+                                                               onmouseover="this.style.textDecoration='underline'"
+                                                               onmouseout="this.style.textDecoration='none'"
+                                                               href="@Url.Content("~/Page/TenderListforDetails/" + item.pk_intTenderId)"
+                                                               target="_blank"
+                                                               rel="noopener noreferrer"
+                                                               aria-label="View tender details for enquiry number @item.strEnquiryNo">
 
-                                                                <a style="color: #0D6EFD; text-decoration: none;"
-                                                                   onmouseover="this.style.textDecoration='underline'"
-                                                                   onmouseout="this.style.textDecoration='none'"
-                                                                   href="@Url.Content("~/Page/TenderListforDetails/" + item.pk_intTenderId)"
-                                                                   target="_blank"
-                                                                   rel="noopener noreferrer"
-                                                                   aria-label="View tender details for enquiry number @item.strEnquiryNo">
+                                                                @item.strEnquiryNo
 
-                                                                    @item.strEnquiryNo
-
-                                                                    <span class="sr-only">
-                                                                        - View Tender Details
-                                                                    </span>
-
-                                                                </a>
-
-                                                            </td>
-
-
+                                                                <span class="sr-only">
+                                                                    - View Tender Details
+                                                                </span>
+                                                            </a>
+                                                        </td>
 
 
                                                             <!-- Enquiry Date -->
@@ -709,17 +706,17 @@
 <div id="dialog" style="display:none;">
 </div>
 
-<!-- jQuery -->
-<script type="text/javascript"
+
+@*<script type="text/javascript"
         src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
 
-<!-- jQuery UI -->
+
 <script src="https://ajax.aspnetcdn.com/ajax/jquery.ui/1.8.9/jquery-ui.js"
         type="text/javascript"></script>
 
 <link href="https://ajax.aspnetcdn.com/ajax/jquery.ui/1.8.9/themes/blitzer/jquery-ui.css"
       rel="stylesheet"
-      type="text/css" />
+      type="text/css" />*@
 
 <script type="text/javascript">
 
