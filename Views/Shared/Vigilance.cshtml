@@ -1448,7 +1448,7 @@
         <div class="gx-topbar">
             <div class="gx-container gx-topbar-inner">
 
-                
+
 
                 <div class="gx-tools">
 
@@ -1586,8 +1586,8 @@
 
                 <div class="gx-logos">
                     @*<a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
-                <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
-            </a>*@
+                            <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
+                        </a>*@
 
                     <a class="gx-logo-link" href="@Url.Action("Index", "Home")" title="Hindustan Copper Limited - Home">
                         <img class="gx-logo" src="@Url.VersionedImage("~/Content/img/logo2.png")" alt="Hindustan Copper Limited" decoding="async">
@@ -1602,8 +1602,8 @@
                     </button>
                 </form>
                 @*<a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="Digital India">
-            <img src="~/Content/icon/Digital_India.svg" alt="Digital India" loading="lazy" decoding="async" style=" height: 84px;">
-        </a>*@
+                        <img src="~/Content/icon/Digital_India.svg" alt="Digital India" loading="lazy" decoding="async" style=" height: 84px;">
+                    </a>*@
 
                 <a class="gx--login--btn" href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
                     <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
@@ -1786,7 +1786,7 @@
                         </li>
 
                     </ul>
-                
+
                     <div class="desktop-login-wrapper">
                         <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn">
                             Login
@@ -1851,6 +1851,16 @@
         </div>
     </div>
 
+    @{
+        var helpUrl = Url.Content("~/UploadFile/HCL_Website_Usermanual.pdf");
+
+        var helpDetails = DownloadFileHelper.GetFileDetails(
+            Context.Server,
+            helpUrl,
+            Request.Url
+        );
+    }
+
     <footer class="site-footer" lang="en">
         <div class="footer-container">
             <!-- Left Section: Useful Links & Ownership -->
@@ -1859,7 +1869,13 @@
                 <ul class="links-grid">
                     <li><a href="@Url.Action("ArcrivedTenderList", "Page")"><span class="chevron">&rsaquo;</span> Archives</a></li>
                     <li><a href="@Url.Action("SiteMap", "Page")" target="_blank"><span class="chevron">&rsaquo;</span> Sitemap</a></li>
-                    <li><a href="../UploadFile/HCL_Website_Usermanual.pdf"><span class="chevron">&rsaquo;</span> Help</a></li>
+                    @*<li><a href="../UploadFile/HCL_Website_Usermanual.pdf"><span class="chevron">&rsaquo;</span> Help</a></li>*@
+                    <li>
+                        <a href="@helpUrl">
+                            <span class="chevron">&rsaquo;</span>
+                            Help (@helpDetails)
+                        </a>
+                    </li>
                     <li><a href="@Url.Action("ContactUs", "Page")"><span class="chevron">&rsaquo;</span> Contact Us</a></li>
                     <li><a href="@Url.Action("WebsitePolicies", "Home")"><span class="chevron">&rsaquo;</span> Website Policies</a></li>
                     <li><a href="@Url.Action("RelatedLink", "Page")"><span class="chevron">&rsaquo;</span> Related Links</a></li>
@@ -2027,7 +2043,7 @@
         <a class="scrollToTop" href="#" aria-label="Scroll to top"><img class="dbim--icon" src="../content/icon/Arrow_Downward.svg" alt="Scroll To Top" loading="lazy" decoding="async"></a>
     </footer>
 
-    
+
 
     <!-- jQuery is already loaded in <head> (Vigilance forms need 1.10.2) -->
     <script src="@Url.Content("~/AdminCssJs/js/essential-plugins.js")"></script>

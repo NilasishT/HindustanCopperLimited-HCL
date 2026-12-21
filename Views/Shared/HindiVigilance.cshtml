@@ -1791,7 +1791,7 @@
                         </li>
 
                     </ul>
-               
+
                     <div class="desktop-login-wrapper">
                         <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn">
                             लॉगिन
@@ -1857,6 +1857,15 @@
     </div>
 
 
+    @{
+        var helpUrl = Url.Content("~/UploadFile/HCL_Website_Usermanual.pdf");
+
+        var helpDetails = DownloadFileHelper.GetFileDetails(
+            Context.Server,
+            helpUrl,
+            Request.Url
+        );
+    }
 
     <footer class="site-footer" lang="hi">
         <div class="footer-container">
@@ -1866,7 +1875,13 @@
                 <ul class="links-grid">
                     <li><a href="@Url.Action("ArcrivedTenderList", "Page")"><span class="chevron">&rsaquo;</span> पुरालेख</a></li>
                     <li><a href="@Url.Action("SiteMap", "HindiPage")" target="_blank"><span class="chevron">&rsaquo;</span> साइटमैप</a></li>
-                    <li><a href="../UploadFile/HCL_Website_Usermanual.pdf"><span class="chevron">&rsaquo;</span> सहायता</a></li>
+                    @*<li><a href="../UploadFile/HCL_Website_Usermanual.pdf"><span class="chevron">&rsaquo;</span> सहायता</a></li>*@
+                    <li>
+                        <a href="@helpUrl">
+                            <span class="chevron">&rsaquo;</span>
+                            सहायता (@helpDetails)
+                        </a>
+                    </li>
                     <li><a href="@Url.Action("ContactUs", "HindiPage")"><span class="chevron">&rsaquo;</span> संपर्क करें</a></li>
                     <li><a href="@Url.Action("WebsitePolicies", "Home")"><span class="chevron">&rsaquo;</span> वेबसाइट नीतियाँ</a></li>
                     <li><a href="@Url.Action("RelatedLink", "HindiPage")"><span class="chevron">&rsaquo;</span> संबंधित लिंक</a></li>

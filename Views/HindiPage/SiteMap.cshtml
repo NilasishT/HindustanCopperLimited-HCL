@@ -1,4 +1,6 @@
 ﻿@using Hindustancopperlimited.Models
+@using Hindustancopperlimited.Helpers
+
 @{
     ViewBag.Title = "साइट मैप | हिंदुस्तान कॉपर लिमिटेड";
     ViewBag.MetaDescription = "हिंदुस्तान कॉपर लिमिटेड (एचसीएल) भारत की अग्रणी तांबा उत्पादक कंपनी है, जो तांबे के खनन, संकेंद्रण, प्रगलन, परिशोधन और डाउनस्ट्रीम उत्पादों के क्षेत्र में कार्यरत है।";
@@ -308,7 +310,7 @@
 
 
 <div class="maindiv">
-    <div class="wrap">
+    <div class="wrap" style="padding: 0 15px;">
         <h1 class="sitemap-title">साइट मैप</h1>
         <div class="leftCol">
             <div class="comDiv">
@@ -422,6 +424,17 @@
                     </li>
                 </ul>
             </div>
+
+            @{
+                var helpUrl = Url.Content("~/UploadFile/HCL_Website_Usermanual.pdf");
+
+                var helpDetails = DownloadFileHelper.GetFileDetails(
+                    Context.Server,
+                    helpUrl,
+                    Request.Url
+                );
+            }
+
             <div class="siteMap">
                 <h2 class="pText2">फुटर</h2>
 
@@ -443,6 +456,13 @@
                     <li><a href="@Url.Action("PhotoGallery", "HindiPage")">फोटो गैलरी</a></li>
                     <!--<li><a href="@Url.Action("WebsitePolicies", "Home")">Website Policies</a></li>
                     <li><a href="../UploadFile/HCL_Website_Usermanual.pdf" target="_blank">Help</a></li>-->
+                    @*<li>
+                            <a href="@helpUrl">
+                                <span class="chevron">&rsaquo;</span>
+                                Help (@helpDetails)
+                            </a>
+                        </li>*@
+
                 </ul>
 
                 <h3 class="pText3">कॉपर प्राइसिंग</h3>

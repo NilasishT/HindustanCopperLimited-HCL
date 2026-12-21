@@ -1724,6 +1724,16 @@
         </div>
     </div>
 
+    @{
+        var helpUrl = Url.Content("~/UploadFile/HCL_Website_Usermanual.pdf");
+
+        var helpDetails = DownloadFileHelper.GetFileDetails(
+            Context.Server,
+            helpUrl,
+            Request.Url
+        );
+    }
+
     <footer class="site-footer" lang="en">
         <div class="footer-container">
             <!-- Left Section: Useful Links & Ownership -->
@@ -1732,7 +1742,13 @@
                 <ul class="links-grid">
                     <li><a href="@Url.Action("ArcrivedTenderList", "Page")"><span class="chevron">&rsaquo;</span> Archives</a></li>
                     <li><a href="@Url.Action("SiteMap", "Page")" target="_blank"><span class="chevron">&rsaquo;</span> Sitemap</a></li>
-                    <li><a href="../UploadFile/HCL_Website_Usermanual.pdf"><span class="chevron">&rsaquo;</span> Help</a></li>
+                    @*<li><a href="../UploadFile/HCL_Website_Usermanual.pdf"><span class="chevron">&rsaquo;</span> Help</a></li>*@
+                    <li>
+                        <a href="@helpUrl">
+                            <span class="chevron">&rsaquo;</span>
+                            Help (@helpDetails)
+                        </a>
+                    </li>
                     <li><a href="@Url.Action("ContactUs", "Page")"><span class="chevron">&rsaquo;</span> Contact Us</a></li>
                     <li><a href="@Url.Action("WebsitePolicies", "Home")"><span class="chevron">&rsaquo;</span> Website Policies</a></li>
                     <li><a href="@Url.Action("RelatedLink", "Page")"><span class="chevron">&rsaquo;</span> Related Links</a></li>

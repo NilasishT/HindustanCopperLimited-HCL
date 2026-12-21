@@ -1868,6 +1868,17 @@
                             </ul>
                         </div>
                     </div>
+
+                    @{
+                        var helpUrl = Url.Content("~/UploadFile/HCL_Website_Usermanual.pdf");
+
+                        var helpDetails = DownloadFileHelper.GetFileDetails(
+                            Context.Server,
+                            helpUrl,
+                            Request.Url
+                        );
+                    }
+
                     <div class="col-xs-12 col-sm-12 col-md-6 col-lg-3">
                         <div class="single_footer_widget ">
                             <h3>RESOURCES</h3>
@@ -1878,7 +1889,13 @@
 
                                 <li><a href="@Url.Action("PhotoGallery", "Page")"> Photo Gallery</a></li>
                                 <li><a href="@Url.Action("WebsitePolicies", "Home")"> Website Policies</a></li>
-                                <li><a href="../UploadFile/HCL_Website_Usermanual.pdf" target="_blank"> Help</a></li>
+                                @*<li><a href="../UploadFile/HCL_Website_Usermanual.pdf" target="_blank"> Help</a></li>*@
+                                <li>
+                                    <a href="@helpUrl">
+                                        <span class="chevron">&rsaquo;</span>
+                                        Help (@helpDetails)
+                                    </a>
+                                </li>
 
                                 <li><a href="@Url.Action("SiteMap", "Page")" target="_blank"> Sitemap</a></li>
                             </ul>
