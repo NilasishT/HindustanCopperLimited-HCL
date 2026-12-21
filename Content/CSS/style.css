@@ -8719,7 +8719,7 @@ button#hclBannerToggle {
 	}
 }*/
 /* =========================================================
-   Keyboard Focus Styles
+   Keyboard Focus Styles (#AC-07 Fix)
    ========================================================= */
 html:root:root:root body a:focus,
 html:root:root:root body a:focus-visible,
@@ -8740,7 +8740,7 @@ html:root:root:root body [role="button"]:focus-visible {
 	box-shadow: none !important;
 }
 /* =========================================================
-   Form Field Border Contrast
+   Form Field Border Contrast (#AC-27 Fix)
    ========================================================= */
 html:root:root:root body input[type="text"],
 html:root:root:root body input[type="email"],
@@ -8758,7 +8758,7 @@ html:root:root:root body input#gxSearchInput {
 	border: none !important;
 }
 /* =========================================================
-   Typography & Type Scale
+   Typography & Type Scale (#BV-06 Fix)
    ========================================================= */
 html:root:root:root,
 html:root:root:root body,
@@ -8849,4 +8849,24 @@ html:root:root:root body {
 		html:root:root:root body h3 {
 			font-size: 16px !important;
 		}
+}
+/* =========================================================
+   High-Resolution Images & Responsive Scale (#CI-33 Fix)
+   ========================================================= */
+@media (max-width: 768px) {
+	html:root:root:root body main img,
+	html:root:root:root body .banner img,
+	html:root:root:root body .carousel-item img,
+	html:root:root:root body .card img,
+	html:root:root:root body section img {
+		max-width: 100% !important;
+		height: auto !important;
+	}
+
+	html:root:root:root body img[alt*="Thumb" i],
+	html:root:root:root body img[src*="Thumb" i] {
+		width: auto !important;
+		max-width: 150px !important;
+		height: auto !important;
+	}
 }
