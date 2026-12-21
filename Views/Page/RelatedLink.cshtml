@@ -1,11 +1,128 @@
 ﻿@{
-    
+
     ViewBag.Title = "Related Link | Hindustan Copper Limited";
     ViewBag.MetaDescription = "Hindustan Copper Limited (HCL) is India’s leading copper producer, engaged in copper mining, beneficiation, smelting, refining and downstream products.";
     ViewBag.MetaKeywords = "Hindustan Copper Limited, HCL, copper producer, copper mining, copper beneficiation, copper smelting, copper refining, copper products, copper cathodes, copper concentrates, copper rods, Ministry of Mines, HCL India.";
 
     Layout = "~/Views/Shared/WebsitePage.cshtml";
 }
+
+
+<style>
+    .ext-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 9999;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 35px;
+    }
+
+        .ext-modal-overlay.is-open {
+            display: flex;
+        }
+
+    .ext-modal-box {
+        background: var(--dbim-bg-page);
+        width: 92%;
+        max-width: 560px;
+        border: 1px solid var(--dbim-gray-01);
+        border-radius: 4px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        padding: 12px 24px 24px;
+        position: relative;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--dbim-bg-surface);
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+    }
+
+        .ext-modal-header h4 {
+            margin: 10px 0 0 0;
+            font-size: 16px !important;
+            font-weight: bold;
+            color: var(--dbim-primary-dark);
+        }
+
+    .ext-modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        margin-top: -6px;
+        margin-right: -12px;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        font-size: 22px !important;
+        line-height: 1;
+        color: var(--dbim-text-body);
+        cursor: pointer;
+        padding: 0;
+    }
+
+        .ext-modal-close:hover {
+            background-color: var(--dbim-primary-lightest);
+            color: var(--dbim-primary-dark);
+        }
+
+        .ext-modal-close:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+
+    .ext-modal-body {
+        font-size: 14px !important;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-proceed {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--dbim-primary-dark);
+        color: var(--dbim-bg-page);
+        border: 1px solid var(--dbim-primary-dark);
+        border-radius: 4px;
+        padding: 0 18px;
+        height: 44px;
+        min-height: 44px;
+        min-width: 44px;
+        font-size: 14px !important;
+        font-weight: bold;
+        line-height: 1;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+        .ext-modal-proceed:hover {
+            background-color: var(--dbim-primary-darkest);
+            border-color: var(--dbim-primary-darkest);
+            color: var(--dbim-bg-page);
+        }
+
+        .ext-modal-proceed:active,
+        .ext-modal-proceed:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+</style>
+
+
+
 <nav class="colleft" aria-label="HCL Sidebar">
     <div class="sliderw">
 
@@ -28,52 +145,126 @@
             <li><a href="@Url.Action("Achievements", "Page")"><img class="dbim--icon" src="/Content/icon/Awards.svg" alt="Achievements"><span>&nbsp;Achievements</span></a></li>
 
             <li class="sidebar-header">OTHER INFORMATION</li>
-            <li><a href="https://www.pgportal.gov.in/" target="_blank" rel="noopener noreferrer"><img class="dbim--icon" src="/Content/icon/Checklist.svg" alt="Public Grievance"><span>&nbsp;Public Grievance</span></a></li>
+            <li><a class="external-alert-link" href="https://www.pgportal.gov.in/" target="_blank" rel="noopener noreferrer"><img class="dbim--icon" src="/Content/icon/Checklist.svg" alt="Public Grievance"><span>&nbsp;Public Grievance</span></a></li>
             <li><a href="@Url.Action("RelatedLink", "Page")"><img class="dbim--icon" src="/Content/icon/Attachment.svg" alt="Related Links"><span>&nbsp;Related Links</span></a></li>
             <li><a href="@Url.Action("RIAct", "Page")"><img class="dbim--icon" src="/Content/icon/Pending_Actions.svg" alt="Right to Information Act"><span>&nbsp;Right to Information Act</span></a></li>
         </ul>
     </div>
-    </nav>
+</nav>
 
- <div class="colmidl">
-<h1> Related Link  </h1>
-<br />
- <div id="viewTable" style="padding-bottom:2%">
-     <ul>
+<div class="colmidl">
+    <h1> Related Link  </h1>
+    <br />
+    <div id="viewTable" style="padding-bottom:2%">
+        <ul>
 
-         <li><span class="colmidlli"><a href="@Url.Action("StateMinistry", "Page")" target="_blank" style="color:#916100; font-weight: bold;">Ministry of Mines , State Government</a></span></li>
-         <li><span class="colmidlli"><a href="https://www.icsg.org" target="_blank" style="color:#916100; font-weight: bold;">International Copper Study Group (ICSG, Lisbon)</a></span></li>
-         <li><span class="colmidlli"><a href="https://metalprices.co.in/" target="_blank" style="color:#916100; font-weight: bold;">London Metal Exchange</a></span></li>
+            <li><span class="colmidlli"><a href="@Url.Action("StateMinistry", "Page")" target="_blank" style="color:#916100; font-weight: bold;">Ministry of Mines , State Government</a></span></li>
+            <li><span class="colmidlli"><a class="external-alert-link" href="https://www.icsg.org" target="_blank" style="color:#916100; font-weight: bold;">International Copper Study Group (ICSG, Lisbon)</a></span></li>
+            <li><span class="colmidlli"><a class="external-alert-link" href="https://metalprices.co.in/" target="_blank" style="color:#916100; font-weight: bold;">London Metal Exchange</a></span></li>
 
-         <li><span class="colmidlli"><a href="https://www.copperindia.org/" target="_blank" style="color:#916100; font-weight: bold;">International Copper Promotion   Council - India</a></span></li>
-         @* *@
-         <li><span class="colmidlli"><a href="https://igotkarmayogi.gov.in/#/" target="_blank" style="color:#916100; font-weight: bold;">iGot Karmayogi</a></span></li>
-         <li><span class="colmidlli"><a href="https://smartodr.in/login" target="_blank" style="color:#916100; font-weight: bold;">Registration of matters for Online Dispute Resolution (ODR)</a></span></li>
-         <li><span class="colmidlli"><a href="https://legislative.gov.in/vidhi-sahitya" target="_blank" style="color:#916100; font-weight: bold;">Legislative Department</a></span></li>
+            <li><span class="colmidlli"><a class="external-alert-link" href="https://www.copperindia.org/" target="_blank" style="color:#916100; font-weight: bold;">International Copper Promotion   Council - India</a></span></li>
+            @* *@
+            <li><span class="colmidlli"><a class="external-alert-link" href="https://igotkarmayogi.gov.in/#/" target="_blank" style="color:#916100; font-weight: bold;">iGot Karmayogi</a></span></li>
+            <li><span class="colmidlli"><a class="external-alert-link" href="https://smartodr.in/login" target="_blank" style="color:#916100; font-weight: bold;">Registration of matters for Online Dispute Resolution (ODR)</a></span></li>
+            <li><span class="colmidlli"><a class="external-alert-link" href="https://legislative.gov.in/vidhi-sahitya" target="_blank" style="color:#916100; font-weight: bold;">Legislative Department</a></span></li>
 
-         <li><span class="colmidlli"><a href="https://www.pgportal.gov.in/" target="_blank" style="color:#916100; font-weight: bold;">Public Grievance</a></span></li>
-         <li><span class="colmidlli"><a href="https://www.nvsp.in/" target="_blank" style="color:#916100; font-weight: bold;">National Voters' Service Portal</a></span></li>
-         <li><span class="colmidlli"><a href="@Url.Action("RIAct", "Page")" target="_blank" style="color:#916100; font-weight: bold;">R.T.I</a></span></li>
+            <li><span class="colmidlli"><a class="external-alert-link" href="https://www.pgportal.gov.in/" target="_blank" style="color:#916100; font-weight: bold;">Public Grievance</a></span></li>
+            <li><span class="colmidlli"><a class="external-alert-link" href="https://www.nvsp.in/" target="_blank" style="color:#916100; font-weight: bold;">National Voters' Service Portal</a></span></li>
+            <li><span class="colmidlli"><a href="@Url.Action("RIAct", "Page")" target="_blank" style="color:#916100; font-weight: bold;">R.T.I</a></span></li>
 
-         <li><span class="colmidlli"><a href="https://www.india.gov.in/" target="_blank" style="color:#916100; font-weight: bold;">National Portal of  India</a></span></li>
-         <li><span class="colmidlli"><a href="https://kabilindia.in/" target="_blank" style="color:#916100; font-weight: bold;">KABIL</a></span></li>
+            <li><span class="colmidlli"><a class="external-alert-link" href="https://www.india.gov.in/" target="_blank" style="color:#916100; font-weight: bold;">National Portal of  India</a></span></li>
+            <li><span class="colmidlli"><a class="external-alert-link" href="https://kabilindia.in/" target="_blank" style="color:#916100; font-weight: bold;">KABIL</a></span></li>
 
-         <li><span class="colmidlli"><a href="@Url.Action("HCLForum", "Page")" target="_blank" style="color:#916100; font-weight: bold;">HCL Forum</a></span></li>         
-         <li><span class="colmidlli"><a href="@Url.Action("HouseJournals", "Page")" target="_blank" style="color:#916100; font-weight: bold;">House Journal</a></span></li>
-         <li><span class="colmidlli"><a href="@Url.Action("CSR", "Page")" target="_blank" style="color:#916100; font-weight: bold;">CSR</a></span></li>
-         <li><span class="colmidlli"><a href="@Url.Action("SBAbhiyan", "Page")" target="_blank" style="color:#916100; font-weight: bold;">Swachh Bharat Abhiyan</a></span></li>
-         <li><span class="colmidlli"><a href="@Url.Action("Sustainability", "Page")" target="_blank" style="color:#916100; font-weight: bold;">Sustainability</a></span></li>
-         <li><span class="colmidlli"><a href="@Url.Action("PhotoGallery", "Page")" target="_blank" style="color:#916100; font-weight: bold;">Photo Gallery</a></span></li>
-         <li><span class="colmidlli"><a href="@Url.Action("TermsandCondition", "Home")" target="_blank" style="color:#916100; font-weight: bold;">Terms & Conditions</a></span></li>
-         <li><span class="colmidlli"><a href="@Url.Action("PrivacyPolicy", "Home")" target="_blank" style="color:#916100; font-weight: bold;">Privacy Policy</a></span></li>
-         
-     </ul>
-      
-        </div>
+            <li><span class="colmidlli"><a href="@Url.Action("HCLForum", "Page")" target="_blank" style="color:#916100; font-weight: bold;">HCL Forum</a></span></li>
+            <li><span class="colmidlli"><a href="@Url.Action("HouseJournals", "Page")" target="_blank" style="color:#916100; font-weight: bold;">House Journal</a></span></li>
+            <li><span class="colmidlli"><a href="@Url.Action("CSR", "Page")" target="_blank" style="color:#916100; font-weight: bold;">CSR</a></span></li>
+            <li><span class="colmidlli"><a href="@Url.Action("SBAbhiyan", "Page")" target="_blank" style="color:#916100; font-weight: bold;">Swachh Bharat Abhiyan</a></span></li>
+            <li><span class="colmidlli"><a href="@Url.Action("Sustainability", "Page")" target="_blank" style="color:#916100; font-weight: bold;">Sustainability</a></span></li>
+            <li><span class="colmidlli"><a href="@Url.Action("PhotoGallery", "Page")" target="_blank" style="color:#916100; font-weight: bold;">Photo Gallery</a></span></li>
+            <li><span class="colmidlli"><a href="@Url.Action("TermsandCondition", "Home")" target="_blank" style="color:#916100; font-weight: bold;">Terms & Conditions</a></span></li>
+            <li><span class="colmidlli"><a href="@Url.Action("PrivacyPolicy", "Home")" target="_blank" style="color:#916100; font-weight: bold;">Privacy Policy</a></span></li>
+
+        </ul>
+
+    </div>
 
     <br />
-  <strong style="color:#916100;">DISCLAIMER : </strong><span style="font-size:14px;">Please note that this page   only provides links to the Websites, which may be of interest to the browser.The content of further linked websites are owned by respective Organizations and they may be contacted for any further information or suggestion.</span>
+    <strong style="color:#916100;">DISCLAIMER : </strong><span style="font-size:14px;">Please note that this page   only provides links to the Websites, which may be of interest to the browser.The content of further linked websites are owned by respective Organizations and they may be contacted for any further information or suggestion.</span>
 </div>
 
+
+
+<div id="externalLinkModal" class="ext-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="extModalTitle">
+    <div class="ext-modal-box">
+        <div class="ext-modal-header">
+            <h4 id="extModalTitle">Alert</h4>
+            <button type="button" id="extModalCloseBtn" class="ext-modal-close" aria-label="Close alert">&times;</button>
+        </div>
+        <div class="ext-modal-body">
+            You are being redirected to the external website. Are you sure?
+        </div>
+        <div>
+            <button type="button" id="extModalProceedBtn" class="ext-modal-proceed">Yes, Proceed</button>
+        </div>
+    </div>
+</div>
+
+
+
+
+<script>
+    (function () {
+        var modal = document.getElementById('externalLinkModal');
+        var proceedBtn = document.getElementById('extModalProceedBtn');
+        var closeBtn = document.getElementById('extModalCloseBtn');
+        var pendingUrl = '';
+        var lastTrigger = null;
+
+        modal.setAttribute('tabindex', '-1');
+
+        function openExternalModal(url, triggerEl) {
+            pendingUrl = url;
+            lastTrigger = triggerEl;
+            modal.classList.add('is-open');
+            modal.focus({ preventScroll: true });
+        }
+
+        function closeExternalModal() {
+            modal.classList.remove('is-open');
+            pendingUrl = '';
+            if (lastTrigger) {
+                lastTrigger.focus();
+            }
+        }
+
+        document.querySelectorAll('.external-alert-link').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                openExternalModal(this.href, this);
+            });
+        });
+
+        proceedBtn.addEventListener('click', function () {
+            if (pendingUrl) {
+                window.open(pendingUrl, '_blank', 'noopener,noreferrer');
+            }
+            closeExternalModal();
+        });
+
+        closeBtn.addEventListener('click', closeExternalModal);
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeExternalModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+                closeExternalModal();
+            }
+        });
+    })();
+</script>
 
 
