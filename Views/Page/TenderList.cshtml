@@ -358,6 +358,37 @@
         }
 </style>
 
+<style>
+    /* Scale up top arrow (▲) and move slightly up */
+    table.dataTable#sampleTable thead > tr > th.sorting:before,
+    table.dataTable#sampleTable thead > tr > th.sorting_asc:before,
+    table.dataTable#sampleTable thead > tr > th.sorting_desc:before {
+        transform: translateY(-2px) scale(1.4) !important;
+        transform-origin: center !important;
+    }
+
+    /* Scale up bottom arrow (▼) and move slightly down */
+    table.dataTable#sampleTable thead > tr > th.sorting:after,
+    table.dataTable#sampleTable thead > tr > th.sorting_asc:after,
+    table.dataTable#sampleTable thead > tr > th.sorting_desc:after {
+        transform: translateY(2px) scale(1.4) !important;
+        transform-origin: center !important;
+    }
+
+    /* Clearer contrast on #916100 header */
+    table.dataTable#sampleTable thead > tr > th.sorting:before,
+    table.dataTable#sampleTable thead > tr > th.sorting:after {
+        opacity: 0.7 !important;
+    }
+
+    table.dataTable#sampleTable thead > tr > th.sorting_asc:before,
+    table.dataTable#sampleTable thead > tr > th.sorting_desc:after {
+        opacity: 1 !important;
+    }
+</style>
+
+
+
 
 <div class="col-lg-12">
 
@@ -436,133 +467,112 @@
 
                         <div class="col-md-12">
 
-                            <div class="card">
+                            @*<div class="card">
 
-                                <div class="card-body">
+                                <div class="card-body">*@
 
-                                    <!-- Responsive and keyboard accessible table -->
-                                    <div class="table-responsive"
-                                         role="region"
-                                         aria-label="Tenders List"
-                                         tabindex="0">
+                            <!-- Responsive and keyboard accessible table -->
+                            <div class="table-responsive"
+                                 role="region"
+                                 aria-label="Tenders List"
+                                 tabindex="0">
 
-                                        <table id="sampleTable"
-                                               class="table table-hover table-bordered">
+                                <table id="sampleTable"
+                                       class="table table-hover table-bordered">
 
-                                            <!-- Accessible table caption -->
-                                            <caption class="sr-only">
-                                                Hindustan Copper Limited Tenders List
-                                            </caption>
+                                    <!-- Accessible table caption -->
+                                    <caption class="sr-only">
+                                        Hindustan Copper Limited Tenders List
+                                    </caption>
 
-                                            <thead>
+                                    <thead>
+
+                                        <tr>
+
+                                            <th scope="col" style="width:10%;">
+
+                                                Unit Name
+
+                                            </th>
+
+                                            <th scope="col" style="width:13%;">
+
+                                                Enquiry No
+
+                                            </th>
+
+                                            <th scope="col" style="width:10%;">
+
+                                                Enquiry <br /> Date
+
+                                            </th>
+
+                                            <th scope="col" style="width:17%;">
+
+                                                Short Title
+
+                                            </th>
+
+                                            <th scope="col" style="width:10%;">
+
+                                                Closing Date/Time
+
+                                            </th>
+
+                                            <th scope="col" style="width:10%;">
+
+                                                Estimated <br /> Value (Rs.)
+
+                                            </th>
+
+                                            <th scope="col" style="width:10%;">
+
+                                                EMD (Rs.)
+
+                                            </th>
+
+                                            <th scope="col" style="width:10%;">
+
+                                                Cancel/ Discharge
+
+                                            </th>
+
+                                            <th scope="col" style="width:10%;">
+
+                                                Remarks
+
+                                            </th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody>
+
+                                        @if (Model != null)
+                                        {
+
+                                            foreach (var item in Model)
+                                            {
 
                                                 <tr>
 
-                                                    <th scope="col" style="width:10%;">
+                                                    <!-- Unit Name -->
+                                                    <td>
 
-                                                        Unit Name
+                                                        @if (!string.IsNullOrEmpty(item.strUnitCode))
+                                                        {
+                                                            <span lang="en">
+                                                                @item.strUnitCode
+                                                            </span>
+                                                        }
 
-                                                    </th>
+                                                    </td>
 
-                                                    <th scope="col" style="width:10%;">
+                                                    <!-- Enquiry Number and Tender Details Link -->
+                                                    @*<td style="text-align: @(item.strEnquiryNo != null && item.strEnquiryNo.ToString().Trim().Equals("NA", StringComparison.OrdinalIgnoreCase) ? "left" : "left");">
 
-                                                        Enquiry No
-
-                                                    </th>
-
-                                                    <th scope="col" style="width:10%;">
-
-                                                        Enquiry Date
-
-                                                    </th>
-
-                                                    <th scope="col" style="width:20%;">
-
-                                                        Short Title
-
-                                                    </th>
-
-                                                    <th scope="col" style="width:10%;">
-
-                                                        Closing Date/Time
-
-                                                    </th>
-
-                                                    <th scope="col" style="width:15%;">
-
-                                                        Estimated Value (Rs.)
-
-                                                    </th>
-
-                                                    <th scope="col" style="width:5%;">
-
-                                                        EMD (Rs.)
-
-                                                    </th>
-
-                                                    <th scope="col" style="width:5%;">
-
-                                                        Cancel/Discharge
-
-                                                    </th>
-
-                                                    <th scope="col" style="width:5%;">
-
-                                                        Remarks
-
-                                                    </th>
-
-                                                </tr>
-
-                                            </thead>
-
-                                            <tbody>
-
-                                                @if (Model != null)
-                                                {
-
-                                                    foreach (var item in Model)
-                                                    {
-
-                                                        <tr>
-
-                                                            <!-- Unit Name -->
-                                                            <td>
-
-                                                                @if (!string.IsNullOrEmpty(item.strUnitCode))
-                                                                {
-                                                                    <span lang="en">
-                                                                        @item.strUnitCode
-                                                                    </span>
-                                                                }
-
-                                                            </td>
-
-                                                            <!-- Enquiry Number and Tender Details Link -->
-                                                           
-
-                                                            @*<td style="text-align: @(item.strEnquiryNo != null && item.strEnquiryNo.ToString().Trim().Equals("NA", StringComparison.OrdinalIgnoreCase) ? "left" : "left");">
-
-                                                                    <a style="color: #0D6EFD; text-decoration: none;"
-                                                                       onmouseover="this.style.textDecoration='underline'"
-                                                                       onmouseout="this.style.textDecoration='none'"
-                                                                       href="@Url.Content("~/Page/TenderListforDetails/" + item.pk_intTenderId)"
-                                                                       target="_blank"
-                                                                       rel="noopener noreferrer"
-                                                                       aria-label="View tender details for enquiry number @item.strEnquiryNo">
-
-                                                                        @item.strEnquiryNo
-
-                                                                        <span class="sr-only">
-                                                                            - View Tender Details
-                                                                        </span>
-
-                                                                    </a>
-
-                                                                </td>*@
-
-                                                        <td data-order="@(item.strEnquiryNo != null ? item.strEnquiryNo.Trim() : "")" style="text-align: left;">
-                                                             <a style="color: #0D6EFD; text-decoration: none;"
+                                                            <a style="color: #0D6EFD; text-decoration: none;"
                                                                onmouseover="this.style.textDecoration='underline'"
                                                                onmouseout="this.style.textDecoration='none'"
                                                                href="@Url.Content("~/Page/TenderListforDetails/" + item.pk_intTenderId)"
@@ -575,101 +585,120 @@
                                                                 <span class="sr-only">
                                                                     - View Tender Details
                                                                 </span>
+
                                                             </a>
-                                                        </td>
+
+                                                        </td>*@
+
+                                                    <td data-order="@(item.strEnquiryNo != null ? item.strEnquiryNo.Trim() : "")" style="text-align: left;">
+                                                        <a style="color: #0D6EFD; text-decoration: none;"
+                                                           onmouseover="this.style.textDecoration='underline'"
+                                                           onmouseout="this.style.textDecoration='none'"
+                                                           href="@Url.Content("~/Page/TenderListforDetails/" + item.pk_intTenderId)"
+                                                           target="_blank"
+                                                           rel="noopener noreferrer"
+                                                           aria-label="View tender details for enquiry number @item.strEnquiryNo">
+
+                                                            @item.strEnquiryNo
+
+                                                            <span class="sr-only">
+                                                                - View Tender Details
+                                                            </span>
+                                                        </a>
+                                                    </td>
 
 
-                                                            <!-- Enquiry Date -->
-                                                            <td>
+                                                    <!-- Enquiry Date -->
+                                                    <td>
 
-                                                                @(item.dtEnquiryDate.HasValue
+                                                        @(item.dtEnquiryDate.HasValue
                                                                     ? item.dtEnquiryDate.Value.ToString(
                                                                         "dd-MMM-yyyy",
                                                                         System.Globalization.CultureInfo.InvariantCulture)
                                                                     : "")
 
-                                                            </td>
+                                                    </td>
 
-                                                            <!-- Short Title -->
-                                                            <td>
+                                                    <!-- Short Title -->
+                                                    <td>
 
-                                                                @item.strEnquiryTitle
+                                                        @item.strEnquiryTitle
 
-                                                            </td>
+                                                    </td>
 
-                                                            <!-- Closing Date and Time -->
-                                                            <td>
+                                                    <!-- Closing Date and Time -->
+                                                    <td>
 
-                                                                @item.dtClosingDate.ToString(
-                                                                    "dd-MMM-yyyy h:mm tt",
-                                                                    System.Globalization.CultureInfo.InvariantCulture)
+                                                        @item.dtClosingDate.ToString(
+                                                            "dd-MMM-yyyy h:mm tt",
+                                                            System.Globalization.CultureInfo.InvariantCulture)
 
-                                                            </td>
+                                                    </td>
 
-                                                            <!-- Estimated Value -->
-                                                            <td style="text-align:@(item.numCostofTender.HasValue && item.numCostofTender.Value != 0.00m ? "right" : "left");">
+                                                    <!-- Estimated Value -->
+                                                    <td style="text-align:@(item.numCostofTender.HasValue && item.numCostofTender.Value != 0.00m ? "right" : "left");">
 
-                                                                @if (item.numCostofTender.HasValue)
-                                                                {
+                                                        @if (item.numCostofTender.HasValue)
+                                                        {
 
-                                                                    if (item.numCostofTender.Value == 0.00m)
-                                                                    {
-                                                                        @:NA
-                                                                    }
-                                                                    else
-                                                                    {
-                                                                        @item.numCostofTender.Value.ToString("0.00")
-                                                                    }
+                                                            if (item.numCostofTender.Value == 0.00m)
+                                                            {
+                                                                @:NA
+                                                            }
+                                                            else
+                                                            {
+                                                                @item.numCostofTender.Value.ToString("0.00")
+                                                            }
 
-                                                                }
-                                                                else
-                                                                {
-                                                                    @:NA
-                                                                }
+                                                        }
+                                                        else
+                                                        {
+                                                            @:NA
+                                                        }
 
-                                                            </td>
+                                                    </td>
 
-                                                            <!-- EMD -->
-                                                            <td style="text-align:right;">
+                                                    <!-- EMD -->
+                                                    <td style="text-align:right;">
 
-                                                                @item.numEarnestMoney
+                                                        @item.numEarnestMoney
 
-                                                            </td>
+                                                    </td>
 
-                                                            <!-- Cancellation Status -->
-                                                            <td>
+                                                    <!-- Cancellation Status -->
+                                                    <td>
 
-                                                                @if (item.IsCancel != null)
-                                                                {
-                                                                    <span lang="en">
-                                                                        @item.IsCancel
-                                                                    </span>
-                                                                }
+                                                        @if (item.IsCancel != null)
+                                                        {
+                                                            <span lang="en">
+                                                                @item.IsCancel
+                                                            </span>
+                                                        }
 
-                                                            </td>
+                                                    </td>
 
-                                                            <!-- Remarks -->
-                                                            <td>
+                                                    <!-- Remarks -->
+                                                    <td>
 
-                                                                @item.strRemarks
+                                                        @item.strRemarks
 
-                                                            </td>
+                                                    </td>
 
-                                                        </tr>
+                                                </tr>
 
-                                                    }
+                                            }
 
-                                                }
+                                        }
 
-                                            </tbody>
+                                    </tbody>
 
-                                        </table>
-
-                                    </div>
-
-                                </div>
+                                </table>
 
                             </div>
+
+                            @*</div>
+
+                                </div>*@
 
                         </div>
 
@@ -708,15 +737,15 @@
 
 
 @*<script type="text/javascript"
-        src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
+            src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
 
 
-<script src="https://ajax.aspnetcdn.com/ajax/jquery.ui/1.8.9/jquery-ui.js"
-        type="text/javascript"></script>
+    <script src="https://ajax.aspnetcdn.com/ajax/jquery.ui/1.8.9/jquery-ui.js"
+            type="text/javascript"></script>
 
-<link href="https://ajax.aspnetcdn.com/ajax/jquery.ui/1.8.9/themes/blitzer/jquery-ui.css"
-      rel="stylesheet"
-      type="text/css" />*@
+    <link href="https://ajax.aspnetcdn.com/ajax/jquery.ui/1.8.9/themes/blitzer/jquery-ui.css"
+          rel="stylesheet"
+          type="text/css" />*@
 
 <script type="text/javascript">
 
