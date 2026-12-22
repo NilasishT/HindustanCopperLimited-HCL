@@ -1165,6 +1165,13 @@
             }
     </style>
 
+    <style>
+        /* Keep dropdown hidden after Escape, even while mouse is hovering */
+        .gx-menu-item.gx-menu-dismissed > .gx-dropdown {
+            display: none !important;
+        }
+    </style>
+
 </head>
 <body>
 
@@ -1316,8 +1323,8 @@
 
                 <div class="gx-logos">
                     @*<a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
-                            <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
-                        </a>*@
+                <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
+            </a>*@
 
                     <a class="gx-logo-link" href="@Url.Action("Index", "Home")" title="Hindustan Copper Limited - Home">
                         <img class="gx-logo" src="@Url.VersionedImage("~/Content/img/logo2.png")" alt="Hindustan Copper Limited" decoding="async">
@@ -1336,8 +1343,8 @@
                     </button>
                 </form>
                 @*<a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="Digital India">
-                        <img src="~/Content/icon/Digital_India.svg" alt="Digital India" loading="lazy" decoding="async" style=" height: 84px;">
-                    </a>*@
+            <img src="~/Content/icon/Digital_India.svg" alt="Digital India" loading="lazy" decoding="async" style=" height: 84px;">
+        </a>*@
 
                 <a class="gx--login--btn external-alert-link" href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
                     <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
@@ -1346,6 +1353,11 @@
                 <button type="button" class="gx-burger" id="gxBurger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="gxNavPanel">
                     <span></span><span></span><span></span>
                 </button>
+                <div class="desktop-login-wrapper mobile-login-wrapper">
+                    <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn">
+                        Login
+                    </a>
+                </div>
 
             </div>
         </div>
@@ -1525,7 +1537,7 @@
 
                     </ul>
 
-                    <div class="desktop-login-wrapper">
+                    <div class="desktop-login-wrapper mobile-login-wrapper-none">
                         <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn">
                             Login
                         </a>
@@ -1656,7 +1668,7 @@
 
             <!-- Right Section: Socials, Badges & Last Updated -->
             <div class="footer-right">
-                <h3 class="footer-heading">SUBSCRIBE FOR UPDATES</h3>
+                @*<h3 class="footer-heading">SUBSCRIBE FOR UPDATES</h3>*@
                 <div class="social-icons">
                     <!-- Twitter / X -->
                     <a rel="noopener noreferrer"
@@ -1856,45 +1868,213 @@
         function save(key, value) { try { localStorage.setItem(key, value); } catch (e) { } }
         function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
 
-        /* ---------- Top popups (language / accessibility) ---------- */
+        // /* ---------- Top popups (language / accessibility) ---------- */
+        // var popupButtons = header.querySelectorAll('[data-gx-popup]');
+        // var menuButtons = header.querySelectorAll('.gx-menu-item > button.gx-menu-link');
+
+        // function closePopups() {
+        //     header.querySelectorAll('.gx-popup.gx-open').forEach(function (p) { p.classList.remove('gx-open'); });
+        //     popupButtons.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+        // }
+        // function closeMenus() {
+        //     header.querySelectorAll('.gx-dropdown.gx-open').forEach(function (d) { d.classList.remove('gx-open'); });
+        //     menuButtons.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+        // }
+
+        // popupButtons.forEach(function (btn) {
+        //     btn.addEventListener('click', function () {
+        //         var popup = document.getElementById(btn.getAttribute('data-gx-popup'));
+        //         var wasOpen = popup.classList.contains('gx-open');
+        //         closePopups(); closeMenus();
+        //         if (!wasOpen) { popup.classList.add('gx-open'); btn.setAttribute('aria-expanded', 'true'); }
+        //     });
+        // });
+
+        // /* ---------- Menu dropdowns ---------- */
+        // menuButtons.forEach(function (btn) {
+        //     btn.addEventListener('click', function () {
+        //         var drop = btn.nextElementSibling;
+        //         var wasOpen = drop.classList.contains('gx-open');
+        //         closeMenus(); closePopups();
+        //         if (!wasOpen) { drop.classList.add('gx-open'); btn.setAttribute('aria-expanded', 'true'); }
+        //     });
+        // });
+
+        // /* Click outside or Esc closes popups and dropdowns */
+        // document.addEventListener('click', function (e) {
+        //     if (!e.target.closest('.gx-tool, .gx-menu-item')) { closePopups(); closeMenus(); }
+        // });
+        // document.addEventListener('keydown', function (e) {
+        //     if (e.key === 'Escape') { closePopups(); closeMenus(); }
+        // });
+
+        /* ---------- Start Top popups and accessible menu dropdowns ---------- */
+
         var popupButtons = header.querySelectorAll('[data-gx-popup]');
         var menuButtons = header.querySelectorAll('.gx-menu-item > button.gx-menu-link');
 
         function closePopups() {
-            header.querySelectorAll('.gx-popup.gx-open').forEach(function (p) { p.classList.remove('gx-open'); });
-            popupButtons.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+            header.querySelectorAll('.gx-popup.gx-open').forEach(function (popup) {
+                popup.classList.remove('gx-open');
+            });
+
+            popupButtons.forEach(function (btn) {
+                btn.setAttribute('aria-expanded', 'false');
+            });
         }
+
         function closeMenus() {
-            header.querySelectorAll('.gx-dropdown.gx-open').forEach(function (d) { d.classList.remove('gx-open'); });
-            menuButtons.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+            header.querySelectorAll('.gx-dropdown.gx-open').forEach(function (dropdown) {
+                dropdown.classList.remove('gx-open');
+            });
+
+            menuButtons.forEach(function (btn) {
+                btn.setAttribute('aria-expanded', 'false');
+            });
+
+            // header.querySelectorAll('.gx-menu-item.gx-menu-dismissed').forEach(function (item) {
+            //     item.classList.remove('gx-menu-dismissed');
+            // });
+        }
+
+        function openMenu(btn) {
+            var menuItem = btn.closest('.gx-menu-item');
+            if (!menuItem || menuItem.classList.contains('gx-menu-dismissed')) return;
+
+            var dropdown = btn.nextElementSibling;
+            if (!dropdown || !dropdown.classList.contains('gx-dropdown')) return;
+
+            closeMenus();
+            closePopups();
+
+            dropdown.classList.add('gx-open');
+            btn.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeMenu(btn) {
+            var menuItem = btn.closest('.gx-menu-item');
+            if (!menuItem) return;
+
+            var dropdown = btn.nextElementSibling;
+            if (dropdown && dropdown.classList.contains('gx-dropdown')) {
+                dropdown.classList.remove('gx-open');
+            }
+
+            btn.setAttribute('aria-expanded', 'false');
         }
 
         popupButtons.forEach(function (btn) {
             btn.addEventListener('click', function () {
-                var popup = document.getElementById(btn.getAttribute('data-gx-popup'));
+                var popupId = btn.getAttribute('data-gx-popup');
+                var popup = document.getElementById(popupId);
+
+                if (!popup) return;
+
                 var wasOpen = popup.classList.contains('gx-open');
-                closePopups(); closeMenus();
-                if (!wasOpen) { popup.classList.add('gx-open'); btn.setAttribute('aria-expanded', 'true'); }
+
+                closePopups();
+                closeMenus();
+
+                if (!wasOpen) {
+                    popup.classList.add('gx-open');
+                    btn.setAttribute('aria-expanded', 'true');
+                }
             });
         });
 
-        /* ---------- Menu dropdowns ---------- */
         menuButtons.forEach(function (btn) {
+            var menuItem = btn.closest('.gx-menu-item');
+
+            if (!menuItem) return;
+
+            // Open when the mouse enters the menu item.
+            menuItem.addEventListener('mouseenter', function () {
+                menuItem.classList.remove('gx-menu-dismissed');
+                openMenu(btn);
+            });
+
+            // Close when the mouse leaves, unless keyboard focus is still inside.
+            menuItem.addEventListener('mouseleave', function () {
+                if (!menuItem.contains(document.activeElement)) {
+                    closeMenu(btn);
+                }
+            });
+
+            // Open when keyboard focus enters the menu item.
+            menuItem.addEventListener('focusin', function () {
+                menuItem.classList.remove('gx-menu-dismissed');
+                openMenu(btn);
+            });
+
+            // Close when keyboard focus leaves the entire menu item.
+            menuItem.addEventListener('focusout', function () {
+                setTimeout(function () {
+                    if (!menuItem.contains(document.activeElement)) {
+                        closeMenu(btn);
+                    }
+                }, 0);
+            });
+
+            // Support click and keyboard activation of the menu button.
             btn.addEventListener('click', function () {
-                var drop = btn.nextElementSibling;
-                var wasOpen = drop.classList.contains('gx-open');
-                closeMenus(); closePopups();
-                if (!wasOpen) { drop.classList.add('gx-open'); btn.setAttribute('aria-expanded', 'true'); }
+                var dropdown = btn.nextElementSibling;
+                if (!dropdown || !dropdown.classList.contains('gx-dropdown')) return;
+
+                var wasOpen = dropdown.classList.contains('gx-open');
+
+                closeMenus();
+                closePopups();
+
+                if (!wasOpen) {
+                    menuItem.classList.remove('gx-menu-dismissed');
+                    dropdown.classList.add('gx-open');
+                    btn.setAttribute('aria-expanded', 'true');
+                }
             });
         });
 
-        /* Click outside or Esc closes popups and dropdowns */
+        // Close popups and dropdowns when clicking outside the header controls.
         document.addEventListener('click', function (e) {
-            if (!e.target.closest('.gx-tool, .gx-menu-item')) { closePopups(); closeMenus(); }
+            if (!e.target.closest('.gx-tool, .gx-menu-item')) {
+                closePopups();
+                closeMenus();
+            }
         });
+
+        // Close the open menu or popup when Escape is pressed.
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') { closePopups(); closeMenus(); }
+            if (e.key !== 'Escape') return;
+
+            var openMenuButton = header.querySelector(
+                '.gx-menu-item > button.gx-menu-link[aria-expanded="true"]'
+            );
+
+            var openPopupButton = header.querySelector(
+                '[data-gx-popup][aria-expanded="true"]'
+            );
+
+            if (openMenuButton) {
+                var menuItem = openMenuButton.closest('.gx-menu-item');
+
+                if (menuItem) {
+                    menuItem.classList.add('gx-menu-dismissed');
+                }
+
+                closeMenus();
+                closePopups();
+                openMenuButton.focus();
+                e.preventDefault();
+                return;
+            }
+
+            if (openPopupButton) {
+                closePopups();
+                closeMenus();
+                openPopupButton.focus();
+                e.preventDefault();
+            }
         });
+        /* ----------End Top popups and accessible menu dropdowns ---------- */
 
         /* ---------- Mobile hamburger ---------- */
         var burger = document.getElementById('gxBurger');
