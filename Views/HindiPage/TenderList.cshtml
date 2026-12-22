@@ -331,6 +331,35 @@
         }
 </style>
 
+<style>
+    /* Scale up top arrow (▲) and move slightly up */
+    table.dataTable#sampleTable thead > tr > th.sorting:before,
+    table.dataTable#sampleTable thead > tr > th.sorting_asc:before,
+    table.dataTable#sampleTable thead > tr > th.sorting_desc:before {
+        transform: translateY(-2px) scale(1.4) !important;
+        transform-origin: center !important;
+    }
+
+    /* Scale up bottom arrow (▼) and move slightly down */
+    table.dataTable#sampleTable thead > tr > th.sorting:after,
+    table.dataTable#sampleTable thead > tr > th.sorting_asc:after,
+    table.dataTable#sampleTable thead > tr > th.sorting_desc:after {
+        transform: translateY(2px) scale(1.4) !important;
+        transform-origin: center !important;
+    }
+
+    /* Clearer contrast on #916100 header */
+    table.dataTable#sampleTable thead > tr > th.sorting:before,
+    table.dataTable#sampleTable thead > tr > th.sorting:after {
+        opacity: 0.7 !important;
+    }
+
+    table.dataTable#sampleTable thead > tr > th.sorting_asc:before,
+    table.dataTable#sampleTable thead > tr > th.sorting_desc:after {
+        opacity: 1 !important;
+    }
+</style>
+
 
 <div class="col-lg-12">
 
@@ -366,8 +395,8 @@
                 <div>
                     <div class="row">
                         <div class="col-md-12">
-                            <div class="card">
-                                <div class="card-body">
+                            @*<div class="card">
+                                <div class="card-body">*@
 
                                     <!-- Accessible responsive table container -->
                                     <div class="table-responsive"
@@ -386,15 +415,15 @@
                                             <!-- GW-07: Table header -->
                                             <thead>
                                                 <tr>
-                                                    <th scope="col" style="width:10%;">इकाई का नाम</th>
-                                                    <th scope="col" style="width:10%;">जांच संख्या</th>
-                                                    <th scope="col" style="width:10%;">पूछताछ की तारीख</th>
-                                                    <th scope="col" style="width:20%;">छोटा शीर्षक</th>
-                                                    <th scope="col" style="width:10%;">समाप्ति दिनांक / समय</th>
-                                                    <th scope="col" style="width:15%;">निविदा दस्तावेज की लागत (रु.)</th>
-                                                    <th scope="col" style="width:5%;">ईएमडी (रु.)</th>
-                                                    <th scope="col" style="width:5%;">रद्द / निरस्त</th>
-                                                    <th scope="col" style="width:5%;">टिप्पणियां</th>
+                                                    <th scope="col" style="width:10%;">इकाई का <br />नाम</th>
+                                                    <th scope="col" style="width:13%;">जांच संख्या</th>
+                                                    <th scope="col" style="width:10%;">पूछताछ <br /> की तारीख</th>
+                                                    <th scope="col" style="width:17%;">छोटा शीर्षक</th>
+                                                    <th scope="col" style="width:10%;">समाप्ति दिनांक <br /> / समय</th>
+                                                    <th scope="col" style="width:13%;">निविदा दस्तावेज <br /> की लागत (रु.)</th>
+                                                    <th scope="col" style="width:10%;">ईएमडी (रु.)</th>
+                                                    <th scope="col" style="width:8%;">रद्द <br /> / निरस्त</th>
+                                                    <th scope="col" style="width:9%;">टिप्पणियां</th>
                                                 </tr>
                                             </thead>
 
@@ -506,8 +535,8 @@
 
                                     </div>
 
-                                </div>
-                            </div>
+                                @*</div>
+                            </div>*@
                         </div>
                     </div>
                 </div>
