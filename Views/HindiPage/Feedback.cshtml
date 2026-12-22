@@ -1,27 +1,278 @@
 ﻿@model Hindustancopperlimited.Models.tbl_feedback
-
 @{
     ViewBag.Title = "फ़ीडबैक जोड़ें | हिंदुस्तान कॉपर लिमिटेड";
     ViewBag.MetaDescription = "हिंदुस्तान कॉपर लिमिटेड (एचसीएल) भारत की अग्रणी तांबा उत्पादक कंपनी है, जो तांबे के खनन, संकेंद्रण, प्रगलन, परिशोधन और डाउनस्ट्रीम उत्पादों के क्षेत्र में कार्यरत है।";
     ViewBag.MetaKeywords = "हिंदुस्तान कॉपर लिमिटेड, एचसीएल, तांबा उत्पादक, तांबा खनन, तांबा संकेंद्रण, तांबा प्रगलन, तांबा परिशोधन, तांबा उत्पाद, तांबा कैथोड, तांबा सांद्रण, तांबा छड़ें, खान मंत्रालय, एचसीएल भारत, Hindustan Copper Limited, HCL, Copper Producer, Copper Mining, Copper Beneficiation, Copper Smelting, Copper Refining, Copper Products, Copper Cathodes, Copper Concentrates, Copper Rods, Ministry of Mines, HCL India.";
-
     Layout = "~/Views/Shared/HindiWebsitePage.cshtml";
 
-    // Title dropdown: same values as before, only the visible text is shown in Hindi.
-    // Any title without a Hindi equivalent is tagged lang="en".
+    // Title dropdown: same values as before, only visible text is shown in Hindi.
     var titleMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
 {
         { "Mr", "श्री" }, { "Mr.", "श्री" },
         { "Mrs", "श्रीमती" }, { "Mrs.", "श्रीमती" },
-        { "Ms", "सुश्री" }, { "Ms.", "सुश्री" }, { "Miss", "सुश्री" },
+        { "Ms", "सुश्री" }, { "Ms.", "सुश्री" },
+        { "Miss", "सुश्री" },
         { "Dr", "डॉ." }, { "Dr.", "डॉ." },
-        { "Prof", "प्रो." }, { "Prof.", "प्रो." }, { "Professor", "प्रो." }
+        { "Prof", "प्रो." }, { "Prof.", "प्रो." },
+        { "Professor", "प्रो." }
     };
+
     var titleSource = ViewData["Fk_titleid"] as IEnumerable<SelectListItem>;
     var postedTitle = Request.Form["Fk_titleid"];
 }
 
+<main role="main" style="width:100%">
+    <div class="col-lg-8" style="float:unset; margin:auto;">
+        <div class="well bs-component">
+            <h1>फ़ीडबैक जोड़ें</h1>
+            <p style="color:#DC3545!important">
+                ( * फ़ील्ड अनिवार्य हैं )
+            </p>
+
+            @using (Html.BeginForm("Feedback","HindiPage", FormMethod.Post, new{ enctype = "multipart/form-data",
+                    @class = "form-horizontal", id = "feedbackForm",  novalidate = "novalidate"  }))
+            {
+                var titleItems = new List<SelectListItem>();
+                if (titleSource != null)
+                {
+                    foreach (var item in titleSource)
+                    {
+                        var key = (item.Text ?? "").Trim();
+                        titleItems.Add(new SelectListItem
+                        {
+                            Value = item.Value,
+                            Text = titleMap.ContainsKey(key) ? titleMap[key] : item.Text,
+                            Selected = item.Selected ||  (!string.IsNullOrEmpty(postedTitle) && postedTitle == (item.Value ?? item.Text))
+                        });
+                    }
+                }
+
+                <div>
+                    <!-- Title -->
+                    <div class="form-group">
+                        <label class="col-lg-4 control-label" for="Fk_titleid">
+                            शीर्षक
+                        </label>
+                        <div class="col-lg-2">
+                            @Html.DropDownList(  "Fk_titleid", titleItems, "चुनें",   new{ @class = "form-control",
+                                                   autocomplete = "honorific-prefix"})
+                        </div>
+                    </div>
+                    <!-- First Name -->
+                    <div class="form-group">
+                        <label class="col-lg-4 control-label" for="strf_name">
+                            पहला नाम
+                            <span style="color:#DC3545" aria-hidden="true"> (*)</span>
+                            <span class="sr-only"> (अनिवार्य)</span>
+                        </label>
+                        <div class="col-lg-6">
+                            @Html.TextBoxFor(model => model.strf_name, null,  new  {  @class = "form-control", id = "strf_name",
+                                                   placeholder = "पहला नाम दर्ज करें",  aria_required = "true",
+                                                   aria_describedby = "errmsg", autocomplete = "given-name"  })
+                            <span id="errmsg" class="validation-error" aria-live="polite"></span>
+                        </div>
+                    </div>
+
+                    <!-- Middle Name -->
+                    <div class="form-group">
+                        <label class="col-lg-4 control-label" for="strm_name">
+                            मध्य नाम
+                        </label>
+                        <div class="col-lg-6">
+                            @Html.TextBoxFor( model => model.strm_name,  null, new {  @class = "form-control",  id = "strm_name",
+                                                   placeholder = "मध्य नाम दर्ज करें", aria_describedby = "errmsg1",
+                                                   autocomplete = "additional-name" })
+                            <span id="errmsg1" class="validation-error" aria-live="polite"></span>
+                        </div>
+                    </div>
+
+                    <!-- Last Name -->
+                    <div class="form-group">
+                        <label class="col-lg-4 control-label" for="strl_name">
+                            अंतिम नाम
+                            <span style="color:#DC3545" aria-hidden="true"> (*)</span>
+                            <span class="sr-only"> (अनिवार्य)</span>
+                        </label>
+                        <div class="col-lg-6">
+                            @Html.TextBoxFor( model => model.strl_name, null, new { @class = "form-control", id = "strl_name",
+                                                   placeholder = "अंतिम नाम दर्ज करें", aria_required = "true",
+                                                   aria_describedby = "errmsg2",  autocomplete = "family-name" })
+                            <span id="errmsg2"  class="validation-error"  aria-live="polite"></span>
+                        </div>
+                    </div>
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label class="col-lg-4 control-label" for="str_email">
+                            ईमेल
+                            <span style="color:#DC3545" aria-hidden="true"> (*)</span>
+                            <span class="sr-only"> (अनिवार्य)</span>
+                        </label>
+                        <div class="col-lg-6">
+                            @Html.TextBoxFor( model => model.str_email, new {  @class = "form-control", id = "str_email",
+                                                   type = "email", placeholder = "ईमेल दर्ज करें", aria_required = "true",
+                                                   aria_describedby = "errmsg3",  autocomplete = "email",  inputmode = "email"  })
+                            <span id="errmsg3" class="validation-error" aria-live="polite"></span>
+                        </div>
+                    </div>
+
+                    <!-- Telephone -->
+                    <div class="form-group">
+                        <label class="col-lg-4 control-label" for="str_ph">
+                            टेलीफ़ोन नंबर
+                        </label>
+                        <div class="col-lg-6">
+                            @Html.TextBoxFor( model => model.str_ph, new {  @class = "form-control",  id = "str_ph",
+                                                   placeholder = "टेलीफ़ोन नंबर दर्ज करें", aria_describedby = "errmsg4",
+                                                   autocomplete = "tel",  inputmode = "numeric" })
+                            <span id="errmsg4" class="validation-error" aria-live="polite"></span>
+                        </div>
+                    </div>
+                    <!-- PIN Code -->
+                    <div class="form-group">
+                        <label class="col-lg-4 control-label" for="str_zipcode">
+                            पिन कोड
+                        </label>
+                        <div class="col-lg-6">
+                            @Html.TextBoxFor( model => model.str_zipcode, new  { @class = "form-control", id = "str_zipcode",
+                                                   placeholder = "पिन कोड दर्ज करें", aria_describedby = "errmsg5",
+                                                   autocomplete = "postal-code",  inputmode = "numeric" })
+                            <span id="errmsg5" class="validation-error" aria-live="polite"></span>
+                        </div>
+                    </div>
+                    <!-- Address -->
+                    <div class="form-group">
+                        <label class="col-lg-4 control-label" for="str_address">
+                            पता
+                            <span style="color:#DC3545" aria-hidden="true"> (*)</span>
+                            <span class="sr-only"> (अनिवार्य)</span>
+                        </label>
+                        <div class="col-lg-6">
+                            @Html.TextAreaFor( model => model.str_address, new {  @class = "form-control", id = "str_address",
+                                                   placeholder = "पता दर्ज करें",  aria_required = "true",
+                                                   aria_describedby = "errmsg6",  autocomplete = "street-address" })
+                            <span id="errmsg6" class="validation-error" aria-live="polite"></span>
+                        </div>
+                    </div>
+                    <!-- City -->
+                    <div class="form-group">
+                        <label class="col-lg-4 control-label" for="str_city">
+                            शहर
+                            <span style="color:#DC3545" aria-hidden="true"> (*)</span>
+                            <span class="sr-only"> (अनिवार्य)</span>
+                        </label>
+                        <div class="col-lg-6">
+                            @Html.TextBoxFor( model => model.str_city, new {  @class = "form-control", id = "str_city",
+                                                   placeholder = "शहर दर्ज करें", aria_required = "true", aria_describedby = "errmsg7",
+                                                   autocomplete = "address-level2"  })
+                            <span id="errmsg7" class="validation-error" aria-live="polite"></span>
+                        </div>
+                    </div>
+                    <!-- State -->
+                    <div class="form-group">
+                        <label class="col-lg-4 control-label" for="str_state">
+                            राज्य
+                            <span style="color:#DC3545" aria-hidden="true"> (*)</span>
+                            <span class="sr-only"> (अनिवार्य)</span>
+                        </label>
+                        <div class="col-lg-6">
+                            @Html.TextBoxFor( model => model.str_state, new { @class = "form-control", id = "str_state",
+                                                   placeholder = "राज्य दर्ज करें", aria_required = "true", aria_describedby = "errmsg8",
+                                                   autocomplete = "address-level1" })
+                            <span id="errmsg8" class="validation-error" aria-live="polite"></span>
+                        </div>
+                    </div>
+                    <!-- Country -->
+                    <div class="form-group">
+                        <label class="col-lg-4 control-label" for="str_country">
+                            देश
+                            <span style="color:#DC3545" aria-hidden="true"> (*)</span>
+                            <span class="sr-only"> (अनिवार्य)</span>
+                        </label>
+                        <div class="col-lg-6">
+                            @Html.TextBoxFor( model => model.str_country, null,  new  { @class = "form-control", id = "str_country",
+                                                   placeholder = "देश दर्ज करें", aria_required = "true",
+                                                   aria_describedby = "errmsg9",  autocomplete = "country-name"  })
+                            <span id="errmsg9" class="validation-error" aria-live="polite"></span>
+                        </div>
+                    </div>
+
+                    <!-- Comments -->
+                    <div class="form-group">
+                        <label class="col-lg-4 control-label" for="str_comment">
+                            आपकी टिप्पणी
+                            <span style="color:#DC3545" aria-hidden="true"> (*)</span>
+                            <span class="sr-only"> (अनिवार्य)</span>
+                        </label>
+                        <div class="col-lg-6">
+                            @Html.TextAreaFor( model => model.str_comment, new {  @class = "form-control",
+                                                   id = "str_comment", placeholder = "आपकी टिप्पणी दर्ज करें",
+                                                   aria_required = "true",aria_describedby = "errmsg10", rows = "4" })
+                            <span id="errmsg10"  class="validation-error" aria-live="polite"></span>
+                        </div>
+                    </div>
+
+                    <!-- Contact Person -->
+                    <div class="form-group">
+                        <label class="col-lg-4 control-label" for="str_cntactp">
+                            संपर्क सूत्र
+                        </label>
+                        <div class="col-lg-6">
+                            @Html.TextBoxFor( model => model.str_cntactp,
+                                               null,  new {  @class = "form-control", id = "str_cntactp",
+                                                   placeholder = "संपर्क सूत्र दर्ज करें",  aria_describedby = "errmsg11" })
+                            <span id="errmsg11" class="validation-error" aria-live="polite"></span>
+                        </div>
+                    </div>
+
+                    <!-- CAPTCHA -->
+                    <div class="form-group">
+                        <div class="col-lg-6 col-lg-offset-4 hc-captcha">
+                            <label for="answer" class="hc-captcha-question">
+                                सुरक्षा प्रश्न:
+                                <span> @((HttpContext.Current.Session["query"] ?? "").ToString()) </span> = ?
+                                <span class="sr-only">
+                                    (सही उत्तर संख्या में दर्ज करें)
+                                </span>
+                            </label>
+
+                            <input type="text" id="answer" name="answer" class="form-control" placeholder="उत्तर दर्ज करें" aria-required="true"
+                                   aria-describedby="errmsg12" autocomplete="off" inputmode="numeric">
+                            <span id="errmsg12" class="validation-error" aria-live="polite"></span>
+                            <p>
+                                <a class="hc-captcha-refresh" href="@Url.Action("Feedback", "HindiPage")" title="नया सुरक्षा प्रश्न प्राप्त करें" aria-label="नया सुरक्षा प्रश्न प्राप्त करें">
+                                    <img alt="नया सुरक्षा प्रश्न प्राप्त करें" src="/Content/images/recaptcha.png" />
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Buttons -->
+                    <div class="form-group">
+                        <div class="col-lg-7 col-lg-offset-5">
+                            <button type="submit" class="btn btn-primary"> जमा करें </button>
+                            @Html.ActionLink( "रद्द करें", "Index", "HindiPage", null, new { @class = "btn btn-default" })
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</main>
+
+@if (ViewBag.Message != null)
+{
+    <script type="text/javascript">
+        alert("@ViewBag.Message");
+    </script>
+}
+
+<script src="@Url.Content("~/Content/js/Feedback.js")"></script>
+
+
 <style>
+    /* =========================================
+       Screen Reader Only
+       ========================================= */
+
     .sr-only {
         position: absolute !important;
         width: 1px;
@@ -34,12 +285,20 @@
         border: 0;
     }
 
+    /* =========================================
+       Keyboard Focus Accessibility
+       ========================================= */
+
     .form-control:focus-visible,
     .btn:focus-visible,
     .hc-captcha-refresh:focus-visible {
         outline: 3px solid #0b57d0;
         outline-offset: 2px;
     }
+
+    /* =========================================
+       CAPTCHA Design
+       ========================================= */
 
     .hc-captcha {
         text-align: center;
@@ -57,154 +316,34 @@
         margin: 0;
         padding: 0;
     }
+
+    /* =========================================
+       Feedback Form Validation Error
+       ========================================= */
+
+    .validation-error {
+        display: block;
+        color: #DC3545;
+        font-size: 14px;
+        font-weight: 400;
+        margin-top: 5px;
+        text-align: left;
+    }
+
+    /* =========================================
+       Invalid Input Border
+       ========================================= */
+
+    .form-control[aria-invalid="true"] {
+        border: 1px solid #DC3545;
+    }
+
+        /* =========================================
+       Keyboard Focus for Invalid Input
+       ========================================= */
+
+        .form-control[aria-invalid="true"]:focus-visible {
+            outline: 3px solid #0b57d0;
+            outline-offset: 2px;
+        }
 </style>
-
-<main role="main" style="width:100%">
-    <div class="col-lg-8" style="float: unset; margin: auto;">
-        <div class="well bs-component">
-            <h1>फ़ीडबैक जोड़ें</h1>
-            <p style="color: #DC3545!important">( * फ़ील्ड अनिवार्य हैं )</p>
-
-            @using (Html.BeginForm("Feedback", "HindiPage", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal" }))
-            {
-                var titleItems = new List<SelectListItem>();
-                if (titleSource != null)
-                {
-                    foreach (var item in titleSource)
-                    {
-                        var key = (item.Text ?? "").Trim();
-                        titleItems.Add(new SelectListItem
-                        {
-                            Value = item.Value,
-                            Text = titleMap.ContainsKey(key) ? titleMap[key] : item.Text,
-                            Selected = item.Selected || (!string.IsNullOrEmpty(postedTitle) && postedTitle == (item.Value ?? item.Text))
-                        });
-                    }
-                }
-
-                <div>
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="Fk_titleid">शीर्षक</label>
-                        <div class="col-lg-2">
-                            @Html.DropDownList("Fk_titleid", titleItems, "चुनें", new { @class = "form-control", autocomplete = "honorific-prefix" })
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="strf_name">पहला नाम<span style="color: #DC3545" aria-hidden="true"> (*)</span><span class="sr-only"> (अनिवार्य)</span></label>
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor(model => model.strf_name, null, new { @class = "form-control", placeholder = "पहला नाम दर्ज करें", aria_required = "true", aria_describedby = "errmsg", id = "strf_name", autocomplete = "given-name" })<span id="errmsg" role="alert"></span>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="strm_name">मध्य नाम</label>
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor(model => model.strm_name, null, new { @class = "form-control", placeholder = "मध्य नाम दर्ज करें", aria_describedby = "errmsg1", autocomplete = "additional-name" })<span id="errmsg1" role="alert"></span>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="strl_name">अंतिम नाम<span style="color: #DC3545" aria-hidden="true"> (*)</span><span class="sr-only"> (अनिवार्य)</span></label>
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor(model => model.strl_name, null, new { @class = "form-control", placeholder = "अंतिम नाम दर्ज करें", aria_required = "true", aria_describedby = "errmsg2", autocomplete = "family-name" })<span id="errmsg2" role="alert"></span>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="str_email">ईमेल<span style="color: #DC3545" aria-hidden="true"> (*)</span><span class="sr-only"> (अनिवार्य)</span></label>
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor(model => model.str_email, new { @class = "form-control", placeholder = "ईमेल दर्ज करें", aria_required = "true", aria_describedby = "errmsg3", autocomplete = "email", inputmode = "email" })<span id="errmsg3" role="alert"></span>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="str_ph">टेलीफ़ोन नंबर</label>
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor(model => model.str_ph, new { @class = "form-control", placeholder = "टेलीफ़ोन नंबर दर्ज करें", aria_describedby = "errmsg4", autocomplete = "tel", inputmode = "tel" })<span id="errmsg4" role="alert"></span>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="str_zipcode">पिन कोड</label>
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor(model => model.str_zipcode, new { @class = "form-control", placeholder = "पिन कोड दर्ज करें", aria_describedby = "errmsg5", autocomplete = "postal-code", inputmode = "numeric" })<span id="errmsg5" role="alert"></span>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="str_address">पता<span style="color: #DC3545" aria-hidden="true"> (*)</span><span class="sr-only"> (अनिवार्य)</span></label>
-                        <div class="col-lg-6">
-                            @Html.TextAreaFor(model => model.str_address, new { @class = "form-control", placeholder = "पता दर्ज करें", aria_required = "true", aria_describedby = "errmsg6", autocomplete = "street-address" })<span id="errmsg6" role="alert"></span>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="str_city">शहर<span style="color: #DC3545" aria-hidden="true"> (*)</span><span class="sr-only"> (अनिवार्य)</span></label>
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor(model => model.str_city, new { @class = "form-control", placeholder = "शहर दर्ज करें", aria_required = "true", aria_describedby = "errmsg7", autocomplete = "address-level2" })<span id="errmsg7" role="alert"></span>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="str_state">राज्य<span style="color: #DC3545" aria-hidden="true"> (*)</span><span class="sr-only"> (अनिवार्य)</span></label>
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor(model => model.str_state, new { @class = "form-control", placeholder = "राज्य दर्ज करें", aria_required = "true", aria_describedby = "errmsg8", autocomplete = "address-level1" })<span id="errmsg8" role="alert"></span>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="str_country">देश<span style="color: #DC3545" aria-hidden="true"> (*)</span><span class="sr-only"> (अनिवार्य)</span></label>
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor(model => model.str_country, null, new { @class = "form-control", placeholder = "देश दर्ज करें", aria_required = "true", aria_describedby = "errmsg9", autocomplete = "country-name" })<span id="errmsg9" role="alert"></span>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="str_comment">आपकी टिप्पणी<span style="color: #DC3545" aria-hidden="true"> (*)</span><span class="sr-only"> (अनिवार्य)</span></label>
-                        <div class="col-lg-6">
-                            @Html.TextAreaFor(model => model.str_comment, new { @class = "form-control", placeholder = "आपकी टिप्पणी दर्ज करें", aria_required = "true", aria_describedby = "errmsg10", rows = "4" })<span id="errmsg10" role="alert"></span>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="str_cntactp">संपर्क सूत्र</label>
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor(model => model.str_cntactp, null, new { @class = "form-control", placeholder = "संपर्क सूत्र दर्ज करें", aria_describedby = "errmsg11" })<span id="errmsg11" role="alert"></span>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <div class="col-lg-6 col-lg-offset-4 hc-captcha">
-                            <label for="answer" class="hc-captcha-question">
-                                सुरक्षा प्रश्न: <span>@((HttpContext.Current.Session["query"] ?? "").ToString())</span> = ? <span class="sr-only">(सही उत्तर संख्या में दर्ज करें)</span>
-                            </label>
-                            <input type="text" id="answer" aria-required="true" placeholder="उत्तर दर्ज करें" name="answer" class="form-control" required autocomplete="off" inputmode="numeric">
-                            <p>
-                                <a class="hc-captcha-refresh" href="@Url.Action("Feedback", "HindiPage")" title="नया सुरक्षा प्रश्न प्राप्त करें">
-                                    <img alt="नया सुरक्षा प्रश्न प्राप्त करें" src="/Content/images/recaptcha.png" />
-                                </a>
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <div class="col-lg-7 col-lg-offset-5">
-                            <button type="submit" class="btn btn-primary" onclick="return error()">जमा करें</button>
-                            @Html.ActionLink("रद्द करें", "Index", "HindiPage", null, new { @class = "btn btn-default" })
-                        </div>
-                    </div>
-                </div>
-            }
-        </div>
-    </div>
-</main>
-
-
-
-
-@if (ViewBag.Message != null)
-{
-    <script type="text/javascript">
-            alert("@ViewBag.Message");
-
-    </script>
-}
-
-
-<script src="@Url.Content("~/Content/js/Feedback.js")"></script>
