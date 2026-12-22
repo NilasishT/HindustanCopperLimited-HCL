@@ -398,145 +398,157 @@
                             @*<div class="card">
                                 <div class="card-body">*@
 
-                                    <!-- Accessible responsive table container -->
-                                    <div class="table-responsive"
-                                         role="region"
-                                         aria-label="निविदा सूची"
-                                         tabindex="0">
+                            <!-- Accessible responsive table container -->
+                            <div class="table-responsive"
+                                 role="region"
+                                 aria-label="निविदा सूची"
+                                 tabindex="0">
 
-                                        <table id="sampleTable"
-                                               class="table table-hover table-bordered">
+                                <table id="sampleTable"
+                                       class="table table-hover table-bordered">
 
-                                            <!-- GW-07: Table caption -->
-                                            <caption class="sr-only">
-                                                हिंदुस्तान कॉपर लिमिटेड की निविदा सूची
-                                            </caption>
+                                    <!-- GW-07: Table caption -->
+                                    <caption class="sr-only">
+                                        हिंदुस्तान कॉपर लिमिटेड की निविदा सूची
+                                    </caption>
 
-                                            <!-- GW-07: Table header -->
-                                            <thead>
+                                    <!-- GW-07: Table header -->
+                                    <thead>
+                                        <tr>
+                                            <th scope="col" style="width:10%;">इकाई का <br />नाम</th>
+                                            <th scope="col" style="width:13%;">जांच संख्या</th>
+                                            <th scope="col" style="width:10%;">पूछताछ <br /> की तारीख</th>
+                                            <th scope="col" style="width:17%;">छोटा शीर्षक</th>
+                                            <th scope="col" style="width:10%;">समाप्ति दिनांक <br /> / समय</th>
+                                            <th scope="col" style="width:13%;">निविदा दस्तावेज <br /> की लागत (रु.)</th>
+                                            <th scope="col" style="width:10%;">ईएमडी (रु.)</th>
+                                            <th scope="col" style="width:8%;">रद्द <br /> / निरस्त</th>
+                                            <th scope="col" style="width:9%;">टिप्पणियां</th>
+                                        </tr>
+                                    </thead>
+
+                                    <!-- Table body -->
+                                    <tbody>
+                                        @if (Model != null)
+                                        {
+                                            foreach (var item in Model)
+                                            {
                                                 <tr>
-                                                    <th scope="col" style="width:10%;">इकाई का <br />नाम</th>
-                                                    <th scope="col" style="width:13%;">जांच संख्या</th>
-                                                    <th scope="col" style="width:10%;">पूछताछ <br /> की तारीख</th>
-                                                    <th scope="col" style="width:17%;">छोटा शीर्षक</th>
-                                                    <th scope="col" style="width:10%;">समाप्ति दिनांक <br /> / समय</th>
-                                                    <th scope="col" style="width:13%;">निविदा दस्तावेज <br /> की लागत (रु.)</th>
-                                                    <th scope="col" style="width:10%;">ईएमडी (रु.)</th>
-                                                    <th scope="col" style="width:8%;">रद्द <br /> / निरस्त</th>
-                                                    <th scope="col" style="width:9%;">टिप्पणियां</th>
-                                                </tr>
-                                            </thead>
+                                                    <!-- Unit name -->
+                                                    <td>
+                                                        @if (!string.IsNullOrEmpty(item.strUnitCode))
+                                                        {
+                                                            <span lang="en">@item.strUnitCode</span>
+                                                        }
+                                                    </td>
 
-                                            <!-- Table body -->
-                                            <tbody>
-                                                @if (Model != null)
-                                                {
-                                                    foreach (var item in Model)
-                                                    {
-                                                        <tr>
-                                                            <!-- Unit name -->
-                                                            <td>
-                                                                @if (!string.IsNullOrEmpty(item.strUnitCode))
-                                                                {
-                                                                    <span lang="en">@item.strUnitCode</span>
-                                                                }
-                                                            </td>
+                                                    <!-- Enquiry number and accessible details link -->
+                                                    @*<td>
+                                                            <a style="color: #0D6EFD; text-decoration: none;"
+                                                               onmouseover="this.style.textDecoration='underline'"
+                                                               onmouseout="this.style.textDecoration='none'"
+                                                               href="@Url.Content("~/HindiPage/TenderListforDetails/" + item.pk_intTenderId)"
+                                                               target="_blank"
+                                                               rel="noopener noreferrer"
+                                                               aria-label="निविदा विवरण देखें, जांच संख्या @item.strEnquiryNo">
 
-                                                            <!-- Enquiry number and accessible details link -->
-                                                            @*<td>
-                                                                    <a style="color: #0D6EFD; text-decoration: none;"
-                                                                       onmouseover="this.style.textDecoration='underline'"
-                                                                       onmouseout="this.style.textDecoration='none'"
-                                                                       href="@Url.Content("~/HindiPage/TenderListforDetails/" + item.pk_intTenderId)"
-                                                                       target="_blank"
-                                                                       rel="noopener noreferrer"
-                                                                       aria-label="निविदा विवरण देखें, जांच संख्या @item.strEnquiryNo">
+                                                                <span lang="en">@item.strEnquiryNo</span>
 
-                                                                        <span lang="en">@item.strEnquiryNo</span>
+                                                                <span class="sr-only">
+                                                                    - निविदा विवरण देखें
+                                                                </span>
+                                                            </a>
+                                                        </td>*@
 
-                                                                        <span class="sr-only">
-                                                                            - निविदा विवरण देखें
-                                                                        </span>
-                                                                    </a>
-                                                                </td>*@
+                                                    <td data-order="@(item.strEnquiryNo != null ? item.strEnquiryNo.Trim() : "")" style="text-align: left;">
+                                                        <a style="color: #0D6EFD; text-decoration: none;"
+                                                           onmouseover="this.style.textDecoration='underline'"
+                                                           onmouseout="this.style.textDecoration='none'"
+                                                           href="@Url.Content("~/HindiPage/TenderListforDetails/" + item.pk_intTenderId)"
+                                                           target="_blank"
+                                                           rel="noopener noreferrer"
+                                                           aria-label="निविदा विवरण देखें, जांच संख्या @item.strEnquiryNo">
 
-                                                            <td data-order="@(item.strEnquiryNo != null ? item.strEnquiryNo.Trim() : "")" style="text-align: left;">
-                                                                <a style="color: #0D6EFD; text-decoration: none;"
-                                                                   onmouseover="this.style.textDecoration='underline'"
-                                                                   onmouseout="this.style.textDecoration='none'"
-                                                                   href="@Url.Content("~/HindiPage/TenderListforDetails/" + item.pk_intTenderId)"
-                                                                   target="_blank"
-                                                                   rel="noopener noreferrer"
-                                                                   aria-label="निविदा विवरण देखें, जांच संख्या @item.strEnquiryNo">
+                                                            <span lang="en">@item.strEnquiryNo</span>
 
-                                                                    <span lang="en">@item.strEnquiryNo</span>
-
-                                                                    <span class="sr-only">
-                                                                        - निविदा विवरण देखें
-                                                                    </span>
-                                                                </a>
-                                                            </td>
+                                                            <span class="sr-only">
+                                                                - निविदा विवरण देखें
+                                                            </span>
+                                                        </a>
+                                                    </td>
 
 
-                                                            <!-- Enquiry date -->
-                                                            <td>
-                                                                @if (item.dtEnquiryDate.HasValue)
-                                                                {
-                                                                    <span lang="en">
-                                                                        @item.dtEnquiryDate.Value.ToString(
-                                                                            "dd-MMM-yyyy",
-                                                                            System.Globalization.CultureInfo.InvariantCulture)
-                                                                    </span>
-                                                                }
-                                                            </td>
-
-                                                            <!-- Tender title (fallback wrapped in lang="en" if Hindi text is missing or English) -->
-                                                            <td>
-                                                                @item.strEnquiryTitleHindi
-                                                            </td>
-
-                                                            <!-- Closing date and time -->
-                                                            <td>
+                                                    <!-- Enquiry date -->
+                                                    @*<td>
+                                                            @if (item.dtEnquiryDate.HasValue)
+                                                            {
                                                                 <span lang="en">
-                                                                    @item.dtClosingDate.ToString(
-                                                                        "dd-MMM-yyyy h:mm tt",
+                                                                    @item.dtEnquiryDate.Value.ToString(
+                                                                        "dd-MMM-yyyy",
                                                                         System.Globalization.CultureInfo.InvariantCulture)
                                                                 </span>
-                                                            </td>
+                                                            }
+                                                        </td>*@
 
-                                                            <!-- Tender document cost -->
-                                                            <td style="text-align:right;">
-                                                                @item.numCostofTender
-                                                            </td>
+                                                    <td data-order="@(item.dtEnquiryDate.HasValue ? item.dtEnquiryDate.Value.ToString("yyyy-MM-dd") : "")">
+                                                        @if (item.dtEnquiryDate.HasValue)
+                                                        {
+                                                            <span lang="en">
+                                                                @item.dtEnquiryDate.Value.ToString(
+                                                                    "dd-MMM-yyyy",
+                                                                    System.Globalization.CultureInfo.InvariantCulture)
+                                                            </span>
+                                                        }
+                                                    </td>
 
-                                                            <!-- Earnest money deposit -->
-                                                            <td style="text-align:right;">
-                                                                @item.numEarnestMoney
-                                                            </td>
 
-                                                            <!-- Cancellation status -->
-                                                            <td>
-                                                                @if (item.IsCancel != null)
-                                                                {
-                                                                    <span lang="en">@item.IsCancel</span>
-                                                                }
-                                                            </td>
+                                                    <!-- Tender title (fallback wrapped in lang="en" if Hindi text is missing or English) -->
+                                                    <td>
+                                                        @item.strEnquiryTitleHindi
+                                                    </td>
 
-                                                            <!-- Remarks -->
-                                                            <td>
-                                                                @item.strRemarksHindi
-                                                            </td>
-                                                        </tr>
-                                                    }
-                                                }
-                                            </tbody>
+                                                    <!-- Closing date and time -->
+                                                    <td>
+                                                        <span lang="en">
+                                                            @item.dtClosingDate.ToString(
+                                                                "dd-MMM-yyyy h:mm tt",
+                                                                System.Globalization.CultureInfo.InvariantCulture)
+                                                        </span>
+                                                    </td>
 
-                                        </table>
+                                                    <!-- Tender document cost -->
+                                                    <td style="text-align:right;">
+                                                        @item.numCostofTender
+                                                    </td>
 
-                                    </div>
+                                                    <!-- Earnest money deposit -->
+                                                    <td style="text-align:right;">
+                                                        @item.numEarnestMoney
+                                                    </td>
 
-                                @*</div>
-                            </div>*@
+                                                    <!-- Cancellation status -->
+                                                    <td>
+                                                        @if (item.IsCancel != null)
+                                                        {
+                                                            <span lang="en">@item.IsCancel</span>
+                                                        }
+                                                    </td>
+
+                                                    <!-- Remarks -->
+                                                    <td>
+                                                        @item.strRemarksHindi
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                            @*</div>
+                                </div>*@
                         </div>
                     </div>
                 </div>
@@ -666,5 +678,25 @@
             }
         });
     })();
+</script>
+
+<script>
+    $(function () {
+        if ($.fn.DataTable) {
+            if ($.fn.DataTable.isDataTable('#sampleTable')) {
+                $('#sampleTable').DataTable().destroy();
+            }
+
+            $('#sampleTable').DataTable({
+                order: [[2, 'desc']], // Opens sorted by Enquiry Date newest-first (#CI-29)
+                columnDefs: [
+                    {
+                        targets: '_all',
+                        orderSequence: ['asc', 'desc'] // Keeps 2-click asc/desc toggle working (#CI-30)
+                    }
+                ]
+            });
+        }
+    });
 </script>
 
