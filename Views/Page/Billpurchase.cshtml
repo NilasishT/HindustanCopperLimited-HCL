@@ -1,4 +1,159 @@
-﻿@{
+﻿@*@{
+        ViewBag.Title = "Bill Purchase | Hindustan Copper Limited";
+        ViewBag.MetaDescription = "Hindustan Copper Limited (HCL) is India’s leading copper producer, engaged in copper mining, beneficiation, smelting, refining and downstream products.";
+        ViewBag.MetaKeywords = "Hindustan Copper Limited, HCL, copper producer, copper mining, copper beneficiation, copper smelting, copper refining, copper products, copper cathodes, copper concentrates, copper rods, Ministry of Mines, HCL India.";
+
+        Layout = "~/Views/Shared/WebsitePage.cshtml";
+    }
+
+    @Html.Partial("~/Views/Shared/Page/Tender.cshtml")
+
+    <style>
+        /* =========================================
+           HCL Bill Services - DBIM v3 Compliant
+           Colour Palette
+           ========================================= */
+
+        .hcl-info-wrapper {
+            width: 100%;
+            max-width: 100%;
+            margin: 20px 0 30px;
+        }
+
+        .hcl-info-panel {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 22px 24px;
+            /* DBIM v3 Functional Palette */
+            background-color: #EBEAEA;
+            border: 1px solid #C6C6C6;
+            border-left: 5px solid #916100;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .hcl-info-icon {
+            flex: 0 0 32px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* HCL Theme - DBIM Primary Palette */
+            background-color: #916100;
+            color: #FFFFFF;
+            border-radius: 50%;
+            font-size: 22px;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .hcl-info-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hcl-info-heading {
+            margin: 0 0 10px;
+            color: #5D3E00;
+            font-size: 19px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .hcl-info-message {
+            margin: 0 0 8px;
+            color: #150202;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .hcl-info-note {
+            margin: 0;
+            color: #606060;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* =========================================
+           Responsive Design
+           ========================================= */
+
+        @@media screen and (max-width: 767px) {
+
+            .hcl-info-wrapper {
+                margin: 15px 0 25px;
+            }
+
+            .hcl-info-panel {
+                padding: 17px 15px;
+                gap: 12px;
+            }
+
+            .hcl-info-icon {
+                flex-basis: 32px;
+                width: 32px;
+                height: 32px;
+                font-size: 19px;
+            }
+
+            .hcl-info-heading {
+                font-size: 17px;
+            }
+
+            .hcl-info-message {
+                font-size: 15px;
+            }
+
+            .hcl-info-note {
+                font-size: 14px;
+            }
+        }
+    </style>
+
+    <div class="colmidl">
+
+        <h1 class="titile">Bill Purchase</h1>
+
+        <div id="viewTable">
+
+            <div class="hcl-info-wrapper">
+
+                <section class="hcl-info-panel"
+                         role="note"
+                         aria-labelledby="bill-services-info">
+
+                    <div class="hcl-info-icon" aria-hidden="true">
+                        i
+                    </div>
+
+                    <div class="hcl-info-content">
+
+                        <h2 class="hcl-info-heading"
+                            id="bill-services-info">
+                            Information
+                        </h2>
+
+                        <p class="hcl-info-message">
+                            No bill purchase-related information or application documents are currently available in this section.
+                        </p>
+
+                        <p class="hcl-info-note">
+                            Please revisit this page for future updates.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </div>*@
+
+@{
     ViewBag.Title = "Bill Purchase | Hindustan Copper Limited";
     ViewBag.MetaDescription = "Hindustan Copper Limited (HCL) is India’s leading copper producer, engaged in copper mining, beneficiation, smelting, refining and downstream products.";
     ViewBag.MetaKeywords = "Hindustan Copper Limited, HCL, copper producer, copper mining, copper beneficiation, copper smelting, copper refining, copper products, copper cathodes, copper concentrates, copper rods, Ministry of Mines, HCL India.";
@@ -9,24 +164,16 @@
 @Html.Partial("~/Views/Shared/Page/Tender.cshtml")
 
 <style>
-    /* =========================================
-       HCL Bill Services - DBIM v3 Compliant
-       Colour Palette
-       ========================================= */
-
     .hcl-info-wrapper {
         width: 100%;
-        max-width: 100%;
         margin: 20px 0 30px;
     }
 
     .hcl-info-panel {
         display: flex;
-        align-items: flex-start;
         gap: 15px;
         padding: 22px 24px;
-        /* DBIM v3 Functional Palette */
-        background-color: #EBEAEA;
+        background: #EBEAEA;
         border: 1px solid #C6C6C6;
         border-left: 5px solid #916100;
         border-radius: 4px;
@@ -40,13 +187,11 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        /* HCL Theme - DBIM Primary Palette */
-        background-color: #916100;
-        color: #FFFFFF;
+        background: #916100;
+        color: #fff;
         border-radius: 50%;
         font-size: 22px;
         font-weight: bold;
-        line-height: 1;
     }
 
     .hcl-info-content {
@@ -54,101 +199,167 @@
         min-width: 0;
     }
 
-    .hcl-info-heading {
-        margin: 0 0 10px;
+    .hcl-info-heading, .hcl-info-subheading {
         color: #5D3E00;
-        font-size: 19px;
-        font-weight: 600;
         line-height: 1.5;
     }
 
+    .hcl-info-heading {
+        margin: 0 0 10px;
+        font-size: 19px;
+    }
+
+    .hcl-info-subheading {
+        margin: 20px 0 10px;
+        font-size: 17px;
+    }
+
     .hcl-info-message {
-        margin: 0 0 8px;
+        margin: 0 0 12px;
         color: #150202;
         font-size: 16px;
         line-height: 1.7;
     }
 
+    .hcl-info-list {
+        padding-left: 22px;
+        color: #150202;
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+        .hcl-info-list li {
+            margin-bottom: 8px;
+        }
+
     .hcl-info-note {
-        margin: 0;
+        margin-top: 14px;
         color: #606060;
-        font-size: 15px;
+        font-size: 14px;
         line-height: 1.7;
     }
 
-    /* =========================================
-       Responsive Design
-       ========================================= */
+    .hcl-contact-details {
+        margin-top: 12px;
+        padding: 15px 18px;
+        background: #fff;
+        border: 1px solid #C6C6C6;
+        border-radius: 4px;
+    }
 
-    @@media screen and (max-width: 767px) {
-
-        .hcl-info-wrapper {
-            margin: 15px 0 25px;
+        .hcl-contact-details p {
+            margin: 0 0 8px;
+            font-size: 15px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
         }
 
+            .hcl-contact-details p:last-child {
+                margin-bottom: 0;
+            }
+
+        .hcl-contact-details a {
+            color: #5D3E00;
+            text-decoration: underline;
+        }
+
+    @@media screen and (max-width:767px) {
         .hcl-info-panel {
             padding: 17px 15px;
             gap: 12px;
-        }
-
-        .hcl-info-icon {
-            flex-basis: 32px;
-            width: 32px;
-            height: 32px;
-            font-size: 19px;
         }
 
         .hcl-info-heading {
             font-size: 17px;
         }
 
-        .hcl-info-message {
-            font-size: 15px;
+        .hcl-info-subheading {
+            font-size: 16px;
         }
 
-        .hcl-info-note {
-            font-size: 14px;
+        .hcl-info-message, .hcl-info-list {
+            font-size: 15px;
         }
     }
 </style>
 
 <div class="colmidl">
-
     <h1 class="titile">Bill Purchase</h1>
 
     <div id="viewTable">
-
         <div class="hcl-info-wrapper">
-
-            <section class="hcl-info-panel"
-                     role="note"
-                     aria-labelledby="bill-services-info">
-
-                <div class="hcl-info-icon" aria-hidden="true">
-                    i
-                </div>
+            <section class="hcl-info-panel" role="region" aria-labelledby="bill-purchase-info">
+                <div class="hcl-info-icon" aria-hidden="true">i</div>
 
                 <div class="hcl-info-content">
-
-                    <h2 class="hcl-info-heading"
-                        id="bill-services-info">
-                        Information
+                    <h2 class="hcl-info-heading" id="bill-purchase-info">
+                        Bill Purchase Information
                     </h2>
 
                     <p class="hcl-info-message">
-                        No bill purchase-related information or application documents are currently available in this section.
+                        This section is intended to provide information and documents
+                        relating to Bill Purchase by Hindustan Copper Limited. Applicants
+                        and interested parties should refer to the latest applicable
+                        departmental notice and instructions before taking action.
                     </p>
+
+                    <h3 class="hcl-info-subheading">Application and Submission Procedure</h3>
+                    <ol class="hcl-info-list">
+                        <li>Identify the applicable Bill Purchase notice or instruction.</li>
+                        <li>Check the eligibility conditions and requirements specified in it.</li>
+                        <li>Download or obtain the prescribed application form, if one is specified.</li>
+                        <li>Prepare the supporting documents listed in the notice or instructions.</li>
+                        <li>Submit the application through the stated channel and by the stated deadline.</li>
+                    </ol>
+
+                    <p class="hcl-info-message">
+                        The steps above are a general guide to locating and following the
+                        applicable instructions. The actual form, eligibility criteria,
+                        supporting documents, submission address or portal, and procedure
+                        must be taken from the current Bill Purchase notice issued by HCL.
+                    </p>
+
+                    <h3 class="hcl-info-subheading">Required Documents</h3>
+                    <p class="hcl-info-message">
+                        The documents required for a Bill Purchase application, if applicable,
+                        will be specified in the relevant notice or departmental instructions.
+                        Applicants should check that notice for the authoritative list.
+                    </p>
+
+                    <h3 class="hcl-info-subheading">Validity and Important Dates</h3>
+                    <p class="hcl-info-message">
+                        The notice's issue date, effective date, application deadline and
+                        validity period, where applicable, govern the process. Please check
+                        the latest notice for any amendments, extensions or superseding
+                        instructions. Where no validity period is stated, confirm whether
+                        the instructions remain current with the issuing department.
+                    </p>
+
+                    <h3 class="hcl-info-subheading">Website Information Contact</h3>
+                    <p class="hcl-info-message">
+                        For website-related information or corrections to the content
+                        displayed on this page, contact the Web Information Manager:
+                    </p>
+
+                    <div class="hcl-contact-details">
+                        <p><strong>Name:</strong> Sitendu Dash</p>
+                        <p><strong>Designation:</strong> DGM - Systems &amp; CISO</p>
+                        <p>
+                            <strong>E-mail:</strong>
+                            <a href="mailto:sitendu_d@hindustancopper.com">
+                                sitendu_d@hindustancopper.com
+                            </a>
+                        </p>
+                    </div>
 
                     <p class="hcl-info-note">
-                        Please revisit this page for future updates.
+                        This contact is for website-related queries and should not be
+                        treated as the Bill Purchase application or processing contact.
+                        For service-specific assistance, use the contact details in the
+                        relevant notice or contact the concerned department.
                     </p>
-
                 </div>
-
             </section>
-
         </div>
-
     </div>
-
 </div>
