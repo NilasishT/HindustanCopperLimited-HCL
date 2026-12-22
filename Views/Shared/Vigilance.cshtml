@@ -1822,31 +1822,33 @@
             "~/Views/Shared/_AutoBreadcrumb.cshtml"
         )
     </div>
+    <div class="no-sidebar-content">
+        <main role="main">
 
-    <main role="main">
+            <!-- Page content -->
+            <div id="totalCol">
+                <div class="wrap" style=" display: block; flex-direction: unset; width: 90%;">
 
-        <!-- Page content -->
-        <div id="totalCol">
-            <div class="wrap" style=" display: block; flex-direction: unset; width: 90%;">
+                    @*@RenderBody()*@
 
-                @*@RenderBody()*@
+                    @{
+                        var bodyHtml = RenderBody().ToHtmlString();
 
-                @{
-                    var bodyHtml = RenderBody().ToHtmlString();
+                        var processedHtml = DownloadHtmlProcessor.Process(
+                            bodyHtml,
+                            new HttpContextWrapper(HttpContext.Current)
+                        );
+                    }
 
-                    var processedHtml = DownloadHtmlProcessor.Process(
-                        bodyHtml,
-                        new HttpContextWrapper(HttpContext.Current)
-                    );
-                }
+                    @Html.Raw(processedHtml)
 
-                @Html.Raw(processedHtml)
+                </div>
 
-            </div>
-
-            <!--end Wrap-->
-        </div><!--end totalCol-->
-    </main>
+                <!--end Wrap-->
+            </div><!--end totalCol-->
+        </main>
+    </div>
+    
 
     <!-- Footer Logo Bar Section -->
     <div class="dbim-footer-logos" lang="en">

@@ -609,14 +609,20 @@
 
 
                                                     <!-- Enquiry Date -->
-                                                    <td>
+                                                    @*<td>
 
+                                                            @(item.dtEnquiryDate.HasValue
+                                                                        ? item.dtEnquiryDate.Value.ToString(
+                                                                            "dd-MMM-yyyy",
+                                                                            System.Globalization.CultureInfo.InvariantCulture)
+                                                                        : "")
+
+                                                        </td>*@
+
+                                                    <td data-order="@(item.dtEnquiryDate.HasValue ? item.dtEnquiryDate.Value.ToString("yyyy-MM-dd") : "")">
                                                         @(item.dtEnquiryDate.HasValue
-                                                                    ? item.dtEnquiryDate.Value.ToString(
-                                                                        "dd-MMM-yyyy",
-                                                                        System.Globalization.CultureInfo.InvariantCulture)
-                                                                    : "")
-
+                                                            ? item.dtEnquiryDate.Value.ToString("dd-MMM-yyyy", System.Globalization.CultureInfo.InvariantCulture)
+                                                            : "")
                                                     </td>
 
                                                     <!-- Short Title -->
@@ -835,5 +841,24 @@
             }
         });
     })();
+</script>
+<script>
+    $(function () {
+        if ($.fn.DataTable) {
+            if ($.fn.DataTable.isDataTable('#sampleTable')) {
+                $('#sampleTable').DataTable().destroy();
+            }
+
+            $('#sampleTable').DataTable({
+                order: [[2, 'desc']], // Opens sorted by Enquiry Date newest-first (#CI-29)
+                columnDefs: [
+                    {
+                        targets: '_all',
+                        orderSequence: ['asc', 'desc'] // Keeps 2-click asc/desc toggle working (#CI-30)
+                    }
+                ]
+            });
+        }
+    });
 </script>
 
