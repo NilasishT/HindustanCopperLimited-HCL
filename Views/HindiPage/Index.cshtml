@@ -365,7 +365,7 @@
             <div class="col-lg-4 col-md-12 col-sm-12 ">
                 <div class="single_sidebar">
                     <div class="panel panel-default wow fadeInUp">
-                        <div class="panel-heading"> @*<span class="glyphicon glyphicon-list-alt"></span>*@<b>निविदाएँ / रुचि की अभिव्यक्ति (ईओआई) </b></div>
+                        <div class="panel-heading"><b>निविदाएँ / रुचि की अभिव्यक्ति (ईओआई) </b></div>
                         <div class="panel-body">
                             <div class="row">
                                 <div class="col-xs-12">
@@ -375,29 +375,30 @@
                                         {
                                             <li class="news-item">
                                                 <div class="tender-item-content">
-                                                    @item.strSnippethindi <br />
-                                                    @if (@item.strType == "T")
+
+                                                    <p lang="@LanguageHelper.DetectLanguage((string)item.strSnippethindi)">
+                                                        @item.strSnippethindi
+                                                    </p>
+
+                                                    @if (item.strType == "T")
                                                     {
-                                                        @*<a class="text-warning pull-right" href="JavaScript:newPopup('/Page/TenderListforDetails/@item.pk_intTenderId');" aria-label="Read more about tender list page"> [अधिक पढ़ें]</a>*@
                                                         <button type="button"
+                                                                lang="hi"
                                                                 class="btn btn-default read-more-default"
                                                                 onclick="newPopup('/Page/TenderListforDetails/@item.pk_intTenderId')">
                                                             निविदा सूची — विवरण देखें
                                                         </button>
                                                     }
-                                                    else
+                                                    else if (!string.IsNullOrWhiteSpace(item.strFileuploadhindi))
                                                     {
-                                                        if (@item.strFileuploadhindi != null)
-                                                        {
-                                                            @*<a class="text-warning pull-right" href=@item.strFileuploadhindi.Replace("~", "../..") target="_blank" aria-label="Read more about tender list page"> [अधिक पढ़ें]</a>*@
-                                                            <button type="button"
-                                                                    class="btn btn-default read-more-default"
-                                                                    onclick="window.open('@item.strFileuploadhindi.Replace("~", "../..")', '_blank')">
-                                                                निविदा सूची — दस्तावेज़ देखें
-                                                            </button>
-                                                        }
-
+                                                        <button type="button"
+                                                                lang="hi"
+                                                                class="btn btn-default read-more-default"
+                                                                onclick="window.open('@item.strFileuploadhindi.Replace("~", "../..")', '_blank')">
+                                                            निविदा सूची — दस्तावेज़ देखें
+                                                        </button>
                                                     }
+
                                                 </div>
                                             </li>
                                         }
