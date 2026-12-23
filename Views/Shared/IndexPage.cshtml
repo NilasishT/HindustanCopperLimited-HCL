@@ -3399,7 +3399,7 @@
                 </button>
 
                 <div class="desktop-login-wrapper mobile-login-wrapper">
-                    <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn">
+                    <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn" title="Login" aria-label="Login">
                         Login
                     </a>
                 </div>
@@ -3578,7 +3578,7 @@
 
                     </ul>
                     <div class="desktop-login-wrapper mobile-login-wrapper-none">
-                        <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn">
+                        <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn" title="Login" aria-label="Login">
                             Login
                         </a>
                     </div>
@@ -3613,6 +3613,7 @@
                                         <div class="clearfix">
                                             <div class="slide wow fadeInUp slidedot">
                                                 <div class="latest-posts-classic custom-carousel slider-carousel" data-appeared-items="8">
+
                                                     <div class="col-md-12 item">
                                                         <div class="block block-1">
                                                             <img class="img-responsive CI-33" src="@Url.VersionedImage("~/Content/img/slider/1.jpg")" loading="eager" decoding="async" fetchpriority="high" alt="Mining Opencast">
@@ -3625,7 +3626,6 @@
                                                             <b class="top-gap">Mining Underground</b>
                                                         </div>
                                                     </div>
-
                                                     <div class="col-md-12 item">
                                                         <div class="block block-4">
                                                             <img class="img-responsive" src="@Url.VersionedImage("~/Content/img/slider/4.jpg")" loading="lazy" decoding="async" alt="Anode Furnace">
@@ -3668,7 +3668,23 @@
                                                             <b class="top-gap">CC Wire Rods</b>
                                                         </div>
                                                     </div>
+
+
+
                                                 </div>
+
+                                                <button type="button"
+                                                        class="hcl-carousel-prev"
+                                                        aria-label="Previous slide">
+                                                    &#10094;
+                                                </button>
+
+                                                <button type="button"
+                                                        class="hcl-carousel-next"
+                                                        aria-label="Next slide">
+                                                    &#10095;
+                                                </button>
+
                                             </div>
 
                                             <!-- /item -->
@@ -4002,6 +4018,12 @@
 
             <!--end Wrap-->
         </div><!--end totalCol-->
+
+
+
+
+
+
         <!-- ===== UX4G: Quick access zone (location + SSO), Core Values, History ===== -->
         <div class="hcl-zone">
             <section class="hcl-section" id="core-values" aria-labelledby="cvHeading">
@@ -4301,94 +4323,96 @@
             </div>
             <div class="footer-right">
                 <h3 id="subscribeHeading" class="footer-heading">SUBSCRIBE FOR UPDATES</h3>
-                <form id="subscribeForm" class="subscribe-form" method="post" action="" aria-labelledby="subscribeHeading">
+                @using (Html.BeginForm( "Subscribe", "EmailSubscription", FormMethod.Post, new { id = "subscribeForm", @class = "subscribe-form", aria_labelledby = "subscribeHeading" }))
+                {
+                    @Html.AntiForgeryToken()
                     <div class="subscribe-row">
                         <input type="email" id="subscribeEmail" name="email" maxlength="254"
                                placeholder="Enter your e-mail" aria-label="Enter your email address" autocomplete="email" required />
                         <button type="submit">Subscribe</button>
                     </div>
-                </form>
+                }
 
-                <div class="social-icons">
-                    <a rel="noopener noreferrer"
-                       aria-label="Twitter"
-                       target="_blank"
-                       class="soc_tooltip external-alert-link"
-                       href="https://twitter.com/copper_ltd">
+                    <div class="social-icons">
+                        <a rel="noopener noreferrer"
+                           aria-label="Twitter"
+                           target="_blank"
+                           class="soc_tooltip external-alert-link"
+                           href="https://twitter.com/copper_ltd">
 
-                        <img class="dbim-icon"
-                             src="~/Content/icon/X.svg"
-                             alt="Twitter" />
-                    </a>
-                    <a rel="noopener noreferrer"
-                       aria-label="Instagram"
-                       target="_blank"
-                       class="soc_tooltip external-alert-link"
-                       href="https://www.instagram.com/hindustancopper/">
+                            <img class="dbim-icon"
+                                 src="~/Content/icon/X.svg"
+                                 alt="Twitter" />
+                        </a>
+                        <a rel="noopener noreferrer"
+                           aria-label="Instagram"
+                           target="_blank"
+                           class="soc_tooltip external-alert-link"
+                           href="https://www.instagram.com/hindustancopper/">
 
-                        <img class="dbim-icon"
-                             src="~/Content/icon/Instagram.svg"
-                             alt="Instagram" />
-                    </a>
-                    <a rel="noopener noreferrer"
-                       aria-label="Facebook"
-                       target="_blank"
-                       class="soc_tooltip external-alert-link"
-                       href="https://www.facebook.com/hindcopper/">
+                            <img class="dbim-icon"
+                                 src="~/Content/icon/Instagram.svg"
+                                 alt="Instagram" />
+                        </a>
+                        <a rel="noopener noreferrer"
+                           aria-label="Facebook"
+                           target="_blank"
+                           class="soc_tooltip external-alert-link"
+                           href="https://www.facebook.com/hindcopper/">
 
-                        <img class="dbim-icon"
-                             src="~/Content/icon/Facebook.svg"
-                             alt="Facebook" />
-                    </a>
-                    <a rel="noopener noreferrer"
-                       aria-label="LinkedIn"
-                       target="_blank"
-                       class="soc_tooltip external-alert-link"
-                       href="https://in.linkedin.com/company/hindustancopper">
+                            <img class="dbim-icon"
+                                 src="~/Content/icon/Facebook.svg"
+                                 alt="Facebook" />
+                        </a>
+                        <a rel="noopener noreferrer"
+                           aria-label="LinkedIn"
+                           target="_blank"
+                           class="soc_tooltip external-alert-link"
+                           href="https://in.linkedin.com/company/hindustancopper">
 
-                        <img class="dbim-icon"
-                             src="~/Content/icon/LinkedIn.svg"
-                             alt="LinkedIn" />
-                    </a>
+                            <img class="dbim-icon"
+                                 src="~/Content/icon/LinkedIn.svg"
+                                 alt="LinkedIn" />
+                        </a>
+                    </div>
+                    <div class="gov-badges">
+                        <a class="badge-box mygov external-alert-link"
+                           href="https://mygov.in"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="MyGov">
+                            <img src="~/Content/icon/My_Gov.svg"
+                                 alt="MyGov"
+                                 loading="eager"
+                                 decoding="async">
+                        </a>
+                        <a class="badge-box indiagov external-alert-link"
+                           href="https://india.gov.in"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="National Portal of India">
+                            <img class="CI-33"
+                                 src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")"
+                                 alt="National Portal of India"
+                                 loading="eager"
+                                 decoding="async">
+                        </a>
+                    </div>
+                    <p class="last-updated">
+                        <strong>Visitors : </strong>
+                        @ApplicationInstance.Application["NoOfVisitors"]
+                    </p>
+                    <p class="last-updated">
+                        <strong>Last Updated :</strong>
+                        @if (ApplicationInstance.Application["lastUpdated"] != null)
+                        {
+                            DateTime publishedDate =
+                                (DateTime)ApplicationInstance.Application["lastUpdated"];
+
+                            @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
+                        }
+                    </p>
                 </div>
-                <div class="gov-badges">
-                    <a class="badge-box mygov external-alert-link"
-                       href="https://mygov.in"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="MyGov">
-                        <img src="~/Content/icon/My_Gov.svg"
-                             alt="MyGov"
-                             loading="eager"
-                             decoding="async">
-                    </a>
-                    <a class="badge-box indiagov external-alert-link"
-                       href="https://india.gov.in"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="National Portal of India">
-                        <img class="CI-33"
-                             src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")"
-                             alt="National Portal of India"
-                             loading="eager"
-                             decoding="async">
-                    </a>
-                </div>
-                <p class="last-updated">
-                    <strong>Visitors : </strong>
-                    @ApplicationInstance.Application["NoOfVisitors"]
-                </p>
-                <p class="last-updated">
-                    <strong>Last Updated :</strong>
-                    @if (ApplicationInstance.Application["lastUpdated"] != null)
-                    {
-                        DateTime publishedDate =
-                            (DateTime)ApplicationInstance.Application["lastUpdated"];
-
-                        @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
-                    }
-                </p>
-            </div>
         </div>
         <a class="scrollToTop" href="#" aria-label="Scroll to top"><img class="dbim--icon" src="../content/icon/Arrow_Downward.svg" alt="Scroll To Top" loading="lazy" decoding="async"></a>
     </footer>
@@ -6542,5 +6566,43 @@
     </script>
 
 
+
+
+    <script>
+        $(document).ready(function () {
+            var $carousel = $(".slider-carousel");
+            // Previous button
+            $(document).on("click", ".hcl-carousel-prev", function (e) {
+                e.preventDefault();
+                if ($carousel.data("owl.carousel")) {
+                    // Owl Carousel 2
+                    $carousel.trigger("prev.owl.carousel");
+                }
+                else if ($carousel.data("owlCarousel")) {
+                    // Owl Carousel 1
+                    $carousel.trigger("owl.prev");
+                }
+                else {
+                    console.warn("Owl Carousel is not initialized.");
+                }
+            });
+
+            // Next button
+            $(document).on("click", ".hcl-carousel-next", function (e) {
+                e.preventDefault();
+                if ($carousel.data("owl.carousel")) {
+                    // Owl Carousel 2
+                    $carousel.trigger("next.owl.carousel");
+                }
+                else if ($carousel.data("owlCarousel")) {
+                    // Owl Carousel 1
+                    $carousel.trigger("owl.next");
+                }
+                else {
+                    console.warn("Owl Carousel is not initialized.");
+                }
+            });
+        });
+    </script>
 </body>
 </html>

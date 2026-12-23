@@ -3406,7 +3406,7 @@
                     <span></span><span></span><span></span>
                 </button>
                 <div class="desktop-login-wrapper mobile-login-wrapper">
-                    <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn">
+                    <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn" title="लॉगिन" aria-label="लॉगिन">
                         लॉगिन
                     </a>
                 </div>
@@ -3586,7 +3586,7 @@
                     </ul>
 
                     <div class="desktop-login-wrapper mobile-login-wrapper-none">
-                        <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn">
+                        <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn" title="लॉगिन" aria-label="लॉगिन">
                             लॉगिन
                         </a>
                     </div>
@@ -3679,6 +3679,19 @@
                                                         </div>
                                                     </div>
                                                 </div>
+
+                                                <button type="button"
+                                                        class="hcl-carousel-prev"
+                                                        aria-label="Previous slide">
+                                                    &#10094;
+                                                </button>
+
+                                                <button type="button"
+                                                        class="hcl-carousel-next"
+                                                        aria-label="Next slide">
+                                                    &#10095;
+                                                </button>
+
                                             </div>
 
                                             <!-- /item -->
@@ -4356,7 +4369,21 @@
             <!-- Right Section: Socials, Badges & Last Updated -->
             <div class="footer-right">
 
-                @*<h3 class="footer-heading">अपडेट प्राप्त करने के लिए सदस्यता लें</h3>*@
+                <h3 id="subscribeHeading" class="footer-heading">अपडेट प्राप्त करने के लिए सदस्यता लें</h3>
+                @using (Html.BeginForm("Subscribe", "EmailSubscription", FormMethod.Post, new
+                {
+                    id = "subscribeForm",
+                    @class = "subscribe-form",
+                    aria_labelledby = "subscribeHeading"
+                }))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="subscribe-row">
+                        <input type="email" id="subscribeEmail" name="email" maxlength="254" placeholder="अपना ई-मेल दर्ज करें"
+                               aria-label="अपना ई-मेल पता दर्ज करें" autocomplete="email" required />
+                        <button type="submit">सदस्यता लें</button>
+                    </div>
+                }
 
                 <div class="social-icons">
 
@@ -6911,5 +6938,47 @@
     </script>
 
 
+
+    <script>
+        $(document).ready(function () {
+
+            var $carousel = $(".slider-carousel");
+
+            // Previous button
+            $(document).on("click", ".hcl-carousel-prev", function (e) {
+                e.preventDefault();
+
+                if ($carousel.data("owl.carousel")) {
+                    // Owl Carousel 2
+                    $carousel.trigger("prev.owl.carousel");
+                }
+                else if ($carousel.data("owlCarousel")) {
+                    // Owl Carousel 1
+                    $carousel.trigger("owl.prev");
+                }
+                else {
+                    console.warn("Owl Carousel is not initialized.");
+                }
+            });
+
+            // Next button
+            $(document).on("click", ".hcl-carousel-next", function (e) {
+                e.preventDefault();
+
+                if ($carousel.data("owl.carousel")) {
+                    // Owl Carousel 2
+                    $carousel.trigger("next.owl.carousel");
+                }
+                else if ($carousel.data("owlCarousel")) {
+                    // Owl Carousel 1
+                    $carousel.trigger("owl.next");
+                }
+                else {
+                    console.warn("Owl Carousel is not initialized.");
+                }
+            });
+
+        });
+    </script>
 </body>
 </html>
