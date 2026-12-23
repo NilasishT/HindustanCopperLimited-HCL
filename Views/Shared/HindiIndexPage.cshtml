@@ -3363,8 +3363,8 @@
 
                 <div class="gx-logos">
                     @*<a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
-                <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="भारत का राज्य प्रतीक - खान मंत्रालय, भारत सरकार" decoding="async">
-            </a>*@
+                            <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="भारत का राज्य प्रतीक - खान मंत्रालय, भारत सरकार" decoding="async">
+                        </a>*@
 
                     <a class="gx-logo-link" href="@Url.Action("Index", "")" title="हिंदुस्तान कॉपर लिमिटेड - मुखपृष्ठ">
                         <img class="gx-logo" src="@Url.VersionedImage("~/Content/img/logoHindi.png")" alt="हिंदुस्तान कॉपर लिमिटेड" decoding="async">
@@ -3395,8 +3395,8 @@
                 </form>
 
                 @*<a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="डिजिटल इंडिया">
-            <img src="~/Content/icon/Digital_India.svg" alt="डिजिटल इंडिया" loading="lazy" decoding="async" style=" height: 84px;">
-        </a>*@
+                        <img src="~/Content/icon/Digital_India.svg" alt="डिजिटल इंडिया" loading="lazy" decoding="async" style=" height: 84px;">
+                    </a>*@
 
                 <a class="gx--login--btn external-alert-link" href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
                     <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="भारत का राज्य प्रतीक - खान मंत्रालय, भारत सरकार" decoding="async">
@@ -3679,6 +3679,19 @@
                                                         </div>
                                                     </div>
                                                 </div>
+
+                                                <button type="button"
+                                                        class="hcl-carousel-prev"
+                                                        aria-label="Previous slide">
+                                                    &#10094;
+                                                </button>
+
+                                                <button type="button"
+                                                        class="hcl-carousel-next"
+                                                        aria-label="Next slide">
+                                                    &#10095;
+                                                </button>
+
                                             </div>
 
                                             <!-- /item -->
@@ -4356,7 +4369,21 @@
             <!-- Right Section: Socials, Badges & Last Updated -->
             <div class="footer-right">
 
-                @*<h3 class="footer-heading">अपडेट प्राप्त करने के लिए सदस्यता लें</h3>*@
+                <h3 id="subscribeHeading" class="footer-heading">अपडेट प्राप्त करने के लिए सदस्यता लें</h3>
+                @using (Html.BeginForm("Subscribe", "EmailSubscription", FormMethod.Post, new
+                {
+                    id = "subscribeForm",
+                    @class = "subscribe-form",
+                    aria_labelledby = "subscribeHeading"
+                }))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="subscribe-row">
+                        <input type="email" id="subscribeEmail" name="email" maxlength="254" placeholder="अपना ई-मेल दर्ज करें"
+                               aria-label="अपना ई-मेल पता दर्ज करें" autocomplete="email" required />
+                        <button type="submit">सदस्यता लें</button>
+                    </div>
+                }
 
                 <div class="social-icons">
 
@@ -6848,6 +6875,48 @@
             }
 
         })();
+    </script>
+
+    <script>
+        $(document).ready(function () {
+
+            var $carousel = $(".slider-carousel");
+
+            // Previous button
+            $(document).on("click", ".hcl-carousel-prev", function (e) {
+                e.preventDefault();
+
+                if ($carousel.data("owl.carousel")) {
+                    // Owl Carousel 2
+                    $carousel.trigger("prev.owl.carousel");
+                }
+                else if ($carousel.data("owlCarousel")) {
+                    // Owl Carousel 1
+                    $carousel.trigger("owl.prev");
+                }
+                else {
+                    console.warn("Owl Carousel is not initialized.");
+                }
+            });
+
+            // Next button
+            $(document).on("click", ".hcl-carousel-next", function (e) {
+                e.preventDefault();
+
+                if ($carousel.data("owl.carousel")) {
+                    // Owl Carousel 2
+                    $carousel.trigger("next.owl.carousel");
+                }
+                else if ($carousel.data("owlCarousel")) {
+                    // Owl Carousel 1
+                    $carousel.trigger("owl.next");
+                }
+                else {
+                    console.warn("Owl Carousel is not initialized.");
+                }
+            });
+
+        });
     </script>
 </body>
 </html>
