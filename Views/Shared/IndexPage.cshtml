@@ -5790,36 +5790,41 @@
             var popupButtons = header.querySelectorAll('[data-gx-popup]');
             var menuButtons = header.querySelectorAll('.gx-menu-item > button.gx-menu-link');
 
+            // Prevent Escape from reopening a menu when focus is returned to its button.
+            var suppressMenuFocusOpen = false;
+
             function closePopups() {
-                header.querySelectorAll('.gx-popup.gx-open').forEach(function(popup) {
+                header.querySelectorAll('.gx-popup.gx-open').forEach(function (popup) {
                     popup.classList.remove('gx-open');
                 });
 
-                popupButtons.forEach(function(btn) {
+                popupButtons.forEach(function (btn) {
                     btn.setAttribute('aria-expanded', 'false');
                 });
             }
 
             function closeMenus() {
-                header.querySelectorAll('.gx-dropdown.gx-open').forEach(function(dropdown) {
+                header.querySelectorAll('.gx-dropdown.gx-open').forEach(function (dropdown) {
                     dropdown.classList.remove('gx-open');
                 });
 
-                menuButtons.forEach(function(btn) {
+                menuButtons.forEach(function (btn) {
                     btn.setAttribute('aria-expanded', 'false');
                 });
-
-                // header.querySelectorAll('.gx-menu-item.gx-menu-dismissed').forEach(function (item) {
-                //     item.classList.remove('gx-menu-dismissed');
-                // });
             }
 
             function openMenu(btn) {
                 var menuItem = btn.closest('.gx-menu-item');
-                if (!menuItem || menuItem.classList.contains('gx-menu-dismissed')) return;
+
+                if (!menuItem || menuItem.classList.contains('gx-menu-dismissed')) {
+                    return;
+                }
 
                 var dropdown = btn.nextElementSibling;
-                if (!dropdown || !dropdown.classList.contains('gx-dropdown')) return;
+
+                if (!dropdown || !dropdown.classList.contains('gx-dropdown')) {
+                    return;
+                }
 
                 closeMenus();
                 closePopups();
@@ -5829,10 +5834,8 @@
             }
 
             function closeMenu(btn) {
-                var menuItem = btn.closest('.gx-menu-item');
-                if (!menuItem) return;
-
                 var dropdown = btn.nextElementSibling;
+
                 if (dropdown && dropdown.classList.contains('gx-dropdown')) {
                     dropdown.classList.remove('gx-open');
                 }
@@ -5840,8 +5843,9 @@
                 btn.setAttribute('aria-expanded', 'false');
             }
 
-            popupButtons.forEach(function(btn) {
-                btn.addEventListener('click', function() {
+            // Language and accessibility popup buttons
+            popupButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
                     var popupId = btn.getAttribute('data-gx-popup');
                     var popup = document.getElementById(popupId);
 
@@ -5859,43 +5863,49 @@
                 });
             });
 
-            menuButtons.forEach(function(btn) {
+            // Navigation menu dropdowns
+            menuButtons.forEach(function (btn) {
                 var menuItem = btn.closest('.gx-menu-item');
 
                 if (!menuItem) return;
 
-                // Open when the mouse enters the menu item.
-                menuItem.addEventListener('mouseenter', function() {
+                // Open when pointer enters the menu item.
+                menuItem.addEventListener('mouseenter', function () {
                     menuItem.classList.remove('gx-menu-dismissed');
                     openMenu(btn);
                 });
 
-                // Close when the mouse leaves, unless keyboard focus is still inside.
-                menuItem.addEventListener('mouseleave', function() {
+                // Close when pointer leaves, unless focus remains inside.
+                menuItem.addEventListener('mouseleave', function () {
                     if (!menuItem.contains(document.activeElement)) {
                         closeMenu(btn);
                     }
                 });
 
                 // Open when keyboard focus enters the menu item.
-                menuItem.addEventListener('focusin', function() {
+                menuItem.addEventListener('focusin', function () {
+                    if (suppressMenuFocusOpen) return;
+
                     menuItem.classList.remove('gx-menu-dismissed');
                     openMenu(btn);
                 });
 
-                // Close when keyboard focus leaves the entire menu item.
-                menuItem.addEventListener('focusout', function() {
-                    setTimeout(function() {
+                // Close when keyboard focus leaves the whole menu item.
+                menuItem.addEventListener('focusout', function () {
+                    setTimeout(function () {
                         if (!menuItem.contains(document.activeElement)) {
                             closeMenu(btn);
                         }
                     }, 0);
                 });
 
-                // Support click and keyboard activation of the menu button.
-                btn.addEventListener('click', function() {
+                // Support click, Enter and Space activation.
+                btn.addEventListener('click', function () {
                     var dropdown = btn.nextElementSibling;
-                    if (!dropdown || !dropdown.classList.contains('gx-dropdown')) return;
+
+                    if (!dropdown || !dropdown.classList.contains('gx-dropdown')) {
+                        return;
+                    }
 
                     var wasOpen = dropdown.classList.contains('gx-open');
 
@@ -5910,8 +5920,8 @@
                 });
             });
 
-            // Close popups and dropdowns when clicking outside the header controls.
-            document.addEventListener('click', function(e) {
+            // Close popups and menus when clicking outside.
+            document.addEventListener('click', function (e) {
                 if (!e.target.closest('.gx-tool, .gx-menu-item')) {
                     closePopups();
                     closeMenus();
@@ -5919,7 +5929,7 @@
             });
 
             // Close the open menu or popup when Escape is pressed.
-            document.addEventListener('keydown', function(e) {
+            document.addEventListener('keydown', function (e) {
                 if (e.key !== 'Escape') return;
 
                 var openMenuButton = header.querySelector(
@@ -5933,13 +5943,19 @@
                 if (openMenuButton) {
                     var menuItem = openMenuButton.closest('.gx-menu-item');
 
+                    // Mark this menu as dismissed so hover/focus does not reopen it.
                     if (menuItem) {
                         menuItem.classList.add('gx-menu-dismissed');
                     }
 
                     closeMenus();
                     closePopups();
+
+                    // Return focus to the menu button without triggering the focus-open handler.
+                    suppressMenuFocusOpen = true;
                     openMenuButton.focus();
+                    suppressMenuFocusOpen = false;
+
                     e.preventDefault();
                     return;
                 }
@@ -5947,11 +5963,13 @@
                 if (openPopupButton) {
                     closePopups();
                     closeMenus();
+
                     openPopupButton.focus();
                     e.preventDefault();
                 }
             });
-            /* ----------End Top popups and accessible menu dropdowns ---------- */
+
+            /* ---------- End Top popups and accessible menu dropdowns ---------- */
 
             /* ---------- Mobile hamburger ---------- */
             var burger = document.getElementById('gxBurger');
