@@ -3613,6 +3613,7 @@
                                         <div class="clearfix">
                                             <div class="slide wow fadeInUp slidedot">
                                                 <div class="latest-posts-classic custom-carousel slider-carousel" data-appeared-items="8">
+
                                                     <div class="col-md-12 item">
                                                         <div class="block block-1">
                                                             <img class="img-responsive CI-33" src="@Url.VersionedImage("~/Content/img/slider/1.jpg")" loading="eager" decoding="async" fetchpriority="high" alt="Mining Opencast">
@@ -3625,7 +3626,6 @@
                                                             <b class="top-gap">Mining Underground</b>
                                                         </div>
                                                     </div>
-
                                                     <div class="col-md-12 item">
                                                         <div class="block block-4">
                                                             <img class="img-responsive" src="@Url.VersionedImage("~/Content/img/slider/4.jpg")" loading="lazy" decoding="async" alt="Anode Furnace">
@@ -3668,7 +3668,23 @@
                                                             <b class="top-gap">CC Wire Rods</b>
                                                         </div>
                                                     </div>
+
+
+
                                                 </div>
+
+                                                <button type="button"
+                                                        class="hcl-carousel-prev"
+                                                        aria-label="Previous slide">
+                                                    &#10094;
+                                                </button>
+
+                                                <button type="button"
+                                                        class="hcl-carousel-next"
+                                                        aria-label="Next slide">
+                                                    &#10095;
+                                                </button>
+
                                             </div>
 
                                             <!-- /item -->
@@ -6488,6 +6504,44 @@
             }
 
         })();
+    </script>
+
+
+    <script>
+        $(document).ready(function () {
+            var $carousel = $(".slider-carousel");
+            // Previous button
+            $(document).on("click", ".hcl-carousel-prev", function (e) {
+                e.preventDefault();
+                if ($carousel.data("owl.carousel")) {
+                    // Owl Carousel 2
+                    $carousel.trigger("prev.owl.carousel");
+                }
+                else if ($carousel.data("owlCarousel")) {
+                    // Owl Carousel 1
+                    $carousel.trigger("owl.prev");
+                }
+                else {
+                    console.warn("Owl Carousel is not initialized.");
+                }
+            });
+
+            // Next button
+            $(document).on("click", ".hcl-carousel-next", function (e) {
+                e.preventDefault();
+                if ($carousel.data("owl.carousel")) {
+                    // Owl Carousel 2
+                    $carousel.trigger("next.owl.carousel");
+                }
+                else if ($carousel.data("owlCarousel")) {
+                    // Owl Carousel 1
+                    $carousel.trigger("owl.next");
+                }
+                else {
+                    console.warn("Owl Carousel is not initialized.");
+                }
+            });
+        });
     </script>
 </body>
 </html>
