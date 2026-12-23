@@ -74,6 +74,7 @@
                 "Page/BlackListedVendors",
                 "HindiPage/WebsitePolicies",
                 "HindiPage/BlackListedVendors",
+                "HindiPage/EmployeeSection",
 
                 "Page/AnnualReturn",
                 "Page/QIP",
@@ -1442,6 +1443,12 @@
             }
         }
     </style>
+    <style>
+        /* Keep dropdown hidden after Escape, even while mouse is hovering */
+        .gx-menu-item.gx-menu-dismissed > .gx-dropdown {
+            display: none !important;
+        }
+    </style>
 </head>
 <body>
     <!-- #region MySection -->
@@ -1457,15 +1464,15 @@
 
                     <!-- Skip to content -->
                     <div class="gx-tool">
-                        <a href="#totalCol" class="gx-tool-btn SkipLink" title="मुख्य सामग्री पर जाएँ" aria-label="मुख्य सामग्री पर जाएँ">
-                            <img class="dbim--icon" src="~/Content/icon/Skip_to_Content.svg" alt="मुख्य विषयवस्तु में जाएं" />
+                        <a href="#totalCol" class="gx-tool-btn SkipLink" title="मुख्य विषयवस्तु में जाएं" aria-label="मुख्य विषयवस्तु में जाएं">
+                            <span class="dbim--icon" aria-hidden="true" style="display:inline-block; width:24px; height:24px; background:url('@Url.Content("~/Content/icon/Skip_to_Content.svg")') center / contain no-repeat;"></span>
                         </a>
                     </div>
 
                     <!-- Language -->
                     <div class="gx-tool">
                         <button type="button" class="gx-tool-btn" data-gx-popup="gxLangPopup" aria-expanded="false" aria-label="भाषा चुनें" title="भाषा">
-                            <img class="dbim--icon" src="~/Content/icon/Language.svg" alt="Language" />
+                            <span class="dbim--icon" aria-hidden="true" style="display:inline-block; width:24px; height:24px; background:url('@Url.Content("~/Content/icon/Language.svg")') center / contain no-repeat;"></span>
                         </button>
                         <ul class="gx-popup gx-lang-popup" id="gxLangPopup">
                             <li><a lang="en" hreflang="en" href="@enUrl">English</a></li>
@@ -1476,7 +1483,7 @@
                     <!-- Accessibility tools -->
                     <div class="gx-tool">
                         <button type="button" class="gx-tool-btn" data-gx-popup="gxAccessPopup" aria-expanded="false" aria-label="सुगम्यता उपकरण" title="सुगम्यता उपकरण">
-                            <img class="dbim--icon" src="~/Content/icon/Accessibility.svg" alt="Accessibility" />
+                            <span class="dbim--icon" aria-hidden="true" style="display:inline-block; width:24px; height:24px; background:url('@Url.Content("~/Content/icon/Accessibility.svg")') center / contain no-repeat;"></span>
                         </button>
 
                         <div class="gx-popup gx-access-popup" id="gxAccessPopup" role="dialog" aria-label="सुगम्यता उपकरण">
@@ -1511,9 +1518,9 @@
 
                             <div class="gx-access-group">टेक्स्ट आकार</div>
                             <div class="gx-access-grid">
-                                <button type="button" class="gx-access-btn" data-gx-font="up"><b>A+</b><span>फ़ॉन्ट आकार बढ़ाएँ</span></button>
-                                <button type="button" class="gx-access-btn" data-gx-font="down"><b>A-</b><span>फ़ॉन्ट आकार घटाएँ</span></button>
-                                <button type="button" class="gx-access-btn" data-gx-font="reset"><b>A</b><span>सामान्य फ़ॉन्ट</span></button>
+                                <button type="button" class="gx-access-btn" data-gx-font="up"><b lang="en">A+</b><span>फ़ॉन्ट आकार बढ़ाएँ</span></button>
+                                <button type="button" class="gx-access-btn" data-gx-font="down"><b lang="en">A-</b><span>फ़ॉन्ट आकार घटाएँ</span></button>
+                                <button type="button" class="gx-access-btn" data-gx-font="reset"><b lang="en">A</b><span>सामान्य फ़ॉन्ट</span></button>
                                 <div style="display:none;">
                                     <button type="button" class="gx-access-btn" data-gx-mode="gx-text-spacing">
                                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8M12 4v9M4 18h16M7 15l-3 3 3 3M17 15l3 3-3 3" /></svg>
@@ -1589,8 +1596,8 @@
 
                 <div class="gx-logos">
                     @*<a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
-                            <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="भारत का राज्य प्रतीक - खान मंत्रालय, भारत सरकार" decoding="async">
-                        </a>*@
+                <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="भारत का राज्य प्रतीक - खान मंत्रालय, भारत सरकार" decoding="async">
+            </a>*@
 
                     <a class="gx-logo-link" href="@Url.Action("Index", "")" title="हिंदुस्तान कॉपर लिमिटेड - मुखपृष्ठ">
                         <img class="gx-logo" src="@Url.VersionedImage("~/Content/img/logoHindi.png")" alt="हिंदुस्तान कॉपर लिमिटेड" decoding="async">
@@ -1600,14 +1607,29 @@
                 <form class="gx-search" action="/Page/Search" method="get" role="search">
                     <label for="gxSearchInput">इस वेबसाइट में खोजें</label>
                     <input type="search" id="gxSearchInput" name="q" placeholder="सूचनाएँ, निविदाएँ, सेवाएँ या पृष्ठ खोजें...">
+                    <button type="button" id="gxVoiceSearch" class="gx-voice-btn" aria-label="ध्वनि द्वारा खोज शुरू करें" title="ध्वनि द्वारा खोजें">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                            <path d="M5 10v2a7 7 0 0 0 14 0v-2"></path>
+                            <path d="M12 19v3"></path>
+                            <path d="M8 22h8"></path>
+                        </svg>
+                    </button>
+
+                    <span id="gxVoiceStatus" role="status" aria-live="polite"></span>
+
                     <button type="submit" aria-label="खोजें">
                         <img class="dbim--icon" src="~/Content/icon/Search.svg" alt="खोजें" title="खोजें" />
+                    </button>
+
+                    <button type="reset" aria-label="फ़िल्टर रीसेट" class="ux4g-btn-reset">
+                        फ़िल्टर रीसेट
                     </button>
                 </form>
 
                 @*<a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="डिजिटल इंडिया">
-                        <img src="~/Content/icon/Digital_India.svg" alt="डिजिटल इंडिया" loading="lazy" decoding="async" style=" height: 84px;">
-                    </a>*@
+            <img src="~/Content/icon/Digital_India.svg" alt="डिजिटल इंडिया" loading="lazy" decoding="async" style=" height: 84px;">
+        </a>*@
 
                 <a class="gx--login--btn" href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
                     <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="भारत का राज्य प्रतीक - खान मंत्रालय, भारत सरकार" decoding="async">
@@ -1616,6 +1638,11 @@
                 <button type="button" class="gx-burger" id="gxBurger" aria-label="नेविगेशन टॉगल करें" aria-expanded="false" aria-controls="gxNavPanel">
                     <span></span><span></span><span></span>
                 </button>
+                <div class="desktop-login-wrapper mobile-login-wrapper">
+                    <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn">
+                        लॉगिन
+                    </a>
+                </div>
 
             </div>
         </div>
@@ -1790,24 +1817,55 @@
                         </li>
 
                     </ul>
+
+                    <div class="desktop-login-wrapper mobile-login-wrapper-none">
+                        <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn">
+                            लॉगिन
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </header>
     <!-- #endregion -->
 
-    <main role="main">
 
-        <!-- Page content -->
-        <div id="totalCol">
-            <div class="wrap" style=" display: block; flex-direction: unset; width: 90%;">
+    <div class="container">
+        @{
+            ViewBag.IsHindiPage = true;
+        }
 
-                @RenderBody()
-            </div>
+        @Html.Partial(
+            "~/Views/Shared/_AutoBreadcrumb.cshtml"
+        )
+    </div>
+    <div class="no-sidebar-content">
+        <main role="main">
 
-            <!--end Wrap-->
-        </div><!--end totalCol-->
-    </main>
+            <!-- Page content -->
+            <div id="totalCol">
+                <div class="wrap" style=" display: block; flex-direction: unset; width: 90%;">
+
+                    @*@RenderBody()*@
+
+                    @{
+                        var bodyHtml = RenderBody().ToHtmlString();
+
+                        var processedHtml = DownloadHtmlProcessor.Process(
+                            bodyHtml,
+                            new HttpContextWrapper(HttpContext.Current)
+                        );
+                    }
+
+                    @Html.Raw(processedHtml)
+
+                </div>
+
+                <!--end Wrap-->
+            </div><!--end totalCol-->
+        </main>
+    </div>
+    
 
     <!-- फुटर लोगो बार अनुभाग -->
     <div class="dbim-footer-logos" lang="hi">
@@ -1815,7 +1873,7 @@
             <ul class="logo-list">
                 <li>
                     <a href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="भारत का राष्ट्रीय पोर्टल">
-                        <img src="~/Content/icon/npi_logo_Blue.svg" alt="भारत का राष्ट्रीय पोर्टल" loading="eager" decoding="async">
+                        <img class="CI-33" src="~/Content/icon/npi_logo_Blue.svg" alt="भारत का राष्ट्रीय पोर्टल" loading="eager" decoding="async">
                     </a>
                 </li>
                 <li>
@@ -1838,6 +1896,15 @@
     </div>
 
 
+    @{
+        var helpUrl = Url.Content("~/UploadFile/HCL_Website_Usermanual.pdf");
+
+        var helpDetails = DownloadFileHelper.GetFileDetails(
+            Context.Server,
+            helpUrl,
+            Request.Url
+        );
+    }
 
     <footer class="site-footer" lang="hi">
         <div class="footer-container">
@@ -1847,7 +1914,13 @@
                 <ul class="links-grid">
                     <li><a href="@Url.Action("ArcrivedTenderList", "Page")"><span class="chevron">&rsaquo;</span> पुरालेख</a></li>
                     <li><a href="@Url.Action("SiteMap", "HindiPage")" target="_blank"><span class="chevron">&rsaquo;</span> साइटमैप</a></li>
-                    <li><a href="../UploadFile/HCL_Website_Usermanual.pdf"><span class="chevron">&rsaquo;</span> सहायता</a></li>
+                    @*<li><a href="../UploadFile/HCL_Website_Usermanual.pdf"><span class="chevron">&rsaquo;</span> सहायता</a></li>*@
+                    <li>
+                        <a href="@helpUrl">
+                            <span class="chevron">&rsaquo;</span>
+                            सहायता (@helpDetails)
+                        </a>
+                    </li>
                     <li><a href="@Url.Action("ContactUs", "HindiPage")"><span class="chevron">&rsaquo;</span> संपर्क करें</a></li>
                     <li><a href="@Url.Action("WebsitePolicies", "Home")"><span class="chevron">&rsaquo;</span> वेबसाइट नीतियाँ</a></li>
                     <li><a href="@Url.Action("RelatedLink", "HindiPage")"><span class="chevron">&rsaquo;</span> संबंधित लिंक</a></li>
@@ -1860,42 +1933,139 @@
             </div>
 
             <!-- Right Section: Socials, Badges & Last Updated -->
+            @*<div class="footer-right">
+                    <h3 class="footer-heading">अपडेट प्राप्त करने के लिए सदस्यता लें</h3>
+                    <div class="social-icons">
+                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" target="_blank" class="soc_tooltip" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
+                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" target="_blank" class="soc_tooltip" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
+                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" target="_blank" class="soc_tooltip" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
+                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" target="_blank" class="soc_tooltip" href="https://in.linkedin.com/company/hindustancopper"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
+                    </div>
+
+                    <div class="gov-badges">
+                        <a class="badge-box mygov" href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
+                            <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="eager" decoding="async">
+                        </a>
+                        <a class="badge-box indiagov" href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
+                            <img class="CI-33" src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="eager" decoding="async">
+                        </a>
+                    </div>
+                    <p class="last-updated"><strong>आगंतुक : </strong> @ApplicationInstance.Application["NoOfVisitors"]</p>
+                    <p class="last-updated">
+                        <strong>अंतिम अपडेट :</strong>
+                        @if (ApplicationInstance.Application["lastUpdated"] != null)
+                        {
+                            DateTime publishedDate = (DateTime)ApplicationInstance.Application["lastUpdated"];
+
+                            @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
+                        }
+                    </p>
+                </div>*@
+            <!-- Right Section: Socials, Badges & Last Updated -->
             <div class="footer-right">
-                <h3 class="footer-heading">अपडेट प्राप्त करने के लिए सदस्यता लें</h3>
+
+                @*<h3 class="footer-heading">अपडेट प्राप्त करने के लिए सदस्यता लें</h3>*@
 
                 <div class="social-icons">
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" target="_blank" class="soc_tooltip" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
 
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" target="_blank" class="soc_tooltip" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
+                    <!-- Twitter / X -->
+                    <a rel="noopener noreferrer"
+                       aria-label="ट्विटर"
+                       target="_blank"
+                       class="soc_tooltip external-alert-link"
+                       href="https://twitter.com/copper_ltd">
 
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" target="_blank" class="soc_tooltip" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
+                        <img class="dbim-icon"
+                             src="~/Content/icon/X.svg"
+                             alt="ट्विटर" />
+                    </a>
 
-                    @*<a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" class="soc_tooltip" href="https://www.linkedin.com/company/96686711/admin/feed/posts/"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>*@
-                    <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" target="_blank" class="soc_tooltip" href="https://in.linkedin.com/company/hindustancopper"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
+                    <!-- Instagram -->
+                    <a rel="noopener noreferrer"
+                       aria-label="इंस्टाग्राम"
+                       target="_blank"
+                       class="soc_tooltip external-alert-link"
+                       href="https://www.instagram.com/hindustancopper/">
+
+                        <img class="dbim-icon"
+                             src="~/Content/icon/Instagram.svg"
+                             alt="इंस्टाग्राम" />
+                    </a>
+
+                    <!-- Facebook -->
+                    <a rel="noopener noreferrer"
+                       aria-label="फेसबुक"
+                       target="_blank"
+                       class="soc_tooltip external-alert-link"
+                       href="https://www.facebook.com/hindcopper/">
+
+                        <img class="dbim-icon"
+                             src="~/Content/icon/Facebook.svg"
+                             alt="फेसबुक" />
+                    </a>
+
+                    <!-- LinkedIn -->
+                    <a rel="noopener noreferrer"
+                       aria-label="लिंक्डइन"
+                       target="_blank"
+                       class="soc_tooltip external-alert-link"
+                       href="https://in.linkedin.com/company/hindustancopper">
+
+                        <img class="dbim-icon"
+                             src="~/Content/icon/LinkedIn.svg"
+                             alt="लिंक्डइन" />
+                    </a>
+
                 </div>
 
                 <div class="gov-badges">
-                    <a class="badge-box mygov" href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
-                        <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="eager" decoding="async">
+
+                    <!-- MyGov -->
+                    <a class="badge-box mygov external-alert-link"
+                       href="https://mygov.in"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="माय गवर्नमेंट">
+
+                        <img src="~/Content/icon/My_Gov.svg"
+                             alt="माय गवर्नमेंट"
+                             loading="eager"
+                             decoding="async">
                     </a>
 
-                    <a class="badge-box indiagov" href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
-                        <img src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="eager" decoding="async">
+                    <!-- National Portal of India -->
+                    <a class="badge-box indiagov external-alert-link"
+                       href="https://india.gov.in"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="भारत का राष्ट्रीय पोर्टल">
+
+                        <img class="CI-33"
+                             src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")"
+                             alt="भारत का राष्ट्रीय पोर्टल"
+                             loading="eager"
+                             decoding="async">
                     </a>
+
                 </div>
 
-                <p class="last-updated"><strong>आगंतुक : </strong> @ApplicationInstance.Application["NoOfVisitors"]</p>
+                <p class="last-updated">
+                    <strong>आगंतुक : </strong>
+                    @ApplicationInstance.Application["NoOfVisitors"]
+                </p>
 
-                @*<p class="last-updated"><strong>अंतिम अपडेट :</strong> @ApplicationInstance.Application["lastUpdated"]</p>*@
                 <p class="last-updated">
                     <strong>अंतिम अपडेट :</strong>
+
                     @if (ApplicationInstance.Application["lastUpdated"] != null)
                     {
-                        DateTime publishedDate = (DateTime)ApplicationInstance.Application["lastUpdated"];
+                        DateTime publishedDate =
+                            (DateTime)ApplicationInstance.Application["lastUpdated"];
 
                         @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
                     }
                 </p>
+
             </div>
         </div>
 
@@ -2197,45 +2367,232 @@
             function save(key, value) { try { localStorage.setItem(key, value); } catch (e) { } }
             function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
 
-            /* ---------- Top popups (language / accessibility) ---------- */
+            // /* ---------- Top popups (language / accessibility) ---------- */
+            // var popupButtons = header.querySelectorAll('[data-gx-popup]');
+            // var menuButtons = header.querySelectorAll('.gx-menu-item > button.gx-menu-link');
+
+            // function closePopups() {
+            //     header.querySelectorAll('.gx-popup.gx-open').forEach(function (p) { p.classList.remove('gx-open'); });
+            //     popupButtons.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+            // }
+            // function closeMenus() {
+            //     header.querySelectorAll('.gx-dropdown.gx-open').forEach(function (d) { d.classList.remove('gx-open'); });
+            //     menuButtons.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+            // }
+
+            // popupButtons.forEach(function (btn) {
+            //     btn.addEventListener('click', function () {
+            //         var popup = document.getElementById(btn.getAttribute('data-gx-popup'));
+            //         var wasOpen = popup.classList.contains('gx-open');
+            //         closePopups(); closeMenus();
+            //         if (!wasOpen) { popup.classList.add('gx-open'); btn.setAttribute('aria-expanded', 'true'); }
+            //     });
+            // });
+
+            // /* ---------- Menu dropdowns ---------- */
+            // menuButtons.forEach(function (btn) {
+            //     btn.addEventListener('click', function () {
+            //         var drop = btn.nextElementSibling;
+            //         var wasOpen = drop.classList.contains('gx-open');
+            //         closeMenus(); closePopups();
+            //         if (!wasOpen) { drop.classList.add('gx-open'); btn.setAttribute('aria-expanded', 'true'); }
+            //     });
+            // });
+
+            // /* Click outside or Esc closes popups and dropdowns */
+            // document.addEventListener('click', function (e) {
+            //     if (!e.target.closest('.gx-tool, .gx-menu-item')) { closePopups(); closeMenus(); }
+            // });
+            // document.addEventListener('keydown', function (e) {
+            //     if (e.key === 'Escape') { closePopups(); closeMenus(); }
+            // });
+
+
+            /* ---------- Start Top popups and accessible menu dropdowns ---------- */
+
             var popupButtons = header.querySelectorAll('[data-gx-popup]');
             var menuButtons = header.querySelectorAll('.gx-menu-item > button.gx-menu-link');
 
+            // Prevent Escape from reopening a menu when focus is returned to its button.
+            var suppressMenuFocusOpen = false;
+
             function closePopups() {
-                header.querySelectorAll('.gx-popup.gx-open').forEach(function (p) { p.classList.remove('gx-open'); });
-                popupButtons.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
-            }
-            function closeMenus() {
-                header.querySelectorAll('.gx-dropdown.gx-open').forEach(function (d) { d.classList.remove('gx-open'); });
-                menuButtons.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+                header.querySelectorAll('.gx-popup.gx-open').forEach(function (popup) {
+                    popup.classList.remove('gx-open');
+                });
+
+                popupButtons.forEach(function (btn) {
+                    btn.setAttribute('aria-expanded', 'false');
+                });
             }
 
+            function closeMenus() {
+                header.querySelectorAll('.gx-dropdown.gx-open').forEach(function (dropdown) {
+                    dropdown.classList.remove('gx-open');
+                });
+
+                menuButtons.forEach(function (btn) {
+                    btn.setAttribute('aria-expanded', 'false');
+                });
+            }
+
+            function openMenu(btn) {
+                var menuItem = btn.closest('.gx-menu-item');
+
+                if (!menuItem || menuItem.classList.contains('gx-menu-dismissed')) {
+                    return;
+                }
+
+                var dropdown = btn.nextElementSibling;
+
+                if (!dropdown || !dropdown.classList.contains('gx-dropdown')) {
+                    return;
+                }
+
+                closeMenus();
+                closePopups();
+
+                dropdown.classList.add('gx-open');
+                btn.setAttribute('aria-expanded', 'true');
+            }
+
+            function closeMenu(btn) {
+                var dropdown = btn.nextElementSibling;
+
+                if (dropdown && dropdown.classList.contains('gx-dropdown')) {
+                    dropdown.classList.remove('gx-open');
+                }
+
+                btn.setAttribute('aria-expanded', 'false');
+            }
+
+            // Language and accessibility popup buttons
             popupButtons.forEach(function (btn) {
                 btn.addEventListener('click', function () {
-                    var popup = document.getElementById(btn.getAttribute('data-gx-popup'));
+                    var popupId = btn.getAttribute('data-gx-popup');
+                    var popup = document.getElementById(popupId);
+
+                    if (!popup) return;
+
                     var wasOpen = popup.classList.contains('gx-open');
-                    closePopups(); closeMenus();
-                    if (!wasOpen) { popup.classList.add('gx-open'); btn.setAttribute('aria-expanded', 'true'); }
+
+                    closePopups();
+                    closeMenus();
+
+                    if (!wasOpen) {
+                        popup.classList.add('gx-open');
+                        btn.setAttribute('aria-expanded', 'true');
+                    }
                 });
             });
 
-            /* ---------- Menu dropdowns ---------- */
+            // Navigation menu dropdowns
             menuButtons.forEach(function (btn) {
+                var menuItem = btn.closest('.gx-menu-item');
+
+                if (!menuItem) return;
+
+                // Open when pointer enters the menu item.
+                menuItem.addEventListener('mouseenter', function () {
+                    menuItem.classList.remove('gx-menu-dismissed');
+                    openMenu(btn);
+                });
+
+                // Close when pointer leaves, unless focus remains inside.
+                menuItem.addEventListener('mouseleave', function () {
+                    if (!menuItem.contains(document.activeElement)) {
+                        closeMenu(btn);
+                    }
+                });
+
+                // Open when keyboard focus enters the menu item.
+                menuItem.addEventListener('focusin', function () {
+                    if (suppressMenuFocusOpen) return;
+
+                    menuItem.classList.remove('gx-menu-dismissed');
+                    openMenu(btn);
+                });
+
+                // Close when keyboard focus leaves the whole menu item.
+                menuItem.addEventListener('focusout', function () {
+                    setTimeout(function () {
+                        if (!menuItem.contains(document.activeElement)) {
+                            closeMenu(btn);
+                        }
+                    }, 0);
+                });
+
+                // Support click, Enter and Space activation.
                 btn.addEventListener('click', function () {
-                    var drop = btn.nextElementSibling;
-                    var wasOpen = drop.classList.contains('gx-open');
-                    closeMenus(); closePopups();
-                    if (!wasOpen) { drop.classList.add('gx-open'); btn.setAttribute('aria-expanded', 'true'); }
+                    var dropdown = btn.nextElementSibling;
+
+                    if (!dropdown || !dropdown.classList.contains('gx-dropdown')) {
+                        return;
+                    }
+
+                    var wasOpen = dropdown.classList.contains('gx-open');
+
+                    closeMenus();
+                    closePopups();
+
+                    if (!wasOpen) {
+                        menuItem.classList.remove('gx-menu-dismissed');
+                        dropdown.classList.add('gx-open');
+                        btn.setAttribute('aria-expanded', 'true');
+                    }
                 });
             });
 
-            /* Click outside or Esc closes popups and dropdowns */
+            // Close popups and menus when clicking outside.
             document.addEventListener('click', function (e) {
-                if (!e.target.closest('.gx-tool, .gx-menu-item')) { closePopups(); closeMenus(); }
+                if (!e.target.closest('.gx-tool, .gx-menu-item')) {
+                    closePopups();
+                    closeMenus();
+                }
             });
+
+            // Close the open menu or popup when Escape is pressed.
             document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape') { closePopups(); closeMenus(); }
+                if (e.key !== 'Escape') return;
+
+                var openMenuButton = header.querySelector(
+                    '.gx-menu-item > button.gx-menu-link[aria-expanded="true"]'
+                );
+
+                var openPopupButton = header.querySelector(
+                    '[data-gx-popup][aria-expanded="true"]'
+                );
+
+                if (openMenuButton) {
+                    var menuItem = openMenuButton.closest('.gx-menu-item');
+
+                    // Mark this menu as dismissed so hover/focus does not reopen it.
+                    if (menuItem) {
+                        menuItem.classList.add('gx-menu-dismissed');
+                    }
+
+                    closeMenus();
+                    closePopups();
+
+                    // Return focus to the menu button without triggering the focus-open handler.
+                    suppressMenuFocusOpen = true;
+                    openMenuButton.focus();
+                    suppressMenuFocusOpen = false;
+
+                    e.preventDefault();
+                    return;
+                }
+
+                if (openPopupButton) {
+                    closePopups();
+                    closeMenus();
+
+                    openPopupButton.focus();
+                    e.preventDefault();
+                }
             });
+
+            /* ---------- End Top popups and accessible menu dropdowns ---------- */
 
             /* ---------- Mobile hamburger ---------- */
             var burger = document.getElementById('gxBurger');
@@ -2370,6 +2727,156 @@
                 if (!header.classList.contains('gx-tablet')) { closeMenus(); closePopups(); }
             });
         });
+    </script>
+    @*Voice Search*@
+    <script>
+        (function () {
+
+            'use strict';
+
+
+            function initVoiceSearch() {
+
+                var button = document.getElementById('gxVoiceSearch');
+
+                var input = document.getElementById('gxSearchInput');
+
+                var status = document.getElementById('gxVoiceStatus');
+
+
+                if (!button || !input || !status) return;
+
+
+                var SpeechRecognition =
+
+                    window.SpeechRecognition ||
+
+                    window.webkitSpeechRecognition;
+
+
+                if (!SpeechRecognition) {
+
+                    button.disabled = true;
+
+                    status.textContent = 'Voice search is not supported in this browser.';
+
+                    return;
+
+                }
+
+
+                var recognition = new SpeechRecognition();
+
+                var listening = false;
+
+
+                recognition.lang = 'en-IN';
+
+                recognition.continuous = false;
+
+                recognition.interimResults = false;
+
+                recognition.maxAlternatives = 1;
+
+
+                button.addEventListener('click', function () {
+
+                    if (listening) {
+
+                        recognition.stop();
+
+                        return;
+
+                    }
+
+
+                    try {
+
+                        recognition.start();
+
+                        listening = true;
+
+                        button.classList.add('is-listening');
+
+                        status.textContent = 'Listening... Please speak.';
+
+                    } catch (error) {
+
+                        status.textContent = 'Could not start microphone. Please try again.';
+
+                        resetButton();
+
+                    }
+
+                });
+
+
+                recognition.onresult = function (event) {
+
+                    var transcript = event.results[0][0].transcript.trim();
+
+
+                    if (transcript) {
+
+                        input.value = transcript;
+
+
+                        input.dispatchEvent(new Event('input', { bubbles: true }));
+
+                        input.dispatchEvent(new Event('change', { bubbles: true }));
+
+
+                        status.textContent =
+
+                            'Recognised: ' + transcript +
+
+                            '. Please click Search.';
+
+                    }
+
+                };
+
+
+                recognition.onerror = function (event) {
+
+                    status.textContent = 'Voice search error: ' + event.error;
+
+                    resetButton();
+
+                };
+
+
+                recognition.onend = function () {
+
+                    resetButton();
+
+                };
+
+
+                function resetButton() {
+
+                    listening = false;
+
+                    button.classList.remove('is-listening');
+
+                    button.setAttribute('aria-label', 'Start voice search');
+
+                }
+
+            }
+
+
+            if (document.readyState === 'loading') {
+
+                document.addEventListener('DOMContentLoaded', initVoiceSearch);
+
+            } else {
+
+                initVoiceSearch();
+
+            }
+
+        })();
     </script>
 </body>
 </html>

@@ -413,7 +413,54 @@
         }
 </style>
 
+<style>
+    /* Gallery Header & Sort Toolbar */
+    .gallery-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--dbim-gray-01);
+    }
 
+        .gallery-toolbar .titile {
+            margin: 0;
+        }
+
+    .gallery-sort-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .gallery-sort-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--dbim-text-body);
+        margin: 0;
+    }
+
+    .gallery-sort-select {
+        min-height: 40px;
+        padding: 6px 12px;
+        font-size: 14px;
+        color: var(--dbim-text-body);
+        background-color: var(--dbim-bg-page);
+        border: 1px solid var(--dbim-primary-dark);
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+        .gallery-sort-select:focus,
+        .gallery-sort-select:focus-visible {
+            outline: 3px solid var(--dbim-status-warning);
+            outline-offset: 2px;
+            border-color: var(--dbim-primary-darkest);
+        }
+</style>
 
 <script>
     $(document).ready(function () {
@@ -471,7 +518,7 @@
 
 @Html.Partial("~/Views/Shared/Page/Newsroom.cshtml")
 
-<div class="colmidl">
+@*<div class="colmidl">
     <h1 class="titile">Photo Gallery</h1>
     @{
         var usedAlts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
@@ -482,10 +529,10 @@
         {
             photoNo++;
 
-            // Full caption stays visible below the picture.
+
             string captionText = (photo.strPhotoContent ?? "").Trim();
 
-            // Short, unique alt text (the full caption is shown below the picture).
+
             string altText = ShortAlt(captionText, 125);
             if (altText.Length == 0)
             {
@@ -516,7 +563,69 @@
             </li>
         }
     </ul>
+</div>*@
+
+
+<div class="colmidl">
+    <div class="gallery-toolbar">
+        <h1 class="titile">Photo Gallery</h1>
+
+        <div class="gallery-sort-box">
+            <label for="gallerySortSelect" class="gallery-sort-label">Sort by:</label>
+            <select id="gallerySortSelect" class="gallery-sort-select" aria-controls="photoGalleryGrid">
+                <option value="newest">Newest First (Descending)</option>
+                <option value="oldest">Oldest First (Ascending)</option>
+                <option value="title-asc">Caption (A to Z)</option>
+                <option value="title-desc">Caption (Z to A)</option>
+            </select>
+        </div>
+    </div>
+
+    @{
+        var usedAlts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        int photoNo = 0;
+    }
+    <ul id="photoGalleryGrid" class="gallery-grid">
+        @foreach (var photo in Model)
+        {
+            photoNo++;
+
+            // Full caption stays visible below the picture.
+            string captionText = (photo.strPhotoContent ?? "").Trim();
+
+            // Short, unique alt text (the full caption is shown below the picture).
+            string altText = ShortAlt(captionText, 125);
+            if (altText.Length == 0)
+            {
+                altText = "Gallery photo " + photoNo;
+            }
+            int seen;
+            if (usedAlts.TryGetValue(altText, out seen))
+            {
+                seen++;
+                usedAlts[altText] = seen;
+                altText = altText + " (photo " + seen + ")";
+            }
+            else
+            {
+                usedAlts[altText] = 1;
+            }
+
+            <li class="gallery-cell" data-index="@photoNo" data-title="@captionText.ToLowerInvariant()">
+                <figure>
+                    <a href="@Url.Content(photo.PhotoGallery)" class="gallery-link" target="_blank" rel="noopener" aria-haspopup="dialog">
+                        <img src="@GetThumbnailUrl(photo.PhotoGallery)" class="gtabimg" alt="@altText" />
+                    </a>
+                    @if (captionText.Length > 0)
+                    {
+                        <figcaption class="gtabimgcap">@captionText</figcaption>
+                    }
+                </figure>
+            </li>
+        }
+    </ul>
 </div>
+
 
 <div id="imgModal" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <button type="button" id="closeModal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
@@ -543,4 +652,40 @@
             $("#pageloader").fadeOut();
         }
     });
+</script>
+
+
+<script>
+    (function () {
+        var sortSelect = document.getElementById('gallerySortSelect');
+        var grid = document.getElementById('photoGalleryGrid');
+
+        if (!sortSelect || !grid) return;
+
+        sortSelect.addEventListener('change', function () {
+            var mode = this.value;
+            var items = Array.prototype.slice.call(grid.querySelectorAll('li.gallery-cell'));
+
+            items.sort(function (a, b) {
+                var idxA = parseInt(a.getAttribute('data-index'), 10) || 0;
+                var idxB = parseInt(b.getAttribute('data-index'), 10) || 0;
+                var titleA = (a.getAttribute('data-title') || '').trim();
+                var titleB = (b.getAttribute('data-title') || '').trim();
+
+                if (mode === 'oldest') {
+                    return idxB - idxA;
+                } else if (mode === 'title-asc') {
+                    return titleA.localeCompare(titleB);
+                } else if (mode === 'title-desc') {
+                    return titleB.localeCompare(titleA);
+                } else {
+                    return idxA - idxB; // 'newest' (default)
+                }
+            });
+
+            items.forEach(function (item) {
+                grid.appendChild(item);
+            });
+        });
+    })();
 </script>

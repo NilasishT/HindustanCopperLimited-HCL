@@ -107,7 +107,7 @@
         }
 
         .search-input {
-            width: 100%;
+            width: unset;
         }
 
         .btn-share {
@@ -116,10 +116,12 @@
             text-align: center;
             margin: 6px 0;
         }
+
         #officesDataTable, #officesDataTable tbody {
             display: block;
             width: 100% !important;
         }
+
             #officesDataTable tr {
                 display: grid !important;
                 grid-template-columns: 1fr;
@@ -137,6 +139,7 @@
                 width: 100% !important;
                 box-sizing: border-box;
             }
+
                 #officesDataTable td[rowspan] {
                     background-color: #EBEAEA;
                     font-weight: bold;
@@ -146,6 +149,7 @@
                     border-radius: 4px 4px 0 0;
                     margin-bottom: 6px;
                 }
+
         .tblcol2h {
             color: #150202;
             margin-bottom: 2px !important;
@@ -199,9 +203,9 @@
         border-radius: 4px;
     }
 
-    #nearestOfficeResult p {
-        margin: 6px 0;
-    }
+        #nearestOfficeResult p {
+            margin: 6px 0;
+        }
 
     .nearest-office-map-container {
         margin-top: 20px;
@@ -211,13 +215,13 @@
         background-color: #ffffff;
     }
 
-    .nearest-office-map-container h3 {
-        margin-top: 0;
-        margin-bottom: 10px;
-        font-size: 18px;
-        font-weight: bold;
-        color: #150202;
-    }
+        .nearest-office-map-container h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #150202;
+        }
 
     #nearestOfficeMap {
         width: 100%;
@@ -280,8 +284,122 @@
             height: 280px;
         }
     }
-
 </style>
+
+
+<style>
+    .ext-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 9999;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 35px;
+    }
+
+        .ext-modal-overlay.is-open {
+            display: flex;
+        }
+
+    .ext-modal-box {
+        background: var(--dbim-bg-page);
+        width: 92%;
+        max-width: 560px;
+        border: 1px solid var(--dbim-gray-01);
+        border-radius: 4px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        padding: 12px 24px 24px;
+        position: relative;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--dbim-bg-surface);
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+    }
+
+        .ext-modal-header h4 {
+            margin: 10px 0 0 0;
+            font-size: 16px !important;
+            font-weight: bold;
+            color: var(--dbim-primary-dark);
+        }
+
+    .ext-modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        margin-top: -6px;
+        margin-right: -12px;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        font-size: 22px !important;
+        line-height: 1;
+        color: var(--dbim-text-body);
+        cursor: pointer;
+        padding: 0;
+    }
+
+        .ext-modal-close:hover {
+            background-color: var(--dbim-primary-lightest);
+            color: var(--dbim-primary-dark);
+        }
+
+        .ext-modal-close:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+
+    .ext-modal-body {
+        font-size: 14px !important;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-proceed {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--dbim-primary-dark);
+        color: var(--dbim-bg-page);
+        border: 1px solid var(--dbim-primary-dark);
+        border-radius: 4px;
+        padding: 0 18px;
+        height: 44px;
+        min-height: 44px;
+        min-width: 44px;
+        font-size: 14px !important;
+        font-weight: bold;
+        line-height: 1;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+        .ext-modal-proceed:hover {
+            background-color: var(--dbim-primary-darkest);
+            border-color: var(--dbim-primary-darkest);
+            color: var(--dbim-bg-page);
+        }
+
+        .ext-modal-proceed:active,
+        .ext-modal-proceed:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+</style>
+
 <div class="colmidl">
     <h1 class="titile">Offices</h1>
 
@@ -291,10 +409,28 @@
             <input type="text" id="officeSearch" class="search-input" placeholder="Type City or Office Name..." oninput="filterOfficesTable()" aria-label="Search offices by name or location" />
         </div>
         <div>
+            <button type="button" class="btn-share" id="SalesOfficeReset" style="margin-top: 28px;margin-right:220px !important;"> Reset Filters</button>
+        </div>
+        <div>
             <span style="display: block; font-weight: bold; margin-right: 5px; font-size: 13px;">Share Page:</span>
-            <a href="https://facebook.com" target="_blank" class="btn-share" rel="noopener" aria-label="Share on Facebook">Facebook</a>
-            <a href="https://twitter.com" target="_blank" class="btn-share" rel="noopener" aria-label="Share on Twitter">Twitter</a>
+            <a href="https://www.facebook.com/hindcopper/" target="_blank" class="btn-share external-alert-link" rel="noopener noreferrer" aria-label="Share on Facebook">Facebook</a>
+            <a href="https://twitter.com/copper_ltd" target="_blank" class="btn-share external-alert-link" rel="noopener noreferrer" aria-label="Share on Twitter">Twitter</a>
             <button onclick="navigator.clipboard.writeText(window.location.href); alert('Page link copied!');" class="btn-share" style="cursor:pointer;" aria-label="Copy link">Copy Link</button>
+        </div>
+    </div>
+
+    <div id="externalLinkModal" class="ext-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="extModalTitle">
+        <div class="ext-modal-box">
+            <div class="ext-modal-header">
+                <h4 id="extModalTitle">Alert</h4>
+                <button type="button" id="extModalCloseBtn" class="ext-modal-close" aria-label="Close alert">&times;</button>
+            </div>
+            <div class="ext-modal-body">
+                You are being redirected to the external website. Are you sure?
+            </div>
+            <div>
+                <button type="button" id="extModalProceedBtn" class="ext-modal-proceed">Yes, Proceed</button>
+            </div>
         </div>
     </div>
 
@@ -387,9 +523,9 @@
             <h3>Office Locations</h3>
             <p>The map shows both Hindustan Copper Limited offices. Select a marker to view office details.</p>
             @*<div id="nearestOfficeMap"
-             role="region"
-             aria-label="Map showing Corporate Office in Kolkata and Coordination Office in New Delhi">
-        </div>*@
+                     role="region"
+                     aria-label="Map showing Corporate Office in Kolkata and Coordination Office in New Delhi">
+                </div>*@
             <div id="nearestOfficeMap"
                  role="region"
                  aria-label="Interactive map showing Corporate Office in Kolkata and Coordination Office in New Delhi">
@@ -474,227 +610,227 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 @*<script>
-    (function () {
-        "use strict";
+        (function () {
+            "use strict";
 
-        // IMPORTANT: Verify these approximate coordinates before production use.
-        var offices = [
-            {
-                name: "Corporate Office — Kolkata",
-                address: "Hindustan Copper Limited, Tamra Bhavan, 1, Ashutosh Chowdhury Avenue, Kolkata - 700 019",
-                lat: 22.5360,
-                lng: 88.3650
-            },
-            {
-                name: "Coordination Office — New Delhi",
-                address: "Hindustan Copper Limited, Scope Minar, 2nd Floor, North Tower, Laxmi Nagar, Delhi - 110 092",
-                lat: 28.6270,
-                lng: 77.3040
-            }
-        ];
-
-        //var statusElement = document.getElementById("nearestOfficeStatus");
-        //var findButton = document.getElementById("findNearestOfficeBtn");
-        //var officeMarkers = [];
-        //var userMarker = null;
-
-        //// One map displaying both offices.
-        //var map = L.map("nearestOfficeMap").setView([23.5, 82.5], 5);
-
-        //L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        //    attribution: "&copy; OpenStreetMap contributors",
-        //    maxZoom: 19
-        //}).addTo(map);
-        var statusElement = document.getElementById("nearestOfficeStatus");
-        var findButton = document.getElementById("findNearestOfficeBtn");
-        var mapStatus = document.getElementById("nearestOfficeMapStatus");
-
-        var officeMarkers = [];
-        var userMarker = null;
-        var map = null;
-
-        function showMapFallback(message) {
-            if (mapStatus) {
-                mapStatus.style.display = "block";
-
-                mapStatus.innerHTML =
-                    "<strong>" + message + "</strong><br />" +
-                    "You can still view either office using these links:<br />" +
-                    '<a href="https://www.google.com/maps/search/?api=1&amp;query=Hindustan+Copper+Limited+Tamra+Bhavan+Kolkata+700019" target="_blank" rel="noopener noreferrer">' +
-                    "View Corporate Office in Kolkata on Google Maps</a><br />" +
-                    '<a href="https://www.google.com/maps/search/?api=1&amp;query=Hindustan+Copper+Limited+Scope+Minar+Laxmi+Nagar+Delhi+110092" target="_blank" rel="noopener noreferrer">' +
-                    "View Coordination Office in New Delhi on Google Maps</a>";
-            }
-        }
-
-        try {
-            if (typeof L === "undefined") {
-                throw new Error("Leaflet library did not load.");
-            }
-
-            var mapContainer = document.getElementById("nearestOfficeMap");
-
-            if (!mapContainer) {
-                throw new Error("Map container was not found.");
-            }
-
-            // Initialize the map only after its container exists.
-            map = L.map(mapContainer).setView([23.5, 82.5], 5);
-
-            var tileLayer = L.tileLayer(
-                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            // IMPORTANT: Verify these approximate coordinates before production use.
+            var offices = [
                 {
-                    attribution:
-                        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
-                    maxZoom: 19
+                    name: "Corporate Office — Kolkata",
+                    address: "Hindustan Copper Limited, Tamra Bhavan, 1, Ashutosh Chowdhury Avenue, Kolkata - 700 019",
+                    lat: 22.5360,
+                    lng: 88.3650
+                },
+                {
+                    name: "Coordination Office — New Delhi",
+                    address: "Hindustan Copper Limited, Scope Minar, 2nd Floor, North Tower, Laxmi Nagar, Delhi - 110 092",
+                    lat: 28.6270,
+                    lng: 77.3040
                 }
-            );
+            ];
 
-            tileLayer.on("load", function () {
+            //var statusElement = document.getElementById("nearestOfficeStatus");
+            //var findButton = document.getElementById("findNearestOfficeBtn");
+            //var officeMarkers = [];
+            //var userMarker = null;
+
+            //// One map displaying both offices.
+            //var map = L.map("nearestOfficeMap").setView([23.5, 82.5], 5);
+
+            //L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            //    attribution: "&copy; OpenStreetMap contributors",
+            //    maxZoom: 19
+            //}).addTo(map);
+            var statusElement = document.getElementById("nearestOfficeStatus");
+            var findButton = document.getElementById("findNearestOfficeBtn");
+            var mapStatus = document.getElementById("nearestOfficeMapStatus");
+
+            var officeMarkers = [];
+            var userMarker = null;
+            var map = null;
+
+            function showMapFallback(message) {
                 if (mapStatus) {
-                    mapStatus.style.display = "none";
-                }
-            });
+                    mapStatus.style.display = "block";
 
-            tileLayer.on("tileerror", function () {
-                showMapFallback(
-                    "Some map tiles could not be loaded. You can use the direct office links below."
+                    mapStatus.innerHTML =
+                        "<strong>" + message + "</strong><br />" +
+                        "You can still view either office using these links:<br />" +
+                        '<a href="https://www.google.com/maps/search/?api=1&amp;query=Hindustan+Copper+Limited+Tamra+Bhavan+Kolkata+700019" target="_blank" rel="noopener noreferrer">' +
+                        "View Corporate Office in Kolkata on Google Maps</a><br />" +
+                        '<a href="https://www.google.com/maps/search/?api=1&amp;query=Hindustan+Copper+Limited+Scope+Minar+Laxmi+Nagar+Delhi+110092" target="_blank" rel="noopener noreferrer">' +
+                        "View Coordination Office in New Delhi on Google Maps</a>";
+                }
+            }
+
+            try {
+                if (typeof L === "undefined") {
+                    throw new Error("Leaflet library did not load.");
+                }
+
+                var mapContainer = document.getElementById("nearestOfficeMap");
+
+                if (!mapContainer) {
+                    throw new Error("Map container was not found.");
+                }
+
+                // Initialize the map only after its container exists.
+                map = L.map(mapContainer).setView([23.5, 82.5], 5);
+
+                var tileLayer = L.tileLayer(
+                    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                    {
+                        attribution:
+                            '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
+                        maxZoom: 19
+                    }
                 );
-            });
 
-            tileLayer.addTo(map);
-
-        } catch (error) {
-            console.error("Office map initialization failed:", error);
-
-            showMapFallback(
-                "The interactive map could not be loaded."
-            );
-        }
-
-        offices.forEach(function (office) {
-            var marker = L.marker([office.lat, office.lng])
-                .addTo(map)
-                .bindPopup("<strong>" + office.name + "</strong><br>" + office.address);
-
-            officeMarkers.push({ office: office, marker: marker });
-        });
-
-        // Show both office markers on initial load.
-        var officeBounds = L.latLngBounds(
-            offices.map(function (office) { return [office.lat, office.lng]; })
-        );
-        map.fitBounds(officeBounds, { padding: [30, 30] });
-
-        function calculateDistance(lat1, lng1, lat2, lng2) {
-            function toRadians(degrees) {
-                return degrees * Math.PI / 180;
-            }
-
-            var earthRadiusKm = 6371;
-            var dLat = toRadians(lat2 - lat1);
-            var dLng = toRadians(lng2 - lng1);
-            var a =
-                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                Math.cos(toRadians(lat1)) * Math.cos(toRadians(lat2)) *
-                Math.sin(dLng / 2) * Math.sin(dLng / 2);
-
-            return 2 * earthRadiusKm * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        }
-
-        findButton.addEventListener("click", function () {
-            if (!navigator.geolocation) {
-                statusElement.textContent = "Your browser does not support location services.";
-                return;
-            }
-
-            findButton.disabled = true;
-            statusElement.textContent = "Requesting your location...";
-
-            // Location is requested only after the visitor clicks the button.
-            navigator.geolocation.getCurrentPosition(function (position) {
-                var userLat = position.coords.latitude;
-                var userLng = position.coords.longitude;
-                var nearestOffice = null;
-                var nearestDistance = Infinity;
-
-                offices.forEach(function (office) {
-                    var distance = calculateDistance(userLat, userLng, office.lat, office.lng);
-                    if (distance < nearestDistance) {
-                        nearestDistance = distance;
-                        nearestOffice = office;
+                tileLayer.on("load", function () {
+                    if (mapStatus) {
+                        mapStatus.style.display = "none";
                     }
                 });
 
-                document.getElementById("nearestOfficeName").textContent = nearestOffice.name;
-                document.getElementById("nearestOfficeAddress").textContent = nearestOffice.address;
-                document.getElementById("nearestOfficeDistance").textContent =
-                    nearestDistance.toFixed(1) + " km (straight-line distance)";
+                tileLayer.on("tileerror", function () {
+                    showMapFallback(
+                        "Some map tiles could not be loaded. You can use the direct office links below."
+                    );
+                });
 
-                var directionsUrl = "https://www.google.com/maps/dir/?api=1" +
-                    "&origin=" + encodeURIComponent(userLat + "," + userLng) +
-                    "&destination=" + encodeURIComponent(nearestOffice.lat + "," + nearestOffice.lng) +
-                    "&travelmode=driving";
+                tileLayer.addTo(map);
 
-                document.getElementById("nearestOfficeDirections").href = directionsUrl;
-                document.getElementById("nearestOfficeResult").style.display = "block";
+            } catch (error) {
+                console.error("Office map initialization failed:", error);
 
-                if (userMarker) {
-                    map.removeLayer(userMarker);
-                }
+                showMapFallback(
+                    "The interactive map could not be loaded."
+                );
+            }
 
-                userMarker = L.marker([userLat, userLng])
+            offices.forEach(function (office) {
+                var marker = L.marker([office.lat, office.lng])
                     .addTo(map)
-                    .bindPopup("Your current location");
+                    .bindPopup("<strong>" + office.name + "</strong><br>" + office.address);
 
-                // Fit the map to the user's location and both office locations.
-                var allPoints = [[userLat, userLng]];
-                offices.forEach(function (office) {
-                    allPoints.push([office.lat, office.lng]);
-                });
-                map.fitBounds(L.latLngBounds(allPoints), { padding: [30, 30] });
+                officeMarkers.push({ office: office, marker: marker });
+            });
 
-                // Open the nearest office popup and close the other office popup.
-                officeMarkers.forEach(function (item) {
-                    if (item.office === nearestOffice) {
-                        item.marker.openPopup();
-                    } else {
-                        item.marker.closePopup();
-                    }
-                });
+            // Show both office markers on initial load.
+            var officeBounds = L.latLngBounds(
+                offices.map(function (office) { return [office.lat, office.lng]; })
+            );
+            map.fitBounds(officeBounds, { padding: [30, 30] });
 
-                statusElement.textContent = "Nearest office found.";
-                findButton.disabled = false;
-            }, function (error) {
-                var message;
-                switch (error.code) {
-                    case error.PERMISSION_DENIED:
-                        message = "Location permission denied. Allow location access in your browser settings and try again.";
-                        break;
-                    case error.POSITION_UNAVAILABLE:
-                        message = "Your location is unavailable. Please try again.";
-                        break;
-                    case error.TIMEOUT:
-                        message = "The location request timed out. Please try again.";
-                        break;
-                    default:
-                        message = "Unable to retrieve your location.";
+            function calculateDistance(lat1, lng1, lat2, lng2) {
+                function toRadians(degrees) {
+                    return degrees * Math.PI / 180;
                 }
 
-                statusElement.textContent = message;
-                findButton.disabled = false;
-            }, {
-                enableHighAccuracy: true,
-                timeout: 15000,
-                maximumAge: 60000
-            });
-        });
+                var earthRadiusKm = 6371;
+                var dLat = toRadians(lat2 - lat1);
+                var dLng = toRadians(lng2 - lng1);
+                var a =
+                    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                    Math.cos(toRadians(lat1)) * Math.cos(toRadians(lat2)) *
+                    Math.sin(dLng / 2) * Math.sin(dLng / 2);
 
-        window.addEventListener("load", function () {
-            map.invalidateSize();
-        });
-    })();
-</script>*@
+                return 2 * earthRadiusKm * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            }
+
+            findButton.addEventListener("click", function () {
+                if (!navigator.geolocation) {
+                    statusElement.textContent = "Your browser does not support location services.";
+                    return;
+                }
+
+                findButton.disabled = true;
+                statusElement.textContent = "Requesting your location...";
+
+                // Location is requested only after the visitor clicks the button.
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    var userLat = position.coords.latitude;
+                    var userLng = position.coords.longitude;
+                    var nearestOffice = null;
+                    var nearestDistance = Infinity;
+
+                    offices.forEach(function (office) {
+                        var distance = calculateDistance(userLat, userLng, office.lat, office.lng);
+                        if (distance < nearestDistance) {
+                            nearestDistance = distance;
+                            nearestOffice = office;
+                        }
+                    });
+
+                    document.getElementById("nearestOfficeName").textContent = nearestOffice.name;
+                    document.getElementById("nearestOfficeAddress").textContent = nearestOffice.address;
+                    document.getElementById("nearestOfficeDistance").textContent =
+                        nearestDistance.toFixed(1) + " km (straight-line distance)";
+
+                    var directionsUrl = "https://www.google.com/maps/dir/?api=1" +
+                        "&origin=" + encodeURIComponent(userLat + "," + userLng) +
+                        "&destination=" + encodeURIComponent(nearestOffice.lat + "," + nearestOffice.lng) +
+                        "&travelmode=driving";
+
+                    document.getElementById("nearestOfficeDirections").href = directionsUrl;
+                    document.getElementById("nearestOfficeResult").style.display = "block";
+
+                    if (userMarker) {
+                        map.removeLayer(userMarker);
+                    }
+
+                    userMarker = L.marker([userLat, userLng])
+                        .addTo(map)
+                        .bindPopup("Your current location");
+
+                    // Fit the map to the user's location and both office locations.
+                    var allPoints = [[userLat, userLng]];
+                    offices.forEach(function (office) {
+                        allPoints.push([office.lat, office.lng]);
+                    });
+                    map.fitBounds(L.latLngBounds(allPoints), { padding: [30, 30] });
+
+                    // Open the nearest office popup and close the other office popup.
+                    officeMarkers.forEach(function (item) {
+                        if (item.office === nearestOffice) {
+                            item.marker.openPopup();
+                        } else {
+                            item.marker.closePopup();
+                        }
+                    });
+
+                    statusElement.textContent = "Nearest office found.";
+                    findButton.disabled = false;
+                }, function (error) {
+                    var message;
+                    switch (error.code) {
+                        case error.PERMISSION_DENIED:
+                            message = "Location permission denied. Allow location access in your browser settings and try again.";
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            message = "Your location is unavailable. Please try again.";
+                            break;
+                        case error.TIMEOUT:
+                            message = "The location request timed out. Please try again.";
+                            break;
+                        default:
+                            message = "Unable to retrieve your location.";
+                    }
+
+                    statusElement.textContent = message;
+                    findButton.disabled = false;
+                }, {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 60000
+                });
+            });
+
+            window.addEventListener("load", function () {
+                map.invalidateSize();
+            });
+        })();
+    </script>*@
 
 <script>
     (function () {
@@ -1183,6 +1319,75 @@
     })();
 </script>
 
+<script>
+    document.getElementById('SalesOfficeReset').addEventListener('click', function () {
+        var officeSearch = document.getElementById('officeSearch');
+        if (officeSearch) {
+            officeSearch.value = '';
+        }
+
+        if (typeof filterOfficesTable === 'function') {
+            filterOfficesTable();
+        }
+    });
+</script>
+
+
+<script>
+    (function () {
+        var modal = document.getElementById('externalLinkModal');
+        var proceedBtn = document.getElementById('extModalProceedBtn');
+        var closeBtn = document.getElementById('extModalCloseBtn');
+        var pendingUrl = '';
+        var lastTrigger = null;
+
+        modal.setAttribute('tabindex', '-1');
+
+        function openExternalModal(url, triggerEl) {
+            pendingUrl = url;
+            lastTrigger = triggerEl;
+            modal.classList.add('is-open');
+            modal.focus({ preventScroll: true });
+        }
+
+        function closeExternalModal() {
+            modal.classList.remove('is-open');
+            pendingUrl = '';
+            if (lastTrigger) {
+                lastTrigger.focus();
+            }
+        }
+
+        document.querySelectorAll('.external-alert-link').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                openExternalModal(this.href, this);
+            });
+        });
+
+        proceedBtn.addEventListener('click', function () {
+            if (pendingUrl) {
+                window.open(pendingUrl, '_blank', 'noopener,noreferrer');
+            }
+            closeExternalModal();
+        });
+
+        closeBtn.addEventListener('click', closeExternalModal);
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeExternalModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+                closeExternalModal();
+            }
+        });
+    })();
+</script>
+
 <style>
     .leaflet-popup-close-button {
         display: flex !important;
@@ -1309,10 +1514,15 @@
         cursor: pointer;
         transition: all 0.2s;
     }
+
         .nearest-office-button:hover, .nearest-office-button:focus {
             background-color: #FFEECC;
             border-color: #916100;
             color: #150202;
         }
 </style>
-
+<style>
+    #viewTable table th p {
+        color: #ffffff !important;
+    }
+</style>

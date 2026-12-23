@@ -8,79 +8,69 @@
     Layout = "~/Views/Shared/HindiWebsitePage.cshtml";
 }
 <style>
-.btn-primary {
-    color: #fff;
-    background-color: #916100;
-    border-color: #916100;
-    
-}
+    .btn-primary {
+        color: #fff;
+        background-color: #916100;
+        border-color: #916100;
+    }
 </style>
 
 <div class="col-lg-12">
-
-    <h1><span lang="hi">संग्रहीत निविदाओं की सूची</span></h1>
+    <h1 lang="hi">संग्रहीत निविदाओं की सूची</h1>
     <div class="well bs-component" style="min-width: 100%;">
         @using (Html.BeginForm())
         {
+            <p style="font-weight:bold; text-align:right">
+                निविदाएं भी उपलब्ध हैं
+                <a href="http://eprocure.gov.in/cppp/" lang="en" style="color: #0D6EFD; text-decoration: underline;" target="_blank" rel="noopener noreferrer">http://eprocure.gov.in/cppp/</a>
+            </p>
 
-            <p style="font-weight:bold; text-align:right">निविदाएं भी उपलब्ध हैं <a href="http://eprocure.gov.in/cppp/" style="color: #0D6EFD; text-decoration: underline;" target="_blank">http://eprocure.gov.in/cppp/</a></p>
+            <p>@Html.ActionLink("Active Tender List", "TenderList", null, new { @class = "btn btn-primary", lang = "en" })</p>
 
-            <p>@Html.ActionLink("Active Tender List", "TenderList", null, new { @class = "btn btn-primary" })</p>
             <fieldset>
                 <div>
                     <div class="row">
                         <div class="col-md-18">
                             <div class="card">
-                                <div class="card-body">
+                                <div class="card-body tender-table-responsive">
                                     <table id="sampleTable" class="table table-hover table-bordered">
+                                        <caption style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+                                            संग्रहीत निविदाओं की सूची
+                                        </caption>
                                         <thead>
                                             <tr style="background-color:#C6C6C6">
-                                                <td style="width:10%">
-                                                    इकाई का नाम
-                                                </td>
-
-                                                <td style="width:10%">
-                                                    जांच संख्या
-                                                </td>
-
-                                                <td style="width:10%">
-                                                    पूछताछ की तारीख
-                                                </td>
-                                                <td style="width:20%">
-                                                    छोटा शीर्षक
-                                                </td>
-                                                <td style="width:10%">समाप्ति दिनांक / समय</td>
-                                                <td style="width:15%">निविदा दस्तावेज की लागत (रु।)</td>
-                                                <td style="width:5%">ईएमडी (रु।) </td>
-                                                <td style="width:5%">कैंसिल /डिस्चार्ज  </td>
-                                                <td style="width:5%">रिमार्क्स </td>
-
+                                                <th scope="col" style="width:10%">इकाई का नाम</th>
+                                                <th scope="col" style="width:10%">जांच संख्या</th>
+                                                <th scope="col" style="width:10%">पूछताछ की तारीख</th>
+                                                <th scope="col" style="width:20%">छोटा शीर्षक</th>
+                                                <th scope="col" style="width:10%">समाप्ति दिनांक / समय</th>
+                                                <th scope="col" style="width:15%">निविदा दस्तावेज की लागत (रु.)</th>
+                                                <th scope="col" style="width:5%">ईएमडी (रु.)</th>
+                                                <th scope="col" style="width:5%">कैंसिल / डिस्चार्ज</th>
+                                                <th scope="col" style="width:5%">रिमार्क्स</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             @foreach (var item in Model)
                                             {
                                                 <tr>
-
-                                                    <td>
+                                                    <td lang="en">
                                                         @item.strUnitCode
                                                     </td>
-
-                                                    <td>
-                                                        <a style="color:#C6C6C6 ;text-decoration: none; " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none' " href="JavaScript:newPopup('/Page/TenderListforDetails/@item.pk_intTenderId');"> @item.strEnquiryNo</a>
+                                                    <td lang="en">
+                                                        <a style="color:#0D6EFD; text-decoration: underline;" href="JavaScript:newPopup('/Page/TenderListforDetails/@item.pk_intTenderId');">
+                                                            @item.strEnquiryNo
+                                                        </a>
                                                     </td>
-
-                                                    <td>
+                                                    <td lang="en">
                                                         @item.dtEnquiryDate.Value.ToString("dd-MMM-yyyy")
-                                                        @* @item.dtEnquiryDate.Value.ToString("dd-MMM-yyyy")*@
                                                     </td>
                                                     <td>
                                                         @item.strEnquiryTitleHindi
                                                     </td>
-                                                    <td>
+                                                    <td lang="en">
                                                         @item.dtClosingDate.ToString("dd-MMM-yyyy h:mm tt")
                                                     </td>
-
                                                     <td style="text-align: right;">
                                                         @item.numCostofTender
                                                     </td>
@@ -90,14 +80,10 @@
                                                     <td>
                                                         @item.IsCancel
                                                     </td>
-
                                                     <td>
                                                         @item.strRemarksHindi
                                                     </td>
-
-
                                                 </tr>
-
                                             }
                                         </tbody>
                                     </table>
@@ -107,26 +93,26 @@
                     </div>
                 </div>
             </fieldset>
-
         }
     </div>
 </div>
+
 <div id="dialog" style="display: none">
 </div>
 <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
 <script src="https://ajax.aspnetcdn.com/ajax/jquery.ui/1.8.9/jquery-ui.js" type="text/javascript"></script>
-<link href="https://ajax.aspnetcdn.com/ajax/jquery.ui/1.8.9/themes/blitzer/jquery-ui.css"rel="stylesheet" type="text/css" />
+<link href="https://ajax.aspnetcdn.com/ajax/jquery.ui/1.8.9/themes/blitzer/jquery-ui.css" rel="stylesheet" type="text/css" />
 
 <script type="text/javascript">
 
 
-    function newPopup(url) {
-        var h = 700;
-        var w = 900;
-        var y = window.outerHeight / 2 + window.screenY - (h / 2)
-        var x = window.outerWidth / 2 + window.screenX - (w / 2)
-        popupWindow = window.open(url, "Tender List", 'toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=yes, resizable=no, copyhistory=no, width=' + w + ', height=' + h + ', top=' + y + ', left=' + x);
+        function newPopup(url) {
+            var h = 700;
+            var w = 900;
+            var y = window.outerHeight / 2 + window.screenY - (h / 2)
+            var x = window.outerWidth / 2 + window.screenX - (w / 2)
+            popupWindow = window.open(url, "Tender List", 'toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=yes, resizable=no, copyhistory=no, width=' + w + ', height=' + h + ', top=' + y + ', left=' + x);
 
-        //popupWindow = window.open(url, 'popUpWindow', 'height=500,width=800,left=10,top=10,resizable=yes,scrollbars=yes,toolbar=yes,menubar=no,location=no,directories=no,status=yes')
-    }
+            //popupWindow = window.open(url, 'popUpWindow', 'height=500,width=800,left=10,top=10,resizable=yes,scrollbars=yes,toolbar=yes,menubar=no,location=no,directories=no,status=yes')
+        }
 </script>

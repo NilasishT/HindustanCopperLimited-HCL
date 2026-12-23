@@ -7,132 +7,133 @@
 
     Layout = "~/Views/Shared/HindiVigilance.cshtml";
 }
+<div class="no-sidebar-content">
+    <div class="">
+        <div class="vigiTopHindi">
+            @* <img src="@Url.Content("~/Content/images/noticetop.jpg")"/>*@
+            @*<h2> नोटिस / आलेख </h2>*@
+            <h1> रीडिंग कॉर्नर </h1>
 
-<div class="">
-    <div class="vigiTopHindi">
-        @* <img src="@Url.Content("~/Content/images/noticetop.jpg")"/>*@
-        @*<h2> नोटिस / आलेख </h2>*@
-		        <h1> रीडिंग कॉर्नर </h1>
-		
+        </div>
     </div>
-</div>
 
 
-<div class="hgap1">&nbsp;</div>
+    <div class="hgap1">&nbsp;</div>
 
-<div class="row">
-    <div class="container" style="width: 100%; padding-left: 30px; padding-right: 0px;">
-        <div class="colmidl" style="width: 100%; padding-left: 0px ">
-            @*<h2 class="titile">नोटिस / आलेख</h2>*@
-			@*<h2 class="titile">रीडिंग कॉर्नर</h2>*@
+    <div class="row">
+        <div class="container" style="width: 100%; padding-left: 30px; padding-right: 0px;">
+            <div class="colmidl" style="width: 100%; padding-left: 0px ">
+                @*<h2 class="titile">नोटिस / आलेख</h2>*@
+                @*<h2 class="titile">रीडिंग कॉर्नर</h2>*@
 
-            <div id="viewTable" class="table-font">
-                <table width="100%" cellpadding="0" cellspacing="0">
-                    <tr>
-                        <th style="padding-top:6px; padding-bottom:6px; width:65%; text-align:center;">अध्ययन सूची</th>
-                        <th style="padding-top:6px; padding-bottom:6px; text-align: center;">संदर्भ दस्तावेज़ / लिंक</th>
-                    </tr>
-
-                    @*@foreach (var item in Model)
-                    {
+                <div id="viewTable" class="table-font">
+                    <table width="100%" cellpadding="0" cellspacing="0">
                         <tr>
-                            <td class="tblcol2t text-left" height="24" align="center">
-                                @item.strSubjectdfshindi
-                            </td>
-
-                            <td class="tblcol2t" height="24" align="center">
-                                @if (!string.IsNullOrEmpty(item.strFileEnglish) || !string.IsNullOrEmpty(item.strFileHindi))
-                                {
-                                    <a href="@item.strFileHindi.Replace("~", "../..")" target="_blank">Download</a>
-                                }
-                                @if (!string.IsNullOrEmpty(item.linkFileEnglish) || !string.IsNullOrEmpty(item.linkFileHindi))
-                                {
-                                    <a href="javascript:void(0);" data-toggle="modal" data-target="#leaveWebsiteModal" data-link="@item.linkFileHindi">
-                                        <img class="dbim--icon" src="/Content/icon/External_Link.svg" alt="External_Link">
-                                    </a>
-                                }
-                            </td>
+                            <th style="padding-top:6px; padding-bottom:6px; width:65%; text-align:center;">अध्ययन सूची</th>
+                            <th style="padding-top:6px; padding-bottom:6px; text-align: center;">संदर्भ दस्तावेज़ / लिंक</th>
                         </tr>
-                    }*@
+
+                        @*@foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="tblcol2t text-left" height="24" align="center">
+                                        @item.strSubjectdfshindi
+                                    </td>
+
+                                    <td class="tblcol2t" height="24" align="center">
+                                        @if (!string.IsNullOrEmpty(item.strFileEnglish) || !string.IsNullOrEmpty(item.strFileHindi))
+                                        {
+                                            <a href="@item.strFileHindi.Replace("~", "../..")" target="_blank">Download</a>
+                                        }
+                                        @if (!string.IsNullOrEmpty(item.linkFileEnglish) || !string.IsNullOrEmpty(item.linkFileHindi))
+                                        {
+                                            <a href="javascript:void(0);" data-toggle="modal" data-target="#leaveWebsiteModal" data-link="@item.linkFileHindi">
+                                                <img class="dbim--icon" src="/Content/icon/External_Link.svg" alt="External_Link">
+                                            </a>
+                                        }
+                                    </td>
+                                </tr>
+                            }*@
 
 
-                    @foreach (var item in Model)
-                    {
-                        var hasDownload = !string.IsNullOrEmpty(item.strFileEnglish) || !string.IsNullOrEmpty(item.strFileHindi);
-                        var hasLink = !string.IsNullOrEmpty(item.linkFileEnglish) || !string.IsNullOrEmpty(item.linkFileHindi);
-                        var fileUrl = !string.IsNullOrEmpty(item.strFileHindi) ? item.strFileHindi.Replace("~", "../..") : "";
+                        @foreach (var item in Model)
+                        {
+                            var hasDownload = !string.IsNullOrEmpty(item.strFileEnglish) || !string.IsNullOrEmpty(item.strFileHindi);
+                            var hasLink = !string.IsNullOrEmpty(item.linkFileEnglish) || !string.IsNullOrEmpty(item.linkFileHindi);
+                            var fileUrl = !string.IsNullOrEmpty(item.strFileHindi) ? item.strFileHindi.Replace("~", "../..") : "";
 
-                        <tr>
-                            <td class="tblcol2t text-left" height="24" align="center">
-                                @item.strSubjectdfshindi
-                            </td>
+                            <tr>
+                                <td class="tblcol2t text-left" height="24" align="center">
+                                    @item.strSubjectdfshindi
+                                </td>
 
-                            <td class="tblcol2t @(hasDownload ? "text-left" : "text-center")" height="24" align="@(hasDownload ? "left" : "center")">
-                                @if (hasDownload)
-                                {
-                                    <a href="@fileUrl" target="_blank">Download</a>
-                                }
-                                @if (hasLink)
-                                {
-                                    <a href="javascript:void(0);" data-toggle="modal" data-target="#leaveWebsiteModal" data-link="@item.linkFileHindi">
-                                        <img class="dbim--icon" src="/Content/icon/External_Link.svg" alt="External_Link">
-                                    </a>
-                                }
-                            </td>
-                        </tr>
-                    }
+                                <td class="tblcol2t @(hasDownload ? "text-left" : "text-center")" height="24" align="@(hasDownload ? "left" : "center")">
+                                    @if (hasDownload)
+                                    {
+                                        <a href="@fileUrl" target="_blank">Download</a>
+                                    }
+                                    @if (hasLink)
+                                    {
+                                        <a href="javascript:void(0);" data-toggle="modal" data-target="#leaveWebsiteModal" data-link="@item.linkFileHindi">
+                                            <img class="dbim--icon" src="/Content/icon/External_Link.svg" alt="External_Link">
+                                        </a>
+                                    }
+                                </td>
+                            </tr>
+                        }
 
 
 
-                </table>
+                    </table>
+
+
+                </div>
 
 
             </div>
 
+            <!--<div class="col-lg-4 col-md-12 col-sm-12">
+            <div class="aboutus_area wow fadeInLeft wow fadeInUp">-->
+            @*<h2 class="vigiTopHeader">श्री उपेन्द्र कुमार पाण्डेय</h2>*@
+            <!--<p>मुख्य सतर्कता अधिकारी<br/>
+            हिंदुस्तान कॉपर लिमिटेड,<br/>
+            ताम्र  भवन, 1, आशुतोष चौधरी एवेन्यू<br/>
+            कोलकाता-700019<br/>
+            टेलीफ़ोन नंबर.: 033 – 22021009<br/>-->
+            @*फ़ैक्स न. : 033 – 22903363<br/>*@
+            <!--ईपीएबीएक्स नं.: 033 – 22832226, Ext. 260<br/>
+                      ईमेल आईडी : <a href="mailto:cvo@hindustancopper.com">cvo@hindustancopper.com</a><br/>&nbsp;</p>
+
+                      <h2 class="vigiTopHeader">श्री पी के श्रीवास्तव</h2>
+                      <p>केंद्रीय सतर्कता आयुक्त<br/>
+                      सतर्कता भवन,<br/>
+                      एक ब्लॉक, जीपीओ परिसर, आईएनए,<br/>
+                      नई दिल्ली 110 023<br/>
+                      टेलीफ़ोन नंबर. : 011 – 24651021<br/>
+                      ईमेल आईडी : <a href="mailto:vigilance@hub.nic.in">vigilance@hub.nic.in</a><br/>&nbsp;</p>
+                  </div>
+
+            </div>-->
+            @*<div class="col-lg-4 col-md-12 col-sm-12">
+
+                      <div class="aboutus_area wow fadeInLeft wow fadeInUp">
+                          <div class="vigiLeft">
+                              <div class="vigiLeftHeader">
+                               <span class="vigiLeftHeaderText" style="color:#ffffff">शिकायत लोड करने के लिए दिशानिर्देश</span>
+                              </div>
+                            <ul class="vigiTopUl">
+                            <li>शिकायत को विशिष्ट विवरण जैसे कि निविदा / आपूर्ति / आदेश / कार्य क्रम संख्या, के साथ विशिष्ट होना चाहिए। निविदाओं से संबंधित शिकायत के मामले में और तारीख आदि। खनन योजना / खनन योजना की योजना के बारे में शिकायत संबंधित अनुमोदन के मामले में उल्लेख किया जाना चाहिए</li>
+                            <li>शिकायत प्रसंस्करण के लिए सही नाम और पता अनिवार्य है।</li>
+                            <li>शिकायत दर्ज करने के बाद विषय पर कोई पत्राचार नहीं किया जाएगा।</li>
+                            <li>अगर यह पाया जाता है कि शिकायत झूठी थी और अधिकारियों के उत्पीड़न के कारण होता है, शिकायतकर्ता के खिलाफ कार्रवाई की जा सकती है।</li>
+                            <li>सतर्कता वाले कोण की शिकायत केवल जांच की जाएगी। सतर्कता के कोण में अधिकारी की आधिकारिक स्थिति, मांग और अवैध अनुग्रह की स्वीकृति, गैरकानूनी / जालसाजी या धोखाधड़ी, सकल और जानबूझकर लापरवाही के मामले, निर्धारित प्रणाली और प्रक्रियाओं का अत्यधिक उल्लंघन, विवेक की बेरहम प्रक्रिया, मामलों के प्रसंस्करण में देरी, आदि।<br/>&nbsp;</li>
+                            </ul>
+                          </div>
+                     </div>
+                </div>*@
+
 
         </div>
-
-        <!--<div class="col-lg-4 col-md-12 col-sm-12">
-        <div class="aboutus_area wow fadeInLeft wow fadeInUp">-->
-        @*<h2 class="vigiTopHeader">श्री उपेन्द्र कुमार पाण्डेय</h2>*@
-        <!--<p>मुख्य सतर्कता अधिकारी<br/>
-        हिंदुस्तान कॉपर लिमिटेड,<br/>
-        ताम्र  भवन, 1, आशुतोष चौधरी एवेन्यू<br/>
-        कोलकाता-700019<br/>
-        टेलीफ़ोन नंबर.: 033 – 22021009<br/>-->
-        @*फ़ैक्स न. : 033 – 22903363<br/>*@
-        <!--ईपीएबीएक्स नं.: 033 – 22832226, Ext. 260<br/>
-                  ईमेल आईडी : <a href="mailto:cvo@hindustancopper.com">cvo@hindustancopper.com</a><br/>&nbsp;</p>
-
-                  <h2 class="vigiTopHeader">श्री पी के श्रीवास्तव</h2>
-                  <p>केंद्रीय सतर्कता आयुक्त<br/>
-                  सतर्कता भवन,<br/>
-                  एक ब्लॉक, जीपीओ परिसर, आईएनए,<br/>
-                  नई दिल्ली 110 023<br/>
-                  टेलीफ़ोन नंबर. : 011 – 24651021<br/>
-                  ईमेल आईडी : <a href="mailto:vigilance@hub.nic.in">vigilance@hub.nic.in</a><br/>&nbsp;</p>
-              </div>
-
-        </div>-->
-        @*<div class="col-lg-4 col-md-12 col-sm-12">
-
-                  <div class="aboutus_area wow fadeInLeft wow fadeInUp">
-                      <div class="vigiLeft">
-                          <div class="vigiLeftHeader">
-                           <span class="vigiLeftHeaderText" style="color:#ffffff">शिकायत लोड करने के लिए दिशानिर्देश</span>
-                          </div>
-                        <ul class="vigiTopUl">
-                        <li>शिकायत को विशिष्ट विवरण जैसे कि निविदा / आपूर्ति / आदेश / कार्य क्रम संख्या, के साथ विशिष्ट होना चाहिए। निविदाओं से संबंधित शिकायत के मामले में और तारीख आदि। खनन योजना / खनन योजना की योजना के बारे में शिकायत संबंधित अनुमोदन के मामले में उल्लेख किया जाना चाहिए</li>
-                        <li>शिकायत प्रसंस्करण के लिए सही नाम और पता अनिवार्य है।</li>
-                        <li>शिकायत दर्ज करने के बाद विषय पर कोई पत्राचार नहीं किया जाएगा।</li>
-                        <li>अगर यह पाया जाता है कि शिकायत झूठी थी और अधिकारियों के उत्पीड़न के कारण होता है, शिकायतकर्ता के खिलाफ कार्रवाई की जा सकती है।</li>
-                        <li>सतर्कता वाले कोण की शिकायत केवल जांच की जाएगी। सतर्कता के कोण में अधिकारी की आधिकारिक स्थिति, मांग और अवैध अनुग्रह की स्वीकृति, गैरकानूनी / जालसाजी या धोखाधड़ी, सकल और जानबूझकर लापरवाही के मामले, निर्धारित प्रणाली और प्रक्रियाओं का अत्यधिक उल्लंघन, विवेक की बेरहम प्रक्रिया, मामलों के प्रसंस्करण में देरी, आदि।<br/>&nbsp;</li>
-                        </ul>
-                      </div>
-                 </div>
-            </div>*@
-
-
     </div>
 </div>
 @*<script type="text/javascript">

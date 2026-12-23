@@ -25,29 +25,35 @@
 
             <div id="viewTable">
                 <table width="100%" cellpadding="0" cellspacing="0">
-
-                    <tr>
-                        <th colspan="2" style="padding-top:6px; padding-bottom:6px;">निदेशक का इस्तीफा</th>
-                    </tr>
-
-                    @foreach (var item in Model)
-                    {
-                        if (item.strHindiFileUpload != null)
+                    <caption style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+                        निदेशक का इस्तीफा विवरण
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th colspan="2" scope="colgroup" style="padding-top:6px; padding-bottom:6px;">निदेशक का इस्तीफा</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
                         {
-                            <tr> <td class="tblcol2t" height="24"><a href=@item.strHindiFileUpload.Replace("~", "../..") target="_blank">  @item.strHindiText</a></td></tr>
+                            if (item.strHindiFileUpload != null)
+                            {
+                                <tr> <td class="tblcol2t" height="24"><a href=@item.strHindiFileUpload.Replace("~", "../..") target="_blank">  @item.strHindiText</a></td></tr>
+                            }
+                            else
+                            {
+                                <tr>  <td class="tblcol2t" height="24"><a href="#">  @item.strHindiText</a></td></tr>
+                            }
                         }
-                        else
-                        {
-                            <tr>  <td class="tblcol2t" height="24"><a href="#">  @item.strHindiText</a></td></tr>
-                        }
-                    }
 
-                    <tr>
-                        <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/Resig_VKS_13042015.pdf")" target="_blank">13.4.2015 - श्री वी के श्रीवास्तव के इस्तीफे, स्वतंत्र निदेशक</a></td>
-                    </tr>
+                        <tr>
+                            <td class="tblcol2t" height="24"><a class="tblcol2a" href="@Url.Content("~/Content/PDF/Resig_VKS_13042015.pdf")" target="_blank">13.4.2015 - श्री वी के श्रीवास्तव के इस्तीफे, स्वतंत्र निदेशक</a></td>
+                        </tr>
+                    </tbody>
                 </table>
 
             </div>
+
         </div>
 
 

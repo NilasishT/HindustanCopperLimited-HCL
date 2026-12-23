@@ -140,6 +140,121 @@
     }
 </style>
 
+
+<style>
+    .ext-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 9999;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 35px;
+    }
+
+        .ext-modal-overlay.is-open {
+            display: flex;
+        }
+
+    .ext-modal-box {
+        background: var(--dbim-bg-page);
+        width: 92%;
+        max-width: 560px;
+        border: 1px solid var(--dbim-gray-01);
+        border-radius: 4px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        padding: 12px 24px 24px;
+        position: relative;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--dbim-bg-surface);
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+    }
+
+        .ext-modal-header h4 {
+            margin: 10px 0 0 0;
+            font-size: 16px !important;
+            font-weight: bold;
+            color: var(--dbim-primary-dark);
+        }
+
+    .ext-modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        margin-top: -6px;
+        margin-right: -12px;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        font-size: 22px !important;
+        line-height: 1;
+        color: var(--dbim-text-body);
+        cursor: pointer;
+        padding: 0;
+    }
+
+        .ext-modal-close:hover {
+            background-color: var(--dbim-primary-lightest);
+            color: var(--dbim-primary-dark);
+        }
+
+        .ext-modal-close:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+
+    .ext-modal-body {
+        font-size: 14px !important;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-proceed {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--dbim-primary-dark);
+        color: var(--dbim-bg-page);
+        border: 1px solid var(--dbim-primary-dark);
+        border-radius: 4px;
+        padding: 0 18px;
+        height: 44px;
+        min-height: 44px;
+        min-width: 44px;
+        font-size: 14px !important;
+        font-weight: bold;
+        line-height: 1;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+        .ext-modal-proceed:hover {
+            background-color: var(--dbim-primary-darkest);
+            border-color: var(--dbim-primary-darkest);
+            color: var(--dbim-bg-page);
+        }
+
+        .ext-modal-proceed:active,
+        .ext-modal-proceed:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+</style>
+
+
 @*Commented by BEAS*@
 @*<div id="splash-banner" style="display:none;">
         <div class="splash-inner">
@@ -158,7 +273,7 @@
                 <div style="width:100%; float:left; text-align:center;">
                     <div class="minImgDiv---" style="margin:0 auto">
                         <img class="minImgPM"
-                             src="@Url.VersionedImage("~/Content/img/HomePage/sri-narendra-modi.png")" loading="eager" decoding="async" alt="श्री नरेंद्र मोदी">
+                             src="@Url.VersionedImage("~/Content/img/HomePage/sri-narendra-modi.png")" loading="eager" decoding="async" alt="श्री नरेंद्र मोदी, माननीय प्रधानमंत्री">
                     </div>
                     <p class="minDeg" style="color:#916100">श्री नरेंद्र मोदी</p>
                     <p class="minName" style="color:#916100; font-weight:600;font-size:12px;">माननीय प्रधानमंत्री</p>
@@ -169,902 +284,806 @@
                     <div class="aboutus_area wow fadeInLeft wow fadeInUp" style="padding-top:2%;">
                         <h1 class="titile" style="padding:0 6%;">हिंदुस्तान कॉपर लिमिटेड में आपका स्वागत है</h1>
 
-                        <p style="padding: 0px 8%; font-size: 16px; color: #916100; font-weight: 600; ">खान मंत्रालय के तहत भारत सरकार का एक उद्यम</p>
+                        <p style="padding: 0px 8%; font-size: 16px; color: #916100; font-weight: 600;">खान मंत्रालय के तहत भारत सरकार का एक उद्यम</p>
                         <p style="padding:0 8%;">
                             9 नवंबर 1967 को स्थापित, एचसीएल भारत की एकमात्र तांबा उत्पादक कंपनी है जो खनन से लेकर तैयार उत्पाद तक हर चरण स्वयं करती है। हम तांबे का अयस्क निकालते हैं, उसे संसाधित करके उसमें तांबे की मात्रा बढ़ाते हैं (इसे बेनिफिशिएशन कहते हैं), उसे पिघलाते हैं (स्मेल्टिंग), शुद्ध करते हैं (रिफाइनिंग) और बिक्री योग्य तांबा उत्पादों में ढालते हैं (कास्टिंग)। हमारी परिचालन इकाइयाँ खेतड़ी (राजस्थान), मलांजखंड (मध्य प्रदेश), घाटशिला (झारखंड), तलोजा (महाराष्ट्र) और झगड़िया (गुजरात) में हैं, और कॉर्पोरेट कार्यालय कोलकाता (पश्चिम बंगाल) में है।
                         </p>
-
-                        @*<p style="padding:0 6%;"> <b>हिंदुस्तान कॉपर लिमिटेड (एचसीएल) </b>खान मंत्रालय, भारत सरकार के प्रशासनिक नियंत्रणाधीन एक सार्वजनिक उपक्रम की स्थापना 9 नवम्बर 1967 को की गई थी। इसे देश की एकमात्र उर्ध्वा कार एकीकृत तांबा उत्पादक कंपनी होने का गौरव प्राप्त है क्योंकि यह खनन के चरण से लेकर बेनिफीशिएशन, प्रग्गदलन, शोधन और परिष्कृत तांबे की धातु... </p>*@
-                        @*<a href="@Url.Action("CompanyProfile", "HindiPage")" class="blog_readmore"> अधिक पढ़ें</a>*@
-                        <!-- #region MySection -->
-                        @*<a href="@Url.Action("CompanyProfile", "HindiPage")" class="blog_readmore"> अधिक पढ़ें</a>*@
 
                         <button type="button"
                                 class="btn btn-default read-more-default"
                                 onclick="window.location.href='@Url.Action("CompanyProfile", "HindiPage")'">
                             हिंदुस्तान कॉपर लिमिटेड — कंपनी प्रोफ़ाइल
                         </button>
-                        <!-- #endregion -->
                     </div>
                 </div>
             </div>
             <div class="col-lg-3 col-md-12 col-sm-12">
                 <div style="width:100%; float:left; text-align:center; margin-top:4%;">
                     <div class="minImgDiv">
-                        <img class="minImg ministerImg" src="@Url.VersionedImage("~/Content/img/ShriGKishanReddy.jpg")"
-                             loading="eager" decoding="async" alt="श्री जी किशन रेड्डी, कोयला एवं खान मंत्री"> @*alt="श्री जी किशन रेड्डी" class="minImg" *@
-                        </div>
-                        <p class="minDeg" style="color:#916100;">श्री जी किशन रेड्डी</p>
-                        <p class="minName" style="color:#916100; font-weight:600;font-size:12px;">माननीय कोयला एवं खान मंत्री</p>
+                        <img class="minImg ministerImg CI-33" src="@Url.VersionedImage("~/Content/img/ShriGKishanReddy.jpg")"
+                             loading="eager" decoding="async" alt="श्री जी किशन रेड्डी, माननीय कोयला एवं खान मंत्री">
                     </div>
-                    <div style="width:100%; float:left; text-align:center; margin-top:4%;">
-                        <div class="minImgDiv">
-                            <img class="minImg ministerImg" src="@Url.VersionedImage("~/Content/img/SatishChandraDubey.jpg")"
-                                 loading="eager" decoding="async" alt="श्री सतीश चंद्र दुबे, कोयला एवं खान मंत्री"> @*class="minImg"*@
-                        </div>
-                        <p class="minDeg" style="color:#916100;">श्री सतीश चंद्र दुबे</p>
-                        <p class="minName" style="color:#916100; font-weight:600;font-size:12px;">माननीय कोयला एवं खान राज्य मंत्री</p>
+                    <p class="minDeg" style="color:#916100;">श्री जी किशन रेड्डी</p>
+                    <p class="minName" style="color:#916100; font-weight:600;font-size:12px;">माननीय कोयला एवं खान मंत्री</p>
+                </div>
+                <div style="width:100%; float:left; text-align:center; margin-top:4%;">
+                    <div class="minImgDiv">
+                        <img class="minImg ministerImg CI-33" src="@Url.VersionedImage("~/Content/img/SatishChandraDubey.jpg")"
+                             loading="eager" decoding="async" alt="श्री सतीश चंद्र दुबे, माननीय कोयला एवं खान राज्य मंत्री">
                     </div>
+                    <p class="minDeg" style="color:#916100;">श्री सतीश चंद्र दुबे</p>
+                    <p class="minName" style="color:#916100; font-weight:600;font-size:12px;">माननीय कोयला एवं खान राज्य मंत्री</p>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section id="aboutUs">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8 col-md-12 col-sm-12">
-                    <div style="width:100%; float:left;">
-                        <div id="captioned-gallery">
-                            <figure class="slider height-40vh">
-                                <figure>
-                                    <img src="~/Upload/Photo/Women-banner.jpeg" loading="lazy" decoding="async" style="width: 100%; height: auto;" alt="महिला सशक्तिकरण एवं महिला कल्याण"> @*fetchpriority="high"*@
-                                </figure>
-                                <figure>
-                                    <img src="/Upload/Photo/organ donation banner.jpg" loading="lazy" decoding="async" style="width: 100%; height: auto;" alt="अंगदान एवं अंग प्रत्यारोपण के प्रति जागरूकता">
-                                </figure>
 
-                                <figure>
-                                    <img src="/Upload/Photo/organ donation banner.jpg" loading="lazy" decoding="async" style="width: 100%; height: auto;" alt="अंगदान एवं अंग प्रत्यारोपण के प्रति जागरूकता" aria-hidden="true">
-                                </figure>
-                                <figure>
-                                    <img src="/Upload/Photo/organ donation banner.jpg" loading="lazy" decoding="async" style="width: 100%; height: auto;" alt="अंगदान एवं अंग प्रत्यारोपण के प्रति जागरूकता" aria-hidden="true">
-                                </figure>
-                                <figure>
-                                    <img src="/Upload/Photo/organ donation banner.jpg" loading="lazy" decoding="async" style="width: 100%; height: auto;" alt="अंगदान एवं अंग प्रत्यारोपण के प्रति जागरूकता" aria-hidden="true">
-                                </figure>
-                                <figure>
-                                    <img src="/Upload/Photo/organ donation banner.jpg" loading="lazy" decoding="async" style="width: 100%; height: auto;" alt="अंगदान एवं अंग प्रत्यारोपण के प्रति जागरूकता" aria-hidden="true">
-                                </figure>
-
+<section id="aboutUs">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-md-12 col-sm-12">
+                <div style="width:100%; float:left;">
+                    <div id="captioned-gallery">
+                        <figure class="slider height-40vh">
+                            <figure>
+                                <img class="CI-33" src="~/Upload/Photo/Women-banner.jpeg" loading="lazy" decoding="async" style="width: 100%; height: auto;" alt="महिला सशक्तिकरण एवं महिला कल्याण"> @*fetchpriority="high"*@
                             </figure>
-                        </div>
+                            <figure>
+                                <img class="CI-33" src="/Upload/Photo/organ donation banner.jpg" loading="lazy" decoding="async" style="width: 100%; height: auto;" alt="अंगदान एवं अंग प्रत्यारोपण के प्रति जागरूकता">
+                            </figure>
+
+                            <figure>
+                                <img class="CI-33" src="/Upload/Photo/organ donation banner.jpg" loading="lazy" decoding="async" style="width: 100%; height: auto;" alt="अंगदान एवं अंग प्रत्यारोपण के प्रति जागरूकता" aria-hidden="true">
+                            </figure>
+                            <figure>
+                                <img class="CI-33" src="/Upload/Photo/organ donation banner.jpg" loading="lazy" decoding="async" style="width: 100%; height: auto;" alt="अंगदान एवं अंग प्रत्यारोपण के प्रति जागरूकता" aria-hidden="true">
+                            </figure>
+                            <figure>
+                                <img class="CI-33" src="/Upload/Photo/organ donation banner.jpg" loading="lazy" decoding="async" style="width: 100%; height: auto;" alt="अंगदान एवं अंग प्रत्यारोपण के प्रति जागरूकता" aria-hidden="true">
+                            </figure>
+                            <figure>
+                                <img class="CI-33" src="/Upload/Photo/organ donation banner.jpg" loading="lazy" decoding="async" style="width: 100%; height: auto;" alt="अंगदान एवं अंग प्रत्यारोपण के प्रति जागरूकता" aria-hidden="true">
+                            </figure>
+
+                        </figure>
+
+                        <!-- Play/Pause Button -->
+                        <button type="button"
+                                id="hclBannerToggle"
+                                class="hcl-news-toggle"
+                                aria-label="बैनर स्लाइडशो रोकें"
+                                aria-pressed="false"
+                                title="बैनर स्लाइडशो रोकें">
+                            <span class="ticker-pause-icon" aria-hidden="true"></span>
+                        </button>
                     </div>
                 </div>
+            </div>
 
-                <div class="col-lg-4 col-md-12 col-sm-12 ">
-                    <div class="single_sidebar">
-                        <div class="panel panel-default wow fadeInUp">
-                            <div class="panel-heading"> @*<span class="glyphicon glyphicon-list-alt"></span>*@<b>निविदाएँ / रुचि की अभिव्यक्ति (ईओआई) </b></div>
-                            <div class="panel-body">
-                                <div class="row">
-                                    <div class="col-xs-12">
-                                        <ul class="demo1">
+            <div class="col-lg-4 col-md-12 col-sm-12 ">
+                <div class="single_sidebar">
+                    <div class="panel panel-default wow fadeInUp">
+                        <div class="panel-heading"><b>निविदाएँ / रुचि की अभिव्यक्ति (ईओआई) </b></div>
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <ul class="demo1">
 
-                                            @foreach (var item in Model)
-                                            {
-                                                <li class="news-item">
-                                                    <table>
-                                                        <tr>
-                                                            <td>
-                                                                @item.strSnippethindi <br />
-                                                                @if (@item.strType == "T")
-                                                                {
-                                                                    @*<a class="text-warning pull-right" href="JavaScript:newPopup('/Page/TenderListforDetails/@item.pk_intTenderId');" aria-label="Read more about tender list page"> [अधिक पढ़ें]</a>*@
-                                                                    <button type="button"
-                                                                            class="btn btn-default read-more-default"
-                                                                            onclick="newPopup('/Page/TenderListforDetails/@item.pk_intTenderId')">
-                                                                        निविदा सूची — विवरण देखें
-                                                                    </button>
-                                                                }
-                                                                else
-                                                                {
-                                                                    if (@item.strFileuploadhindi != null)
-                                                                    {
-                                                                        @*<a class="text-warning pull-right" href=@item.strFileuploadhindi.Replace("~", "../..") target="_blank" aria-label="Read more about tender list page"> [अधिक पढ़ें]</a>*@
-                                                                        <button type="button"
-                                                                                class="btn btn-default read-more-default"
-                                                                                onclick="window.open('@item.strFileuploadhindi.Replace("~", "../..")', '_blank')">
-                                                                            निविदा सूची — दस्तावेज़ देखें
-                                                                        </button>
-                                                                    }
+                                        @foreach (var item in Model)
+                                        {
+                                            <li class="news-item">
+                                                <div class="tender-item-content">
 
-                                                                }
-                                                            </td>
-                                                        </tr>
-                                                    </table>
-                                                </li>
-                                            }
+                                                    <p lang="@LanguageHelper.DetectLanguage((string)item.strSnippethindi)">
+                                                        @item.strSnippethindi
+                                                    </p>
 
-                                        </ul>
-                                    </div>
+                                                    @if (item.strType == "T")
+                                                    {
+                                                        <button type="button"
+                                                                lang="hi"
+                                                                class="btn btn-default read-more-default"
+                                                                onclick="newPopup('/Page/TenderListforDetails/@item.pk_intTenderId')">
+                                                            निविदा सूची — विवरण देखें
+                                                        </button>
+                                                    }
+                                                    else if (!string.IsNullOrWhiteSpace(item.strFileuploadhindi))
+                                                    {
+                                                        <button type="button"
+                                                                lang="hi"
+                                                                class="btn btn-default read-more-default"
+                                                                onclick="window.open('@item.strFileuploadhindi.Replace("~", "../..")', '_blank')">
+                                                            निविदा सूची — दस्तावेज़ देखें
+                                                        </button>
+                                                    }
+
+                                                </div>
+                                            </li>
+                                        }
+
+                                    </ul>
                                 </div>
                             </div>
-                            <div class="panel-footer"><small>ईओआई = रुचि की अभिव्यक्ति (Expression of Interest)। आरएफक्यू = कोटेशन हेतु अनुरोध (Request for Quotation)।</small></div>
                         </div>
+                        <div class="panel-footer"><small>ईओआई = रुचि की अभिव्यक्ति (<span lang="en">Expression of Interest</span>)। आरएफक्यू = कोटेशन हेतु अनुरोध (<span lang="en">Request for Quotation</span>)।</small></div>
                     </div>
                 </div>
+            </div>
 
 
-                <section id="whyUs">
-                    <div class="row">
-                        <div class="col-lg-12 col-sm-12">
-                            <div class="whyus_top">
-                                <div class="container">
-                                    <div class="row">
-                                        <div class="col-lg-4 col-md-4 col-sm-4">
-                                            <div class="single_whyus_top wow fadeInUp">
-                                                <h2>विज़न एवं मिशन</h2>
-                                                <p>
-                                                    एक अग्रणी धातु खनन कंपनी बनने का प्रयास करना और तांबा अयस्क तथा उससे भौगोलिक रूप से जुड़े अन्य खनिजों की सतत खोज, विकास और खनन द्वारा कुल शेयरधारक प्रतिफल को अधिकतम करना।
-                                                </p>
-
-                                                @*<a href="@Url.Action("VisionandMission", "HindiPage")" class=" btn btn-default text-center">अधिक पढ़ें</a>*@
-
-                                                <button type="button"
-                                                        class="btn btn-default read-more-default"
-                                                        onclick="window.location.href='@Url.Action("VisionandMission", "HindiPage")'">
-                                                    विज़न एवं मिशन
-                                                </button>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4 col-md-4 col-sm-4">
-                                            <div class="single_whyus_top wow fadeInDown">
-                                                <h2>संयंत्र और सुविधाएं</h2>
-                                                <p>हमारी घाटशिला (झारखंड) इकाइयाँ सिंहभूम कॉपर बेल्ट (एससीबी) से तांबे का अयस्क निकालती और संसाधित करती हैं, जो भारत के सबसे पुराने तांबा-युक्त क्षेत्रों में से एक है। खदानें, अयस्क-संसाधन संयंत्र, स्मेल्टर और रिफाइनरी इस अयस्क को शुद्ध तांबे में बदलते हैं। भूविज्ञान का तकनीकी विवरण संयंत्र और सुविधाएं पृष्ठ पर उपलब्ध है।</p>
-                                                @*<a href="@Url.Action("PlantsandOffices", "HindiPage")" class=" btn btn-default text-center"> अधिक पढ़ें</a>*@
-                                                <button type="button"
-                                                        class="btn btn-default read-more-default"
-                                                        onclick="window.location.href='@Url.Action("PlantsandOffices", "HindiPage")'">
-                                                    संयंत्र और सुविधाएं
-                                                </button>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4 col-md-4 col-sm-4">
-                                            <div class="single_whyus_top wow fadeInUp">
-                                                <h2>प्रबंधन</h2>
-                                                <p>
-                                                    कंपनी अधिनियम, 1956 के प्रावधानों और सरकार द्वारा समय-समय पर जारी दिशानिर्देश / निर्देश और ज्ञापन और अंतर्नियम में निहित प्रावधानों के अधीन ...
-                                                </p>
-                                                @*<a href="@Url.Action("ManagementPhilosophy", "HindiPage")" class=" btn btn-default text-center"> अधिक पढ़ें</a>*@
-                                                <button type="button"
-                                                        class="btn btn-default read-more-default"
-                                                        onclick="window.location.href='@Url.Action("ManagementPhilosophy", "HindiPage")'">
-                                                    प्रबंधन
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                @*<section id="eventsNew">
-                        <div class="row">
-                            <div class="col-lg-12 col-sm-12">
-                                <div class="container">
-                                    <div class="row">
-                                        <div class="col-lg-12 col-md-12">
-                                            <div class="title_area">
-                                                <h2 class="title_two">एचसीएल न्यूज़</h2>
-                                            </div>
-                                            <div class="container">
-                                                <div class="row">
-                                                    <div class='col-md-offset-2 col-md-8 text-center'>
-                                                    </div>
-                                                </div>
-                                                <div class="carousel slide" id="quote-carousel">
-                                                    <ol class="carousel-indicators">
-                                                        @foreach (var events in ViewBag.Events)
-                                                        {
-                                                            if (countEvent == 0)
-                                                            {
-                                                                <li data-target="#quote-carousel" data-slide-to="0" class="active" role="button" tabindex="0" aria-label="एचसीएल न्यूज़ स्लाइड 1 दिखाएं" aria-current="true"></li>
-                                                            }
-                                                            else
-                                                            {
-                                                                <li data-target="#quote-carousel" data-slide-to="@countEvent" role="button" tabindex="0" aria-label="एचसीएल न्यूज़ स्लाइड @(countEvent + 1) दिखाएं"></li>
-                                                            }
-                                                            countEvent++;
-                                                        }
-                                                    </ol>
-
-
-                                                    <div class="carousel-inner eventsHeight">
-                                                        @foreach (var events in ViewBag.Events)
-                                                        {
-                                                            if (count == 0)
-                                                            {
-                                                                <div class="item active">
-                                                                    <blockquote>
-                                                                        <div class="row">
-                                                                            <div class="col-sm-3 col-xs-4 text-center">
-                                                                                <img class="eventsImage" src="@events.strImageFileEnglish.Replace("~", "../..").Replace(" ", "%20")" alt="@events.strSubjectdfsHindi">
-
-                                                                            </div>
-                                                                            <div class="col-sm-9 col-xs-8">
-                                                                                <p class="events_awarded">@events.strSubjectdfsHindi</p>
-                                                                                <p class="events_awarded_P">@events.strDescriptiondfsHindi</p>
-                                                                                <small>
-                                                                                    <button type="button"
-                                                                                            class="btn btn-default read-more-default"
-                                                                                            onclick="window.location.href='@Url.Action("Events", "HindiPage")'">
-                                                                                        एचसीएल न्यूज़
-                                                                                    </button>
-                                                                                </small>
-                                                                            </div>
-                                                                        </div>
-                                                                    </blockquote>
-                                                                </div>
-                                                            }
-                                                            else
-                                                            {
-                                                                <div class="item">
-                                                                    <blockquote>
-                                                                        <div class="row">
-                                                                            <div class="col-sm-3 col-xs-4 text-center">
-                                                                                <img class="eventsImage" src="@events.strImageFileEnglish.Replace("~", "../..").Replace(" ", "%20")" alt="@events.strSubjectdfsHindi">
-                                                                            </div>
-                                                                            <div class="col-sm-9 col-xs-8">
-                                                                                <p class="events_awarded">@events.strSubjectdfsHindi</p>
-                                                                                <p class="events_awarded_P">@events.strDescriptiondfsHindi</p>
-                                                                                <small>
-                                                                                    <button type="button"
-                                                                                            class="btn btn-default read-more-default"
-                                                                                            onclick="window.location.href='@Url.Action("Events", "HindiPage")'">
-                                                                                        एचसीएल न्यूज़
-                                                                                    </button>
-                                                                                </small>
-                                                                            </div>
-                                                                        </div>
-                                                                    </blockquote>
-                                                                </div>
-                                                            }
-                                                            count++;
-                                                        }
-
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>*@
-
-
-
-
-                <section id="eventsNew">
-                    <div class="row">
-                        <div class="col-lg-12 col-sm-12">
+            <section id="whyUs">
+                <div class="row">
+                    <div class="col-lg-12 col-sm-12">
+                        <div class="whyus_top" style="background: transparent;">
                             <div class="container">
                                 <div class="row">
-                                    <div class="col-lg-12 col-md-12">
+                                    <div class="col-lg-4 col-md-4 col-sm-4">
+                                        <div class="single_whyus_top wow fadeInUp">
+                                            <h2>विज़न एवं मिशन</h2>
+                                            <p>
+                                                एक अग्रणी धातु खनन कंपनी बनने का प्रयास करना और तांबा अयस्क तथा उससे भौगोलिक रूप से जुड़े अन्य खनिजों की सतत खोज, विकास और खनन द्वारा कुल शेयरधारक प्रतिफल को अधिकतम करना।
+                                            </p>
 
-                                        <div class="title_area">
-                                            <h2 class="title_two">एचसीएल समाचार</h2>
+                                            @*<a href="@Url.Action("VisionandMission", "HindiPage")" class=" btn btn-default text-center">अधिक पढ़ें</a>*@
+
+                                            <button type="button"
+                                                    class="btn btn-default read-more-default"
+                                                    onclick="window.location.href='@Url.Action("VisionandMission", "HindiPage")'">
+                                                विज़न एवं मिशन
+                                            </button>
                                         </div>
-
-                                        <div class="container">
-                                            <div class="carousel slide"
-                                                 data-ride="carousel"
-                                                 id="quote-carousel">
-
-                                                <!-- Carousel Indicators -->
-                                                <ol class="carousel-indicators">
-                                                    <li data-target="#quote-carousel" data-slide-to="0"
-                                                        class="active" aria-label="समाचार 1"></li>
-                                                    <li data-target="#quote-carousel" data-slide-to="1"
-                                                        aria-label="समाचार 2"></li>
-                                                    <li data-target="#quote-carousel" data-slide-to="2"
-                                                        aria-label="समाचार 3"></li>
-                                                    <li data-target="#quote-carousel" data-slide-to="3"
-                                                        aria-label="समाचार 4"></li>
-                                                </ol>
-
-                                                <!-- News Content -->
-                                                <div class="carousel-inner eventsHeight">
-
-                                                    <!-- समाचार 1 -->
-                                                    <div class="item active">
-                                                        <blockquote>
-                                                            <div class="row">
-                                                                <div class="col-sm-12">
-                                                                    <p class="events_awarded">
-                                                                        हिंदुस्तान कॉपर का मजबूत वित्तीय प्रदर्शन
-                                                                    </p>
-
-                                                                    <p class="events_awarded_P">
-                                                                        हिंदुस्तान कॉपर लिमिटेड परिचालन दक्षता में सुधार
-                                                                        और रणनीतिक व्यावसायिक पहलों के माध्यम से
-                                                                        अपने वित्तीय प्रदर्शन को लगातार मजबूत कर रही है।
-                                                                    </p>
-
-                                                                </div>
-                                                            </div>
-                                                        </blockquote>
-                                                    </div>
-
-                                                    <!-- समाचार 2 -->
-                                                    <div class="item">
-                                                        <blockquote>
-                                                            <div class="row">
-                                                                <div class="col-sm-12">
-                                                                    <p class="events_awarded">
-                                                                        एचसीएल द्वारा तांबा उत्पादन क्षमता के विस्तार पर विशेष ध्यान
-                                                                    </p>
-
-                                                                    <p class="events_awarded_P">
-                                                                        हिंदुस्तान कॉपर भारत में तांबे की बढ़ती मांग को पूरा
-                                                                        करने के लिए खदानों के विस्तार, आधुनिकीकरण और
-                                                                        उत्पादन क्षमता में वृद्धि पर विशेष ध्यान दे रही है।
-                                                                    </p>
-
-                                                                </div>
-                                                            </div>
-                                                        </blockquote>
-                                                    </div>
-
-                                                    <!-- समाचार 3 -->
-                                                    <div class="item">
-                                                        <blockquote>
-                                                            <div class="row">
-                                                                <div class="col-sm-12">
-                                                                    <p class="events_awarded">
-                                                                        एचसीएल द्वारा सतत विकास एवं पर्यावरण संरक्षण की पहल
-                                                                    </p>
-
-                                                                    <p class="events_awarded_P">
-                                                                        कंपनी जिम्मेदार खनन, पर्यावरण संरक्षण और सतत विकास
-                                                                        के प्रति अपनी प्रतिबद्धता को निरंतर मजबूत कर रही है।
-                                                                    </p>
-
-                                                                </div>
-                                                            </div>
-                                                        </blockquote>
-                                                    </div>
-
-                                                    <!-- समाचार 4 -->
-                                                    <div class="item">
-                                                        <blockquote>
-                                                            <div class="row">
-                                                                <div class="col-sm-12">
-                                                                    <p class="events_awarded">
-                                                                        भारत के तांबा उद्योग में हिंदुस्तान कॉपर का योगदान
-                                                                    </p>
-
-                                                                    <p class="events_awarded_P">
-                                                                        एचसीएल अपनी एकीकृत खनन एवं तांबा उत्पादन गतिविधियों
-                                                                        के माध्यम से भारत के तांबा उद्योग के विकास में
-                                                                        महत्वपूर्ण भूमिका निभा रही है।
-                                                                    </p>
-
-                                                                </div>
-                                                            </div>
-                                                        </blockquote>
-                                                    </div>
-
-                                                </div>
-                                            </div>
-                                        </div>
-
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-
-
-                <section id="awardedNew" class="wow fadeInDown">
-                    <div class="row">
-                        <div class="col-lg-12 col-sm-12">
-                            <div class="container">
-                                <div class="row">
-                                    <div class="col-lg-12 col-md-12">
-                                        <div class="title_area">
-                                            <h2 class="title_two">उपलब्धि और पुरस्कार</h2>
+                                    <div class="col-lg-4 col-md-4 col-sm-4">
+                                        <div class="single_whyus_top wow fadeInDown">
+                                            <h2>संयंत्र और सुविधाएं</h2>
+                                            <p>हमारी घाटशिला (झारखंड) इकाइयाँ सिंहभूम कॉपर बेल्ट (एससीबी) से तांबे का अयस्क निकालती और संसाधित करती हैं, जो भारत के सबसे पुराने तांबा-युक्त क्षेत्रों में से एक है। खदानें, अयस्क-संसाधन संयंत्र, स्मेल्टर और रिफाइनरी इस अयस्क को शुद्ध तांबे में बदलते हैं। भूविज्ञान का तकनीकी विवरण संयंत्र और सुविधाएं पृष्ठ पर उपलब्ध है।</p>
+                                            @*<a href="@Url.Action("PlantsandOffices", "HindiPage")" class=" btn btn-default text-center"> अधिक पढ़ें</a>*@
+                                            <button type="button"
+                                                    class="btn btn-default read-more-default"
+                                                    onclick="window.location.href='@Url.Action("PlantsandOffices", "HindiPage")'">
+                                                संयंत्र और सुविधाएं
+                                            </button>
                                         </div>
-                                        <div class="container">
-                                            <div class="row">
-                                                <div class='col-md-offset-2 col-md-8 text-center'>
-                                                    <!--<h2>Responsive Quote Carousel BS3</h2>-->
-                                                </div>
-                                            </div>
-                                            <div class="carousel slide awardedBox" data-ride="carousel" id="quote-carouse">
-                                                <!-- Bottom Carousel Indicators -->
-                                                <ol class="carousel-indicators">
-                                                    @foreach (var Awards in ViewBag.Awards)
-                                                    {
-                                                        if (countAwards == 0)
-                                                        {
-                                                            @*<li data-target="#quote-carouse" data-slide-to="0" class="active"></li>*@
-                                                            <li data-target="#quote-carouse" data-slide-to="0" class="active" role="button" tabindex="0" aria-label="उपलब्धि और पुरस्कार स्लाइड 1 दिखाएं" aria-current="true"></li>
-                                                        }
-                                                        else
-                                                        {
-                                                            @*<li data-target="#quote-carouse" data-slide-to=@countAwards></li>*@
-                                                            <li data-target="#quote-carouse" data-slide-to="@countAwards" role="button" tabindex="0" aria-label="उपलब्धि और पुरस्कार स्लाइड @(countAwards + 1) दिखाएं"></li>
-                                                        }
-                                                        countAwards++;
-                                                    }
-                                                </ol>
-                                                <div class="carousel-inner awardedHeight">
-
-
-                                                    <!-- Quote 1 -->
-
-
-                                                    @foreach (var events in ViewBag.Awards)
-                                                    {
-                                                        if (countA == 0)
-                                                        {
-                                                            <div class="item active">
-                                                                <blockquote>
-                                                                    <div class="row">
-                                                                        <div class="col-sm-3 col-xs-4 text-center">
-                                                                            @* BEAS: width/height remove kora hoyeche, aspect ratio thik rakhar jonno *@
-                                                                            <a href="@events.strAwardFile.Replace("~", "../..").Replace(" ", "%20")" target="_blank" rel="noopener">
-                                                                                <img class="awardedImage"
-                                                                                     src="@Url.Action("Thumb", "Page", new { src = (string)events.strAwardFile, w = 300, h = 300 })"
-                                                                                     loading="lazy" decoding="async" alt="@events.strSubjectdfsEnglish">
-                                                                            </a>
-                                                                        </div>
-                                                                        <div class="col-sm-9 col-xs-8">
-                                                                            <p class="events_awarded">@events.strSubjectdfsHindi</p>
-                                                                            <p class="events_awarded_P">@events.strDescriptiondfsHindi</p>
-                                                                            <small>
-                                                                                @*<a href="@Url.Action("Award", "HindiPage")" class=" btn btn-default text-center"> अधिक पढ़ें </a>*@
-                                                                                <button type="button"
-                                                                                        class="btn btn-default read-more-default"
-                                                                                        onclick="window.location.href='@Url.Action("Award", "HindiPage")'">
-                                                                                    उपलब्धि और पुरस्कार
-                                                                                </button>
-                                                                            </small>
-                                                                        </div>
-                                                                    </div>
-                                                                </blockquote>
-                                                            </div>
-                                                        }
-                                                        else
-                                                        {
-                                                            <div class="item">
-                                                                <blockquote>
-                                                                    <div class="row">
-                                                                        <div class="col-sm-3 col-xs-4 text-center">
-                                                                            @* BEAS: width/height remove kora hoyeche, aspect ratio thik rakhar jonno *@
-                                                                            <a href="@events.strAwardFile.Replace("~", "../..").Replace(" ", "%20")" target="_blank" rel="noopener">
-                                                                                <img class="awardedImage"
-                                                                                     src="@Url.Action("Thumb", "Page", new { src = (string)events.strAwardFile, w = 300, h = 300 })"
-                                                                                     loading="lazy" decoding="async" alt="@events.strSubjectdfsEnglish">
-                                                                            </a>
-                                                                        </div>
-                                                                        <div class="col-sm-9 col-xs-8">
-                                                                            <p class="events_awarded">@events.strSubjectdfsHindi</p>
-                                                                            <p class="events_awarded_P">@events.strDescriptiondfsHindi</p>
-                                                                            <small>
-                                                                                @*<a href="@Url.Action("Award", "HindiPage")" class=" btn btn-default text-center"> अधिक पढ़ें </a>*@
-                                                                                <button type="button"
-                                                                                        class="btn btn-default read-more-default"
-                                                                                        onclick="window.location.href='@Url.Action("Award", "HindiPage")'">
-                                                                                    उपलब्धि और पुरस्कार
-                                                                                </button>
-                                                                            </small>
-                                                                        </div>
-
-                                                                    </div>
-                                                                </blockquote>
-                                                            </div>
-                                                        }
-                                                        countA++;
-                                                    }
-                                                </div>
-                                            </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-4 col-sm-4">
+                                        <div class="single_whyus_top wow fadeInUp">
+                                            <h2>प्रबंधन</h2>
+                                            <p>
+                                                कंपनी अधिनियम, 1956 के प्रावधानों और सरकार द्वारा समय-समय पर जारी दिशानिर्देश / निर्देश और ज्ञापन और अंतर्नियम में निहित प्रावधानों के अधीन ...
+                                            </p>
+                                            @*<a href="@Url.Action("ManagementPhilosophy", "HindiPage")" class=" btn btn-default text-center"> अधिक पढ़ें</a>*@
+                                            <button type="button"
+                                                    class="btn btn-default read-more-default"
+                                                    onclick="window.location.href='@Url.Action("ManagementPhilosophy", "HindiPage")'">
+                                                प्रबंधन
+                                            </button>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
+            </section>
 
 
-                </section>
+            <section id="eventsNew">
+                <div class="row">
+                    <div class="col-lg-12 col-sm-12">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12">
+                                    <div class="title_area">
+                                        <h2 class="title_two">एचसीएल समाचार</h2>
+                                    </div>
 
-            </div>
-        </div>
-    </section>
+                                    <div class="container">
+                                        <div class="carousel slide"
+                                             data-ride="carousel"
+                                             id="quote-carousel">
+
+                                            <!-- Carousel Indicators -->
+                                            <ol class="carousel-indicators">
+                                                <li data-target="#quote-carousel" data-slide-to="0"
+                                                    class="active" aria-label="समाचार 1"></li>
+                                                <li data-target="#quote-carousel" data-slide-to="1"
+                                                    aria-label="समाचार 2"></li>
+                                                <li data-target="#quote-carousel" data-slide-to="2"
+                                                    aria-label="समाचार 3"></li>
+                                                <li data-target="#quote-carousel" data-slide-to="3"
+                                                    aria-label="समाचार 4"></li>
+                                            </ol>
+
+                                            <!-- Play/Pause Button -->
+                                            <button type="button"
+                                                    id="hclNewsCarouselToggle"
+                                                    class="hcl-news-toggle"
+                                                    aria-label="एचसीएल समाचार कैरोसेल रोकें"
+                                                    aria-pressed="false"
+                                                    title="एचसीएल समाचार कैरोसेल रोकें">
+                                                <span class="ticker-pause-icon" aria-hidden="true"></span>
+                                            </button>
+
+                                            <!-- News Content -->
+                                            <div class="carousel-inner eventsHeight">
+                                                <!-- समाचार 1 -->
+                                                <div class="item active">
+                                                    <blockquote>
+                                                        <div class="row">
+                                                            <div class="col-sm-12">
+                                                                <p class="events_awarded">
+                                                                    हिंदुस्तान कॉपर का मजबूत वित्तीय प्रदर्शन
+                                                                </p>
+
+                                                                <p class="events_awarded_P">
+                                                                    हिंदुस्तान कॉपर लिमिटेड परिचालन दक्षता में सुधार
+                                                                    और रणनीतिक व्यावसायिक पहलों के माध्यम से
+                                                                    अपने वित्तीय प्रदर्शन को लगातार मजबूत कर रही है।
+                                                                </p>
+
+                                                            </div>
+                                                        </div>
+                                                    </blockquote>
+                                                </div>
+
+                                                <!-- समाचार 2 -->
+                                                <div class="item">
+                                                    <blockquote>
+                                                        <div class="row">
+                                                            <div class="col-sm-12">
+                                                                <p class="events_awarded">
+                                                                    एचसीएल द्वारा तांबा उत्पादन क्षमता के विस्तार पर विशेष ध्यान
+                                                                </p>
+
+                                                                <p class="events_awarded_P">
+                                                                    हिंदुस्तान कॉपर भारत में तांबे की बढ़ती मांग को पूरा
+                                                                    करने के लिए खदानों के विस्तार, आधुनिकीकरण और
+                                                                    उत्पादन क्षमता में वृद्धि पर विशेष ध्यान दे रही है।
+                                                                </p>
+
+                                                            </div>
+                                                        </div>
+                                                    </blockquote>
+                                                </div>
+
+                                                <!-- समाचार 3 -->
+                                                <div class="item">
+                                                    <blockquote>
+                                                        <div class="row">
+                                                            <div class="col-sm-12">
+                                                                <p class="events_awarded">
+                                                                    एचसीएल द्वारा सतत विकास एवं पर्यावरण संरक्षण की पहल
+                                                                </p>
+
+                                                                <p class="events_awarded_P">
+                                                                    कंपनी जिम्मेदार खनन, पर्यावरण संरक्षण और सतत विकास
+                                                                    के प्रति अपनी प्रतिबद्धता को निरंतर मजबूत कर रही है।
+                                                                </p>
+
+                                                            </div>
+                                                        </div>
+                                                    </blockquote>
+                                                </div>
+
+                                                <!-- समाचार 4 -->
+                                                <div class="item">
+                                                    <blockquote>
+                                                        <div class="row">
+                                                            <div class="col-sm-12">
+                                                                <p class="events_awarded">
+                                                                    भारत के तांबा उद्योग में हिंदुस्तान कॉपर का योगदान
+                                                                </p>
+
+                                                                <p class="events_awarded_P">
+                                                                    एचसीएल अपनी एकीकृत खनन एवं तांबा उत्पादन गतिविधियों
+                                                                    के माध्यम से भारत के तांबा उद्योग के विकास में
+                                                                    महत्वपूर्ण भूमिका निभा रही है।
+                                                                </p>
+
+                                                            </div>
+                                                        </div>
+                                                    </blockquote>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
 
 
-    <!-- Start Banner -->
-    <section id="announcement-banners" class="announcement-banners">
-        <div class="container">
-            <div class="row announcement-banner-row">
+            <section id="awardedNew" class="wow fadeInDown">
+                <div class="row">
+                    <div class="col-lg-12 col-sm-12">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12">
+                                    <div class="title_area">
+                                        <h2 class="title_two">उपलब्धि और पुरस्कार</h2>
+                                    </div>
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class='col-md-offset-2 col-md-8 text-center'>
+                                                <!--<h2>Responsive Quote Carousel BS3</h2>-->
+                                            </div>
+                                        </div>
+                                        <div class="carousel slide awardedBox" data-ride="carousel" id="quote-carouse">
+                                            <!-- Bottom Carousel Indicators -->
+                                            <ol class="carousel-indicators">
+                                                @foreach (var Awards in ViewBag.Awards)
+                                                {
+                                                    if (countAwards == 0)
+                                                    {
+                                                        @*<li data-target="#quote-carouse" data-slide-to="0" class="active"></li>*@
+                                                        <li data-target="#quote-carouse" data-slide-to="0" class="active" role="button" tabindex="0" aria-label="उपलब्धि और पुरस्कार स्लाइड 1 दिखाएं" aria-current="true"></li>
+                                                    }
+                                                    else
+                                                    {
+                                                        @*<li data-target="#quote-carouse" data-slide-to=@countAwards></li>*@
+                                                        <li data-target="#quote-carouse" data-slide-to="@countAwards" role="button" tabindex="0" aria-label="उपलब्धि और पुरस्कार स्लाइड @(countAwards + 1) दिखाएं"></li>
+                                                    }
+                                                    countAwards++;
+                                                }
+                                            </ol>
 
-                <!-- Banner 1 -->
-                <div class="col-xs-12">
-                    <div class="announcement-banner-card">
-                        <a href="https://www.indiaminingweek.org/"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                            <img src="@Url.VersionedImage("~/images/Banner-Website.jpg")"
-                                 alt="India Mining Week announcement"
-                                 class="announcement-banner-image"
-                                 loading="lazy" decoding="async"  />
-                        </a>
+                                            <button type="button"
+                                                    id="hclAwardsCarouselToggle"
+                                                    class="hcl-news-toggle"
+                                                    aria-label="उपलब्धि और पुरस्कार कैरोसेल रोकें"
+                                                    aria-pressed="false"
+                                                    title="उपलब्धि और पुरस्कार कैरोसेल रोकें">
+                                                <span class="ticker-pause-icon" aria-hidden="true"></span>
+                                            </button>
+                                            <div class="carousel-inner awardedHeight">
+
+
+                                                <!-- Quote 1 -->
+
+
+                                                @foreach (var events in ViewBag.Awards)
+                                                {
+                                                    if (countA == 0)
+                                                    {
+                                                        <div class="item active">
+                                                            <blockquote>
+                                                                <div class="row">
+                                                                    <div class="col-sm-3 col-xs-4 text-center">
+                                                                        <a href="@events.strAwardFile.Replace("~", "../..").Replace(" ", "%20")" target="_blank" rel="noopener">
+                                                                            <img class="awardedImage"
+                                                                                 src="@Url.Action("Thumb", "Page", new { src = (string)events.strAwardFile, w = 300, h = 300 })"
+                                                                                 loading="lazy" decoding="async" alt="@events.strSubjectdfsHindi">
+                                                                        </a>
+                                                                    </div>
+                                                                    <div class="col-sm-9 col-xs-8">
+                                                                        <p lang="@LanguageHelper.DetectLanguage((string)events.strSubjectdfsHindi)" class="events_awarded">@events.strSubjectdfsHindi</p>
+                                                                        <p lang="@LanguageHelper.DetectLanguage((string)events.strDescriptiondfsHindi)" class="events_awarded_P">@events.strDescriptiondfsHindi</p>
+                                                                        <small>
+                                                                            <button type="button" class="btn btn-default read-more-default"
+                                                                                    onclick="window.location.href='@Url.Action("Award", "HindiPage")'">
+                                                                                उपलब्धि और पुरस्कार
+                                                                            </button>
+                                                                        </small>
+                                                                    </div>
+                                                                </div>
+                                                            </blockquote>
+                                                        </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="item">
+                                                            <blockquote>
+                                                                <div class="row">
+                                                                    <div class="col-sm-3 col-xs-4 text-center">
+                                                                        <a href="@events.strAwardFile.Replace("~", "../..").Replace(" ", "%20")" target="_blank" rel="noopener">
+                                                                            <img class="awardedImage"
+                                                                                 src="@Url.Action("Thumb", "Page", new { src = (string)events.strAwardFile, w = 300, h = 300 })"
+                                                                                 loading="lazy" decoding="async" alt="@events.strSubjectdfsHindi">
+                                                                        </a>
+                                                                    </div>
+                                                                    <div class="col-sm-9 col-xs-8">
+                                                                        <p lang="@LanguageHelper.DetectLanguage((string)events.strSubjectdfsHindi)" class="events_awarded">@events.strSubjectdfsHindi</p>
+                                                                        <p lang="@LanguageHelper.DetectLanguage((string)events.strDescriptiondfsHindi)" class="events_awarded_P">@events.strDescriptiondfsHindi</p>
+                                                                        <small>
+
+                                                                            <button type="button"
+                                                                                    class="btn btn-default read-more-default"
+                                                                                    onclick="window.location.href='@Url.Action("Award", "HindiPage")'">
+                                                                                उपलब्धि और पुरस्कार
+                                                                            </button>
+                                                                        </small>
+                                                                    </div>
+
+                                                                </div>
+                                                            </blockquote>
+                                                        </div>
+                                                    }
+                                                    countA++;
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                
 
-            </div>
+            </section>
+
         </div>
-    </section>
+    </div>
+</section>
 
 
 
-    <style>
-        /* Responsive homepage announcement banners */
-        .announcement-banners {
-            width: 100%;
-            padding: 20px 0;
-            background: #EBEAEA;
+<!-- Start Banner -->
+<section id="announcement-banners" class="announcement-banners">
+    <div class="container">
+        <div class="row announcement-banner-row">
+
+            <!-- Banner 1 -->
+            <div class="col-xs-12">
+                <div class="announcement-banner-card">
+                    <a class="external-alert-link" href="https://www.indiaminingweek.org/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       lang="en"
+                       title="India Mining Week 2027 (opens external website in a new tab)">
+                        <img src="@Url.VersionedImage("~/images/Banner-Website.jpg")"
+                             alt="India Mining Week 2027 announcement (opens external website in a new tab)"
+                             class="announcement-banner-image"
+                             loading="lazy" decoding="async" />
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div id="externalLinkModal" class="ext-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="extModalTitle">
+    <div class="ext-modal-box">
+        <div class="ext-modal-header">
+            <h4 id="extModalTitle">चेतावनी</h4>
+            <button type="button" id="extModalCloseBtn" class="ext-modal-close" aria-label="Close alert">&times;</button>
+        </div>
+        <div class="ext-modal-body">
+            आपको बाहरी वेबसाइट पर भेजा जा रहा है। क्या आप सुनिश्चित हैं?
+        </div>
+        <div>
+            <button type="button" id="extModalProceedBtn" class="ext-modal-proceed">हाँ, आगे बढ़ें</button>
+        </div>
+    </div>
+</div>
+
+
+<style>
+    /* Responsive homepage announcement banners */
+    .announcement-banners {
+        width: 100%;
+        padding: 20px 0;
+        background: #EBEAEA;
+    }
+
+    .announcement-banner-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+    }
+
+        .announcement-banner-row > div {
+            float: none;
+            min-width: 0;
+            margin-bottom: 12px;
         }
 
-        .announcement-banner-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: stretch;
-        }
+    .announcement-banner-card {
+        height: 100%;
+        padding: 8px;
+        background: #fff;
+        border: 1px solid #C6C6C6;
+        border-radius: 4px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
 
-            .announcement-banner-row > div {
-                float: none;
-                min-width: 0;
-                margin-bottom: 12px;
-            }
-
-        .announcement-banner-card {
-            height: 100%;
-            padding: 8px;
-            background: #fff;
-            border: 1px solid #C6C6C6;
-            border-radius: 4px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-        }
-
-            .announcement-banner-card a {
-                display: block;
-                width: 100%;
-            }
-
-        .announcement-banner-image {
+        .announcement-banner-card a {
             display: block;
             width: 100%;
-            height: auto;
+        }
+
+    .announcement-banner-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    /* Stack banners on narrow screens */
+    @@media screen and (max-width: 575px) {
+        .announcement-banner-row > div {
+            width: 100%;
+        }
+
+        .announcement-banner-image {
             max-height: 100%;
-            object-fit: contain;
-            object-position: center;
         }
+    }
+</style>
 
-        /* Stack banners on narrow screens */
-        @@media screen and (max-width: 575px) {
-            .announcement-banner-row > div {
-                width: 100%;
-            }
+<!--End banner-->
 
-            .announcement-banner-image {
-                max-height: 100%;
-            }
-        }
-    </style>
+<style>
+    /* Visible keyboard focus */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+        outline: 3px solid #005fcc;
+        outline-offset: 3px;
+    }
 
-    <!--End banner-->
+    /* Avoid text being clipped by buttons */
+    .read-more-default {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
 
-    <style>
-        /* Visible keyboard focus */
-        a:focus-visible,
-        button:focus-visible,
-        input:focus-visible,
-        select:focus-visible,
-        textarea:focus-visible {
-            outline: 3px solid #005fcc;
-            outline-offset: 3px;
-        }
+    a.read-more-default {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        text-decoration: none;
+    }
 
-        /* Avoid text being clipped by buttons */
-        .read-more-default {
-            max-width: 100%;
-            white-space: normal;
-            overflow-wrap: anywhere;
-        }
+    button.read-more-default {
+        min-height: 40px;
+    }
 
-        a.read-more-default {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 40px;
-            text-decoration: none;
-        }
-
-        button.read-more-default {
-            min-height: 40px;
-        }
-
-        /* =====================================================
+    /* =====================================================
         UX4G / GIGW: Achievement & Awards and HCL News carousels
         One complete slide at narrow widths, wrapping text,
         automatic height, fully visible link and controls.
         ===================================================== */
-        #awardedNew .carousel,
-        #eventsNew .carousel {
+    #awardedNew .carousel,
+    #eventsNew .carousel {
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    #awardedNew .carousel-inner,
+    #eventsNew .carousel-inner {
+        max-width: 100%;
+    }
+
+        #awardedNew .carousel-inner .item,
+        #eventsNew .carousel-inner .item {
             max-width: 100%;
-            overflow: hidden;
         }
 
+    #awardedNew blockquote,
+    #eventsNew blockquote {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-wrap: break-word;
+    }
+
+    #awardedNew .events_awarded,
+    #awardedNew .events_awarded_P,
+    #eventsNew .events_awarded,
+    #eventsNew .events_awarded_P {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-wrap: break-word;
+    }
+
+    @@media (max-width: 767px) {
+        /* remove fixed content heights that clip text */
         #awardedNew .carousel-inner,
-        #eventsNew .carousel-inner {
-            max-width: 100%;
+        #eventsNew .carousel-inner,
+        #awardedNew .awardedHeight,
+        #eventsNew .eventsHeight,
+        #awardedNew .carousel-inner .item,
+        #eventsNew .carousel-inner .item,
+        #awardedNew blockquote,
+        #eventsNew blockquote,
+        #awardedNew .events_awarded_P,
+        #eventsNew .events_awarded_P {
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            overflow: visible !important;
         }
 
-            #awardedNew .carousel-inner .item,
-            #eventsNew .carousel-inner .item {
-                max-width: 100%;
-            }
+        #awardedNew .container,
+        #eventsNew .container {
+            width: 100% !important;
+            max-width: 100%;
+            padding-left: 12px;
+            padding-right: 12px;
+            box-sizing: border-box;
+        }
 
+        #awardedNew .row,
+        #eventsNew .row {
+            margin-left: 0;
+            margin-right: 0;
+        }
+        /* each slide uses the full container width: image above, text below */
         #awardedNew blockquote,
         #eventsNew blockquote {
-            max-width: 100%;
-            white-space: normal;
-            overflow-wrap: anywhere;
-            word-wrap: break-word;
+            width: 100% !important;
+            margin: 0;
+            padding: 10px 12px 44px;
+            box-sizing: border-box;
+        }
+
+            #awardedNew blockquote .row > [class*="col-"],
+            #eventsNew blockquote .row > [class*="col-"] {
+                width: 100% !important;
+                float: none !important;
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+        #awardedNew .awardedImage,
+        #eventsNew .eventsImage {
+            width: auto !important;
+            max-width: 100% !important;
+            max-height: 180px;
+            height: auto !important;
+            margin: 0 auto 10px;
+            display: block;
+            object-fit: contain;
         }
 
         #awardedNew .events_awarded,
+        #eventsNew .events_awarded {
+            font-size: 16px;
+            line-height: 1.4;
+            text-align: left;
+        }
+
         #awardedNew .events_awarded_P,
-        #eventsNew .events_awarded,
         #eventsNew .events_awarded_P {
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        #awardedNew small,
+        #eventsNew small {
+            display: block;
+            font-size: 100%;
+            margin-top: 8px;
+        }
+
+        #awardedNew .read-more-default,
+        #eventsNew .read-more-default {
+            display: inline-flex;
+            width: 100%;
+            max-width: 100%;
+            text-align: center;
             white-space: normal;
-            overflow-wrap: anywhere;
-            word-wrap: break-word;
         }
-
-        @@media (max-width: 767px) {
-            /* remove fixed content heights that clip text */
-            #awardedNew .carousel-inner,
-            #eventsNew .carousel-inner,
-            #awardedNew .awardedHeight,
-            #eventsNew .eventsHeight,
-            #awardedNew .carousel-inner .item,
-            #eventsNew .carousel-inner .item,
-            #awardedNew blockquote,
-            #eventsNew blockquote,
-            #awardedNew .events_awarded_P,
-            #eventsNew .events_awarded_P {
-                height: auto !important;
-                min-height: 0 !important;
-                max-height: none !important;
-                overflow: visible !important;
-            }
-
-            #awardedNew .container,
-            #eventsNew .container {
-                width: 100% !important;
-                max-width: 100%;
-                padding-left: 12px;
-                padding-right: 12px;
-                box-sizing: border-box;
-            }
-
-            #awardedNew .row,
-            #eventsNew .row {
-                margin-left: 0;
-                margin-right: 0;
-            }
-            /* each slide uses the full container width: image above, text below */
-            #awardedNew blockquote,
-            #eventsNew blockquote {
-                width: 100% !important;
-                margin: 0;
-                padding: 10px 12px 44px;
-                box-sizing: border-box;
-            }
-
-                #awardedNew blockquote .row > [class*="col-"],
-                #eventsNew blockquote .row > [class*="col-"] {
-                    width: 100% !important;
-                    float: none !important;
-                    padding-left: 0;
-                    padding-right: 0;
-                }
-
-            #awardedNew .awardedImage,
-            #eventsNew .eventsImage {
-                width: auto !important;
-                max-width: 100% !important;
-                max-height: 180px;
-                height: auto !important;
-                margin: 0 auto 10px;
-                display: block;
-                object-fit: contain;
-            }
-
-            #awardedNew .events_awarded,
-            #eventsNew .events_awarded {
-                font-size: 16px;
-                line-height: 1.4;
-                text-align: left;
-            }
-
-            #awardedNew .events_awarded_P,
-            #eventsNew .events_awarded_P {
-                font-size: 14px;
-                line-height: 1.6;
-                text-align: left;
-            }
-
-            #awardedNew small,
-            #eventsNew small {
-                display: block;
-                font-size: 100%;
-                margin-top: 8px;
-            }
-
-            #awardedNew .read-more-default,
-            #eventsNew .read-more-default {
-                display: inline-flex;
-                width: 100%;
-                max-width: 100%;
-                text-align: center;
-                white-space: normal;
-            }
-            /* indicators sit below the text instead of overlapping it */
-            #awardedNew .carousel-indicators,
-            #eventsNew .carousel-indicators {
-                bottom: 8px;
-                margin-left: 0;
-                left: 50%;
-                width: auto;
-                max-width: 100%;
-                transform: translateX(-50%);
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
+        /* indicators sit below the text instead of overlapping it */
+        #awardedNew .carousel-indicators,
+        #eventsNew .carousel-indicators {
+            bottom: 8px;
+            margin-left: 0;
+            left: 50%;
+            width: auto;
+            max-width: 100%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
         }
-    </style>
+    }
+</style>
 
-    <script>
-        /* Recalculate carousel dimensions on resize / zoom so no stale fixed heights clip content */
-        (function () {
-            function resetCarouselHeights() {
-                var boxes = document.querySelectorAll('#awardedNew .carousel-inner, #eventsNew .carousel-inner');
-                for (var i = 0; i < boxes.length; i++) {
-                    if (window.matchMedia('(max-width: 767px)').matches) {
-                        boxes[i].style.height = 'auto';
-                        var items = boxes[i].querySelectorAll('.item');
-                        for (var j = 0; j < items.length; j++) { items[j].style.height = 'auto'; }
-                    } else {
-                        boxes[i].style.height = '';
-                        var items2 = boxes[i].querySelectorAll('.item');
-                        for (var k = 0; k < items2.length; k++) { items2[k].style.height = ''; }
-                    }
+<script>
+    /* Recalculate carousel dimensions on resize / zoom so no stale fixed heights clip content */
+    (function () {
+        function resetCarouselHeights() {
+            var boxes = document.querySelectorAll('#awardedNew .carousel-inner, #eventsNew .carousel-inner');
+            for (var i = 0; i < boxes.length; i++) {
+                if (window.matchMedia('(max-width: 767px)').matches) {
+                    boxes[i].style.height = 'auto';
+                    var items = boxes[i].querySelectorAll('.item');
+                    for (var j = 0; j < items.length; j++) { items[j].style.height = 'auto'; }
+                } else {
+                    boxes[i].style.height = '';
+                    var items2 = boxes[i].querySelectorAll('.item');
+                    for (var k = 0; k < items2.length; k++) { items2[k].style.height = ''; }
                 }
             }
-            var t;
-            window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(resetCarouselHeights, 150); });
-            window.addEventListener('orientationchange', resetCarouselHeights);
-            window.addEventListener('load', resetCarouselHeights);
-        })();
-    </script>
-
-
-    <style>
-        .modal-lg {
-            width: 800px;
         }
+        var t;
+        window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(resetCarouselHeights, 150); });
+        window.addEventListener('orientationchange', resetCarouselHeights);
+        window.addEventListener('load', resetCarouselHeights);
+    })();
+</script>
 
-        .close2 {
-            position: absolute;
-            right: 7px;
-            top: 10px;
-            background-image: url("investindiacustom/images/close.png");
-            background-repeat: no-repeat;
-            width: 22px;
-            height: 22px;
-            display: inline-block;
-            opacity: 1;
-        }
 
-        #hindu-popup .modal-dialog {
-            transform: translate(0px, 5%);
-        }
+<style>
+    .modal-lg {
+        width: 800px;
+    }
 
-        #Vedio-popup.modal-dialog {
-            transform: translate(0px, 5%);
-        }
+    .close2 {
+        position: absolute;
+        right: 7px;
+        top: 10px;
+        background-image: url("investindiacustom/images/close.png");
+        background-repeat: no-repeat;
+        width: 22px;
+        height: 22px;
+        display: inline-block;
+        opacity: 1;
+    }
 
-        .modal-pop-img {
+    #hindu-popup .modal-dialog {
+        transform: translate(0px, 5%);
+    }
+
+    #Vedio-popup.modal-dialog {
+        transform: translate(0px, 5%);
+    }
+
+    .modal-pop-img {
+        width: 100%;
+    }
+
+        .modal-pop-img img {
             width: 100%;
         }
 
-            .modal-pop-img img {
-                width: 100%;
-            }
+    .popup-show {
+        background: rgb(0 0 0 / 80%);
+        display: block;
+        opacity: 9 !important;
+    }
 
-        .popup-show {
-            background: rgb(0 0 0 / 80%);
-            display: block;
-            opacity: 9 !important;
+    @@media only screen and (max-width: 767px) {
+        .modal-lg {
+            width: 71%;
+            max-width: 100%;
+            margin: 0 auto;
         }
+    }
 
-        @@media only screen and (max-width: 767px) {
-            .modal-lg {
-                width: 71%;
-                max-width: 100%;
-                margin: 0 auto;
-            }
-        }
+    .height-40vh {
+        height: 40vh;
+    }
+</style>
 
-        .height-40vh {
-            height: 40vh;
-        }
-    </style>
+<script type="text/javascript">
+    function newPopup(url) {
+        var h = 700;
+        var w = 900;
+        var y = window.outerHeight / 2 + window.screenY - (h / 2)
+        var x = window.outerWidth / 2 + window.screenX - (w / 2)
+        popupWindow = window.open(url, "Tender List", 'toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=yes, resizable=no, copyhistory=no, width=' + w + ', height=' + h + ', top=' + y + ', left=' + x);
+    }
+</script>
 
-    <script>
-        //document.getElementsByTagName('body')[0].onclick = function () {
-        //    if (document.getElementById('hindu-popup').classList.value.indexOf('popup-show') >= 0) {
-        //        document.getElementById('hindu-popup').classList.remove('popup-show');
-        //    }
-
-        //}
-        //document.getElementsByTagName('body')[0].onclick = function () {
-        //    if (document.getElementById('Vedio-popup').classList.value.indexOf('popup-show') >= 0) {
-        //        document.getElementById('Vedio-popup').classList.remove('popup-show');
-        //    }
-
-        //}
-        //$('html').on('click', function () {
-        //    if ($('#hindu-popup').hasClass('popup-show'))
-        //        $('#hindu-popup').removeClass('popup-show');
-        //})
-
-
-        //$('html').on('click', function () {
-        //    if ($('#Vedio-popup').hasClass('popup-show'))
-        //        $('#Vedio-popup').removeClass('popup-show');
-        //})
-    </script>
-
-    <script type="text/javascript">
-
-
-        function newPopup(url) {
-            var h = 700;
-            var w = 900;
-            var y = window.outerHeight / 2 + window.screenY - (h / 2)
-            var x = window.outerWidth / 2 + window.screenX - (w / 2)
-            popupWindow = window.open(url, "Tender List", 'toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=yes, resizable=no, copyhistory=no, width=' + w + ', height=' + h + ', top=' + y + ', left=' + x);
-
-            //popupWindow = window.open(url, 'popUpWindow', 'height=500,width=800,left=10,top=10,resizable=yes,scrollbars=yes,toolbar=yes,menubar=no,location=no,directories=no,status=yes')
-        }
-    </script>
-
-    <script>
+<script>
             (function () {
                 var splash = document.getElementById('splash-banner');
                 if (!splash) return;
@@ -1109,6 +1128,73 @@
                 //    setTimeout(openSplash, DELAY_MS);
                 //});
             })();
-    </script>
+</script>
 
 
+
+<script>
+    (function () {
+        var modal = document.getElementById('externalLinkModal');
+        var proceedBtn = document.getElementById('extModalProceedBtn');
+        var closeBtn = document.getElementById('extModalCloseBtn');
+        var pendingUrl = '';
+        var lastTrigger = null;
+
+        modal.setAttribute('tabindex', '-1');
+
+        function openExternalModal(url, triggerEl) {
+            pendingUrl = url;
+            lastTrigger = triggerEl;
+            modal.classList.add('is-open');
+            modal.focus({ preventScroll: true });
+        }
+
+        function closeExternalModal() {
+            modal.classList.remove('is-open');
+            pendingUrl = '';
+            if (lastTrigger) {
+                lastTrigger.focus();
+            }
+        }
+
+        document.querySelectorAll('.external-alert-link').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                openExternalModal(this.href, this);
+            });
+        });
+
+        proceedBtn.addEventListener('click', function () {
+            if (pendingUrl) {
+                window.open(pendingUrl, '_blank', 'noopener,noreferrer');
+            }
+            closeExternalModal();
+        });
+
+        closeBtn.addEventListener('click', closeExternalModal);
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeExternalModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+                closeExternalModal();
+            }
+        });
+    })();
+</script>
+
+
+
+<style>
+    #captioned-gallery.is-paused .slider {
+        animation-play-state: paused !important;
+    }
+
+    #captioned-gallery:not(.is-paused) .slider {
+        animation-play-state: running;
+    }
+</style>

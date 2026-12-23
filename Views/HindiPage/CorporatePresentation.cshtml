@@ -16,42 +16,53 @@
     }
 </style>
 
- <div id="totalCol">
-<div class="wrap">
-    @Html.Partial("~\\Views\\Shared\\SideBarMenu_InvestorRelations_Hindi.cshtml")
+<div id="totalCol">
+    <div class="wrap">
+        @Html.Partial("~\\Views\\Shared\\SideBarMenu_InvestorRelations_Hindi.cshtml")
 
-     <div class="colmidl">
-         <h1 class="titile">कॉर्पोरेट / निवेशक प्रस्तुति</h1>
-    
-        <div id="viewTable">
-         <table width="100%" cellpadding="0" cellspacing="0">
-        
-        <tr>
-        <th colspan="2" style="padding-top:6px; padding-bottom:6px;">कॉर्पोरेट / निवेशक प्रस्तुति </th>
-        </tr>
-        
-        @foreach (var item in Model)
-       {
-           if (item.strHindiFileUpload != null)
-           {           
-             <tr><td class="tblcol2t" height="24"><a href=@item.strHindiFileUpload.Replace("~", "../..") target="_blank">  @item.strHindiText</a></td> </tr>
-           }
-           else
-           {
-                   <tr> <td class="tblcol2t" height="24"><a href="#" >  @item.strHindiText</a></td> </tr>
-           }
-       }
-        <tr>
-		<td class="tblcol2t" height="24"><a href="@Url.Content("~/Content/PDF/कॉरपोरेट   प्रस्तुति.pdf")"target="_blank">कॉरपोरेट प्रस्‍तुति - 21.09.2026</a></td>
-        </tr>
-		 @*<tr>
-        <td class="tblcol2t" height="24"><a href="@Url.Content("~/Content/PDF/Corporate-Presentation-Hindi-18082026.pdf")"target="_blank">कॉर्पोरेट प्रस्तुति - 18.08.2026</a></td>
-        </tr>*@
-        </table>
+        <div class="colmidl">
+            <h1 class="titile">कॉर्पोरेट / निवेशक प्रस्तुति</h1>
 
-       
-        
+            <div id="viewTable">
+                <table width="100%" cellpadding="0" cellspacing="0">
+                    <caption style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+                        कॉर्पोरेट / निवेशक प्रस्तुति
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" style="padding-top:6px; padding-bottom:6px;">कॉर्पोरेट / निवेशक प्रस्तुति</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            if (item.strHindiFileUpload != null)
+                            {
+                                <tr>
+                                    <td class="tblcol2t" height="24">
+                                        <a href="@item.strHindiFileUpload.Replace("~", "../..")" target="_blank" rel="noopener noreferrer">@item.strHindiText</a>
+                                    </td>
+                                </tr>
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td class="tblcol2t" height="24">
+                                        <a href="#">@item.strHindiText</a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        <tr>
+                            <td class="tblcol2t" height="24">
+                                <a href="@Url.Content("~/Content/PDF/कॉरपोरेट   प्रस्तुति.pdf")" target="_blank" rel="noopener noreferrer">कॉरपोरेट प्रस्‍तुति - 21.09.2026</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
-        
-        </div></div></div>
+    </div>
+</div>
+
 

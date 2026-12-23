@@ -1,0 +1,61 @@
+﻿
+@using Hindustancopperlimited.Helpers
+@using Hindustancopperlimited.Models
+
+@{
+    string controller = Convert.ToString(
+        ViewContext.RouteData.Values["controller"]);
+
+    string action = Convert.ToString(
+        ViewContext.RouteData.Values["action"]);
+
+    // Optional language override from the layout.
+    bool? hindiOverride = null;
+
+    if (ViewBag.IsHindiPage != null)
+    {
+        hindiOverride = Convert.ToBoolean(
+            ViewBag.IsHindiPage);
+    }
+
+    var breadcrumbItems = BreadcrumbConfig.Get(
+        controller,
+        action,
+        Url,
+        hindiOverride
+    );
+}
+
+@if (breadcrumbItems != null &&
+     breadcrumbItems.Count > 1)
+{
+    <nav class="hcl-breadcrumb"
+         aria-label="Breadcrumb">
+
+        <ol>
+            @foreach (var item in breadcrumbItems)
+            {
+                <li>
+                    @if (item.IsClickable &&
+                         !string.IsNullOrWhiteSpace(item.Url))
+                    {
+                        <a href="@item.Url">
+                            @item.Title
+                        </a>
+                    }
+                    else if (item.IsCurrentPage)
+                    {
+                        <span aria-current="page">
+                            @item.Title
+                        </span>
+                    }
+                    else
+                    {
+                        <span>@item.Title</span>
+                    }
+                </li>
+            }
+        </ol>
+
+    </nav>
+}
