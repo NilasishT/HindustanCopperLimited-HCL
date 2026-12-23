@@ -68,278 +68,333 @@
 
 
 <main role="main" style="width: 100%;">
-    <div class="col-lg-8 AddFeedbackFrm"
-         style="float: unset; margin: auto;">
-        <div class="well bs-component" style="max-width: 100%; margin: 0 auto;">
-            <h1>Add Feedback</h1>
-            <p style="color: #DC3545!important">
-                (<span aria-hidden="true">*</span> Fields are Mandatory)
-            </p>
 
-            @using (Html.BeginForm(  "Feedback","Page", FormMethod.Post, new {  enctype = "multipart/form-data",
-                    @class = "form-horizontal", id = "feedbackForm",novalidate = "novalidate" }))
-            {
-                <div>
-                    <!-- Title -->
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="Fk_titleid">
-                            Title
-                        </label>
-                        <div class="col-lg-2">
-                            @Html.DropDownList(  "Fk_titleid", null, new {  @class = "form-control", autocomplete = "honorific-prefix" })
-                        </div>
-                    </div>
+    <div class="no-sidebar-content">
+        <div class="col-lg-8 AddFeedbackFrm"
+             style="float: unset; margin: auto;">
+            <div class="well bs-component" style="max-width: 100%; margin: 0 auto;">
+                <h1>Add Feedback</h1>
+                <p style="color: #DC3545!important">
+                    (<span aria-hidden="true">*</span> Fields are Mandatory)
+                </p>
 
-                    <!-- First Name -->
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label"  for="strf_name">
-                            First Name
-                            <span style="color:#DC3545" aria-hidden="true">(*)</span>
-                            <span class="sr-only">(required)</span>
-                        </label>
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor( model => model.strf_name, new { @class = "form-control", id = "strf_name", aria_required = "true", 
-                           aria_describedby = "errmsg",  autocomplete = "given-name", placeholder = "Enter First Name", maxlength = "30" })
-                            <span id="errmsg" class="validation-error" aria-live="polite"></span>
-                        </div>
-                    </div>
-                    <!-- Middle Name -->
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label"  for="strm_name">
-                            Middle Name
-                        </label>
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor( model => model.strm_name,  new {
-                                    @class = "form-control",
-                                    id = "strm_name",
-                                    aria_describedby = "errmsg1",
-                                    autocomplete = "additional-name",
-                                    placeholder = "Enter Middle Name",
-                                    maxlength = "30"
-                                })
-                            <span id="errmsg1" class="validation-error"  aria-live="polite"></span>
-                        </div>
-                    </div>
-
-                    <!-- Last Name -->
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="strl_name">
-                            Last Name
-                            <span style="color:#DC3545" aria-hidden="true">(*)</span>
-                            <span class="sr-only">(required)</span>
-                        </label>
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor( model => model.strl_name,  new
-                                {
-                                    @class = "form-control",
-                                    id = "strl_name",
-                                    aria_required = "true",
-                                    aria_describedby = "errmsg2",
-                                    autocomplete = "family-name",
-                                    placeholder = "Enter Last Name",
-                                    maxlength = "30"
-                                })
-
-                            <span id="errmsg2" class="validation-error" aria-live="polite"></span>
-                        </div>
-                    </div>
-
-                    <!-- Email -->
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="str_email">
-                            Email
-                            <span style="color:#DC3545" aria-hidden="true">(*)</span>
-                            <span class="sr-only">(required)</span>
-                        </label>
-
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor( model => model.str_email, new  {
-                                    @class = "form-control",
-                                    id = "str_email",
-                                    type = "email",
-                                    aria_required = "true",
-                                    aria_describedby = "errmsg3",
-                                    autocomplete = "email",
-                                    inputmode = "email",
-                                    placeholder = "Enter Email",
-                                    maxlength = "254"
-                                })
-
-                            <span id="errmsg3" class="validation-error"  aria-live="polite"></span>
-                        </div>
-                    </div>
-
-                    <!-- Telephone -->
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="str_ph">
-                            Telephone No
-                        </label>
-
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor( model => model.str_ph, new {
-                                    @class = "form-control",
-                                    id = "str_ph",
-                                    aria_describedby = "errmsg4",
-                                    autocomplete = "tel",
-                                    inputmode = "numeric",
-                                    placeholder = "Enter Telephone No.",
-                                    maxlength = "11"
-                                })
-
-                            <span id="errmsg4" class="validation-error" aria-live="polite"></span>
-                        </div>
-                    </div>
-
-                    <!-- Pin Code -->
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="str_zipcode">
-                            Pin Code
-                        </label>
-
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor(  model => model.str_zipcode, new  {
-                                    @class = "form-control",
-                                    id = "str_zipcode",
-                                    aria_describedby = "errmsg5",
-                                    autocomplete = "postal-code",
-                                    inputmode = "numeric",
-                                    placeholder = "Enter Pin Code",
-                                    maxlength = "6"
-                                })
-
-                            <span id="errmsg5" class="validation-error" aria-live="polite"></span>
-                        </div>
-                    </div>
-
-                    <!-- Address -->
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="str_address">
-                            Address
-                            <span style="color:#DC3545" aria-hidden="true">(*)</span>
-                            <span class="sr-only">(required)</span>
-                        </label>
-                        <div class="col-lg-6">
-                            @Html.TextAreaFor( model => model.str_address,
-                                new
-                                {
-                                    @class = "form-control",
-                                    id = "str_address",
-                                    aria_required = "true",
-                                    aria_describedby = "errmsg6",
-                                    autocomplete = "street-address",
-                                    placeholder = "Enter Address",
-                                    maxlength = "100"
-                                })
-
-                            <span id="errmsg6" class="validation-error" aria-live="polite"></span>
-                        </div>
-                    </div>
-
-                    <!-- City -->
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="str_city">
-                            City
-                            <span style="color:#DC3545"  aria-hidden="true">(*)</span>
-                            <span class="sr-only">(required)</span>
-                        </label>
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor( model => model.str_city,  new { @class = "form-control",  id = "str_city",
-                                    aria_required = "true",  aria_describedby = "errmsg7",  autocomplete = "address-level2",
-                                    placeholder = "Enter City",   maxlength = "20"  })
-                            <span id="errmsg7" class="validation-error" aria-live="polite"></span>
-                        </div>
-                    </div>
-
-                    <!-- State -->
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="str_state">
-                            State
-                            <span style="color:#DC3545"  aria-hidden="true">(*)</span>
-                            <span class="sr-only">(required)</span>
-                        </label>
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor(  model => model.str_state,  new { @class = "form-control", id = "str_state",  aria_required = "true",
-                                    aria_describedby = "errmsg8",autocomplete = "address-level1", placeholder = "Enter State",
-                                    maxlength = "30" })
-                            <span id="errmsg8" class="validation-error" aria-live="polite"></span>
-                        </div>
-                    </div>
-                    <!-- Country -->
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="str_country">
-                            Country
-                            <span style="color:#DC3545"  aria-hidden="true">(*)</span>
-                            <span class="sr-only">(required)</span>
-                        </label>
-
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor(  model => model.str_country,  new { @class = "form-control", id = "str_country", aria_required = "true",
-                                    aria_describedby = "errmsg9",  autocomplete = "country-name", placeholder = "Enter Country",  maxlength = "35"  })
-                            <span id="errmsg9" class="validation-error" aria-live="polite"></span>
-                        </div>
-                    </div>
-
-                    <!-- Comments -->
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="str_comment">
-                            Your Comments
-                            <span style="color:#DC3545" aria-hidden="true">(*)</span>
-                            <span class="sr-only">(required)</span>
-                        </label>
-
-                        <div class="col-lg-6">
-                            @Html.TextAreaFor(  model => model.str_comment, new   {  @class = "form-control", id = "str_comment",
-                                    aria_required = "true", aria_describedby = "errmsg10", rows = "4",  placeholder = "Enter Your Comments",
-                                    maxlength = "150" })
-                            <span id="errmsg10"  class="validation-error" aria-live="polite"></span>
-                        </div>
-                    </div>
-
-                    <!-- Contact Person -->
-                    <div class="form-group">
-                        <label class="col-lg-4 control-label" for="str_cntactp">
-                            Contact person in HCL
-                        </label>
-
-                        <div class="col-lg-6">
-                            @Html.TextBoxFor( model => model.str_cntactp, new {  @class = "form-control",
-                                    id = "str_cntactp",  aria_describedby = "errmsg11",  placeholder = "Enter Contact Person in HCL", maxlength = "35"
-                                })
-                            <span id="errmsg11" class="validation-error" aria-live="polite"></span>
-                        </div>
-                    </div>
-
-                    <!-- CAPTCHA -->
-                    <div class="form-group">
-                        <div class="col-lg-6 col-lg-offset-4 hc-captcha">
-                            <label for="answer" class="hc-captcha-question">
-                                Security question:
-                                <span> @((HttpContext.Current.Session["query"] ?? "").ToString()) </span> = ?
-                                <span class="sr-only">
-                                    (enter the correct answer as a number)
-                                </span>
+                @using (Html.BeginForm("Feedback", "Page", FormMethod.Post, new
+                {
+                    enctype = "multipart/form-data",
+                    @class = "form-horizontal",
+                    id = "feedbackForm",
+                    novalidate = "novalidate"
+                }))
+                {
+                    <div>
+                        <!-- Title -->
+                        <div class="form-group">
+                            <label class="col-lg-4 control-label" for="Fk_titleid">
+                                Title
                             </label>
-                            <input type="text"  id="answer" name="answer" class="form-control" aria-required="true" aria-describedby="errmsg12"
-                                   placeholder="Enter Answer" required autocomplete="off" inputmode="numeric" />
-                            <span id="errmsg12" class="validation-error"  aria-live="polite"></span>
-                            <p>
-                                <a class="hc-captcha-refresh" href="@Url.Action("Feedback")"  title="Get a new security question">
-                                    <img alt="Get a new security question"  src="/Content/images/recaptcha.png" />
-                                </a>
-                            </p>
+                            <div class="col-lg-2">
+                                @Html.DropDownList("Fk_titleid", null, new { @class = "form-control", autocomplete = "honorific-prefix" })
+                            </div>
+                        </div>
+
+                        <!-- First Name -->
+                        <div class="form-group">
+                            <label class="col-lg-4 control-label" for="strf_name">
+                                First Name
+                                <span style="color:#DC3545" aria-hidden="true">(*)</span>
+                                <span class="sr-only">(required)</span>
+                            </label>
+                            <div class="col-lg-6">
+                                @Html.TextBoxFor(model => model.strf_name, new
+                                {
+                                    @class = "form-control",
+                                    id = "strf_name",
+                                    aria_required = "true",
+                               aria_describedby = "errmsg",
+                                    autocomplete = "given-name",
+                                    placeholder = "Enter First Name",
+                                    maxlength = "30"
+                                })
+                                <span id="errmsg" class="validation-error" aria-live="polite"></span>
+                            </div>
+                        </div>
+                        <!-- Middle Name -->
+                        <div class="form-group">
+                            <label class="col-lg-4 control-label" for="strm_name">
+                                Middle Name
+                            </label>
+                            <div class="col-lg-6">
+                                @Html.TextBoxFor(model => model.strm_name, new
+                                {
+                                        @class = "form-control",
+                                        id = "strm_name",
+                                        aria_describedby = "errmsg1",
+                                        autocomplete = "additional-name",
+                                        placeholder = "Enter Middle Name",
+                                        maxlength = "30"
+                                    })
+                                <span id="errmsg1" class="validation-error" aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="form-group">
+                            <label class="col-lg-4 control-label" for="strl_name">
+                                Last Name
+                                <span style="color:#DC3545" aria-hidden="true">(*)</span>
+                                <span class="sr-only">(required)</span>
+                            </label>
+                            <div class="col-lg-6">
+                                @Html.TextBoxFor(model => model.strl_name, new
+                                    {
+                                        @class = "form-control",
+                                        id = "strl_name",
+                                        aria_required = "true",
+                                        aria_describedby = "errmsg2",
+                                        autocomplete = "family-name",
+                                        placeholder = "Enter Last Name",
+                                        maxlength = "30"
+                                    })
+
+                                <span id="errmsg2" class="validation-error" aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label class="col-lg-4 control-label" for="str_email">
+                                Email
+                                <span style="color:#DC3545" aria-hidden="true">(*)</span>
+                                <span class="sr-only">(required)</span>
+                            </label>
+
+                            <div class="col-lg-6">
+                                @Html.TextBoxFor(model => model.str_email, new
+                                {
+                                        @class = "form-control",
+                                        id = "str_email",
+                                        type = "email",
+                                        aria_required = "true",
+                                        aria_describedby = "errmsg3",
+                                        autocomplete = "email",
+                                        inputmode = "email",
+                                        placeholder = "Enter Email",
+                                        maxlength = "254"
+                                    })
+
+                                <span id="errmsg3" class="validation-error" aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <!-- Telephone -->
+                        <div class="form-group">
+                            <label class="col-lg-4 control-label" for="str_ph">
+                                Telephone No
+                            </label>
+
+                            <div class="col-lg-6">
+                                @Html.TextBoxFor(model => model.str_ph, new
+                                {
+                                        @class = "form-control",
+                                        id = "str_ph",
+                                        aria_describedby = "errmsg4",
+                                        autocomplete = "tel",
+                                        inputmode = "numeric",
+                                        placeholder = "Enter Telephone No.",
+                                        maxlength = "11"
+                                    })
+
+                                <span id="errmsg4" class="validation-error" aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <!-- Pin Code -->
+                        <div class="form-group">
+                            <label class="col-lg-4 control-label" for="str_zipcode">
+                                Pin Code
+                            </label>
+
+                            <div class="col-lg-6">
+                                @Html.TextBoxFor(model => model.str_zipcode, new
+                                {
+                                        @class = "form-control",
+                                        id = "str_zipcode",
+                                        aria_describedby = "errmsg5",
+                                        autocomplete = "postal-code",
+                                        inputmode = "numeric",
+                                        placeholder = "Enter Pin Code",
+                                        maxlength = "6"
+                                    })
+
+                                <span id="errmsg5" class="validation-error" aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="form-group">
+                            <label class="col-lg-4 control-label" for="str_address">
+                                Address
+                                <span style="color:#DC3545" aria-hidden="true">(*)</span>
+                                <span class="sr-only">(required)</span>
+                            </label>
+                            <div class="col-lg-6">
+                                @Html.TextAreaFor(model => model.str_address,
+                                    new
+                                    {
+                                        @class = "form-control",
+                                        id = "str_address",
+                                        aria_required = "true",
+                                        aria_describedby = "errmsg6",
+                                        autocomplete = "street-address",
+                                        placeholder = "Enter Address",
+                                        maxlength = "100"
+                                    })
+
+                                <span id="errmsg6" class="validation-error" aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <!-- City -->
+                        <div class="form-group">
+                            <label class="col-lg-4 control-label" for="str_city">
+                                City
+                                <span style="color:#DC3545" aria-hidden="true">(*)</span>
+                                <span class="sr-only">(required)</span>
+                            </label>
+                            <div class="col-lg-6">
+                                @Html.TextBoxFor(model => model.str_city, new
+                                {
+                                    @class = "form-control",
+                                    id = "str_city",
+                                        aria_required = "true",
+                                    aria_describedby = "errmsg7",
+                                    autocomplete = "address-level2",
+                                        placeholder = "Enter City",
+                                    maxlength = "20"
+                                })
+                                <span id="errmsg7" class="validation-error" aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <!-- State -->
+                        <div class="form-group">
+                            <label class="col-lg-4 control-label" for="str_state">
+                                State
+                                <span style="color:#DC3545" aria-hidden="true">(*)</span>
+                                <span class="sr-only">(required)</span>
+                            </label>
+                            <div class="col-lg-6">
+                                @Html.TextBoxFor(model => model.str_state, new
+                                {
+                                    @class = "form-control",
+                                    id = "str_state",
+                                    aria_required = "true",
+                                        aria_describedby = "errmsg8",
+                                    autocomplete = "address-level1",
+                                    placeholder = "Enter State",
+                                        maxlength = "30"
+                                })
+                                <span id="errmsg8" class="validation-error" aria-live="polite"></span>
+                            </div>
+                        </div>
+                        <!-- Country -->
+                        <div class="form-group">
+                            <label class="col-lg-4 control-label" for="str_country">
+                                Country
+                                <span style="color:#DC3545" aria-hidden="true">(*)</span>
+                                <span class="sr-only">(required)</span>
+                            </label>
+
+                            <div class="col-lg-6">
+                                @Html.TextBoxFor(model => model.str_country, new
+                                {
+                                    @class = "form-control",
+                                    id = "str_country",
+                                    aria_required = "true",
+                                        aria_describedby = "errmsg9",
+                                    autocomplete = "country-name",
+                                    placeholder = "Enter Country",
+                                    maxlength = "35"
+                                })
+                                <span id="errmsg9" class="validation-error" aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <!-- Comments -->
+                        <div class="form-group">
+                            <label class="col-lg-4 control-label" for="str_comment">
+                                Your Comments
+                                <span style="color:#DC3545" aria-hidden="true">(*)</span>
+                                <span class="sr-only">(required)</span>
+                            </label>
+
+                            <div class="col-lg-6">
+                                @Html.TextAreaFor(model => model.str_comment, new
+                                {
+                                    @class = "form-control",
+                                    id = "str_comment",
+                                        aria_required = "true",
+                                    aria_describedby = "errmsg10",
+                                    rows = "4",
+                                    placeholder = "Enter Your Comments",
+                                        maxlength = "150"
+                                })
+                                <span id="errmsg10" class="validation-error" aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <!-- Contact Person -->
+                        <div class="form-group">
+                            <label class="col-lg-4 control-label" for="str_cntactp">
+                                Contact person in HCL
+                            </label>
+
+                            <div class="col-lg-6">
+                                @Html.TextBoxFor(model => model.str_cntactp, new
+                                {
+                                    @class = "form-control",
+                                        id = "str_cntactp",
+                                    aria_describedby = "errmsg11",
+                                    placeholder = "Enter Contact Person in HCL",
+                                    maxlength = "35"
+                                    })
+                                <span id="errmsg11" class="validation-error" aria-live="polite"></span>
+                            </div>
+                        </div>
+
+                        <!-- CAPTCHA -->
+                        <div class="form-group">
+                            <div class="col-lg-6 col-lg-offset-4 hc-captcha">
+                                <label for="answer" class="hc-captcha-question">
+                                    Security question:
+                                    <span> @((HttpContext.Current.Session["query"] ?? "").ToString()) </span> = ?
+                                    <span class="sr-only">
+                                        (enter the correct answer as a number)
+                                    </span>
+                                </label>
+                                <input type="text" id="answer" name="answer" class="form-control" aria-required="true" aria-describedby="errmsg12"
+                                       placeholder="Enter Answer" required autocomplete="off" inputmode="numeric" />
+                                <span id="errmsg12" class="validation-error" aria-live="polite"></span>
+                                <p>
+                                    <a class="hc-captcha-refresh" href="@Url.Action("Feedback")" title="Get a new security question">
+                                        <img alt="Get a new security question" src="/Content/images/recaptcha.png" />
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Buttons -->
+                        <div class="form-group">
+                            <div class="col-lg-7 col-lg-offset-5">
+                                <button type="submit" class="btn btn-primary"> Submit </button>
+                                @Html.ActionLink("Cancel", "Index", "Home", null, new { @class = "btn btn-default" })
+                            </div>
                         </div>
                     </div>
-                    <!-- Buttons -->
-                    <div class="form-group">
-                        <div class="col-lg-7 col-lg-offset-5">
-                            <button type="submit" class="btn btn-primary"> Submit </button>
-                            @Html.ActionLink( "Cancel", "Index", "Home", null, new { @class = "btn btn-default" })
-                        </div>
-                    </div>
-                </div>
-            }
+                }
+            </div>
         </div>
     </div>
+    
 </main>
 
 @if (ViewBag.Message != null)
