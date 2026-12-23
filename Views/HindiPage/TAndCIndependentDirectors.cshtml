@@ -7,36 +7,29 @@
 }
 
 <div id="totalCol">
-<div class="wrap">
-   @Html.Partial("~\\Views\\Shared\\SideBarMenu_InvestorRelations_Hindi.cshtml")
-       
-      <div class="colmidl">
-          <h1 class="titile">स्वतंत्र निदेशकों की नियुक्ति के टी एंड सी</h1>
-    
-        <div id="viewTable">
-        <ul>
-		 
-		  @foreach (var item in Model)
-       {
-           if (item.strHindiFileUpload != null)
-           {           
-           <li><span class="colmidlli"><a href=@item.strHindiFileUpload.Replace("~", "../..") target="_blank" style="color:#916100; font-weight: bold;">  @item.strHindiText</a></span></li>
-           }
-           else
-           {
-                  <li><span class="colmidlli"><a href="#" style="color:#916100; font-weight: bold;">  @item.strHindiText</a></span></li>
-           }
-       }
-	   
-        <li><span class="colmidlli"><a href="@Url.Content("~/Content/PDF/Hindi_Terms_Conditions.pdf")" style="color:#916100; font-weight: bold;" target="_blank">स्वतंत्र निदेशकों की नियुक्ति के नियम और शर्तें</a></span></li>    
-        </ul>
-        
-      
+    <div class="wrap">
+        @Html.Partial("~\\Views\\Shared\\SideBarMenu_InvestorRelations_Hindi.cshtml")
+
+        <div class="colmidl">
+            <h1 class="titile">स्वतंत्र निदेशकों की नियुक्ति के टी एंड सी</h1>
+
+            <div id="viewTable">
+                <ul>
+                    @foreach (var item in Model)
+                    {
+                        if (item.strHindiFileUpload != null)
+                        {
+                            <li><span class="colmidlli"><a href="@item.strHindiFileUpload.Replace("~", "../..")" target="_blank" style="color:#916100; font-weight: bold;">@item.strHindiText</a></span></li>
+                        }
+                        else
+                        {
+                            <li><span class="colmidlli"><a href="#" style="color:#916100; font-weight: bold;">@item.strHindiText</a></span></li>
+                        }
+                    }
+
+                    <li><span class="colmidlli"><a href="@Url.Content("~/Content/PDF/Hindi_Terms_Conditions.pdf")" style="color:#916100; font-weight: bold;" target="_blank">स्वतंत्र निदेशकों की नियुक्ति के नियम और शर्तें</a></span></li>
+                </ul>
+            </div>
         </div>
-        
-        </div>
-        </div>
-        
-        
-        
     </div>
+</div>

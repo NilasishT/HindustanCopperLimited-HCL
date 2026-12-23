@@ -25,17 +25,17 @@
     <div class="wrapper e">
 
         @*<div class="top-head">
-              <div class="container">
-                <div class="pull-left">
-                  <ul class="toplinks">
-                    <li><a href="#" target="#" style="color:#C6C6C6;">community_hcl@hindustancopper.com</a></li>
-                    <li> | </li>
-                    <li>(+91) (33) 2283 2226/2529/2952</li>
-                  </ul>
-                </div>
+          <div class="container">
+            <div class="pull-left">
+              <ul class="toplinks">
+                <li><a href="#" target="#" style="color:#C6C6C6;">community_hcl@hindustancopper.com</a></li>
+                <li> | </li>
+                <li>(+91) (33) 2283 2226/2529/2952</li>
+              </ul>
+            </div>
 
-              </div>
-            </div>*@
+          </div>
+        </div>*@
 
 
         <div class="container">
@@ -49,7 +49,7 @@
                     <div class="page-title">
 
                         <div>
-                           
+
                             <h1>@ViewBag.Title</h1>
 
                         </div>
@@ -59,7 +59,7 @@
                             <ul class="breadcrumb">
                                 <li><a href="@Url.Action("Dashboard", "Admin")" aria-label="Back to Admin Dashboard" title="Back to Admin Dashboard"></a></li>
 
-                                <li><a href="@Url.Action("Index", "Home")" aria-label="Go to Home" title="Go to Home"></a></li>
+                                <li><a href="@Url.Action("Index", "Home")" aria-label="Back to Home" title="Back to Home"></a></li>
                                 @* <li><a href="#">@ViewBag.Title</a></li>*@
 
 
@@ -90,10 +90,21 @@
         </div>
 
         @*    <header class="main-header hidden-print">
-            <a href="#" class="logo"><img src="@Url.Content("~/images/logo2.png")" alt="Hindustan Copper Limited logo" /> </a>
-            </header>*@
-        @RenderBody()
+        <a href="#" class="logo"><img src="@Url.Content("~/images/logo2.png")" alt="Hindustan Copper Limited logo" /> </a>
+        </header>*@
 
+        @*@RenderBody()*@
+
+        @{
+            var bodyHtml = RenderBody().ToHtmlString();
+
+            var processedHtml = DownloadHtmlProcessor.Process(
+                bodyHtml,
+                new HttpContextWrapper(HttpContext.Current)
+            );
+        }
+
+        @Html.Raw(processedHtml)
 
     </div>
 

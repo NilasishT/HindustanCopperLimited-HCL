@@ -156,288 +156,288 @@
         }
     }
 </style>
-
-<div class="row" style="width: 100%">
-    <div class="vigiTop">
-        @*<img src="@Url.Content("~/Content/images/complaintTop.jpg")"/>*@
-        <h1>Lodge Complaint</h1>
+<div class="no-sidebar-content">
+    <div class="row" style="width: 100%">
+        <div class="vigiTop">
+            @*<img src="@Url.Content("~/Content/images/complaintTop.jpg")"/>*@
+            <h1>Lodge Complaint</h1>
+        </div>
     </div>
-</div>
 
-<div class="hgap1">
-    &nbsp;
-</div>
-<div>
-    @using (Html.BeginForm("complaint", "Vigilance", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal" }))
-    {
-        var captchaQuery = (HttpContext.Current.Session["query"] ?? "").ToString();
+    <div class="hgap1">
+        &nbsp;
+    </div>
+    <div>
+        @using (Html.BeginForm("complaint", "Vigilance", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal" }))
+        {
+            var captchaQuery = (HttpContext.Current.Session["query"] ?? "").ToString();
 
-        <div class="container Tablet-container">
-            <div class="row">
-                <div class="col-lg-8 col-md-12 col-sm-12">
-                    @Html.Hidden("HidFile")
+            <div class="container Tablet-container">
+                <div class="row">
+                    <div class="col-lg-8 col-md-12 col-sm-12 w-100-rwd">
+                        @Html.Hidden("HidFile")
 
-                    <p><strong>Complainant Details</strong> &ndash; <span class="mandatory"><strong>(*) Fields are Mandatory</strong></span></p>
+                        <p><strong>Complainant Details</strong> &ndash; <span class="mandatory"><strong>(*) Fields are Mandatory</strong></span></p>
 
-                    <div class="hc-form-grid">
+                        <div class="hc-form-grid">
 
-                        <div class="hc-field">
-                            <label for="vchComplainer">Name <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            @Html.TextBoxFor(model => model.vchComplainer, new { aria_required = "true", placeholder = "Enter Your Name", aria_describedby = "R1", autocomplete = "name" })
-                            <span class="alert" id="R1" role="alert" style="display: none">Please Enter Your First Name </span>
-                        </div>
+                            <div class="hc-field">
+                                <label for="vchComplainer">Name <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+                                @Html.TextBoxFor(model => model.vchComplainer, new { aria_required = "true", placeholder = "Enter Your Name", aria_describedby = "R1", autocomplete = "name" })
+                                <span class="alert" id="R1" role="alert" style="display: none">Please Enter Your First Name </span>
+                            </div>
 
-                        <div class="hc-field">
-                            <label for="vchEmail">Email ID <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            @Html.TextBoxFor(model => model.vchEmail, new { aria_required = "true", placeholder = "Enter Email ID", autocomplete = "email", inputmode = "email" })
-                            @* <input name="txtEmail" maxlength="50" id="txtEmail" class="textbox" style="width: 165px;"
-                                type="text"/>*@
-                        </div>
+                            <div class="hc-field">
+                                <label for="vchEmail">Email ID <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+                                @Html.TextBoxFor(model => model.vchEmail, new { aria_required = "true", placeholder = "Enter Email ID", autocomplete = "email", inputmode = "email" })
+                                @* <input name="txtEmail" maxlength="50" id="txtEmail" class="textbox" style="width: 165px;"
+                                    type="text"/>*@
+                            </div>
 
-                        <div class="hc-field">
-                            <label for="vchContactNo">Mobile No. (Enter 10 Digit No) <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            @Html.TextBoxFor(model => model.vchContactNo, new { aria_required = "true", placeholder = "Enter Mobile No.", autocomplete = "tel-national", inputmode = "numeric" })
-                            @*<input name="txtConNo" maxlength="10" id="txtConNo" class="textbox" style="width: 165px;"
-                                type="text">*@
-                        </div>
+                            <div class="hc-field">
+                                <label for="vchContactNo">Mobile No. (Enter 10 Digit No) <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+                                @Html.TextBoxFor(model => model.vchContactNo, new { aria_required = "true", placeholder = "Enter Mobile No.", autocomplete = "tel-national", inputmode = "numeric" })
+                                @*<input name="txtConNo" maxlength="10" id="txtConNo" class="textbox" style="width: 165px;"
+                                    type="text">*@
+                            </div>
 
-                        <div class="hc-field">
-                            <label for="dtmDob">Date of Birth <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            @Html.TextBoxFor(model => model.dtmDob, new { @class = "date", placeholder = "Enter Date of Birth", aria_required = "true", autocomplete = "bday" })
-                            @*<input name="txtDOB" maxlength="100" id="txtDOB" class ="date" style="width: 165px;" type="text"/>*@
-                        </div>
+                            <div class="hc-field">
+                                <label for="dtmDob">Date of Birth <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+                                @Html.TextBoxFor(model => model.dtmDob, new { @class = "date", placeholder = "Enter Date of Birth", aria_required = "true", autocomplete = "bday" })
+                                @*<input name="txtDOB" maxlength="100" id="txtDOB" class ="date" style="width: 165px;" type="text"/>*@
+                            </div>
 
-                        <div class="hc-field">
-                            <label for="vchComplainerAddress">Address <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            @Html.TextAreaFor(model => model.vchComplainerAddress, htmlAttributes: new { aria_required = "true", placeholder = "Enter Address", autocomplete = "street-address" })
+                            <div class="hc-field">
+                                <label for="vchComplainerAddress">Address <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+                                @Html.TextAreaFor(model => model.vchComplainerAddress, htmlAttributes: new { aria_required = "true", placeholder = "Enter Address", autocomplete = "street-address" })
 
-                            @* <textarea name="txtAddress" rows="2" cols="20" id="txtAddress" class="textbox" style="width: 165px;"></textarea>
-                                <span class="alert" id="R2" style="display: none">Please Enter Your Last Name </span>*@
-                        </div>
+                                @* <textarea name="txtAddress" rows="2" cols="20" id="txtAddress" class="textbox" style="width: 165px;"></textarea>
+                                    <span class="alert" id="R2" style="display: none">Please Enter Your Last Name </span>*@
+                            </div>
 
-                        <div class="hc-field">
-                            <label for="vchCity">City <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            @Html.TextBoxFor(model => model.vchCity, new { aria_required = "true", placeholder = "Enter City", autocomplete = "address-level2" })
-                            @* <input name="txtCity" maxlength="100" id="txtCity" class="textbox" style="width: 165px;"
-                                type="text">*@
-                        </div>
+                            <div class="hc-field">
+                                <label for="vchCity">City <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+                                @Html.TextBoxFor(model => model.vchCity, new { aria_required = "true", placeholder = "Enter City", autocomplete = "address-level2" })
+                                @* <input name="txtCity" maxlength="100" id="txtCity" class="textbox" style="width: 165px;"
+                                    type="text">*@
+                            </div>
 
-                        <div class="hc-field">
-                            <label for="vchPin">Pin No <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            @Html.TextBoxFor(model => model.vchPin, new { aria_required = "true", placeholder = "Enter Pin No", autocomplete = "postal-code", inputmode = "numeric" })
-                            @* <input name="txtPin" maxlength="7" id="txtPin" class="textbox" style="width: 165px;"
-                                type="text">*@
-                        </div>
+                            <div class="hc-field">
+                                <label for="vchPin">Pin No <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+                                @Html.TextBoxFor(model => model.vchPin, new { aria_required = "true", placeholder = "Enter Pin No", autocomplete = "postal-code", inputmode = "numeric" })
+                                @* <input name="txtPin" maxlength="7" id="txtPin" class="textbox" style="width: 165px;"
+                                    type="text">*@
+                            </div>
 
-                        <fieldset class="hc-field">
-                            <legend>Phone</legend>
-                            <div class="hc-phone-row">
-                                <div>
-                                    <label for="vchStdCode">STD Code</label>
-                                    @Html.TextBoxFor(model => model.vchStdCode, new { inputmode = "numeric",placeholder = "Enter STD Code" })
+                            <fieldset class="hc-field">
+                                <legend>Phone</legend>
+                                <div class="hc-phone-row">
+                                    <div>
+                                        <label for="vchStdCode">STD Code</label>
+                                        @Html.TextBoxFor(model => model.vchStdCode, new { inputmode = "numeric", placeholder = "Enter STD Code" })
+                                    </div>
+                                    <div>
+                                        <label for="vchLPhoneNo">Phone No</label>
+                                        @Html.TextBoxFor(model => model.vchLPhoneNo, new { inputmode = "numeric", placeholder = "Enter Phone No", autocomplete = "tel-national" })
+                                        @*<input name="txtLphoneNo" maxlength="10" id="txtLphoneNo" class="textbox" style="width: 165px;"
+                                            type="text">*@
+                                    </div>
                                 </div>
-                                <div>
-                                    <label for="vchLPhoneNo">Phone No</label>
-                                    @Html.TextBoxFor(model => model.vchLPhoneNo, new { inputmode = "numeric", placeholder = "Enter Phone No", autocomplete = "tel-national" })
-                                    @*<input name="txtLphoneNo" maxlength="10" id="txtLphoneNo" class="textbox" style="width: 165px;"
-                                        type="text">*@
+                            </fieldset>
+
+                            <div class="hc-field">
+                                <label for="vchComplainType">Complaint Type <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+                                <select name="vchComplainType" id="vchComplainType" aria-required="true">
+                                    <option value="0">--Select Complaint Type --</option>
+                                    <option value="Contract-Labour">Contract-Labour</option>
+                                    <option value="Disproportionate Assets-Income">Disproportionate Assets-Income</option>
+                                    <option value="HRD-Administration">HRD-Administration</option>
+                                    <option value="HRD-Promotion">HRD-Promotion </option>
+                                    <option value="HRD-Recruitment">HRD-Recruitment</option>
+                                    <option value="Others">Others</option>
+                                    <option value="Procurement">Procurement</option>
+                                    <option value="Project Implementation">Project Implementation</option>
+                                    <option value="Supply-Sale">Supply-Sale</option>
+                                </select>
+                            </div>
+
+                            <div class="hc-field">
+                                <label for="vchLocation">Grievance Location <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+                                <select name="vchLocation" id="vchLocation" class="textbox" aria-required="true">
+                                    <option value="0">--Select Grievance Location --</option>
+                                    <option value="Bangalore Office">Bangalore Office</option>
+                                    <option value="Corporate Office">Corporate Office </option>
+                                    <option value="Delhi Office">Coordination Office - New Delhi</option>
+                                    <option value="ICC">ICC</option>
+                                    <option value="KCC">KCC</option>
+                                    <option value="KCM">KCM </option>
+                                    <option value="MCP">MCP</option>
+                                    <option value="TCP">TCP</option>
+                                </select>
+                            </div>
+
+                            <div class="hc-field">
+                                <!--Code Commented by Jyoti on 18 Jan 2010 to make Complain Against Drop down-->
+                                <!--<td class="smltxt">Complaint Against <span class="mandatory">*</span> </td>
+                                <td><input name="txtCompAgnstOff" type="text" maxlength="50" id="txtCompAgnstOff" class="textbox" /></td>-->
+                                <label for="vchCompAgainstOff">Complaint Against <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+                                <select name="vchCompAgainstOff" id="vchCompAgainstOff" aria-required="true">
+                                    <option selected="selected" value="0">--Select--</option>
+                                    <option value="Individual">Individual</option>
+                                    <option value="Department">Department</option>
+                                    <option value="Contractor/Firm">Contractor/Firm</option>
+                                </select>
+                                <div id="tdDesigdet" style="display: none;">
+                                    <label for="txtDesig" class="sr-only">Designation</label>
+                                    <input name="txtDesig" maxlength="50" id="txtDesig" class="textbox" type="text" placeholder="Enter Designation">
                                 </div>
                             </div>
-                        </fieldset>
 
-                        <div class="hc-field">
-                            <label for="vchComplainType">Complaint Type <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            <select name="vchComplainType" id="vchComplainType" aria-required="true">
-                                <option value="0">--Select Complaint Type --</option>
-                                <option value="Contract-Labour">Contract-Labour</option>
-                                <option value="Disproportionate Assets-Income">Disproportionate Assets-Income</option>
-                                <option value="HRD-Administration">HRD-Administration</option>
-                                <option value="HRD-Promotion">HRD-Promotion </option>
-                                <option value="HRD-Recruitment">HRD-Recruitment</option>
-                                <option value="Others">Others</option>
-                                <option value="Procurement">Procurement</option>
-                                <option value="Project Implementation">Project Implementation</option>
-                                <option value="Supply-Sale">Supply-Sale</option>
-                            </select>
-                        </div>
-
-                        <div class="hc-field">
-                            <label for="vchLocation">Grievance Location <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            <select name="vchLocation" id="vchLocation" class="textbox" aria-required="true">
-                                <option value="0">--Select Grievance Location --</option>
-                                <option value="Bangalore Office">Bangalore Office</option>
-                                <option value="Corporate Office">Corporate Office </option>
-                                <option value="Delhi Office">Coordination Office - New Delhi</option>
-                                <option value="ICC">ICC</option>
-                                <option value="KCC">KCC</option>
-                                <option value="KCM">KCM </option>
-                                <option value="MCP">MCP</option>
-                                <option value="TCP">TCP</option>
-                            </select>
-                        </div>
-
-                        <div class="hc-field">
-                            <!--Code Commented by Jyoti on 18 Jan 2010 to make Complain Against Drop down-->
-                            <!--<td class="smltxt">Complaint Against <span class="mandatory">*</span> </td>
-                            <td><input name="txtCompAgnstOff" type="text" maxlength="50" id="txtCompAgnstOff" class="textbox" /></td>-->
-                            <label for="vchCompAgainstOff">Complaint Against <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            <select name="vchCompAgainstOff" id="vchCompAgainstOff" aria-required="true">
-                                <option selected="selected" value="0">--Select--</option>
-                                <option value="Individual">Individual</option>
-                                <option value="Department">Department</option>
-                                <option value="Contractor/Firm">Contractor/Firm</option>
-                            </select>
-                            <div id="tdDesigdet" style="display: none;">
-                                <label for="txtDesig" class="sr-only">Designation</label>
-                                <input name="txtDesig" maxlength="50" id="txtDesig" class="textbox" type="text" placeholder="Enter Designation">
+                            <div class="hc-field">
+                                <label for="vchFileName">Upload Document</label>
+                                <input type="file" name="vchFileName" id="vchFileName" />
+                                @* @if (Model.vchFileName != null)
+                                    {
+                                        <a href=@Model.vchFileName.Replace("~", "../..") target="_blank" id="strConstitutionofthefirmview">View</a>
+                                    }*@
+                                @*<input name="FileUpload1" id="FileUpload1" class="textbox" maxlength="10" type="file">*@
                             </div>
-                        </div>
 
-                        <div class="hc-field">
-                            <label for="vchFileName">Upload Document</label>
-                            <input type="file" name="vchFileName" id="vchFileName" />
-                            @* @if (Model.vchFileName != null)
-                                {
-                                    <a href=@Model.vchFileName.Replace("~", "../..") target="_blank" id="strConstitutionofthefirmview">View</a>
-                                }*@
-                            @*<input name="FileUpload1" id="FileUpload1" class="textbox" maxlength="10" type="file">*@
-                        </div>
+                            <div class="hc-field hc-full">
+                                <label for="vchComplainDetails">Complaint Details <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+                                @Html.TextAreaFor(model => model.vchComplainDetails, new { aria_required = "true", placeholder = "Enter Complaint Details " })
+                                @* <textarea name="txtCompDetails" rows="2" cols="20" id="txtCompDetails" class="textbox"
+                                    style="width: 190px;"></textarea>*@
+                            </div>
 
-                        <div class="hc-field hc-full">
-                            <label for="vchComplainDetails">Complaint Details <span class="mandatory" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-                            @Html.TextAreaFor(model => model.vchComplainDetails, new { aria_required = "true", placeholder = "Enter Complaint Details " })
-                            @* <textarea name="txtCompDetails" rows="2" cols="20" id="txtCompDetails" class="textbox"
-                                style="width: 190px;"></textarea>*@
-                        </div>
+                            <div class="hc-field hc-full">
+                                <label for="answer" class="hc-captcha-question">
+                                    Security question: <span>@captchaQuery</span> = ? <span class="sr-only">(enter the correct answer as a number)</span>
+                                </label>
+                                <input type="text" placeholder="Enter Answer" name="answer" id="answer" class="form-control" required aria-required="true" autocomplete="off" inputmode="numeric">
+                                <p>
+                                    <a class="hc-captcha-refresh" href="@Url.Action("complaint")" title="Get a new security question">
+                                        <img src="/Content/images/recaptcha.png" alt="Get a new security question" />
+                                    </a>
+                                </p>
+                            </div>
 
-                        <div class="hc-field hc-full hc-captcha">
-                            <label for="answer" class="hc-captcha-question">
-                                Security question: <span>@captchaQuery</span> = ? <span class="sr-only">(enter the correct answer as a number)</span>
-                            </label>
-                            <input type="text" placeholder="Enter Answer" name="answer" id="answer" class="form-control" required aria-required="true" autocomplete="off" inputmode="numeric">
-                            <p>
-                                <a class="hc-captcha-refresh" href="@Url.Action("complaint")" title="Get a new security question">
-                                    <img src="/Content/images/recaptcha.png" alt="Get a new security question" />
-                                </a>
-                            </p>
-                        </div>
+                            <div class="hc-full hc-submit">
+                                <input name="btnSubmit" value="Submit" id="btnSubmit" class="btn btn-primary" onclick="return error()" type="submit">
+                            </div>
 
-                        <div class="hc-full hc-submit">
-                            <input name="btnSubmit" value="Submit" id="btnSubmit" class="btn btn-primary" onclick="return error()" type="submit">
                         </div>
-
                     </div>
-                </div>
 
-                <div class="col-lg-4 col-md-12 col-sm-12">
-                    <div class="aboutus_area wow fadeInLeft wow fadeInUp">
-                        <div class="vigiLeft" style="overflow: auto; height: 400px; padding: 15px;" role="region" aria-labelledby="guidelinesHeading" tabindex="0">
-                            <div class="vigiLeftHeader">
-                                <h2 id="guidelinesHeading" style="margin: 0; font: inherit; font-size: 24px; margin-bottom: 10px;">
-                                    <span class="vigiLeftHeaderText" style="color: #ffffff; font-size: 24px;">Guidelines for Loading Complaint</span>
-                                </h2>
-                            </div>
-                            @*<ul class="vigiTopUl">
-                                    <li>Complaint should be specific with relevant details like Tender/ Supply / Order/Work
-                                        Order no. and date etc. in case of complaint related to Tenders. In case of complaint
-                                        related approval of Mining Plan / Scheme of Mining the Mining Pln ID no. should
-                                        be mentioned.</li>
-                                    <li>Correct name and address are mandatory for processing the Complaint.</li>
-                                    <li>No correspondence shall be entertained on the subject after lodging the complaint.</li>
-                                    <li>In case it is found that complaint was false and harassment of officials has been
-                                        caused, action may be taken against the complainant.</li>
-                                    <li>The Complaint having vigilance angle shall only be examined. The vigilance angle
-                                        comprises of misuse of official position, demand and acceptance of illegal gratification,
-                                        cases of misappropriation / forgery or cheating, gross and willful negligence, blatant
-                                        violation of laid down systems and procedures, reckless exercise of discreation,
-                                        delay in processing the cases, etc.<br />
-                                        &nbsp;</li>
-                                </ul>*@
-                            <div>
-                                <h3 class="vigiLeftHeaderText hc-side-heading">Lodging Complaint Through Letter/E-Mail/Portal</h3>
-                            </div>
-                            <ul class="vigiTopUl">
-                                <li>
-                                    By addressing the letter/e-mail directly to the CVO, HCL along with specific facts of the matter relating to corruption. The details of the e-mail Id. is given below. Complaints sent on e-mail/Portal should contain complete postal address of the sender (with a valid mobile / telephone number, if any) to ascertain genuineness of the complainant. Complaints sent on e-Mail or in Portal, received without this information will be treated as anonymous / pseudonymous and filed.
-                                </li>
-                            </ul>
-
-                            <div>
-                                <h3 class="vigiLeftHeaderText hc-side-heading">Lodging Complaint Through Post/Drop-Box</h3>
-                            </div>
-                            <ul class="vigiTopUl">
-                                <li>
-                                    The complaint can also be raised by addressing the letter of complaint
-                                    along with supportive documents to CVO, HCL. The complaint may be
-                                    addressed to<br />
-                                    Chief Vigilance Officer, TAMRA Bhawan, 1, Ashutosh Chowdhury<br />
-                                    Avenue, Kolkata State: West Bengal<br />
-                                    Pin-700019,  Phone no. :  033-2202 1009.
-                                </li>
-                                <li>
-                                    The complaint can also be raised by dropping the complaint along
-                                    with the supportive documents in the drop box present at the
-                                    premises of HCL corporate office.
-                                </li>
-                                <li>
-                                    By addressing the letter directly to the Vigilance Departments at
-                                    Khetri Copper Complex, Khetrinagar (Rajasthan), Malanjhkhand
-                                    Copper project Malanjkhand (Madhya Pradesh), Indian Copper
-                                    complex, Ghatshila (Jharkhand) and Taloja Copper project, Taloja
-                                    (Maharashtra
-                                </li>
-
-
-                            </ul>
-                            <div>
-                                <h3 class="vigiLeftHeaderText hc-side-heading">Lodging Complaint Through Online</h3>
-                            </div>
-                            <ul class="vigiTopUl">
-                                <li>
-                                    Complainant can lodge complaint online using the provided link
-                                    (https://www.hindustancopper.com/Vigilance/complaint). The details of the email ID is given below. Complaints sent on email should contain complete postal address of the sender (with a valid mobile / telephone number, if any) to ascertain genuineness of the complainant.
-                                </li>
-                            </ul>
-
-                            <div>
-                                <h3 class="vigiLeftHeaderText hc-side-heading">Lodging complaint under PIDPI Resolution</h3>
-                            </div>
-                            <ul class="vigiTopUl">
-                                <li>
-                                    Citizens can lodge a complaint or provide information in the form of PIDPI/
-                                    Whistle Blower mechanism by superscribing on the complaint letter of the
-                                    envelope “Complaint under The Public Interest Disclosure” without being
-                                    worried of any harassment. Under this mechanism, the identity of the
-                                    complainant or informer is kept confidential.
-                                </li>
-                            </ul>
-
-                            <div>
-                                <div class="vigiLeftHeaderText" style="font-size:12px;margin: 0px 0px 0px 5px ">
-                                    <h3 class="hc-side-heading">How and where to complain :</h3>  The complaint may be addressed to:
+                    <div class="col-lg-4 col-md-12 col-sm-12 w-100-rwd">
+                        <div class="aboutus_area wow fadeInLeft wow fadeInUp">
+                            <div class="vigiLeft" style="overflow: auto; height: 400px; padding: 15px;" role="region" aria-labelledby="guidelinesHeading" tabindex="0">
+                                <div class="vigiLeftHeader">
+                                    <h2 id="guidelinesHeading" style="margin: 0; font: inherit; font-size: 24px; margin-bottom: 10px;">
+                                        <span class="vigiLeftHeaderText" style="color: #ffffff; font-size: 24px;">Guidelines for Loading Complaint</span>
+                                    </h2>
                                 </div>
+                                @*<ul class="vigiTopUl">
+                                        <li>Complaint should be specific with relevant details like Tender/ Supply / Order/Work
+                                            Order no. and date etc. in case of complaint related to Tenders. In case of complaint
+                                            related approval of Mining Plan / Scheme of Mining the Mining Pln ID no. should
+                                            be mentioned.</li>
+                                        <li>Correct name and address are mandatory for processing the Complaint.</li>
+                                        <li>No correspondence shall be entertained on the subject after lodging the complaint.</li>
+                                        <li>In case it is found that complaint was false and harassment of officials has been
+                                            caused, action may be taken against the complainant.</li>
+                                        <li>The Complaint having vigilance angle shall only be examined. The vigilance angle
+                                            comprises of misuse of official position, demand and acceptance of illegal gratification,
+                                            cases of misappropriation / forgery or cheating, gross and willful negligence, blatant
+                                            violation of laid down systems and procedures, reckless exercise of discreation,
+                                            delay in processing the cases, etc.<br />
+                                            &nbsp;</li>
+                                    </ul>*@
+                                <div>
+                                    <h3 class="vigiLeftHeaderText hc-side-heading">Lodging Complaint Through Letter/E-Mail/Portal</h3>
+                                </div>
+                                <ul class="vigiTopUl">
+                                    <li>
+                                        By addressing the letter/e-mail directly to the CVO, HCL along with specific facts of the matter relating to corruption. The details of the e-mail Id. is given below. Complaints sent on e-mail/Portal should contain complete postal address of the sender (with a valid mobile / telephone number, if any) to ascertain genuineness of the complainant. Complaints sent on e-Mail or in Portal, received without this information will be treated as anonymous / pseudonymous and filed.
+                                    </li>
+                                </ul>
+
+                                <div>
+                                    <h3 class="vigiLeftHeaderText hc-side-heading">Lodging Complaint Through Post/Drop-Box</h3>
+                                </div>
+                                <ul class="vigiTopUl">
+                                    <li>
+                                        The complaint can also be raised by addressing the letter of complaint
+                                        along with supportive documents to CVO, HCL. The complaint may be
+                                        addressed to<br />
+                                        Chief Vigilance Officer, TAMRA Bhawan, 1, Ashutosh Chowdhury<br />
+                                        Avenue, Kolkata State: West Bengal<br />
+                                        Pin-700019,  Phone no. :  033-2202 1009.
+                                    </li>
+                                    <li>
+                                        The complaint can also be raised by dropping the complaint along
+                                        with the supportive documents in the drop box present at the
+                                        premises of HCL corporate office.
+                                    </li>
+                                    <li>
+                                        By addressing the letter directly to the Vigilance Departments at
+                                        Khetri Copper Complex, Khetrinagar (Rajasthan), Malanjhkhand
+                                        Copper project Malanjkhand (Madhya Pradesh), Indian Copper
+                                        complex, Ghatshila (Jharkhand) and Taloja Copper project, Taloja
+                                        (Maharashtra
+                                    </li>
+
+
+                                </ul>
+                                <div>
+                                    <h3 class="vigiLeftHeaderText hc-side-heading">Lodging Complaint Through Online</h3>
+                                </div>
+                                <ul class="vigiTopUl">
+                                    <li>
+                                        Complainant can lodge complaint online using the provided link
+                                        (https://www.hindustancopper.com/Vigilance/complaint). The details of the email ID is given below. Complaints sent on email should contain complete postal address of the sender (with a valid mobile / telephone number, if any) to ascertain genuineness of the complainant.
+                                    </li>
+                                </ul>
+
+                                <div>
+                                    <h3 class="vigiLeftHeaderText hc-side-heading">Lodging complaint under PIDPI Resolution</h3>
+                                </div>
+                                <ul class="vigiTopUl">
+                                    <li>
+                                        Citizens can lodge a complaint or provide information in the form of PIDPI/
+                                        Whistle Blower mechanism by superscribing on the complaint letter of the
+                                        envelope “Complaint under The Public Interest Disclosure” without being
+                                        worried of any harassment. Under this mechanism, the identity of the
+                                        complainant or informer is kept confidential.
+                                    </li>
+                                </ul>
+
+                                <div>
+                                    <div class="vigiLeftHeaderText" style="font-size:12px;margin: 0px 0px 0px 5px ">
+                                        <h3 class="hc-side-heading">How and where to complain :</h3>  The complaint may be addressed to:
+                                    </div>
+                                </div>
+                                <ul class="vigiTopUl">
+                                    <li>
+                                        The Secretary<br />
+                                        Central Vigilance commission<br />
+                                        Satarkta Bhawan, Block-A<br />
+                                        GPO Complex, INA<br />
+                                        New Delhi<br />
+                                        110-023
+                                    </li>
+                                </ul>
                             </div>
-                            <ul class="vigiTopUl">
-                                <li>
-                                    The Secretary<br />
-                                    Central Vigilance commission<br />
-                                    Satarkta Bhawan, Block-A<br />
-                                    GPO Complex, INA<br />
-                                    New Delhi<br />
-                                    110-023
-                                </li>
-                            </ul>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <!--end container-->
+            <!--end container-->
 
-    }
+        }
+    </div>
+
 </div>
-
-
 
 @if (ViewBag.Message != null)
 {

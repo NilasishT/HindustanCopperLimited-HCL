@@ -54,41 +54,57 @@
 
 <main role="main" style=" margin: 0 auto;">
 
-    <div id="runningText" class="notice-marquee">
+    <section class="hcl-toolbar">
 
-        <div class="notice-marquee-content">
+        <div class="clear"></div>
 
-            <a href="https://hindustancopper.com/Content/Admin/AnnouncementFiles/2980a3ae-6773-4d9a-bbe6-b59e8c9d607d.pdf"
-               target="_blank"
-               rel="noopener noreferrer">
-                Notice Regarding Fraudulent Recruitment
-            </a>
+        <div class="hcl-news-wrapper hcl_news_wrap_adjust hcl_news_wrap_adjust_career" style="padding: 0; border-radius: 14px;">
+            <div class="marquee-with-options hcl-news-ticker hcl_news_ticker_carrer">
 
-            <span class="notice-gap"></span>
+                @*---  Marquee old code -- start ===*@
 
-            <a href="https://hindustancopper.com/Content/Admin/AnnouncementFiles/Result Notice.pdf"
-               target="_blank"
-               rel="noopener noreferrer">
-                Declaration of Result of Written Test for Supervisory (E0 Grade) Posts.
-            </a>
+                <div id="runningText" class="notice-marquee notice_Marquee_Adjust">
+                    <div class="notice-marquee-content">
+                        <a href="https://hindustancopper.com/Content/Admin/AnnouncementFiles/2980a3ae-6773-4d9a-bbe6-b59e8c9d607d.pdf" lang="en"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Notice Regarding Fraudulent Recruitment
+                        </a>
+                        <span class="notice-gap"></span>
+                        <a href="https://hindustancopper.com/Content/Admin/AnnouncementFiles/Result Notice.pdf" lang="en"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Declaration of Result of Written Test for Supervisory (E0 Grade) Posts.
+                        </a>
+                        <span class="notice-gap"></span>
+                        <a href="https://hindustancopper.com/Content/Admin/AnnouncementFiles/fixed tenure basis.pdf" lang="en"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Notice regarding Recruitment Notification for appointment on Fixed Tenure Basis
+                        </a>
+                    </div>
+                </div>
 
-            <span class="notice-gap"></span>
+                <button type="button"
+                        id="noticeMarqueeToggle"
+                        class="hcl-news-toggle hclNewsToggleButton_carrer"
+                        aria-label="Pause notice marquee"
+                        aria-pressed="false"
+                        title="Pause notice marquee">
+                    <span class="ticker-pause-icon" aria-hidden="true"></span>
+                </button>
 
-            <a href="https://hindustancopper.com/Content/Admin/AnnouncementFiles/fixed tenure basis.pdf"
-               target="_blank"
-               rel="noopener noreferrer">
-                Notice regarding Recruitment Notification for appointment on Fixed Tenure Basis
-            </a>
+                @*---  Marquee old code -- end ===*@
 
+            </div>
         </div>
-
-    </div>
+    </section>
 
 
     <style>
 
         .notice-marquee {
-            width: 100%;
+            width: 100% !important;
             overflow: hidden;
             white-space: nowrap;
             margin-top: 20px;
@@ -104,6 +120,7 @@
             .notice-marquee-content a {
                 color: #150202;
                 text-decoration: none;
+                padding: 0 6px;
             }
 
                 .notice-marquee-content a:hover {
@@ -161,6 +178,53 @@
                 width: 30px;
             }
         }
+
+
+        .hcl-news-wrapper {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            overflow: hidden;
+            /*                        margin-top: 20px;*/
+            background: #FFFFFF;
+            /* border: 1px solid #DDA73A; */
+            border: 1px solid var(--dbim-primary-darkest);
+            border-radius: 4px;
+            box-shadow: none;
+        }
+
+        .hcl_news_wrap_adjust_career {
+            position: relative;
+            padding: 14px;
+        }
+
+        .hclNewsToggleButton_carrer {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-left: 1px solid #DDA73A;
+            /*                        border-radius: 0 14px 14px 0 !important;*/
+            background: #916100;
+            color: #FFFFFF;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hcl_news_ticker_carrer {
+            display: flex;
+            flex-direction: row;
+            /*                        border-radius: 14px !important;*/
+            border-radius: 0px !important;
+            box-shadow: none !important;
+        }
+
+        .notice_Marquee_Adjust {
+            box-shadow: none !important;
+            border-radius: 14px !important;
+        }
     </style>
 
     @*==== Accessible Marquee Replacement -- End ====*@
@@ -177,15 +241,14 @@
 
             <!--<div class="pull-right nav">
                 <ul class="login-srch-box">-->
+            @* <li><a href="@Url.Content("~/Content/How to Apply-Apprentices.pdf?a=10")" title="login" class="newButton" style="width:300px;" target="_blank">How to Fill the Online Application Form</a> </li>*@
 
-                    @* <li><a href="@Url.Content("~/Content/How to Apply-Apprentices.pdf?a=10")" title="login" class="newButton" style="width:300px;" target="_blank">How to Fill the Online Application Form</a> </li>*@
+            @*<li><a href="@Url.Content("~/Content/HowToApply-GET-2022.pdf?a=10")" title="login" class="newButton" style="width:300px;" target="_blank">How to Fill GET Online Application Form</a> </li>*@
+            @*<li><a href="@Url.Content("~/Content/How To Apply document(REC).pdf")" title="login" class="newButton" style="width:400px;" target="_blank">How to Fill Online Form : Advertisement No.HCL/KCC/HR/Rectt/22/01  </a></li>*@
 
-                    @*<li><a href="@Url.Content("~/Content/HowToApply-GET-2022.pdf?a=10")" title="login" class="newButton" style="width:300px;" target="_blank">How to Fill GET Online Application Form</a> </li>*@
-                    @*<li><a href="@Url.Content("~/Content/How To Apply document(REC).pdf")" title="login" class="newButton" style="width:400px;" target="_blank">How to Fill Online Form : Advertisement No.HCL/KCC/HR/Rectt/22/01  </a></li>*@
+            @*<li><a href="@Url.Content("~/Content/HowToApply10.10.2024.pdf")" title="login" class="newButton" style="width:400px;" target="_blank">How to Fill Online Form : Advt. No.: Estt./1/2023/2024-25</a></li>*@
 
-                    @*<li><a href="@Url.Content("~/Content/HowToApply10.10.2024.pdf")" title="login" class="newButton" style="width:400px;" target="_blank">How to Fill Online Form : Advt. No.: Estt./1/2023/2024-25</a></li>*@
-
-                <!--</ul>
+            <!--</ul>
             </div>-->
 
             <div class="col-lg-12">
@@ -198,19 +261,20 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="card">
-                                            <div class="card-body card--body">
+                                            <div class="card-body card--body career-table-responsive">
                                                 <table id="example" class="table table-hover table-bordered">
+                                                    <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">कैरियर: रोज़गार विज्ञापनों की सूची</caption>
                                                     <thead>
                                                         <tr style="background-color: #916100; color: #fff;">
 
                                                             <!-- <td style="visibility:hidden"></td> -->
-                                                            <th class="sorting_desc" tabindex="0" aria-sort="descending" style="width:17%">सलाह संख्या</th>
-                                                            <th class="sorting_desc" tabindex="0" aria-sort="descending" style="width:35%">विवरण</th>
-                                                            <th class="sorting_desc" tabindex="0" aria-sort="descending" style="width:13%">आरंभ करने की तिथि</th>
-                                                            <th class="sorting_desc" tabindex="0" aria-sort="descending" style="width:13%">अंतिम तिथि</th>
-                                                            <th class="sorting_desc" tabindex="0" aria-sort="descending" style="width:10%;text-align:center">विज्ञापन देखें</th>
-                                                            <th class="sorting_desc" tabindex="0" aria-sort="descending" style="width:12%;text-align:center">आवेदन का तरीका</th>
-                                                            <th class="sorting_desc" tabindex="0" aria-sort="descending"></th>
+                                                            <th scope="col" class="sorting_desc" tabindex="0" aria-sort="descending" style="width:17%">सलाह संख्या</th>
+                                                            <th scope="col" class="sorting_desc" tabindex="0" aria-sort="descending" style="width:35%">विवरण</th>
+                                                            <th scope="col" class="sorting_desc" tabindex="0" aria-sort="descending" style="width:13%">आरंभ करने की तिथि</th>
+                                                            <th scope="col" class="sorting_desc" tabindex="0" aria-sort="descending" style="width:13%">अंतिम तिथि</th>
+                                                            <th scope="col" class="sorting_desc" tabindex="0" aria-sort="descending" style="width:10%;text-align:center">विज्ञापन देखें</th>
+                                                            <th scope="col" class="sorting_desc" tabindex="0" aria-sort="descending" style="width:12%;text-align:center">आवेदन का तरीका</th>
+                                                            <th scope="col" class="sorting_desc" tabindex="0" aria-sort="descending"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">स्थिति</span></th>
 
                                                         </tr>
                                                     </thead>
@@ -224,6 +288,7 @@
                                                                 DateTime CloseDate = Convert.ToDateTime(item.dtclosedate);
                                                                 DateTime NewCloseDate = Convert.ToDateTime(Convert.ToDateTime(item.dtclosedate).ToString("yyyy-MM-dd") + " 23:59:00");
                                                                 <tr>
+
                                                                     <!-- <td style="visibility:hidden">@item.Pk_employmentid</td> -->
                                                                     <td>@item.Empnoticeno</td>
                                                                     <td>@item.EmpdetailHindi</td>
@@ -858,7 +923,7 @@
                                                                         @if (current < CloseDate)
                                                                         {
                                                                             @*<img src="@Url.Content("~/Content/img/New.gif")" alt="New">*@
-                                                                            <img src="/Content/icon/NEW.png" alt="New" loading="lazy" decoding="async" class="hcl-news-icon">
+                                                                            <img src="/Content/icon/NEW.png" alt="नया" loading="lazy" decoding="async" class="hcl-news-icon">
                                                                         }
                                                                     </td>
                                                                 </tr>
@@ -890,4 +955,63 @@
                 "order": [[0, "desc"]]
             });
         });
+</script>
+<style>
+    .notice-marquee-content.is-paused {
+        animation-play-state: paused !important;
+    }
+
+    #noticeMarqueeToggle {
+        flex-shrink: 0;
+    }
+</style>
+
+<script>
+  
+
+    (function () {
+
+        $(document)
+            .off('click.hclNoticeMarquee', '#noticeMarqueeToggle')
+            .on('click.hclNoticeMarquee', '#noticeMarqueeToggle', function (e) {
+
+                e.preventDefault();
+                e.stopPropagation();
+
+                var $button = $(this);
+                var $marqueeContent = $('#runningText .notice-marquee-content');
+
+                if (!$marqueeContent.length) {
+                    console.error('Notice marquee content not found.');
+                    return;
+                }
+
+                var isPaused = $marqueeContent.hasClass('is-paused');
+
+                if (!isPaused) {
+
+                    $marqueeContent.addClass('is-paused');
+
+                    $button.addClass('is-playing')
+                        .attr({
+                            'aria-label': 'Play notice marquee',
+                            'title': 'Play notice marquee',
+                            'aria-pressed': 'true'
+                        });
+
+                } else {
+
+                    $marqueeContent.removeClass('is-paused');
+
+                    $button.removeClass('is-playing')
+                        .attr({
+                            'aria-label': 'Pause notice marquee',
+                            'title': 'Pause notice marquee',
+                            'aria-pressed': 'false'
+                        });
+                }
+
+            });
+
+    })();
 </script>

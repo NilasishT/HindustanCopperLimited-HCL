@@ -43,7 +43,7 @@
             {
                 if (!CreateThumbnail(originalFile, thumbFile))
                 {
-                    return originalUrl; 
+                    return originalUrl;
                 }
             }
 
@@ -73,7 +73,7 @@
             using (var thumb = new System.Drawing.Bitmap(ThumbWidth, thumbHeight))
             using (var graphics = System.Drawing.Graphics.FromImage(thumb))
             {
-                graphics.Clear(System.Drawing.Color.White); 
+                graphics.Clear(System.Drawing.Color.White);
                 graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
                 graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
                 graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
@@ -322,8 +322,194 @@
     }
 </style>
 
+
+<style>
+    .ext-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 9999;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 35px;
+    }
+
+        .ext-modal-overlay.is-open {
+            display: flex;
+        }
+
+    .ext-modal-box {
+        background: var(--dbim-bg-page);
+        width: 92%;
+        max-width: 560px;
+        border: 1px solid var(--dbim-gray-01);
+        border-radius: 4px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        padding: 12px 24px 24px;
+        position: relative;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--dbim-bg-surface);
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+    }
+
+        .ext-modal-header h4 {
+            margin: 10px 0 0 0;
+            font-size: 16px !important;
+            font-weight: bold;
+            color: var(--dbim-primary-dark);
+        }
+
+    .ext-modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        margin-top: -6px;
+        margin-right: -12px;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        font-size: 22px !important;
+        line-height: 1;
+        color: var(--dbim-text-body);
+        cursor: pointer;
+        padding: 0;
+    }
+
+        .ext-modal-close:hover {
+            background-color: var(--dbim-primary-lightest);
+            color: var(--dbim-primary-dark);
+        }
+
+        .ext-modal-close:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+
+    .ext-modal-body {
+        font-size: 14px !important;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-proceed {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--dbim-primary-dark);
+        color: var(--dbim-bg-page);
+        border: 1px solid var(--dbim-primary-dark);
+        border-radius: 4px;
+        padding: 0 18px;
+        height: 44px;
+        min-height: 44px;
+        min-width: 44px;
+        font-size: 14px !important;
+        font-weight: bold;
+        line-height: 1;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+        .ext-modal-proceed:hover {
+            background-color: var(--dbim-primary-darkest);
+            border-color: var(--dbim-primary-darkest);
+            color: var(--dbim-bg-page);
+        }
+
+        .ext-modal-proceed:active,
+        .ext-modal-proceed:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+</style>
+
+<style>
+
+    /* Interactive map link */
+    .plant-map-link-section {
+        margin: 15px 0 25px;
+        padding: 15px;
+        background-color: #FFEECC;
+        border-left: 4px solid #916100;
+        border-radius: 4px;
+    }
+
+        .plant-map-link-section p {
+            color: #150202;
+            margin: 0 0 12px;
+        }
+
+    .plant-map-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 16px;
+        background-color: #916100;
+        color: #FFFFFF !important;
+        border: 1px solid #916100;
+        border-radius: 4px;
+        font-weight: bold;
+        text-decoration: none !important;
+    }
+
+        .plant-map-link img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .plant-map-link:hover {
+            background-color: #5D3E00;
+            border-color: #5D3E00;
+            color: #FFFFFF !important;
+        }
+
+        .plant-map-link:focus-visible {
+            outline: 3px solid #0D6EFD;
+            outline-offset: 3px;
+        }
+
+    @@media (max-width: 768px) {
+        .plant-map-link {
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+        }
+    }
+
+</style>
+
 <div class="colmidl plants-page-container">
     <h1 class="titile">Plants and Offices</h1>
+
+    <div class="plant-map-link-section">
+        <p>
+            Explore the geographical locations of Hindustan Copper
+            Limited offices, mines and plants across India.
+        </p>
+
+        <a href="/Page/ContactUs#hclOfficeMap"
+           class="plant-map-link">
+            <img class="dbim-icon" src="/Content/icon/Location.svg"
+                 alt="Location"
+                 aria-hidden="true" />
+            View Office and Project Locations on Interactive Map
+        </a>
+    </div>
 
     <div class="filter-utility-bar" role="region" aria-label="Filters and Sharing">
         <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
@@ -348,15 +534,34 @@
                        onkeyup="filterPlants()"
                        aria-label="Search by plant name" />
             </div>
+            <div>
+                <button type="button" class="btn-share" id="PlantOfficeReset" style="margin-top: 28px;"> Reset Filters</button>
+            </div>
         </div>
 
         <div>
             <span style="display: block; font-weight: bold; margin-right: 5px; font-size: 13px;">Share Page:</span>
-            <a href="https://facebook.com" target="_blank" class="btn-share" rel="noopener" aria-label="Share on Facebook">Facebook</a>
-            <a href="https://twitter.com" target="_blank" class="btn-share" rel="noopener" aria-label="Share on Twitter">Twitter</a>
+            <a href="https://www.facebook.com/hindcopper/" target="_blank" class="btn-share external-alert-link" rel="noopener noreferrer" aria-label="Share on Facebook">Facebook</a>
+            <a href="https://twitter.com/copper_ltd" target="_blank" class="btn-share external-alert-link" rel="noopener noreferrer" aria-label="Share on Twitter">Twitter</a>
             <button onclick="navigator.clipboard.writeText(window.location.href); alert('Page link copied!');" class="btn-share" style="cursor:pointer;" aria-label="Copy link">Copy Link</button>
         </div>
     </div>
+
+    <div id="externalLinkModal" class="ext-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="extModalTitle">
+        <div class="ext-modal-box">
+            <div class="ext-modal-header">
+                <h4 id="extModalTitle">Alert</h4>
+                <button type="button" id="extModalCloseBtn" class="ext-modal-close" aria-label="Close alert">&times;</button>
+            </div>
+            <div class="ext-modal-body">
+                You are being redirected to the external website. Are you sure?
+            </div>
+            <div>
+                <button type="button" id="extModalProceedBtn" class="ext-modal-proceed">Yes, Proceed</button>
+            </div>
+        </div>
+    </div>
+
 
     <div id="viewTable" class="table-responsive-container">
         <table id="plantsDataTable">
@@ -493,33 +698,106 @@
 </div>
 
 <script>
-        function filterPlants() {
-            var dropdown = document.getElementById("stateFilter");
-            var selectedState = dropdown.value.toUpperCase();
+    function filterPlants() {
+        var dropdown = document.getElementById("stateFilter");
+        var selectedState = dropdown.value.toUpperCase();
 
-            var searchInput = document.getElementById("plantSearchInput");
-            var filterText = searchInput.value.toUpperCase();
+        var searchInput = document.getElementById("plantSearchInput");
+        var filterText = searchInput.value.toUpperCase();
 
-            var table = document.getElementById("plantsDataTable");
-            var rows = table.getElementsByClassName("plant-item-row");
+        var table = document.getElementById("plantsDataTable");
+        var rows = table.getElementsByClassName("plant-item-row");
 
-            for (var i = 0; i < rows.length; i++) {
-                var row = rows[i];
-                var rowState = row.getAttribute("data-state") ? row.getAttribute("data-state").toUpperCase() : "";
-                var rowText = row.textContent || row.innerText;
-                var rowTextUpper = rowText.toUpperCase();
+        for (var i = 0; i < rows.length; i++) {
+            var row = rows[i];
+            var rowState = row.getAttribute("data-state") ? row.getAttribute("data-state").toUpperCase() : "";
+            var rowText = row.textContent || row.innerText;
+            var rowTextUpper = rowText.toUpperCase();
 
-                var stateMatches = (selectedState === "ALL" || rowState === selectedState);
-                var textMatches = (rowTextUpper.indexOf(filterText) > -1);
+            var stateMatches = (selectedState === "ALL" || rowState === selectedState);
+            var textMatches = (rowTextUpper.indexOf(filterText) > -1);
 
-                if (stateMatches && textMatches) {
-                    row.style.display = "";
-                } else {
-                    row.style.display = "none";
-                }
+            if (stateMatches && textMatches) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
             }
         }
+    }
 </script>
+<script>
+    document.getElementById('PlantOfficeReset').addEventListener('click', function () {
+        var stateFilter = document.getElementById('stateFilter');
+        var searchInput = document.getElementById('plantSearchInput');
+
+        if (stateFilter) {
+            stateFilter.value = 'ALL';
+        }
+        if (searchInput) {
+            searchInput.value = '';
+        }
+        if (typeof filterPlants === 'function') {
+            filterPlants();
+        }
+    });
+</script>
+
+
+<script>
+    (function () {
+        var modal = document.getElementById('externalLinkModal');
+        var proceedBtn = document.getElementById('extModalProceedBtn');
+        var closeBtn = document.getElementById('extModalCloseBtn');
+        var pendingUrl = '';
+        var lastTrigger = null;
+
+        modal.setAttribute('tabindex', '-1');
+
+        function openExternalModal(url, triggerEl) {
+            pendingUrl = url;
+            lastTrigger = triggerEl;
+            modal.classList.add('is-open');
+            modal.focus({ preventScroll: true });
+        }
+
+        function closeExternalModal() {
+            modal.classList.remove('is-open');
+            pendingUrl = '';
+            if (lastTrigger) {
+                lastTrigger.focus();
+            }
+        }
+
+        document.querySelectorAll('.external-alert-link').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                openExternalModal(this.href, this);
+            });
+        });
+
+        proceedBtn.addEventListener('click', function () {
+            if (pendingUrl) {
+                window.open(pendingUrl, '_blank', 'noopener,noreferrer');
+            }
+            closeExternalModal();
+        });
+
+        closeBtn.addEventListener('click', closeExternalModal);
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeExternalModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+                closeExternalModal();
+            }
+        });
+    })();
+</script>
+
 <style>
     /* #region My Lists, Filters, and Sorting */
     .sidebar-menu {

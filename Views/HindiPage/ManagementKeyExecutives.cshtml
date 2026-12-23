@@ -24,23 +24,27 @@
     <div id="viewTable" style="margin-top:4%;">
         <!-- प्रधान कार्यालय -->
         <table width="100%" cellspacing="0" cellpadding="0" border="0">
-            <tbody>
+            <caption style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+                प्रधान कार्यालय के मुख्य अधिकारी
+            </caption>
+            <thead>
                 <tr>
-                    <td style="background-color:#916100;" colspan="5" class="link55" height="30">
+                    <th style="background-color:#916100; text-align:left;" colspan="5" scope="colgroup" class="link55" height="30">
                         <strong class="blacksub" style="color:#ffffff;">
                             प्रधान कार्यालय
                         </strong>
-                    </td>
+                    </th>
                 </tr>
 
                 <tr class="tablebg">
-                    <th>नाम</th>
-                    <th>पद</th>
-                    <th>उत्तरदायित्व क्षेत्र</th>
-                    <th>फ़ोन</th>
-                    <th>ईमेल आईडी</th>
+                    <th scope="col">नाम</th>
+                    <th scope="col">पद</th>
+                    <th scope="col">उत्तरदायित्व क्षेत्र</th>
+                    <th scope="col">फ़ोन</th>
+                    <th scope="col">ईमेल आईडी</th>
                 </tr>
-
+            </thead>
+            <tbody>
                 @foreach (var item in Model
                     .Where(x => x.strOfficeType == "Head Office")
                     .OrderBy(x => x.intSlNo))
@@ -50,7 +54,7 @@
                         <td>@item.strDesignation_Hindi</td>
                         <td>@item.strReaponsibilityArea_Hindi</td>
                         <td style="text-align:right;">@item.strPhone</td>
-                        <td>@item.strEmailId</td>
+                        <td lang="en">@item.strEmailId</td>
                     </tr>
                 }
             </tbody>
@@ -59,23 +63,27 @@
 
         <!-- यूनिट कार्यालय -->
         <table width="100%" cellspacing="0" cellpadding="0" border="0">
-            <tbody>
+            <caption style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+                यूनिट कार्यालय के मुख्य अधिकारी
+            </caption>
+            <thead>
                 <tr>
-                    <td style="background-color:#916100;" colspan="5" class="link55" height="30">
+                    <th style="background-color:#916100; text-align:left;" colspan="5" scope="colgroup" class="link55" height="30">
                         <strong class="blacksub" style="color:#ffffff;">
                             यूनिट कार्यालय
                         </strong>
-                    </td>
+                    </th>
                 </tr>
 
                 <tr class="tablebg">
-                    <th>नाम</th>
-                    <th>पद</th>
-                    <th>उत्तरदायित्व क्षेत्र</th>
-                    <th>फ़ोन</th>
-                    <th>ईमेल आईडी</th>
+                    <th scope="col">नाम</th>
+                    <th scope="col">पद</th>
+                    <th scope="col">उत्तरदायित्व क्षेत्र</th>
+                    <th scope="col">फ़ोन</th>
+                    <th scope="col">ईमेल आईडी</th>
                 </tr>
-
+            </thead>
+            <tbody>
                 @foreach (var item in Model
                     .Where(x => x.strOfficeType == "Unit Offices")
                     .OrderBy(x => x.intSlNo))
@@ -85,7 +93,7 @@
                         <td>@item.strDesignation_Hindi</td>
                         <td>@item.strReaponsibilityArea_Hindi</td>
                         <td style="text-align:right;">@item.strPhone</td>
-                        <td>@item.strEmailId</td>
+                        <td lang="en">@item.strEmailId</td>
                     </tr>
                 }
             </tbody>
@@ -94,23 +102,27 @@
 
         <!-- बिक्री एवं अन्य कार्यालय -->
         <table width="100%" cellspacing="0" cellpadding="0" border="0" style="display:none;">
-            <tbody>
+            <caption style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+                बिक्री एवं अन्य कार्यालय के मुख्य अधिकारी
+            </caption>
+            <thead>
                 <tr>
-                    <td bgcolor="#916100" colspan="5" class="link55" height="30">
-                        <strong class="blacksub">
+                    <th style="background-color:#916100; text-align:left;" colspan="5" scope="colgroup" class="link55" height="30">
+                        <strong class="blacksub" style="color:#ffffff;">
                             बिक्री &amp; अन्य कार्यालय
                         </strong>
-                    </td>
+                    </th>
                 </tr>
 
                 <tr bgcolor="#C6C6C6">
-                    <th>नाम</th>
-                    <th>पद</th>
-                    <th>उत्तरदायित्व क्षेत्र</th>
-                    <th>फ़ोन</th>
-                    <th>ईमेल आईडी</th>
+                    <th scope="col">नाम</th>
+                    <th scope="col">पद</th>
+                    <th scope="col">उत्तरदायित्व क्षेत्र</th>
+                    <th scope="col">फ़ोन</th>
+                    <th scope="col">ईमेल आईडी</th>
                 </tr>
-
+            </thead>
+            <tbody>
                 @foreach (var item in Model
                     .Where(x => x.strOfficeType == "Sales & Other Offices")
                     .OrderBy(x => x.intSlNo))
@@ -119,8 +131,8 @@
                         <td>@item.strname_Hindi</td>
                         <td>@item.strDesignation_Hindi</td>
                         <td>@item.strReaponsibilityArea_Hindi</td>
-                        <td>@item.strPhone</td>
-                        <td>@item.strEmailId</td>
+                        <td style="text-align:right;">@item.strPhone</td>
+                        <td lang="en">@item.strEmailId</td>
                     </tr>
                 }
             </tbody>
@@ -130,91 +142,92 @@
 
 
 
-    @*<div class="colmidl">
-    <h1 class="titile">मुख्य अधिकारी</h1>
-    <tr>
-    <table width="100%" cellpadding="0" cellspacing="0" border="0">
-    <td align="center">
-    <strong>
-    हमारे मुख्य अधिकारी और उनकी जिम्मेदारी क्षेत्र
-    <br>
-   (बोर्ड स्तर से नीचे)
-    </strong>
-    </td>
-    </tr>
-      </table> 
-        <div id="viewTable" style="margin-top:4%;">
-             <table width="100%" cellspacing="0" cellpadding="0" border="0">
-                                  <tbody><tr>
-                                    <td  style="background-color: #916100!important;" colspan="5" class="link55" height="30"><strong class="blacksub" style="color: #ffffff!important;">प्रधान कार्यालय</strong></td>
-                                  </tr>
-                                         <tr class="tablebg">
-                                             <th>नाम </th>
-                                             <th>पद </th>
-                                             <th>उत्तरदायित्व क्षेत्र</th>
-                                             <th>फ़ोन </th>
-                                             <th>ईमेल आईडी</th>
-                                         </tr>
-                     @foreach (var item in Model.Where(x=>x.strOfficeType=="Head Office").OrderBy(x=>x.intSlNo))
-            {
-                    <tr>
-                    
-                     <td> @item.strname_Hindi</td>
-                     <td> @item.strDesignation_Hindi</td>
-                     <td> @item.strReaponsibilityArea_Hindi</td>
-                     <td> @item.strPhone</td>
-                     <td> @item.strEmailId</td>
-                    </tr>
-            }
-                  </tbody>
-                </table>
-             <table width="100%" cellspacing="0" cellpadding="0" border="0">
-                                  <tbody><tr>
-                                    <td  style="background-color: #916100!important;" colspan="5" class="link55" height="30"><strong class="blacksub" style="color: #ffffff !important;">यूनिट कार्यालय</strong></td>
-                                  </tr>
-                    <tr class="tablebg">
-                                    <th>नाम </th>
-                                    <th>पद </th>
-                                    <th>उत्तरदायित्व क्षेत्र</th>
-                                    <th>फ़ोन </th>
-                                    <th>ईमेल आईडी</th>
-                    </tr>
 
-                     @foreach (var item in Model.Where(x => x.strOfficeType == "Unit Offices").OrderBy(x => x.intSlNo))
-            {
-                    <tr>
-                    <td> @item.strname_Hindi</td>
-                     <td> @item.strDesignation_Hindi</td>
-                     <td> @item.strReaponsibilityArea_Hindi</td>
-                     <td> @item.strPhone</td>
-                     <td> @item.strEmailId</td>
-                    </tr>
-            }
-                  </tbody>
-                </table>
-            <table width="100%" cellspacing="0" cellpadding="0" border="0" style="display:none">
-                                  <tbody><tr>
-                                    <td  bgcolor="#916100" colspan="5" class="link55" height="30"><strong class="blacksub">बिक्री &amp; &nbsp;अन्य कार्यालय</strong></td>
-                                  </tr>
-                    <tr bgcolor="#C6C6C6">
-                                    <th>नाम </th>
-                                    <th>पद </th>
-                                    <th>उत्तरदायित्व क्षेत्र</th>
-                                    <th>फ़ोन </th>
-                                    <th>ईमेल आईडी</th>
-                    </tr>
+@*<div class="colmidl">
+     <h1 class="titile">मुख्य अधिकारी</h1>
+     <tr>
+     <table width="100%" cellpadding="0" cellspacing="0" border="0">
+     <td align="center">
+     <strong>
+     हमारे मुख्य अधिकारी और उनकी जिम्मेदारी क्षेत्र
+     <br>
+    (बोर्ड स्तर से नीचे)
+     </strong>
+     </td>
+     </tr>
+       </table>
+         <div id="viewTable" style="margin-top:4%;">
+              <table width="100%" cellspacing="0" cellpadding="0" border="0">
+                                   <tbody><tr>
+                                     <td  style="background-color: #916100!important;" colspan="5" class="link55" height="30"><strong class="blacksub" style="color: #ffffff!important;">प्रधान कार्यालय</strong></td>
+                                   </tr>
+                                          <tr class="tablebg">
+                                              <th>नाम </th>
+                                              <th>पद </th>
+                                              <th>उत्तरदायित्व क्षेत्र</th>
+                                              <th>फ़ोन </th>
+                                              <th>ईमेल आईडी</th>
+                                          </tr>
+                      @foreach (var item in Model.Where(x=>x.strOfficeType=="Head Office").OrderBy(x=>x.intSlNo))
+             {
+                     <tr>
 
-                     @foreach (var item in Model.Where(x => x.strOfficeType == "Sales & Other Offices").OrderBy(x => x.intSlNo))
-            {
-                    <tr>
+                      <td> @item.strname_Hindi</td>
+                      <td> @item.strDesignation_Hindi</td>
+                      <td> @item.strReaponsibilityArea_Hindi</td>
+                      <td> @item.strPhone</td>
+                      <td> @item.strEmailId</td>
+                     </tr>
+             }
+                   </tbody>
+                 </table>
+              <table width="100%" cellspacing="0" cellpadding="0" border="0">
+                                   <tbody><tr>
+                                     <td  style="background-color: #916100!important;" colspan="5" class="link55" height="30"><strong class="blacksub" style="color: #ffffff !important;">यूनिट कार्यालय</strong></td>
+                                   </tr>
+                     <tr class="tablebg">
+                                     <th>नाम </th>
+                                     <th>पद </th>
+                                     <th>उत्तरदायित्व क्षेत्र</th>
+                                     <th>फ़ोन </th>
+                                     <th>ईमेल आईडी</th>
+                     </tr>
+
+                      @foreach (var item in Model.Where(x => x.strOfficeType == "Unit Offices").OrderBy(x => x.intSlNo))
+             {
+                     <tr>
                      <td> @item.strname_Hindi</td>
-                     <td> @item.strDesignation_Hindi</td>
-                     <td> @item.strReaponsibilityArea_Hindi</td>
-                     <td> @item.strPhone</td>
-                     <td> @item.strEmailId</td>
-                    </tr>
-            }
-                  </tbody>
-                </table>
-        </div>
-    </div>*@
+                      <td> @item.strDesignation_Hindi</td>
+                      <td> @item.strReaponsibilityArea_Hindi</td>
+                      <td> @item.strPhone</td>
+                      <td> @item.strEmailId</td>
+                     </tr>
+             }
+                   </tbody>
+                 </table>
+             <table width="100%" cellspacing="0" cellpadding="0" border="0" style="display:none">
+                                   <tbody><tr>
+                                     <td  bgcolor="#916100" colspan="5" class="link55" height="30"><strong class="blacksub">बिक्री &amp; &nbsp;अन्य कार्यालय</strong></td>
+                                   </tr>
+                     <tr bgcolor="#C6C6C6">
+                                     <th>नाम </th>
+                                     <th>पद </th>
+                                     <th>उत्तरदायित्व क्षेत्र</th>
+                                     <th>फ़ोन </th>
+                                     <th>ईमेल आईडी</th>
+                     </tr>
+
+                      @foreach (var item in Model.Where(x => x.strOfficeType == "Sales & Other Offices").OrderBy(x => x.intSlNo))
+             {
+                     <tr>
+                      <td> @item.strname_Hindi</td>
+                      <td> @item.strDesignation_Hindi</td>
+                      <td> @item.strReaponsibilityArea_Hindi</td>
+                      <td> @item.strPhone</td>
+                      <td> @item.strEmailId</td>
+                     </tr>
+             }
+                   </tbody>
+                 </table>
+         </div>
+     </div>*@

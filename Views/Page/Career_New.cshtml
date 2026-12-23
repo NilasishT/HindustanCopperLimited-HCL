@@ -1,7 +1,7 @@
 ﻿@model IEnumerable<Hindustancopperlimited.Models.tbl_employmentnotice>
 
 @{
-   
+
     ViewBag.Title = "Career | Hindustan Copper Limited";
     ViewBag.MetaDescription = "Hindustan Copper Limited (HCL) is India’s leading copper producer, engaged in copper mining, beneficiation, smelting, refining and downstream products.";
     ViewBag.MetaKeywords = "Hindustan Copper Limited, HCL, copper producer, copper mining, copper beneficiation, copper smelting, copper refining, copper products, copper cathodes, copper concentrates, copper rods, Ministry of Mines, HCL India.";
@@ -48,9 +48,10 @@
 @*==== Accessible Marquee Replacement -- Start ====*@
 
 
+@*--- repit CSS Comment out -- start ----*@
 
 
-<style>
+@*<style>
 
     .notice-marquee {
         width: 100%;
@@ -69,24 +70,22 @@
         .notice-marquee-content a {
             color: #150202;
             text-decoration: none;
+            padding: 0 6px;
         }
 
             .notice-marquee-content a:hover {
                 text-decoration: underline;
             }
 
-    /* Space between notices */
     .notice-gap {
         display: inline-block;
         width: 80px;
     }
 
-    /* Pause automatically on mouse hover */
     .notice-marquee:hover .notice-marquee-content {
         animation-play-state: paused;
     }
 
-    /* Pause when keyboard user focuses a link */
     .notice-marquee:focus-within .notice-marquee-content {
         animation-play-state: paused;
     }
@@ -109,7 +108,6 @@
     }
 
 
-    /* Accessibility: disable movement if user prefers reduced motion */
     @@media (prefers-reduced-motion: reduce) {
 
         .notice-marquee {
@@ -126,7 +124,11 @@
             width: 30px;
         }
     }
-</style>
+</style>*@
+
+
+
+@*--- repit CSS Comment out -- End ----*@
 
 @*==== Accessible Marquee Replacement -- End ====*@
 
@@ -137,37 +139,184 @@
 @*====  Marquee -- new slider -- end ====*@
 <main role="main" style=" margin: 0 auto;">
 
+    @*---  Marquee old code -- start ===*@
 
+    <section class="hcl-toolbar">
 
-    <div id="runningText" class="notice-marquee">
+        <div class="clear"></div>
 
-        <div class="notice-marquee-content">
+        <div class="hcl-news-wrapper hcl_news_wrap_adjust hcl_news_wrap_adjust_career">
+            <div class="marquee-with-options hcl-news-ticker hcl_news_ticker_carrer">
 
-            <a href="https://hindustancopper.com/Content/Admin/AnnouncementFiles/2980a3ae-6773-4d9a-bbe6-b59e8c9d607d.pdf"
-               target="_blank"
-               rel="noopener noreferrer">
-                Notice Regarding Fraudulent Recruitment
-            </a>
+                <div id="runningText" class="notice-marquee notice_Marquee_Adjust">
+                    <div class="notice-marquee-content">
+                        <a href="https://hindustancopper.com/Content/Admin/AnnouncementFiles/2980a3ae-6773-4d9a-bbe6-b59e8c9d607d.pdf"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Notice Regarding Fraudulent Recruitment
+                        </a>
+                        <span class="notice-gap"></span>
+                        <a href="https://hindustancopper.com/Content/Admin/AnnouncementFiles/Result Notice.pdf"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Declaration of Result of Written Test for Supervisory (E0 Grade) Posts.
+                        </a>
+                        <span class="notice-gap"></span>
+                        <a href="https://hindustancopper.com/Content/Admin/AnnouncementFiles/fixed tenure basis.pdf"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Notice regarding Recruitment Notification for appointment on Fixed Tenure Basis
+                        </a>
+                    </div>
+                </div>
 
-            <span class="notice-gap"></span>
+                <button type="button"
+                        id="noticeMarqueeToggle"
+                        class="hcl-news-toggle hclNewsToggleButton_carrer"
+                        aria-label="Pause notice marquee"
+                        aria-pressed="false"
+                        title="Pause notice marquee">
+                    <span class="ticker-pause-icon" aria-hidden="true"></span>
+                </button>
 
-            <a href="https://hindustancopper.com/Content/Admin/AnnouncementFiles/Result Notice.pdf"
-               target="_blank"
-               rel="noopener noreferrer">
-                Declaration of Result of Written Test for Supervisory (E0 Grade) Posts.
-            </a>
-
-            <span class="notice-gap"></span>
-
-            <a href="https://hindustancopper.com/Content/Admin/AnnouncementFiles/fixed tenure basis.pdf"
-               target="_blank"
-               rel="noopener noreferrer">
-                Notice regarding Recruitment Notification for appointment on Fixed Tenure Basis
-            </a>
-
+            </div>
         </div>
+    </section>
 
-    </div>
+
+    <style>
+
+        .notice-marquee {
+            width: 100% !important;
+            overflow: hidden;
+            white-space: nowrap;
+            margin-top: 20px;
+            padding: 10px 0;
+        }
+
+        .notice-marquee-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: noticeScroll 35s linear infinite;
+        }
+
+            .notice-marquee-content a {
+                color: #150202;
+                text-decoration: none;
+                padding: 0 6px;
+            }
+
+                .notice-marquee-content a:hover {
+                    text-decoration: underline;
+                }
+
+        /* Space between notices */
+        .notice-gap {
+            display: inline-block;
+            width: 80px;
+        }
+
+        /* Pause automatically on mouse hover */
+        .notice-marquee:hover .notice-marquee-content {
+            animation-play-state: paused;
+        }
+
+        /* Pause when keyboard user focuses a link */
+        .notice-marquee:focus-within .notice-marquee-content {
+            animation-play-state: paused;
+        }
+
+        .notice-marquee-content a:focus-visible {
+            outline: 2px solid #005ea8;
+            outline-offset: 3px;
+        }
+
+
+        @@keyframes noticeScroll {
+
+            from {
+                transform: translateX(100vw);
+            }
+
+            to {
+                transform: translateX(-100%);
+            }
+        }
+
+
+        /* Accessibility: disable movement if user prefers reduced motion */
+        @@media (prefers-reduced-motion: reduce) {
+
+            .notice-marquee {
+                white-space: normal;
+                overflow: visible;
+            }
+
+            .notice-marquee-content {
+                animation: none;
+                white-space: normal;
+            }
+
+            .notice-gap {
+                width: 30px;
+            }
+        }
+
+
+        .hcl-news-wrapper {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            overflow: hidden;
+            /*                        margin-top: 20px;*/
+            background: #FFFFFF;
+            /* border: 1px solid #DDA73A; */
+            border: 1px solid var(--dbim-primary-darkest);
+            border-radius: 14px;
+            box-shadow: none;
+        }
+
+        .hcl_news_wrap_adjust_career {
+            position: relative;
+            /*                        padding: 14px;*/
+        }
+
+        .hclNewsToggleButton_carrer {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-left: 1px solid #DDA73A;
+            /*                        border-radius: 0 14px 14px 0 !important;*/
+            background: #916100;
+            color: #FFFFFF;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .hclNewsToggleButton_carrer:hover,
+            .hclNewsToggleButton_carrer:focus {
+                box-shadow: none;
+            }
+
+        .hcl_news_ticker_carrer {
+            display: flex;
+            flex-direction: row;
+            /*                        border-radius: 14px !important;*/
+            border-radius: 0px !important;
+            box-shadow: none !important;
+        }
+
+        .notice_Marquee_Adjust {
+            box-shadow: none !important;
+            border-radius: 14px !important;
+        }
+    </style>
+
+
+    @*---  Marquee old code -- end ===*@
 
     <div>
 
@@ -175,9 +324,9 @@
 
             <div class="pull-right nav">
                 @*<ul class="login-srch-box">
-                <li><a href="@Url.Content("~/Content/HowToApply28.05.2025.pdf")" title="login" class="newButton" style="width:400px;" target="_blank">How to Fill Online Form : Advt. No.: HCL/KCC/HR/Trade Appt/2025</a></li>
+                        <li><a href="@Url.Content("~/Content/HowToApply28.05.2025.pdf")" title="login" class="newButton" style="width:400px;" target="_blank">How to Fill Online Form : Advt. No.: HCL/KCC/HR/Trade Appt/2025</a></li>
 
-            </ul>*@
+                    </ul>*@
 
 
             </div>
@@ -186,18 +335,18 @@
                 <h1>Career</h1>
 
 
-                <div class="" style="">
-                    @using (Html.BeginForm())
-                    {
-                        <fieldset>
-                            <div>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="card">
-                                            <div class="card-body card--body">
-                                                <table id="example1" class="table table-hover table-bordered">
-                                                    <thead>
-                                                        <tr style="background-color: #916100; color: #fff;">
+                            <div class="" style="">
+                                @using (Html.BeginForm())
+                                {
+                                    <fieldset>
+                                        <div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <div class="card">
+                                                        <div class="card-body card--body">
+                                                            <table id="example1" class="table table-hover table-bordered">
+                                                                <thead>
+                                                                    <tr style="background-color: #916100; color: #fff;">
 
                                                             <!-- <td style="visibility:hidden"></td> -->
                                                             <th class="sorting_desc" tabindex="0" aria-sort="descending" style="width:17%">Advisement Number</th>
@@ -497,7 +646,7 @@
                                                                         @*@if (current < @item.dtexpirydate)*@
                                                                         @if (current <= NewCloseDate)
                                                                         {
-                                                                           
+
                                                                             <img src="/Content/icon/NEW.png" alt="New" loading="lazy" decoding="async" class="hcl-news-icon">
                                                                         }
                                                                     </td>
@@ -532,5 +681,59 @@
         });
     });
 </script>
+<style>
+    .notice-marquee-content.is-paused {
+        animation-play-state: paused !important;
+    }
 
+    #noticeMarqueeToggle {
+        flex-shrink: 0;
+    }
+</style>
+
+<script>
+    (function () {
+
+        $(document)
+            .off('click.hclNoticeMarquee', '#noticeMarqueeToggle')
+            .on('click.hclNoticeMarquee', '#noticeMarqueeToggle', function (e) {
+
+                e.preventDefault();
+                e.stopPropagation();
+
+                var $button = $(this);
+                var $marqueeContent = $('#runningText .notice-marquee-content');
+
+                if (!$marqueeContent.length) {
+                    console.error('Notice marquee content not found.');
+                    return;
+                }
+
+                if (!$marqueeContent.hasClass('is-paused')) {
+
+                    $marqueeContent.addClass('is-paused');
+
+                    $button.addClass('is-playing')
+                        .attr({
+                            'aria-label': 'Play notice marquee',
+                            'title': 'Play notice marquee',
+                            'aria-pressed': 'true'
+                        });
+
+                } else {
+
+                    $marqueeContent.removeClass('is-paused');
+
+                    $button.removeClass('is-playing')
+                        .attr({
+                            'aria-label': 'Pause notice marquee',
+                            'title': 'Pause notice marquee',
+                            'aria-pressed': 'false'
+                        });
+                }
+
+            });
+
+    })();
+</script>
 

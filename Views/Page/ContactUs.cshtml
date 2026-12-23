@@ -250,20 +250,145 @@
                 font-size: 15px !important;
             }
     }
+
+    .webmanager a {
+        color: #0D6EFD;
+        text-decoration: underline;
+        overflow-wrap: anywhere;
+    }
+
+        .webmanager a:hover {
+            color: var(--dbim-primary-dark);
+        }
 </style>
+
+
+<style>
+    .ext-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 9999;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 35px;
+    }
+
+        .ext-modal-overlay.is-open {
+            display: flex;
+        }
+
+    .ext-modal-box {
+        background: var(--dbim-bg-page);
+        width: 92%;
+        max-width: 560px;
+        border: 1px solid var(--dbim-gray-01);
+        border-radius: 4px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        padding: 12px 24px 24px;
+        position: relative;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--dbim-bg-surface);
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+    }
+
+        .ext-modal-header h4 {
+            margin: 10px 0 0 0;
+            font-size: 16px !important;
+            font-weight: bold;
+            color: var(--dbim-primary-dark);
+        }
+
+    .ext-modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        margin-top: -6px;
+        margin-right: -12px;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        font-size: 22px !important;
+        line-height: 1;
+        color: var(--dbim-text-body);
+        cursor: pointer;
+        padding: 0;
+    }
+
+        .ext-modal-close:hover {
+            background-color: var(--dbim-primary-lightest);
+            color: var(--dbim-primary-dark);
+        }
+
+        .ext-modal-close:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+
+    .ext-modal-body {
+        font-size: 14px !important;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-proceed {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--dbim-primary-dark);
+        color: var(--dbim-bg-page);
+        border: 1px solid var(--dbim-primary-dark);
+        border-radius: 4px;
+        padding: 0 18px;
+        height: 44px;
+        min-height: 44px;
+        min-width: 44px;
+        font-size: 14px !important;
+        font-weight: bold;
+        line-height: 1;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+        .ext-modal-proceed:hover {
+            background-color: var(--dbim-primary-darkest);
+            border-color: var(--dbim-primary-darkest);
+            color: var(--dbim-bg-page);
+        }
+
+        .ext-modal-proceed:active,
+        .ext-modal-proceed:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+</style>
+
 
 <nav class="colleft" aria-label="HCL Sidebar">
     <div class="sliderw">
         <ul class="sidebar-menu">
             <li class="sidebar-header">OTHER INFORMATION</li>
-            <li><a href="https://www.pgportal.gov.in/" target="_blank"><img class="dbim--icon" src="/Content/icon/Checklist.svg" alt="Public Grievance"><span>&nbsp;Public Grievance</span></a></li>
+            <li><a class="external-alert-link" href="https://www.pgportal.gov.in/" target="_blank"><img class="dbim--icon" src="/Content/icon/Checklist.svg" alt="Public Grievance"><span>&nbsp;Public Grievance</span></a></li>
             <li><a href="@Url.Action("RelatedLink", "Page")"><img class="dbim--icon" src="/Content/icon/Attachment.svg" alt="Related Links"><span>&nbsp;Related Links</span></a></li>
             <li><a href="@Url.Action("RIAct", "Page")"><img class="dbim--icon" src="/Content/icon/Pending_Actions.svg" alt="Right to Information Act"><span>&nbsp;Right to Information Act</span></a></li>
         </ul>
     </div>
 </nav>
 
-<div class="colmidl">
+<div class="colmidl colmidl-rwd">
     <h1 class="titile">Contact Us</h1>
 
     @{
@@ -273,25 +398,41 @@
     <div class="contact-utility-bar" role="region" aria-label="Filters and Sharing">
         <div>
             <label for="contactSearchInput" style="display:block; font-weight: bold; margin-right: 5px; font-size: 13px;">Search Contact:</label>
-            <input type="text" id="contactSearchInput" class="search-box-input" placeholder="Type City or Office Name..." oninput="filterContactsList()" aria-describedby="contactSearchStatus" autocomplete="off" />
+            <div style="display:flex; gap: 10px">
+                <input style="max-height: 44px;" type="text" id="contactSearchInput" class="search-box-input" placeholder="Type City or Office Name..." oninput="filterContactsList()" aria-describedby="contactSearchStatus" autocomplete="off" />
+                <button style="margin: 0;" type="button" class="btn-share" id="ContactUsReset"> Reset Filters</button>
+            </div>
+
             <p id="contactSearchStatus" class="sr-only" role="status" aria-live="polite"></p>
         </div>
+
         <div role="group" aria-labelledby="sharePageLabel">
             <span id="sharePageLabel" style="display: block; font-weight: bold; margin-right: 5px; font-size: 13px;">Share Page:</span>
-            <a href="https://www.facebook.com/sharer/sharer.php?u=@pageUrl" target="_blank" class="btn-share" rel="noopener noreferrer" aria-label="Facebook: share this Contact page (opens in a new tab)">Facebook</a>
-            <a href="https://twitter.com/intent/tweet?url=@pageUrl&amp;text=@pageTitle" target="_blank" class="btn-share" rel="noopener noreferrer" aria-label="Twitter: share this Contact page (opens in a new tab)">Twitter</a>
+            <a href="https://www.facebook.com/hindcopper/" target="_blank" class="btn-share external-alert-link" rel="noopener noreferrer" aria-label="Facebook: share this Contact page (opens in a new tab)">Facebook</a>
+            <a href="https://twitter.com/copper_ltd" target="_blank" class="btn-share external-alert-link" rel="noopener noreferrer" aria-label="Twitter: share this Contact page (opens in a new tab)">Twitter</a>
             <button type="button" onclick="copyContactPageLink()" class="btn-share" style="cursor:pointer;" aria-label="Copy Link to this Contact page">Copy Link</button>
             <span id="copyStatus" role="status" aria-live="polite"></span>
         </div>
     </div>
 
+    <div id="externalLinkModal" class="ext-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="extModalTitle">
+        <div class="ext-modal-box">
+            <div class="ext-modal-header">
+                <h4 id="extModalTitle">Alert</h4>
+                <button type="button" id="extModalCloseBtn" class="ext-modal-close" aria-label="Close alert">&times;</button>
+            </div>
+            <div class="ext-modal-body">
+                You are being redirected to the external website. Are you sure?
+            </div>
+            <div>
+                <button type="button" id="extModalProceedBtn" class="ext-modal-proceed">Yes, Proceed</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Location-Based Office Recommendations -->
-    <section id="officeRecommendations"
-             aria-labelledby="officeRecommendationsTitle"
-             class="office-recommendations">
-
+    <section id="officeRecommendations" aria-labelledby="officeRecommendationsTitle" class="office-recommendations">
         <h2 id="officeRecommendationsTitle">Find an Office Near You</h2>
-
         <p>
             Find a Hindustan Copper office based on your location or selected city.
             No login is required.
@@ -299,9 +440,7 @@
 
         <div class="office-recommendation-controls">
             <label for="officeCitySelect">Select City:</label>
-
-            <select id="officeCitySelect"
-                    onchange="showRecommendedOffice()">
+            <select id="officeCitySelect" onchange="showRecommendedOffice()">
                 <option value="">-- Select a City --</option>
                 <option value="Kolkata">Kolkata</option>
                 <option value="Delhi">Delhi</option>
@@ -315,54 +454,59 @@
             </select>
 
             <button style="color: #fff!important;" type="button"
-                    id="findNearestOfficeBtn"
-                    class="btn-share"
-                    onclick="findNearestOffice()">
+                    id="findNearestOfficeBtn" class="btn-share" onclick="findNearestOffice()">
                 Find Nearest Office
             </button>
         </div>
 
-        <div class="popular-office-links"
-             role="group"
-             aria-label="Popular office locations">
+        <div class="popular-office-links" role="group" aria-label="Popular office locations">
             <strong>Popular office locations:</strong>
-
-            <button type="button"
-                    onclick="selectOfficeCity('Kolkata')">
+            <button type="button" onclick="selectOfficeCity('Kolkata')">
                 Kolkata
             </button>
-
-            <button type="button"
-                    onclick="selectOfficeCity('Delhi')">
+            <button type="button" onclick="selectOfficeCity('Delhi')">
                 Delhi
             </button>
-
-            @*
-                <button type="button"
-                        onclick="selectOfficeCity('Mumbai')">
-                    Mumbai
-                </button>
-
-                <button type="button"
-                        onclick="selectOfficeCity('Bangalore')">
-                    Bangalore
-                </button>
-            *@
         </div>
 
-        <div id="recommendedOfficeResult"
-             class="recommended-office-result"
-             aria-live="polite"
-             aria-atomic="true">
+        <div id="recommendedOfficeResult" class="recommended-office-result" aria-live="polite" aria-atomic="true">
             Choose a city or select Find Nearest Office to view office details.
         </div>
+    </section>
 
+    <!-- HCL Interactive Office Location Map -->
+    <section class="office-map-section"
+             aria-labelledby="officeMapTitle">
+
+        <h2 id="officeMapTitle">HCL Office and Project Locations</h2>
+
+        <p>
+            Explore Hindustan Copper Limited offices, mines and plants
+            across India. Select a marker to view location details.
+        </p>
+
+        <div id="hclOfficeMap"
+             role="region"
+             aria-label="Interactive map showing Hindustan Copper office and project locations"
+             tabindex="0">
+        </div>
+
+        <p class="map-accessibility-note">
+            You can also use the city selector above or the contact
+            information listed below to access location details.
+        </p>
     </section>
 
     <div id="viewTable">
         <div id="div2">
             <table id="contactDataTable">
                 <caption class="sr-only">Hindustan Copper Limited office, mine and plant contact details</caption>
+                <thead style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0;">
+                    <tr>
+                        <th scope="col">Office / Unit Name</th>
+                        <th scope="col">Address and Contact Details</th>
+                    </tr>
+                </thead>
                 <tbody>
                     <tr class="header-group-row">
                         <th colspan="2" scope="rowgroup" class="section-title"><h2>CORPORATE OFFICE</h2></th>
@@ -390,26 +534,6 @@
                             Fax No. +91 (0) 11 2244 7809/3182
                         </td>
                     </tr>
-                    @*<tr class="contact-data-row">
-                            <td>Bangalore</td>
-                            <td>
-                                57/190 R V Road, Near Vijaya College,<br>
-                                Bangalore: 560004 <br>
-                                Tel. No.: +91 (0) 80 2656 3343 <br>
-                                Fax No.: +91 (0) 80 2656 4712 <br>
-                                E-mail: hcl_bangalore@hindustancopper.com
-                            </td>
-                        </tr>
-                        <tr class="contact-data-row">
-                            <td>Mumbai</td>
-                            <td>
-                                11th Floor, 1104 Embassy Centre, <br>
-                                Nariman Point, Mumbai-400021 <br>
-                                Tel. No. +91 (0) 22 2202 0489 <br>
-                                Fax No. +91 (0) 22 2202 0469<br>
-                                E-mail: hcl_mumbai@hindustancopper.com
-                            </td>
-                        </tr>*@
                 </tbody>
                 <tbody>
                     <tr class="header-group-row">
@@ -469,7 +593,263 @@
             </table>
         </div>
     </div>
+
+
+
+    <!-- Web Information Manager -->
+    <div class="office-recommendations" role="region" aria-labelledby="webInfoTitle">
+        <h2 id="webInfoTitle">
+            Web Information Manager
+        </h2>
+
+        <div class="recommended-office-result">
+            <h3>Sitendu Dash</h3>
+            <div>
+                <strong>Designation:</strong>
+                <span>DGM - Systems &amp; CISO</span>
+            </div>
+            <div class="webmanager">
+                <strong>E-mail:</strong>
+                <!--email_off-->
+                <a href="mailto:sitendu_d@hindustancopper.com">
+                    sitendu_d@hindustancopper.com
+                </a>
+                <!--/email_off-->
+            </div>
+        </div>
+    </div>
 </div>
+
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin="anonymous" />
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin="anonymous"></script>
+
+<script>
+    (function () {
+
+        var mapElement = document.getElementById("hclOfficeMap");
+
+        if (!mapElement) {
+            console.error("HCL map container was not found.");
+            return;
+        }
+
+        // Prevent duplicate initialization.
+        if (mapElement.dataset.mapInitialized === "true") {
+            return;
+        }
+
+        // Check whether Leaflet loaded successfully.
+        if (typeof L === "undefined") {
+            mapElement.innerHTML =
+                "<p style='padding:15px;'>Interactive map is currently unavailable. Please refer to the office addresses below.</p>";
+
+            console.error("Leaflet library was not loaded.");
+            return;
+        }
+
+        mapElement.dataset.mapInitialized = "true";
+
+        var officeLocations = {
+            "Kolkata": {
+                name: "Corporate Office — Kolkata",
+                lat: 22.513,
+                lon: 88.364
+            },
+            "Delhi": {
+                name: "Coordination Office — New Delhi",
+                lat: 28.628,
+                lon: 77.277
+            },
+            "Khetri": {
+                name: "Khetri Copper Complex",
+                lat: 28.020,
+                lon: 75.790
+            },
+            "Ghatsila": {
+                name: "Indian Copper Complex",
+                lat: 22.590,
+                lon: 86.470
+            },
+            "Malanjkhand": {
+                name: "Malanjkhand Copper Project",
+                lat: 22.160,
+                lon: 80.720
+            },
+            "Taloja": {
+                name: "Taloja Copper Project",
+                lat: 19.080,
+                lon: 73.100
+            },
+            "Jhagadia": {
+                name: "Gujarat Copper Project",
+                lat: 21.700,
+                lon: 73.130
+            }
+        };
+
+        // Initialize the map.
+        var map = L.map("hclOfficeMap", {
+            scrollWheelZoom: false,
+            zoomControl: true,
+            keyboard: true,
+            dragging: true,
+            touchZoom: true
+        });
+
+        // OpenStreetMap layer.
+        var tileLayer = L.tileLayer(
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                minZoom: 4,
+                maxZoom: 18,
+                attribution:
+                    '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
+            }
+        );
+
+        tileLayer.addTo(map);
+
+        // Display tile-loading errors.
+        var mapStatus = document.getElementById("hclMapStatus");
+
+        if (!mapStatus) {
+            mapStatus = document.createElement("p");
+            mapStatus.id = "hclMapStatus";
+            mapStatus.className = "map-accessibility-note";
+            mapStatus.setAttribute("role", "status");
+            mapStatus.setAttribute("aria-live", "polite");
+            mapElement.insertAdjacentElement("afterend", mapStatus);
+        }
+
+        var tileErrorCount = 0;
+
+        tileLayer.on("tileerror", function () {
+            tileErrorCount++;
+
+            if (tileErrorCount >= 3) {
+                mapStatus.textContent =
+                    "Some map tiles could not be loaded. Please check your internet connection or use the office addresses below.";
+            }
+        });
+
+        var markers = {};
+        var bounds = [];
+
+        // Add all office markers.
+        Object.keys(officeLocations).forEach(function (city) {
+
+            var office = officeLocations[city];
+
+            var marker = L.marker(
+                [office.lat, office.lon],
+                {
+                    title: office.name,
+                    alt: office.name,
+                    keyboard: true
+                }
+            ).addTo(map);
+
+            // Permanent city label.
+            marker.bindTooltip(city, {
+                permanent: true,
+                direction: "top",
+                offset: [0, -10],
+                opacity: 0.9
+            });
+
+            var googleMapsUrl =
+                "https://www.google.com/maps/search/?api=1&query=" +
+                office.lat + "," + office.lon;
+
+            var popupContent =
+                '<div class="hcl-map-popup">' +
+                '<h3>' + office.name + '</h3>' +
+                '<p>' + city + '</p>' +
+                '<a href="' + googleMapsUrl +
+                '" target="_blank" rel="noopener noreferrer">' +
+                'Get Directions</a>' +
+                '</div>';
+
+            marker.bindPopup(popupContent);
+
+            marker.on("click", function () {
+
+                var select = document.getElementById("officeCitySelect");
+
+                if (select) {
+                    select.value = city;
+
+                    if (typeof showRecommendedOffice === "function") {
+                        showRecommendedOffice();
+                    }
+                }
+            });
+
+            // Make marker available to the city selector.
+            markers[city] = marker;
+
+            bounds.push([office.lat, office.lon]);
+        });
+
+        // Display all seven locations initially.
+        map.fitBounds(bounds, {
+            padding: [30, 30],
+            maxZoom: 5
+        });
+
+        // Update map when a city is selected.
+        window.updateHclOfficeMap = function (city) {
+
+            if (!city || !markers[city]) {
+                map.fitBounds(bounds, {
+                    padding: [30, 30],
+                    maxZoom: 5
+                });
+                return;
+            }
+
+            var marker = markers[city];
+
+            map.setView(marker.getLatLng(), 12);
+            marker.openPopup();
+        };
+
+        // Correct Leaflet rendering after layout and page loading.
+        function refreshMapSize() {
+            map.invalidateSize(true);
+
+            if (map.getBounds().isValid()) {
+                map.fitBounds(bounds, {
+                    padding: [30, 30],
+                    maxZoom: 5
+                });
+            }
+        }
+
+        window.addEventListener("load", function () {
+            setTimeout(refreshMapSize, 300);
+        });
+
+        // Handle responsive layout changes.
+        window.addEventListener("resize", function () {
+            setTimeout(function () {
+                map.invalidateSize(true);
+            }, 200);
+        });
+
+        // Initial refresh.
+        setTimeout(function () {
+            map.invalidateSize(true);
+        }, 300);
+
+    })();
+</script>
 
 <script>
     function filterContacts() {
@@ -595,6 +975,11 @@
         }
 
         displayOffice(city, offices[city]);
+
+        // Update interactive map
+        if (typeof updateHclOfficeMap === "function") {
+            updateHclOfficeMap(city);
+        }
     }
 
     function displayOffice(city, office, distanceKm) {
@@ -766,6 +1151,11 @@
                 if (nearestOffice) {
                     document.getElementById("officeCitySelect").value = nearestCity;
                     displayOffice(nearestCity, nearestOffice, shortestDistance);
+
+                    // Update map to nearest office
+                    if (typeof updateHclOfficeMap === "function") {
+                        updateHclOfficeMap(nearestCity);
+                    }
                 } else {
                     result.textContent =
                         "No office locations are currently available.";
@@ -869,6 +1259,76 @@
         }
     }
 </script>
+
+<script>
+    document.getElementById('ContactUsReset').addEventListener('click', function () {
+        var searchInput = document.getElementById('contactSearchInput');
+        if (searchInput) {
+            searchInput.value = '';
+        }
+
+        if (typeof filterContactsList === 'function') {
+            filterContactsList();
+        }
+    });
+</script>
+
+
+<script>
+    (function () {
+        var modal = document.getElementById('externalLinkModal');
+        var proceedBtn = document.getElementById('extModalProceedBtn');
+        var closeBtn = document.getElementById('extModalCloseBtn');
+        var pendingUrl = '';
+        var lastTrigger = null;
+
+        modal.setAttribute('tabindex', '-1');
+
+        function openExternalModal(url, triggerEl) {
+            pendingUrl = url;
+            lastTrigger = triggerEl;
+            modal.classList.add('is-open');
+            modal.focus({ preventScroll: true });
+        }
+
+        function closeExternalModal() {
+            modal.classList.remove('is-open');
+            pendingUrl = '';
+            if (lastTrigger) {
+                lastTrigger.focus();
+            }
+        }
+
+        document.querySelectorAll('.external-alert-link').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                openExternalModal(this.href, this);
+            });
+        });
+
+        proceedBtn.addEventListener('click', function () {
+            if (pendingUrl) {
+                window.open(pendingUrl, '_blank', 'noopener,noreferrer');
+            }
+            closeExternalModal();
+        });
+
+        closeBtn.addEventListener('click', closeExternalModal);
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeExternalModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+                closeExternalModal();
+            }
+        });
+    })();
+</script>
+
 
 <style>
     /* #region My Lists, Filters, and Sorting */
@@ -1124,7 +1584,213 @@
             min-height: 44px;
         }
     }
+
     html body button#findNearestOfficeBtn:hover {
         background-color: var(--dbim-primary-darkest) !important;
     }
+</style>
+
+
+<style>
+    /* =========================================
+       HCL INTERACTIVE LOCATION MAP - DBIM v3
+       ========================================= */
+
+    /* Main map section */
+    .office-map-section {
+        margin: 20px 0;
+        padding: 18px;
+        background-color: #EBEAEA;
+        border: 1px solid #DDA73A;
+        border-left: 4px solid #916100;
+        border-radius: 4px;
+    }
+
+        .office-map-section h2 {
+            margin-top: 0;
+            color: #5D3E00;
+            font-size: 20px;
+        }
+
+        .office-map-section p {
+            color: #150202;
+        }
+
+    /* Map container */
+    #hclOfficeMap {
+        width: 100%;
+        height: 450px;
+        min-height: 350px;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #DDA73A;
+        border-radius: 4px;
+        background-color: #EBEAEA;
+        z-index: 1;
+    }
+
+        /* Keyboard focus for map */
+        #hclOfficeMap:focus-visible {
+            outline: 3px solid #0D6EFD;
+            outline-offset: 3px;
+        }
+
+    /* Accessibility note */
+    .map-accessibility-note {
+        color: #150202;
+        font-size: 13px;
+        margin-bottom: 0;
+    }
+
+    /* Map loading/error status */
+    #hclMapStatus {
+        color: #150202;
+        margin-top: 8px;
+        font-size: 13px;
+    }
+    /* =========================================
+       LEAFLET POPUP
+       ========================================= */
+
+    .hcl-map-popup h3 {
+        color: #5D3E00;
+        font-size: 15px;
+        margin: 0 0 8px;
+    }
+
+    .hcl-map-popup p {
+        color: #150202;
+    }
+
+    .hcl-map-popup a {
+        color: #0D6EFD;
+        text-decoration: underline;
+        font-weight: 600;
+    }
+
+        .hcl-map-popup a:hover,
+        .hcl-map-popup a:focus {
+            color: #5D3E00;
+            text-decoration: underline;
+        }
+
+        .hcl-map-popup a:focus-visible {
+            outline: 2px solid #0D6EFD;
+            outline-offset: 2px;
+        }
+
+    /* =========================================
+       LEAFLET POPUP CLOSE BUTTON
+       Contrast accessibility fix
+       ========================================= */
+
+    .leaflet-container a.leaflet-popup-close-button {
+        color: #150202 !important;
+        background-color: #EBEAEA;
+        opacity: 1;
+        font-weight: bold;
+    }
+
+        .leaflet-container a.leaflet-popup-close-button:hover,
+        .leaflet-container a.leaflet-popup-close-button:focus {
+            color: #5D3E00 !important;
+            background-color: #F4D390;
+            opacity: 1;
+        }
+
+        .leaflet-container a.leaflet-popup-close-button:focus-visible {
+            outline: 2px solid #0D6EFD;
+            outline-offset: 2px;
+        }
+
+    /* =========================================
+       PERMANENT MARKER LABELS
+       ========================================= */
+
+    .leaflet-tooltip {
+        font-weight: bold;
+        color: #150202;
+        background-color: #FFFFFF;
+        border: 1px solid #916100;
+    }
+
+    /* =========================================
+       RESPONSIVE MAP
+       ========================================= */
+    @@media (max-width: 768px) {
+        #hclOfficeMap {
+            height: 350px;
+            min-height: 300px;
+        }
+
+        .office-map-section {
+            padding: 12px;
+        }
+
+            .office-map-section h2 {
+                font-size: 18px;
+            }
+    }
+</style>
+<style>
+.contact-utility-bar,
+.contact-utility-bar * {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.contact-utility-bar {
+    width: 100%;
+    overflow-x: hidden;
+}
+.colmidl-rwd {
+    padding-right: 15px;
+}
+@@media (max-width: 768px) {
+    .contact-utility-bar > div:first-child > div {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        gap: 10px !important;
+    }
+
+    .contact-utility-bar #contactSearchInput {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+
+    .contact-utility-bar #ContactUsReset {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        text-align: center !important;
+    }
+
+    .contact-utility-bar [role="group"] {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        margin-top: 15px !important;
+    }
+
+    .contact-utility-bar [role="group"] .btn-share {
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        text-align: center !important;
+        display: block !important;
+    }
+    #totalCol .wrap {
+        padding: 0 !important;
+    }
+    .colmidl-rwd {
+        padding: 0;
+    }
+}
 </style>

@@ -150,13 +150,24 @@
 
                     </div>
 
-                   
+
 
                 </div>
                 <div class="row mt-20">
                 </div>
 
-                @RenderBody()
+                @*@RenderBody()*@
+
+                @{
+                    var bodyHtml = RenderBody().ToHtmlString();
+
+                    var processedHtml = DownloadHtmlProcessor.Process(
+                        bodyHtml,
+                        new HttpContextWrapper(HttpContext.Current)
+                    );
+                }
+
+                @Html.Raw(processedHtml)
 
             </div>
 

@@ -24,32 +24,53 @@
 
             <div id="viewTable">
                 <table width="100%" cellpadding="0" cellspacing="0">
-                    <tr>
-                        <th colspan="2" style="padding-top:6px; padding-bottom:6px;">ऑडियो और वीडियो रिकॉर्डिंग्स एँड ट्रांसक्रिप्ट्स आँफ इन्वेस्टरस मीट </th>
-                    </tr>
-                    @foreach (var item in Model)
-                    {
-                    if (item.strEnglishFileUpload != null)
-                    {
-                    <tr>  <td class="tblcol2t" height="24"><a href=@item.strEnglishFileUpload.Replace("~", "../.." ) target="_blank">  @item.strEnglishText</a></td></tr>
-                    }
-                    else
-                    {
-                    <tr> <td class="tblcol2t" height="24"><a href="#">  @item.strEnglishText</a></td></tr>
-                    }
-                    }
+                    <caption style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+                        ऑडियो और वीडियो रिकॉर्डिंग्स एँड ट्रांसक्रिप्ट्स आँफ इन्वेस्टरस मीट
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" style="padding-top:6px; padding-bottom:6px;">ऑडियो और वीडियो रिकॉर्डिंग्स एँड ट्रांसक्रिप्ट्स आँफ इन्वेस्टरस मीट</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            if (item.strEnglishFileUpload != null)
+                            {
+                                <tr>
+                                    <td class="tblcol2t" height="24">
+                                        <a href="@item.strEnglishFileUpload.Replace("~", "../..")" target="_blank" rel="noopener noreferrer" lang="en">@item.strEnglishText</a>
+                                    </td>
+                                </tr>
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td class="tblcol2t" height="24">
+                                        <a href="#" lang="en">@item.strEnglishText</a>
+                                    </td>
+                                </tr>
+                            }
+                        }
 
-                    <tr>
-                        <td class="tblcol2t" height="24"><a href="@Url.Content(" ~ /Content/PDF/Transcript-of-Investor-Meet-to-Exchanges-18.09.2025.pdf")" target="_blank">ट्रांसक्रिप्ट आँफ इन्वेस्टर मीट टू एक्सचेंजस - 18.09.2025</a></td>
-                    </tr>
+                        <tr>
+                            <td class="tblcol2t" height="24">
+                                <a href="@Url.Content("~/Content/PDF/Transcript-of-Investor-Meet-to-Exchanges-18.09.2025.pdf")" target="_blank" rel="noopener noreferrer">ट्रांसक्रिप्ट आँफ इन्वेस्टर मीट टू एक्सचेंजस - 18.09.2025</a>
+                            </td>
+                        </tr>
 
-                    <tr>
-                        <td class="tblcol2t" height="24"><a href="@Url.Content(" ~ /Content/PDF/Audio-Recording-to-Exchanges-18.09.2025.pdf")" target="_blank">ऑडियो रिकॉर्डिंग टू एक्सचेंजस - 18.09.2025</a></td>
-                    </tr>
+                        <tr>
+                            <td class="tblcol2t" height="24">
+                                <a href="@Url.Content("~/Content/PDF/Audio-Recording-to-Exchanges-18.09.2025.pdf")" target="_blank" rel="noopener noreferrer">ऑडियो रिकॉर्डिंग टू एक्सचेंजस - 18.09.2025</a>
+                            </td>
+                        </tr>
 
-                    <tr>
-                        <td class="tblcol2t" height="24"><a href="@Url.Content(" ~ /Content/HCL-Audio-Transcript.mp3")" target="_blank">ऑडियो रिकॉर्डिंग आँफ इन्वेस्टरस मीट - 18.09.2025</a></td>
-                    </tr>
+                        <tr>
+                            <td class="tblcol2t" height="24">
+                                <a href="@Url.Content("~/Content/HCL-Audio-Transcript.mp3")" target="_blank" rel="noopener noreferrer">ऑडियो रिकॉर्डिंग आँफ इन्वेस्टरस मीट - 18.09.2025</a>
+                            </td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
         </div>

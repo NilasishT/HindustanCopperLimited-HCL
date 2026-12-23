@@ -238,6 +238,7 @@
         }
     }
 </style>
+
 <style>
     /* Citizen Service Journey */
     .citizen-service-journey {
@@ -380,8 +381,6 @@
     }
 </style>
 
-
-
 <style>
     /* ===== Compliance additions (UX4G / GIGW) - extends existing theme, no existing rule changed ===== */
 
@@ -523,24 +522,150 @@
     }
 </style>
 
-<div class="colmidl">
-    <nav aria-label="breadcrumb" style="margin-bottom: 15px; font-size: 14px; padding: 5px 0;">
-        <a href="/Home" style="color: #916100; text-decoration: none; font-weight: bold; min-height: 40px; padding: 4px 8px; display: inline-flex; align-items: center;">Home</a> &gt;
-        <span aria-current="page" style="color: #150202; padding: 4px 0; display: inline-flex; align-items: center;">Company Profile</span>
-    </nav>
+<style>    
+    .ext-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 9999;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 35px;
+    }
 
+        .ext-modal-overlay.is-open {
+            display: flex;
+        }
+
+    .ext-modal-box {
+        background: var(--dbim-bg-page);
+        width: 92%;
+        max-width: 560px;
+        border: 1px solid var(--dbim-gray-01);
+        border-radius: 4px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        padding: 12px 24px 24px;
+        position: relative;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--dbim-bg-surface);
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+    }
+
+        .ext-modal-header h4 {
+            margin: 10px 0 0 0;
+            font-size: 16px !important;
+            font-weight: bold;
+            color: var(--dbim-primary-dark);
+        }
+
+    .ext-modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        margin-top: -6px;
+        margin-right: -12px;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        font-size: 22px !important;
+        line-height: 1;
+        color: var(--dbim-text-body);
+        cursor: pointer;
+        padding: 0;
+    }
+
+        .ext-modal-close:hover {
+            background-color: var(--dbim-primary-lightest);
+            color: var(--dbim-primary-dark);
+        }
+
+        .ext-modal-close:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+
+    .ext-modal-body {
+        font-size: 14px !important;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-proceed {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--dbim-primary-dark);
+        color: var(--dbim-bg-page);
+        border: 1px solid var(--dbim-primary-dark);
+        border-radius: 4px;
+        padding: 0 18px;
+        height: 44px; 
+        min-height: 44px;
+        min-width: 44px;
+        font-size: 14px !important;
+        font-weight: bold;
+        line-height: 1;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+        .ext-modal-proceed:hover {
+            background-color: var(--dbim-primary-darkest);
+            border-color: var(--dbim-primary-darkest);
+            color: var(--dbim-bg-page);
+        }
+
+        .ext-modal-proceed:active,
+        .ext-modal-proceed:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+</style>
+
+<div class="colmidl">
+    
     <div class="profile-utility-bar" role="region" aria-label="Filters, Languages and Sharing">
-        <div class="utility-group">
-            <div>
-                <label for="profileSearchInput" style="font-weight: bold; margin-right: 5px; font-size: 13px; display: block; margin-bottom: 5px;">Search Profile Content:</label>
+        <div style="display: flex; flex-direction: column; align-items: flex-start;">
+            <label for="profileSearchInput" style="font-weight: bold; margin-right: 5px; font-size: 13px; display: block; margin-bottom: 5px;">Search Profile Content:</label>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
                 <input type="text" id="profileSearchInput" class="search-box-input" placeholder="Type Keyword or Year..." onkeyup="filterProfileData()" aria-label="Search profile text or timeline events" />
+                <button style="margin: 0;" type="button" class="btn-share" id="ProfileContentReset"> Reset Filters</button>
             </div>
         </div>
         <div>
             <span style="font-weight: bold; margin-right: 5px; font-size: 13px; display: block; margin-bottom: 5px;">Share Page:</span>
-            <a href="https://facebook.com" target="_blank" class="btn-share" rel="noopener" aria-label="Share this profile page on Facebook">Facebook</a>
-            <a href="https://twitter.com" target="_blank" class="btn-share" rel="noopener" aria-label="Share this profile page on Twitter">Twitter</a>
+            <a href="https://www.facebook.com/hindcopper/" target="_blank" class="btn-share external-alert-link" rel="noopener noreferrer" aria-label="Share this profile page on Facebook">Facebook</a>
+            <a href="https://twitter.com/copper_ltd" target="_blank" class="btn-share external-alert-link" rel="noopener noreferrer" aria-label="Share this profile page on Twitter">Twitter</a>
             <button onclick="navigator.clipboard.writeText(window.location.href); alert('Profile page link copied!');" class="btn-share" style="cursor:pointer;" aria-label="Copy page link">Copy Link</button>
+        </div>
+    </div>
+
+
+    <div id="externalLinkModal" class="ext-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="extModalTitle">
+        <div class="ext-modal-box">
+            <div class="ext-modal-header">
+                <h4 id="extModalTitle">Alert</h4>
+                <button type="button" id="extModalCloseBtn" class="ext-modal-close" aria-label="Close alert">&times;</button>
+            </div>
+            <div class="ext-modal-body">
+                You are being redirected to the external website. Are you sure?
+            </div>
+            <div>
+                <button type="button" id="extModalProceedBtn" class="ext-modal-proceed">Yes, Proceed</button>
+            </div>
         </div>
     </div>
 
@@ -723,7 +848,7 @@
                 *@
 
                 <button type="button" class="journey-action" onclick="window.open('@Url.Action("ContactUs", "Page")', '_blank')">
-                    Contact HCL
+                    Contact Us
                 </button>
 
                 @*
@@ -767,8 +892,8 @@
             </p>
         </div>
 
-      
-       
+
+
 
         <h3 class="titile">About the Company</h3>
         <p>
@@ -841,14 +966,14 @@
             <ul style="margin-top: 5px; margin-bottom: 0; padding-left: 20px;">
                 <li><strong>Sales Turnover:</strong>  <img class="dbim--icon" src="/Content/icon/Currency_Rupee.svg" alt="Price Circular">3,054.40 crore</li>
                 @* ORIGINAL: &lt;li&gt;&lt;strong&gt;Sales Turnover:&lt;/strong&gt; Rs 3,054.40 crore&lt;/li&gt; *@
-            <li><strong>Net Profit (PAT):</strong>  <img class="dbim--icon" src="/Content/icon/Currency_Rupee.svg" alt="Price Circular">1,232.73 crore</li>
+                <li><strong>Net Profit (PAT):</strong>  <img class="dbim--icon" src="/Content/icon/Currency_Rupee.svg" alt="Price Circular">1,232.73 crore</li>
                 @* ORIGINAL: &lt;li&gt;&lt;strong&gt;Net Profit (PAT):&lt;/strong&gt; Rs 1,232.73 crore&lt;/li&gt; *@
             </ul>
             <strong style="font-size: 15px; color: #150202;">Additional Financial Highlights (Six Months Ended September 2025):</strong>
             <ul style="margin-top: 5px; margin-bottom: 0; padding-left: 20px;">
                 <li><strong>Sales Turnover:</strong>  <img class="dbim--icon" src="/Content/icon/Currency_Rupee.svg" alt="Price Circular">1,216.19 crore</li>
                 @* ORIGINAL: &lt;li&gt;&lt;strong&gt;Sales Turnover:&lt;/strong&gt; Rs 1,216.19 crore&lt;/li&gt; *@
-            <li><strong>Net Profit (PAT):</strong>  <img class="dbim--icon" src="/Content/icon/Currency_Rupee.svg" alt="Price Circular">427.99 crore</li>
+                <li><strong>Net Profit (PAT):</strong>  <img class="dbim--icon" src="/Content/icon/Currency_Rupee.svg" alt="Price Circular">427.99 crore</li>
                 @* ORIGINAL: &lt;li&gt;&lt;strong&gt;Net Profit (PAT):&lt;/strong&gt; Rs 427.99 crore&lt;/li&gt; *@
             </ul>
         </div>
@@ -892,33 +1017,16 @@
         <h2 class="titile" style="margin-top: 30px;">Company Timeline &amp; History</h2>
         <div id="viewTable">
             <table class="profile-data-table">
+                <caption style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0;">
+                    Company Milestones and Timeline
+                </caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Date</th>
+                        <th scope="col">Milestone Description</th>
+                    </tr>
+                </thead>
                 <tbody>
-                    @* ORIGINAL TIMELINE ROWS (kept for reference; corrected English below)
-                        <tr class="timeline-row">
-                            <td width="20%"><strong>November 1967</strong></td>
-                            <td width="80%">Incorporated to take over from National Mineral Development Corporation Ltd.</td>
-                        </tr>
-                        <tr class="timeline-row">
-                            <td width="20%"><strong>March 1972</strong></td>
-                            <td width="80%">M/s Indian Copper Corporation Limited, Private Sector Company, located at Ghatsila, Jharkhand having facilities of Smelter and Refinery was Nationalized and made part of HCL.</td>
-                        </tr>
-                        <tr class="timeline-row">
-                            <td width="20%"><strong>February 1975</strong></td>
-                            <td width="80%">Fully integrated Copper complex from mining to refining came on stream at Khetri ( capacity 31,000 tonnes of refined copper)</td>
-                        </tr>
-                        <tr class="timeline-row">
-                            <td width="20%"><strong>November 1982</strong></td>
-                            <td width="80%">The largest hard rock open pit mine in the country came into stream at Malanjkhand in Madhya Pradesh with capacity 2 million tonnes ore </td>
-                        </tr>
-                        <tr class="timeline-row">
-                            <td width="20%"><strong>December 1989</strong></td>
-                            <td width="80%">Continuous Cast Wire Rod plant of South Wire Technology of capacity 60,000 MT was commissioned at Taloja in Maharashtra.</td>
-                        </tr>
-                        <tr class="timeline-row">
-                            <td width="20%"> <strong>June 2015</strong></td>
-                            <td width="80%">Secondary Copper Smelter and Refinery Unit at Jhagadia, Gujarat ( 50,000 TPA of Copper Cathodes Conforming to LME-A grade ) was acquired</td>
-                        </tr>
-                    *@
                     <tr class="timeline-row">
                         <td width="20%"><strong>November 1967</strong></td>
                         <td width="80%">HCL was incorporated to take over copper operations from National Mineral Development Corporation Ltd.</td>
@@ -946,6 +1054,7 @@
                 </tbody>
             </table>
         </div>
+
     </div>
     <div class="card searchable-section">
         <h2 class="titile">Mission, Vision and Values</h2>
@@ -1047,9 +1156,9 @@
 
         <div class="table-wrap">
             <table class="leadership-table" aria-labelledby="keyLeadershipHeading">
-                @*<caption class="sr-only">
-                        Key leaders of Hindustan Copper Limited with designation, role summary, portfolio and official contact
-                    </caption>*@
+                <caption style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0;">
+                    Key leaders of Hindustan Copper Limited with designation, role summary, portfolio and official contact
+                </caption>
                 <thead>
                     <tr>
                         <th scope="col">Name</th>
@@ -1103,45 +1212,138 @@
                 </tbody>
             </table>
         </div>
+
     </div>
 
 </div>
 
 <script>
+    ////function filterProfileData() {
+    ////    var input = document.getElementById("profileSearchInput");
+    ////    var filter = input.value.toUpperCase();
+
+    ////    var timelineRows = document.getElementsByClassName("timeline-row");
+    ////    for (var i = 0; i < timelineRows.length; i++) {
+    ////        var row = timelineRows[i];
+    ////        var text = row.textContent || row.innerText;
+    ////        if (text.toUpperCase().indexOf(filter) > -1) {
+    ////            row.style.display = "";
+    ////        } else {
+    ////            row.style.display = "none";
+    ////        }
+    ////    }
+
+    ////    var cards = document.getElementsByClassName("searchable-section");
+    ////    for (var j = 0; j < cards.length; j++) {
+    ////        var card = cards[j];
+    ////        var cardText = card.textContent || card.innerText;
+    ////        if (filter === "") {
+    ////            card.style.display = "";
+    ////        } else if (cardText.toUpperCase().indexOf(filter) > -1) {
+    ////            card.style.display = "";
+    ////        } else {
+    ////            var visibleRows = card.querySelectorAll("tr:not([style*='display: none'])");
+    ////            if (visibleRows.length > 0 && card.querySelector("table")) {
+    ////                card.style.display = "";
+    ////            } else {
+    ////                card.style.display = "none";
+    ////            }
+    ////        }
+    ////    }
+    ////}
+
     function filterProfileData() {
         var input = document.getElementById("profileSearchInput");
-        var filter = input.value.toUpperCase();
+        var filter = input.value.toUpperCase().trim();
 
-        var timelineRows = document.getElementsByClassName("timeline-row");
-        for (var i = 0; i < timelineRows.length; i++) {
-            var row = timelineRows[i];
-            var text = row.textContent || row.innerText;
-            if (text.toUpperCase().indexOf(filter) > -1) {
-                row.style.display = "";
-            } else {
-                row.style.display = "none";
-            }
-        }
+        // 1. Filter individual rows in BOTH Timeline and Key Leadership tables
+        var tableRows = document.querySelectorAll(".timeline-row, .leadership-table tbody tr");
+        tableRows.forEach(function (row) {
+            var text = (row.textContent || row.innerText).toUpperCase();
+            row.style.display = (filter === "" || text.indexOf(filter) > -1) ? "" : "none";
+        });
 
+        // 2. Filter each .searchable-section card
         var cards = document.getElementsByClassName("searchable-section");
         for (var j = 0; j < cards.length; j++) {
             var card = cards[j];
-            var cardText = card.textContent || card.innerText;
-            if (filter === "") {
-                card.style.display = "";
-            } else if (cardText.toUpperCase().indexOf(filter) > -1) {
+            var cardText = (card.textContent || card.innerText).toUpperCase();
+
+            if (filter === "" || cardText.indexOf(filter) > -1) {
                 card.style.display = "";
             } else {
-                var visibleRows = card.querySelectorAll("tr:not([style*='display: none'])");
-                if (visibleRows.length > 0 && card.querySelector("table")) {
-                    card.style.display = "";
-                } else {
-                    card.style.display = "none";
-                }
+                card.style.display = "none";
             }
         }
     }
 </script>
+
+<script>
+    document.getElementById('ProfileContentReset').addEventListener('click', function () {
+        var searchInput = document.getElementById('profileSearchInput');
+        if (searchInput) {
+            searchInput.value = '';
+        }
+        filterProfileData();
+    });
+</script>
+
+<script>
+    (function () {
+        var modal = document.getElementById('externalLinkModal');
+        var proceedBtn = document.getElementById('extModalProceedBtn');
+        var closeBtn = document.getElementById('extModalCloseBtn');
+        var pendingUrl = '';
+        var lastTrigger = null;
+
+        modal.setAttribute('tabindex', '-1');
+
+        function openExternalModal(url, triggerEl) {
+            pendingUrl = url;
+            lastTrigger = triggerEl;
+            modal.classList.add('is-open');
+            modal.focus({ preventScroll: true });
+        }
+
+        function closeExternalModal() {
+            modal.classList.remove('is-open');
+            pendingUrl = '';
+            if (lastTrigger) {
+                lastTrigger.focus();
+            }
+        }
+
+        document.querySelectorAll('.external-alert-link').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                openExternalModal(this.href, this);
+            });
+        });
+
+        proceedBtn.addEventListener('click', function () {
+            if (pendingUrl) {
+                window.open(pendingUrl, '_blank', 'noopener,noreferrer');
+            }
+            closeExternalModal();
+        });
+
+        closeBtn.addEventListener('click', closeExternalModal);
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeExternalModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+                closeExternalModal();
+            }
+        });
+    })();
+</script>
+
+
 
 <style>
     /* #region My Lists, Filters, and Sorting Styles */

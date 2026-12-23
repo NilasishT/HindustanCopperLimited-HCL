@@ -12,7 +12,7 @@
 <body class="sidebar-mini fixed">
     <div class="wrapper u">
         <header class="main-header hidden-print">
-            <a href="#" class="logo"><img src="@Url.Content("~/images/logo2.png")" alt="Hindustan Copper Limited logo" /> </a>
+            <a href="@Url.Action("Index", "Home")" class="logo"><img src="@Url.Content("~/images/logo2.png")" alt="Hindustan Copper Limited logo" /> </a>
         </header>
         <!-- Side-Nav-->
         <aside class="main-sidebar hidden-print">
@@ -51,7 +51,18 @@
             <div class="row mt-20">
             </div>
 
-            @RenderBody()
+            @*@RenderBody()*@
+
+            @{
+                var bodyHtml = RenderBody().ToHtmlString();
+
+                var processedHtml = DownloadHtmlProcessor.Process(
+                    bodyHtml,
+                    new HttpContextWrapper(HttpContext.Current)
+                );
+            }
+
+            @Html.Raw(processedHtml)
 
         </div>
     </div>

@@ -1,454 +1,481 @@
 ﻿@{
     ViewBag.Title = "FirstQuaterly";
     Layout = "~/Views/Shared/HindiWebsitePage.cshtml";
-    }
-<nav class="colleft" aria-label="HCL Sidebar">
-    <div class="sliderw">
+}
 
+<nav class="colleft" aria-label="एचसीएल साइडबार">
+    <div class="sliderw">
         <ul class="sidebar-menu">
             <li class="sidebar-header">वित्तीय</li>
             <li>
-                <a href="#"><img class="dbim--icon" src="/Content/icon/Draft.svg" alt="Annual Report"><span>&nbsp; वित्तीय रिपोर्ट</span> <span class="chevron pull-right">&rsaquo;</span></a>
+                <a href="#"><img class="dbim--icon" src="/Content/icon/Draft.svg" alt=""><span>&nbsp; वित्तीय रिपोर्ट</span> <span class="chevron pull-right">&rsaquo;</span></a>
                 <ul class="sidebar-submenu">
-                    <li><a href="@Url.Action("TenYearsataGlance", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Star_Rating.svg" alt="10 Years at a Glance"> &nbsp;एक नजर में 10 साल</a></li>
-                    <li><a href="@Url.Action("QuarterlyPerformanceReport", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Draft.svg" alt="Annual Report">&nbsp;तिमाही प्रदर्शन रिपोर्ट</a></li>
-                    <li><a href="@Url.Action("AnnualReport", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Draft.svg" alt="Annual Report">&nbsp;वार्षिक विवरण</a></li>
+                    <li><a href="@Url.Action("TenYearsataGlance", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Star_Rating.svg" alt=""> &nbsp;एक नजर में 10 साल</a></li>
+                    <li><a href="@Url.Action("QuarterlyPerformanceReport", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Draft.svg" alt="">&nbsp;तिमाही प्रदर्शन रिपोर्ट</a></li>
+                    <li><a href="@Url.Action("AnnualReport", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Draft.svg" alt="">&nbsp;वार्षिक विवरण</a></li>
                 </ul>
             </li>
 
             <li>
-                <a href="#"><img class="dbim--icon" src="/Content/icon/Draft.svg" alt="Annual Report"> <span>&nbsp;बिक्री रिपोर्ट</span> <span class="chevron pull-right">&rsaquo;</span></a>
+                <a href="#"><img class="dbim--icon" src="/Content/icon/Draft.svg" alt=""> <span>&nbsp;बिक्री रिपोर्ट</span> <span class="chevron pull-right">&rsaquo;</span></a>
                 <ul class="sidebar-submenu">
-                    <li><a href="@Url.Action("SalesVolume", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Timeline.svg" alt="Sales Volume">&nbsp;बिक्री की मात्रा</a></li>
-                    <li><a href="@Url.Action("SalesRevenue", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Timeline.svg" alt="Sales Revenue">&nbsp;बिक्री राजस्व</a></li>
+                    <li><a href="@Url.Action("SalesVolume", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Timeline.svg" alt="">&nbsp;बिक्री की मात्रा</a></li>
+                    <li><a href="@Url.Action("SalesRevenue", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Timeline.svg" alt="">&nbsp;बिक्री राजस्व</a></li>
                 </ul>
             </li>
 
-            <li><a href="@Url.Action("ProductionReport", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Result.svg" alt="Production Report"><span>&nbsp;उत्पादन रिपोर्ट</span></a></li>
+            <li><a href="@Url.Action("ProductionReport", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Result.svg" alt=""><span>&nbsp;उत्पादन रिपोर्ट</span></a></li>
 
             <li class="sidebar-header">अन्य सूचना</li>
-            <li><a href="https://www.pgportal.gov.in/" target="_blank"><img class="dbim--icon" src="/Content/icon/Checklist.svg" alt="Public Grievance"><span>&nbsp;लोक शिकायत</span></a></li>
-            <li><a href="@Url.Action("RelatedLink", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Attachment.svg" alt="Related Links"><span>&nbsp;सम्बंधित लिंक्स</span></a></li>
-            <li><a href="@Url.Action("RIAct", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Pending_Actions.svg" alt="Right to Information Act"><span>&nbsp;सूचना का अधिकार कानून</span></a></li>
+            <li><a href="https://www.pgportal.gov.in/" target="_blank" rel="noopener noreferrer"><img class="dbim--icon" src="/Content/icon/Checklist.svg" alt=""><span>&nbsp;लोक शिकायत</span></a></li>
+            <li><a href="@Url.Action("RelatedLink", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Attachment.svg" alt=""><span>&nbsp;सम्बंधित लिंक्स</span></a></li>
+            <li><a href="@Url.Action("RIAct", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Pending_Actions.svg" alt=""><span>&nbsp;सूचना का अधिकार कानून</span></a></li>
         </ul>
     </div>
-    </nav>
-    <div class="colmidl">
-        <h1 class="titile">तिमाही प्रदर्शन रिपोर्ट</h1>
+</nav>
 
-        <div id="viewTable">
-           <table width="100%" cellpadding="0" cellspacing="0">
-        
-        <tr style="height:40px;">
-        <th colspan="6" height="40">1 क्वार्टर वित्तीय परिणाम (अप्रैल 2015 से जून 2015)</th>
-        </tr>
-        <tr>
-        <th class="subhead2" style="width:6%;">क्र। नहीं.</th>
-        <th class="subhead2" style="width:30%;">विवरण</th>
-        <th class="subhead2">तीन महीनों की समाप्ति 30 जून, 2015 (अलेखापरीक्षित)</th>
-        <th class="subhead2">तीन महीने 31 मार्च 2015 को समाप्त (ऑडिट)</th>
-        <th class="subhead2">तीस महीने 30 जून 2014 (अनअडियो) समाप्त</th>
-        <th class="subhead2">बारह महीने 31 मार्च 2015 को समाप्त (ऑडिट)</th>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:right;">(1)</td>
-        <td style="text-align:right;">(2)</td>
-        <td style="text-align:right;">(3)</td>
-        <td style="text-align:right;">(4)</td>
-        <td style="text-align:right;">(5)</td>
-        <td style="text-align:right;">(6)</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:right;">1</td>
-        <td>परिचालनों से आय</td>
-        <td>&nbsp;</td>
-        <td>&nbsp;</td>
-        <td>&nbsp;</td>
-        <td>&nbsp;</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:left;">(a)</td>
-        <td>शुद्ध बिक्री / संचालन से आय (उत्पाद शुल्क का शुद्ध))</td>
-        <td class="tblcol2tr text-right">234.48</td>
-        <td class="tblcol2tr text-right">254.12</td>
-        <td class="tblcol2tr text-right">293.34</td>
-        <td class="tblcol2tr text-right">1004.83</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:left;">(b)</td>
-        <td>अन्य परिचालन आय</td>
-        <td class="tblcol2tr text-right">1.90</td>
-        <td class="tblcol2tr text-right">2.41</td>
-        <td class="tblcol2tr text-right">3.56 </td>
-        <td class="tblcol2tr text-right">10.71</td>
-        </tr>
-        <tr class="tablebg" style="height:30px;">
-        <td>&nbsp;</td>
-        <td style="text-align:left;">संचालन से कुल आय (नेट)</td>
-        <td class="tblcol2tr text-right">234.48</td>
-        <td class="tblcol2tr text-right">256.53</td>
-        <td class="tblcol2tr text-right">296.9.</td>
-        <td class="tblcol2tr text-right">1015.54</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:right;"><strong>2</strong></td>
-        <td colspan="5"><strong>व्यय</strong></td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:left;">(a)</td>
-        <td style="text-align:left;">खपत की गई सामग्री की लागत</td>
-        <td class="tblcol2tr text-right">3.80</td>
-        <td class="tblcol2tr text-right">0.66</td>
-        <td class="tblcol2tr text-right">15.87</td>
-        <td class="tblcol2tr text-right">30.64</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:left;">(b)</td>
-         <td>तैयार माल के आविष्कार, कार्य-प्रगति और स्टॉक-इन-ट्रेड में परिवर्तन</td>
-        <td class="tblcol2tr text-right">(33.54)</td>
-        <td class="tblcol2tr text-right">10.43</td>
-        <td class="tblcol2tr text-right">21.81</td>
-        <td class="tblcol2tr text-right">(14.37)</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:left;">(c)</td>
-        <td>दुकानों की लागत, पुर्जों &amp; उपकरण खपत</td>
-        <td class="tblcol2tr text-right">25.03</td>
-        <td class="tblcol2tr text-right">24.09</td>
-        <td class="tblcol2tr text-right">25.10</td>
-        <td class="tblcol2tr text-right">96.68 </td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:left;">(d)</td>
-        <td>कर्मचारियों का लाभ व्यय</td>
-        <td class="tblcol2tr text-right">97.12</td>
-        <td class="tblcol2tr text-right">51.68</td>
-        <td class="tblcol2tr text-right">100.99</td>
-        <td class="tblcol2tr text-right">329.63</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:left;">(e)</td>
-        <td>बिजली की खपत&amp; ईंधन</td>
-        <td class="tblcol2tr text-right">41.91</td>
-        <td class="tblcol2tr text-right">48.05</td>
-        <td class="tblcol2tr text-right">43.78</td>
-        <td class="tblcol2tr text-right">176.10</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:left;">(f)</td>
-        <td>मूल्यह्रास &amp;परिशोधन व्यय</td>
-        <td class="tblcol2tr text-right">26.54</td>
-        <td class="tblcol2tr text-right">31.10 </td>
-        <td class="tblcol2tr text-right">27.19</td>
-        <td class="tblcol2tr text-right">112.85</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:left;">(g)</td>
-        <td>अन्य व्यय&nbsp;</td>
-        <td class="tblcol2tr text-right">66.79</td>
-        <td class="tblcol2tr text-right">70.40</td>
-        <td class="tblcol2tr text-right">64.22</td>
-        <td class="tblcol2tr text-right">269.78</td>
-        </tr>
-        <tr class="tablebg" style="height:30px;">
-        <td>&nbsp;</td>
-        <td><strong>कुल खर्च</strong></td>
-        <td class="tblcol2tr text-right">227.65</td>
-        <td class="tblcol2tr text-right">236.41</td>
-        <td class="tblcol2tr text-right">298.96</td>
-        <td class="tblcol2tr text-right">1001.31</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:right;">3</td>
-        <td>अन्य आय, वित्त लागत और असाधारण आइटम (1-2) से पहले संचालन से लाभ</td>
-        <td class="tblcol2tr text-right">8.73</td>
-        <td class="tblcol2tr text-right">20.12</td>
-        <td class="tblcol2tr text-right">(2.06)</td>
-        <td class="tblcol2tr text-right">14.23</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:right;">4</td>
-        <td>अन्य आय</td>
-        <td class="tblcol2tr text-right">10.35</td>
-        <td class="tblcol2tr text-right">16.18</td>
-        <td class="tblcol2tr text-right">18.04</td>
-        <td class="tblcol2tr text-right">66.90 </td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:right;">5</td>
-        <td>वित्त की लागत और असाधारण वस्तुओं से पहले साधारण गतिविधियों से लाभ (3+4)</td>
-        <td class="tblcol2tr text-right">19.08</td>
-        <td class="tblcol2tr text-right">36.30</td>
-        <td class="tblcol2tr text-right">15.98</td>
-        <td class="tblcol2tr text-right">81.13</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:right;">6</td>
-        <td>वित्त लागत</td>
-        <td class="tblcol2tr text-right">0.16</td>
-        <td class="tblcol2tr text-right">0.27</td>
-        <td class="tblcol2tr text-right">0.18</td>
-        <td class="tblcol2tr text-right">0.68 </td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:right;">7</td>
-        <td>वित्त की लागत के बाद सामान्य गतिविधियों से लाभ लेकिन असाधारण वस्तुओं के मुकाबले लाभ (5-6)</td>
-        <td class="tblcol2tr text-right">18.92</td>
-        <td class="tblcol2tr text-right">36.03</td>
-        <td class="tblcol2tr text-right">15.80</td>
-        <td class="tblcol2tr text-right">80.45</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:right;">8</td>
-        <td>असाधारण आइटम</td>
-        <td class="tblcol2tr text-right">0.00</td>
-        <td class="tblcol2tr text-right">0.00</td>
-        <td class="tblcol2tr text-right">0.00</td>
-        <td class="tblcol2tr text-right">0.00</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:right;">9</td>
-        <td>टैक्स से पहले सामान्य गतिविधियों से लाभ (7+8)</td>
-        <td class="tblcol2tr text-right">18.92</td>
-        <td class="tblcol2tr text-right">36.03</td>
-        <td class="tblcol2tr text-right">15.80</td>
-        <td class="tblcol2tr text-right">80.45</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:right;">10</td>
-        <td>टैक्स व्यय - वर्तमान</td>
-        <td class="tblcol2tr text-right">8.90</td>
-        <td class="tblcol2tr text-right">13.83 </td>
-        <td class="tblcol2tr text-right">7.48 </td>
-        <td class="tblcol2tr text-right">31.63</td>
-        </tr>
-        
-        	
-        <tr style="height:30px;">
-        <td></td>
-        <td> &nbsp;&nbsp;&nbsp;&nbsp;-स्थगित</td>
-        <td class="tblcol2tr text-right">(4.55)</td>
-        <td class="tblcol2tr text-right">(4.40)</td>
-        <td class="tblcol2tr text-right">(4.88)</td>
-        <td class="tblcol2tr text-right">(18.78)</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:right;">11</td>
-        <td>कर के बाद सामान्य गतिविधियों से शुद्ध लाभ (9-10)</td>
-        <td class="tblcol2tr text-right">14.57</td>
-        <td class="tblcol2tr text-right">26.60</td>
-        <td class="tblcol2tr text-right">13.20</td>
-        <td class="tblcol2tr text-right">67.60</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:right;">12</td>
-        <td>असाधारण सामग्री</td>
-        <td class="tblcol2tr text-right">0.00</td>
-        <td class="tblcol2tr text-right">0.00</td>
-        <td class="tblcol2tr text-right">1.39 </td>
-        <td class="tblcol2tr text-right">0.00</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:right;">13</td>
-        <td>अवधि के लिए शुद्ध लाभ (11-12)</td>
-        <td class="tblcol2tr text-right">14.57</td>
-        <td class="tblcol2tr text-right">26.60</td>
-        <td class="tblcol2tr text-right">13.20</td>
-        <td class="tblcol2tr text-right">67.60</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:right;">14</td>
-        <td>पेड अप इक्विटी शेयर पूंजी<br> (अंकित मूल्य Rs. 5/- प्रति शेयर)</td>
-        <td class="tblcol2tr text-right">462.61</td>
-        <td class="tblcol2tr text-right">462.61 </td>
-        <td class="tblcol2tr text-right">462.61 </td>
-        <td class="tblcol2tr text-right">462.61 </td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:right;">15</td>
-        <td>रिजर्व को छोड़कर&nbsp; पुनर्मूल्यांकन&nbsp;पिछले लेखा वर्ष की बैलेंस शीट के अनुसार आरक्षित</td>
-        <td class="tblcol2tr">-</td>
-        <td class="tblcol2tr">-</td>
-        <td class="tblcol2tr">-</td>
-        <td class="tblcol2tr text-right">1398.93</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:left;">16. i</td>
-        <td colspan="5"><strong>आय प्रति शेयर (असाधारण वस्तुओं से पहले)</strong></td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-        <td style="text-align:left;"> - मूल (रुपए)</td>
-        <td class="tblcol2tr text-right">0.16</td>
-        <td class="tblcol2tr text-right">0.29</td>
-        <td class="tblcol2tr text-right">0.14</td>
-        <td class="tblcol2tr text-right">0.73</td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-        <td style="text-align:left;"> -पतला (रुपए)</td>
-         <td class="tblcol2tr text-right">0.16</td>
-        <td class="tblcol2tr text-right">0.29</td>
-        <td class="tblcol2tr text-right">0.14</td>
-        <td class="tblcol2tr text-right">0.73</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:left;">16. ii</td>
-        <td colspan="5"><strong>आय प्रति शेयर (असाधारण वस्तुओं के बाद)</strong></td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-        <td style="text-align:left;"> - मूल (रुपए)</td>
-        <td class="tblcol2tr text-right">0.16</td>
-        <td class="tblcol2tr text-right">0.29</td>
-        <td class="tblcol2tr text-right">0.14</td>
-        <td class="tblcol2tr text-right">0.73</td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-        <td style="text-align:left;"> - पतला (रुपए)</td>
-        <td class="tblcol2tr text-right">0.16</td>
-        <td class="tblcol2tr text-right">0.29</td>
-        <td class="tblcol2tr text-right">0.14</td>
-        <td class="tblcol2tr text-right">0.73</td>
-        </tr>
-        <tr style="height:30px;">
-        <td><strong>A</strong></td>
-        <td colspan="5"><strong>शेयरिंग के बारे में जानकारी</strong></td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:right;">1</td>
-        <td colspan="5"><strong>सार्वजनिक शेयरहोल्डिंग</strong></td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-        <td>- शेयरों की संख्या</td>
-        <td class="tblcol2tr text-right">92999541</td>
-        <td class="tblcol2tr text-right">92999541</td>
-        <td class="tblcol2tr text-right">92999541</td>
-        <td class="tblcol2tr text-right">92999541</td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-       <td>- का प्रतिशत&nbsp; शेयरधारिता</td>
-        <td class="tblcol2tr text-right">10.05</td>
-        <td class="tblcol2tr text-right">10.05</td>
-        <td class="tblcol2tr text-right">10.05</td>
-        <td class="tblcol2tr text-right">10.05</td>
-        </tr>
-        <tr style="height:30px;">
-        <td style="text-align:right;">2</td>
-        <td colspan="5"><strong>प्रमोटर्स और प्रमोटर समूह शेयरहोल्डिंग</strong></td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-        <td colspan="5"><strong>a) गिरवी / भारग्रस्त</strong></td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-        <td>- शेयरों की संख्या</td>
-        <td style="text-align:left;" class="tblcol2tr text-left">शून्य</td>
-        <td style="text-align:left;" class="tblcol2tr text-left">शून्य</td>
-        <td style="text-align:left;" class="tblcol2tr text-left">शून्य</td>
-        <td style="text-align:left;" class="tblcol2tr text-left">शून्य</td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-        <td>    -शेयरों का प्रतिशत (प्रमोटर और प्रमोटर समूह का कुल शेयरधारक का% के रूप में)</td>
-        <td style="text-align:left;" class="tblcol2tr text-left">एन.ए.</td>
-        <td style="text-align:left;" class="tblcol2tr text-left">एन.ए.</td>
-        <td style="text-align:left;" class="tblcol2tr text-left">एन.ए.</td>
-        <td style="text-align:left;" class="tblcol2tr text-left">एन.ए.</td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-        <td>    - शेयरों का प्रतिशत (कंपनी का कुल शेयर पूंजी का% के रूप में)</td>
-        <td style="text-align:left;" class="tblcol2tr text-left">एन.ए.</td>
-        <td style="text-align:left;" class="tblcol2tr text-left">एन.ए.</td>
-        <td style="text-align:left;" class="tblcol2tr text-left">एन.ए.</td>
-        <td style="text-align:left;" class="tblcol2tr text-left">एन.ए.</td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-        <td colspan="5"><strong>b) गैर भारग्रस्त</strong></td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-        <td>-शेयरों की संख्या</td>
-        <td class="tblcol2tr text-right">832218459</td>
-        <td class="tblcol2tr text-right">832218459</td>
-        <td class="tblcol2tr text-right">832218459</td>
-        <td class="tblcol2tr text-right">832218459</td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-        <td>- शेयरों का प्रतिशत (प्रमोटर और प्रमोटर समूह का कुल शेयरधारक का% के रूप में)</td>
-        <td class="tblcol2tr text-right">100%</td>
-        <td class="tblcol2tr text-right">100%</td>
-        <td class="tblcol2tr text-right">100%</td>
-        <td class="tblcol2tr text-right">100%</td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-       <td>    -शेयरों का प्रतिशत (कंपनी का कुल शेयर पूंजी का% के रूप में))</td>
-        <td class="tblcol2tr text-right">89.95%</td>
-        <td class="tblcol2tr text-right">89.95%</td>
-        <td class="tblcol2tr text-right">89.95%</td>
-        <td class="tblcol2tr text-right">89.95%</td>
-        </tr>
-        <tr style="height:30px;">
-        <td text-left><strong>B</strong></td>
-        <td colspan="5"><strong>निवेशक शिकायतें</strong></td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-        <td>   तिमाही की शुरुआत में लंबित</td>
-        <td style="text-align:left;" class="tblcol2tr text-left">शून्य</td>
-        <td class="tblcol2tr"></td>
-        <td class="tblcol2tr"></td>
-        <td class="tblcol2tr"></td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-        <td>तिमाही के दौरान प्राप्त</td>
-         <td style="text-align:left;" class="tblcol2tr text-left">शून्य</td>
-        <td class="tblcol2tr"></td>
-        <td class="tblcol2tr"></td>
-        <td class="tblcol2tr"></td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-        <td>    तिमाही के दौरान निपटाया</td>
-        <td style="text-align:left;" class="tblcol2tr text-left">शून्य</td>
-        <td class="tblcol2tr"></td>
-        <td class="tblcol2tr"></td>
-        <td class="tblcol2tr"></td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-        <td>    तिमाही के अंत में अनसुलझे शेष</td>
-        <td style="text-align:left;" class="tblcol2tr text-left">शून्य</td>
-        <td class="tblcol2tr"></td>
-        <td class="tblcol2tr"></td>
-        <td class="tblcol2tr"></td>
-        </tr>
-        <tr style="height:30px;">
-        <td>&nbsp;</td>
-        <td colspan="5"><strong>टिप्पणियाँ:-</strong>
-        <p class="note">1) इन परिणामों की समीक्षा ऑडिट समिति द्वारा की गई है और 11 अगस्त, 2015 को आयोजित बैठक में बोर्ड द्वारा अनुमोदित किया गया है. </p>
-        <p class="note">2) कंपनी, एक खड़ी एकीकृत तांबे उत्पादक, मुख्य रूप से परिष्कृत तांबा धातु का निर्माण करने के लिए तांबा अयस्क के खनन और प्रसंस्करण के व्यवसाय में लगी हुई है, जिसे उपरोक्त खुलासे में एक सेगमेंट के रूप में समूहीकृत किया गया है।
-कहा उपचार "सेगमेंट रिपोर्टिंग (एएस -17) पर लेखा मानक के अनुसार है"".</p>
-<p class="note">3) प्रशासनिक मंत्रालय द्वारा प्रस्ताव और अनुमोदन की लंबवत दीक्षा, मजदूरी संशोधन के संबंध में प्रबंधन और मजदूरों के बीच दर्ज समझौता ज्ञापन (एमओयू) की कुछ धाराओं के साथ-साथ, w.e.f. 01 नवंबर, 2012 को अंतिम रूप देने की जरूरत है, मौजूदा तिमाही के लिए अनुमानित प्रावधान `8.00 करोड़ का है।</p>
-<p class="note">4) पिछली अवधि के आंकड़े जहां आवश्यक हो, वहां दोबारा व्यवस्थित किए गए हैं।</p>
-        </td>
-        </tr>
 
-        
+<div class="colmidl">
+    <h1 class="titile">तिमाही प्रदर्शन रिपोर्ट</h1>
+
+    <div id="viewTable">
+        <table width="100%" cellpadding="0" cellspacing="0">
+            <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">पहली तिमाही के वित्तीय परिणाम (अप्रैल 2015 से जून 2015): आय, व्यय, लाभ, प्रति शेयर आय और शेयरधारिता, अवधि के अनुसार</caption>
+            <thead>
+                <tr style="height:40px;">
+                    <th colspan="6" scope="colgroup" height="40">1 क्वार्टर वित्तीय परिणाम (अप्रैल 2015 से जून 2015)</th>
+                </tr>
+                <tr>
+                    <th scope="col" class="subhead2" style="width:6%;">क्र। नहीं.</th>
+                    <th scope="col" class="subhead2" style="width:30%;">विवरण</th>
+                    <th scope="col" class="subhead2">तीन महीनों की समाप्ति 30 जून, 2015 (अलेखापरीक्षित)</th>
+                    <th scope="col" class="subhead2">तीन महीने 31 मार्च 2015 को समाप्त (ऑडिट)</th>
+                    <th scope="col" class="subhead2">तीस महीने 30 जून 2014 (अनअडियो) समाप्त</th>
+                    <th scope="col" class="subhead2">बारह महीने 31 मार्च 2015 को समाप्त (ऑडिट)</th>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:right;">(1)</td>
+                    <td style="text-align:right;">(2)</td>
+                    <td style="text-align:right;">(3)</td>
+                    <td style="text-align:right;">(4)</td>
+                    <td style="text-align:right;">(5)</td>
+                    <td style="text-align:right;">(6)</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="height:30px;">
+                    <td style="text-align:right;">1</td>
+                    <th scope="rowgroup" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">परिचालनों से आय</th>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:left;">(<span lang="en">a</span>)</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">शुद्ध बिक्री / संचालन से आय (उत्पाद शुल्क का शुद्ध))</th>
+                    <td class="tblcol2tr text-right">234.48</td>
+                    <td class="tblcol2tr text-right">254.12</td>
+                    <td class="tblcol2tr text-right">293.34</td>
+                    <td class="tblcol2tr text-right">1004.83</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:left;">(<span lang="en">b</span>)</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">अन्य परिचालन आय</th>
+                    <td class="tblcol2tr text-right">1.90</td>
+                    <td class="tblcol2tr text-right">2.41</td>
+                    <td class="tblcol2tr text-right">3.56 </td>
+                    <td class="tblcol2tr text-right">10.71</td>
+                </tr>
+                <tr class="tablebg" style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="row" style="text-align:left; font-weight:normal; text-align:left; background:transparent; color:inherit;">संचालन से कुल आय (नेट)</th>
+                    <td class="tblcol2tr text-right">234.48</td>
+                    <td class="tblcol2tr text-right">256.53</td>
+                    <td class="tblcol2tr text-right">296.9.</td>
+                    <td class="tblcol2tr text-right">1015.54</td>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr style="height:30px;">
+                    <td style="text-align:right;"><strong>2</strong></td>
+                    <th scope="rowgroup" colspan="5" style="font-weight:normal; text-align:left; background:transparent; color:inherit;"><strong>व्यय</strong></th>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:left;">(<span lang="en">a</span>)</td>
+                    <th scope="row" style="text-align:left; font-weight:normal; text-align:left; background:transparent; color:inherit;">खपत की गई सामग्री की लागत</th>
+                    <td class="tblcol2tr text-right">3.80</td>
+                    <td class="tblcol2tr text-right">0.66</td>
+                    <td class="tblcol2tr text-right">15.87</td>
+                    <td class="tblcol2tr text-right">30.64</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:left;">(<span lang="en">b</span>)</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">तैयार माल के आविष्कार, कार्य-प्रगति और स्टॉक-इन-ट्रेड में परिवर्तन</th>
+                    <td class="tblcol2tr text-right">(33.54)</td>
+                    <td class="tblcol2tr text-right">10.43</td>
+                    <td class="tblcol2tr text-right">21.81</td>
+                    <td class="tblcol2tr text-right">(14.37)</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:left;">(<span lang="en">c</span>)</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">दुकानों की लागत, पुर्जों &amp; उपकरण खपत</th>
+                    <td class="tblcol2tr text-right">25.03</td>
+                    <td class="tblcol2tr text-right">24.09</td>
+                    <td class="tblcol2tr text-right">25.10</td>
+                    <td class="tblcol2tr text-right">96.68 </td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:left;">(<span lang="en">d</span>)</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">कर्मचारियों का लाभ व्यय</th>
+                    <td class="tblcol2tr text-right">97.12</td>
+                    <td class="tblcol2tr text-right">51.68</td>
+                    <td class="tblcol2tr text-right">100.99</td>
+                    <td class="tblcol2tr text-right">329.63</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:left;">(<span lang="en">e</span>)</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">बिजली की खपत&amp; ईंधन</th>
+                    <td class="tblcol2tr text-right">41.91</td>
+                    <td class="tblcol2tr text-right">48.05</td>
+                    <td class="tblcol2tr text-right">43.78</td>
+                    <td class="tblcol2tr text-right">176.10</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:left;">(<span lang="en">f</span>)</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">मूल्यह्रास &amp;परिशोधन व्यय</th>
+                    <td class="tblcol2tr text-right">26.54</td>
+                    <td class="tblcol2tr text-right">31.10 </td>
+                    <td class="tblcol2tr text-right">27.19</td>
+                    <td class="tblcol2tr text-right">112.85</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:left;">(<span lang="en">g</span>)</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">अन्य व्यय&nbsp;</th>
+                    <td class="tblcol2tr text-right">66.79</td>
+                    <td class="tblcol2tr text-right">70.40</td>
+                    <td class="tblcol2tr text-right">64.22</td>
+                    <td class="tblcol2tr text-right">269.78</td>
+                </tr>
+                <tr class="tablebg" style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;"><strong>कुल खर्च</strong></th>
+                    <td class="tblcol2tr text-right">227.65</td>
+                    <td class="tblcol2tr text-right">236.41</td>
+                    <td class="tblcol2tr text-right">298.96</td>
+                    <td class="tblcol2tr text-right">1001.31</td>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr style="height:30px;">
+                    <td style="text-align:right;">3</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">अन्य आय, वित्त लागत और असाधारण आइटम (1-2) से पहले संचालन से लाभ</th>
+                    <td class="tblcol2tr text-right">8.73</td>
+                    <td class="tblcol2tr text-right">20.12</td>
+                    <td class="tblcol2tr text-right">(2.06)</td>
+                    <td class="tblcol2tr text-right">14.23</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:right;">4</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">अन्य आय</th>
+                    <td class="tblcol2tr text-right">10.35</td>
+                    <td class="tblcol2tr text-right">16.18</td>
+                    <td class="tblcol2tr text-right">18.04</td>
+                    <td class="tblcol2tr text-right">66.90 </td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:right;">5</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">वित्त की लागत और असाधारण वस्तुओं से पहले साधारण गतिविधियों से लाभ (3+4)</th>
+                    <td class="tblcol2tr text-right">19.08</td>
+                    <td class="tblcol2tr text-right">36.30</td>
+                    <td class="tblcol2tr text-right">15.98</td>
+                    <td class="tblcol2tr text-right">81.13</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:right;">6</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">वित्त लागत</th>
+                    <td class="tblcol2tr text-right">0.16</td>
+                    <td class="tblcol2tr text-right">0.27</td>
+                    <td class="tblcol2tr text-right">0.18</td>
+                    <td class="tblcol2tr text-right">0.68 </td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:right;">7</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">वित्त की लागत के बाद सामान्य गतिविधियों से लाभ लेकिन असाधारण वस्तुओं के मुकाबले लाभ (5-6)</th>
+                    <td class="tblcol2tr text-right">18.92</td>
+                    <td class="tblcol2tr text-right">36.03</td>
+                    <td class="tblcol2tr text-right">15.80</td>
+                    <td class="tblcol2tr text-right">80.45</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:right;">8</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">असाधारण आइटम</th>
+                    <td class="tblcol2tr text-right">0.00</td>
+                    <td class="tblcol2tr text-right">0.00</td>
+                    <td class="tblcol2tr text-right">0.00</td>
+                    <td class="tblcol2tr text-right">0.00</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:right;">9</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">टैक्स से पहले सामान्य गतिविधियों से लाभ (7+8)</th>
+                    <td class="tblcol2tr text-right">18.92</td>
+                    <td class="tblcol2tr text-right">36.03</td>
+                    <td class="tblcol2tr text-right">15.80</td>
+                    <td class="tblcol2tr text-right">80.45</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:right;">10</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">टैक्स व्यय - वर्तमान</th>
+                    <td class="tblcol2tr text-right">8.90</td>
+                    <td class="tblcol2tr text-right">13.83 </td>
+                    <td class="tblcol2tr text-right">7.48 </td>
+                    <td class="tblcol2tr text-right">31.63</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td></td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;"> &nbsp;&nbsp;&nbsp;&nbsp;-स्थगित</th>
+                    <td class="tblcol2tr text-right">(4.55)</td>
+                    <td class="tblcol2tr text-right">(4.40)</td>
+                    <td class="tblcol2tr text-right">(4.88)</td>
+                    <td class="tblcol2tr text-right">(18.78)</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:right;">11</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">कर के बाद सामान्य गतिविधियों से शुद्ध लाभ (9-10)</th>
+                    <td class="tblcol2tr text-right">14.57</td>
+                    <td class="tblcol2tr text-right">26.60</td>
+                    <td class="tblcol2tr text-right">13.20</td>
+                    <td class="tblcol2tr text-right">67.60</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:right;">12</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">असाधारण सामग्री</th>
+                    <td class="tblcol2tr text-right">0.00</td>
+                    <td class="tblcol2tr text-right">0.00</td>
+                    <td class="tblcol2tr text-right">1.39 </td>
+                    <td class="tblcol2tr text-right">0.00</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:right;">13</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">अवधि के लिए शुद्ध लाभ (11-12)</th>
+                    <td class="tblcol2tr text-right">14.57</td>
+                    <td class="tblcol2tr text-right">26.60</td>
+                    <td class="tblcol2tr text-right">13.20</td>
+                    <td class="tblcol2tr text-right">67.60</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:right;">14</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">पेड अप इक्विटी शेयर पूंजी<br> (अंकित मूल्य <span lang="en">Rs</span>. 5/- प्रति शेयर)</th>
+                    <td class="tblcol2tr text-right">462.61</td>
+                    <td class="tblcol2tr text-right">462.61 </td>
+                    <td class="tblcol2tr text-right">462.61 </td>
+                    <td class="tblcol2tr text-right">462.61 </td>
+                </tr>
+                <tr style="height:30px;">
+                    <td style="text-align:right;">15</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">रिजर्व को छोड़कर&nbsp; पुनर्मूल्यांकन&nbsp;पिछले लेखा वर्ष की बैलेंस शीट के अनुसार आरक्षित</th>
+                    <td class="tblcol2tr">-</td>
+                    <td class="tblcol2tr">-</td>
+                    <td class="tblcol2tr">-</td>
+                    <td class="tblcol2tr text-right">1398.93</td>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr style="height:30px;">
+                    <td style="text-align:left;">16. <span lang="en">i</span></td>
+                    <th scope="rowgroup" colspan="5" style="font-weight:normal; text-align:left; background:transparent; color:inherit;"><strong>आय प्रति शेयर (असाधारण वस्तुओं से पहले)</strong></th>
+                </tr>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="row" style="text-align:left; font-weight:normal; text-align:left; background:transparent; color:inherit;"> - मूल (रुपए)</th>
+                    <td class="tblcol2tr text-right">0.16</td>
+                    <td class="tblcol2tr text-right">0.29</td>
+                    <td class="tblcol2tr text-right">0.14</td>
+                    <td class="tblcol2tr text-right">0.73</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="row" style="text-align:left; font-weight:normal; text-align:left; background:transparent; color:inherit;"> -पतला (रुपए)</th>
+                    <td class="tblcol2tr text-right">0.16</td>
+                    <td class="tblcol2tr text-right">0.29</td>
+                    <td class="tblcol2tr text-right">0.14</td>
+                    <td class="tblcol2tr text-right">0.73</td>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr style="height:30px;">
+                    <td style="text-align:left;">16. <span lang="en">ii</span></td>
+                    <th scope="rowgroup" colspan="5" style="font-weight:normal; text-align:left; background:transparent; color:inherit;"><strong>आय प्रति शेयर (असाधारण वस्तुओं के बाद)</strong></th>
+                </tr>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="row" style="text-align:left; font-weight:normal; text-align:left; background:transparent; color:inherit;"> - मूल (रुपए)</th>
+                    <td class="tblcol2tr text-right">0.16</td>
+                    <td class="tblcol2tr text-right">0.29</td>
+                    <td class="tblcol2tr text-right">0.14</td>
+                    <td class="tblcol2tr text-right">0.73</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="row" style="text-align:left; font-weight:normal; text-align:left; background:transparent; color:inherit;"> - पतला (रुपए)</th>
+                    <td class="tblcol2tr text-right">0.16</td>
+                    <td class="tblcol2tr text-right">0.29</td>
+                    <td class="tblcol2tr text-right">0.14</td>
+                    <td class="tblcol2tr text-right">0.73</td>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr style="height:30px;">
+                    <td><strong><span lang="en">A</span></strong></td>
+                    <th scope="rowgroup" colspan="5" style="font-weight:normal; text-align:left; background:transparent; color:inherit;"><strong>शेयरिंग के बारे में जानकारी</strong></th>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr style="height:30px;">
+                    <td style="text-align:right;">1</td>
+                    <th scope="rowgroup" colspan="5" style="font-weight:normal; text-align:left; background:transparent; color:inherit;"><strong>सार्वजनिक शेयरहोल्डिंग</strong></th>
+                </tr>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">- शेयरों की संख्या</th>
+                    <td class="tblcol2tr text-right">92999541</td>
+                    <td class="tblcol2tr text-right">92999541</td>
+                    <td class="tblcol2tr text-right">92999541</td>
+                    <td class="tblcol2tr text-right">92999541</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">- का प्रतिशत&nbsp; शेयरधारिता</th>
+                    <td class="tblcol2tr text-right">10.05</td>
+                    <td class="tblcol2tr text-right">10.05</td>
+                    <td class="tblcol2tr text-right">10.05</td>
+                    <td class="tblcol2tr text-right">10.05</td>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr style="height:30px;">
+                    <td style="text-align:right;">2</td>
+                    <th scope="rowgroup" colspan="5" style="font-weight:normal; text-align:left; background:transparent; color:inherit;"><strong>प्रमोटर्स और प्रमोटर समूह शेयरहोल्डिंग</strong></th>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="rowgroup" colspan="5" style="font-weight:normal; text-align:left; background:transparent; color:inherit;"><strong><span lang="en">a</span>) गिरवी / भारग्रस्त</strong></th>
+                </tr>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">- शेयरों की संख्या</th>
+                    <td style="text-align:left;" class="tblcol2tr text-left">शून्य</td>
+                    <td style="text-align:left;" class="tblcol2tr text-left">शून्य</td>
+                    <td style="text-align:left;" class="tblcol2tr text-left">शून्य</td>
+                    <td style="text-align:left;" class="tblcol2tr text-left">शून्य</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">    -शेयरों का प्रतिशत (प्रमोटर और प्रमोटर समूह का कुल शेयरधारक का% के रूप में)</th>
+                    <td style="text-align:left;" class="tblcol2tr text-left">एन.ए.</td>
+                    <td style="text-align:left;" class="tblcol2tr text-left">एन.ए.</td>
+                    <td style="text-align:left;" class="tblcol2tr text-left">एन.ए.</td>
+                    <td style="text-align:left;" class="tblcol2tr text-left">एन.ए.</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">    - शेयरों का प्रतिशत (कंपनी का कुल शेयर पूंजी का% के रूप में)</th>
+                    <td style="text-align:left;" class="tblcol2tr text-left">एन.ए.</td>
+                    <td style="text-align:left;" class="tblcol2tr text-left">एन.ए.</td>
+                    <td style="text-align:left;" class="tblcol2tr text-left">एन.ए.</td>
+                    <td style="text-align:left;" class="tblcol2tr text-left">एन.ए.</td>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="rowgroup" colspan="5" style="font-weight:normal; text-align:left; background:transparent; color:inherit;"><strong><span lang="en">b</span>) गैर भारग्रस्त</strong></th>
+                </tr>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">-शेयरों की संख्या</th>
+                    <td class="tblcol2tr text-right">832218459</td>
+                    <td class="tblcol2tr text-right">832218459</td>
+                    <td class="tblcol2tr text-right">832218459</td>
+                    <td class="tblcol2tr text-right">832218459</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">- शेयरों का प्रतिशत (प्रमोटर और प्रमोटर समूह का कुल शेयरधारक का% के रूप में)</th>
+                    <td class="tblcol2tr text-right">100%</td>
+                    <td class="tblcol2tr text-right">100%</td>
+                    <td class="tblcol2tr text-right">100%</td>
+                    <td class="tblcol2tr text-right">100%</td>
+                </tr>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">    -शेयरों का प्रतिशत (कंपनी का कुल शेयर पूंजी का% के रूप में))</th>
+                    <td class="tblcol2tr text-right">89.95%</td>
+                    <td class="tblcol2tr text-right">89.95%</td>
+                    <td class="tblcol2tr text-right">89.95%</td>
+                    <td class="tblcol2tr text-right">89.95%</td>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr style="height:30px;">
+                    <td text-left><strong><span lang="en">B</span></strong></td>
+                    <th scope="rowgroup" colspan="5" style="font-weight:normal; text-align:left; background:transparent; color:inherit;"><strong>निवेशक शिकायतें</strong></th>
+                </tr>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">   तिमाही की शुरुआत में लंबित</th>
+                    <td style="text-align:left;" class="tblcol2tr text-left">शून्य</td>
+                    <td class="tblcol2tr"></td>
+                    <td class="tblcol2tr"></td>
+                    <td class="tblcol2tr"></td>
+                </tr>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">तिमाही के दौरान प्राप्त</th>
+                    <td style="text-align:left;" class="tblcol2tr text-left">शून्य</td>
+                    <td class="tblcol2tr"></td>
+                    <td class="tblcol2tr"></td>
+                    <td class="tblcol2tr"></td>
+                </tr>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">    तिमाही के दौरान निपटाया</th>
+                    <td style="text-align:left;" class="tblcol2tr text-left">शून्य</td>
+                    <td class="tblcol2tr"></td>
+                    <td class="tblcol2tr"></td>
+                    <td class="tblcol2tr"></td>
+                </tr>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <th scope="row" style="font-weight:normal; text-align:left; background:transparent; color:inherit;">    तिमाही के अंत में अनसुलझे शेष</th>
+                    <td style="text-align:left;" class="tblcol2tr text-left">शून्य</td>
+                    <td class="tblcol2tr"></td>
+                    <td class="tblcol2tr"></td>
+                    <td class="tblcol2tr"></td>
+                </tr>
+            </tbody>
+            <tbody>
+                <tr style="height:30px;">
+                    <td>&nbsp;</td>
+                    <td colspan="5">
+                        <strong>टिप्पणियाँ:-</strong>
+                        <p class="note">1) इन परिणामों की समीक्षा ऑडिट समिति द्वारा की गई है और 11 अगस्त, 2015 को आयोजित बैठक में बोर्ड द्वारा अनुमोदित किया गया है. </p>
+                        <p class="note">
+                            2) कंपनी, एक खड़ी एकीकृत तांबे उत्पादक, मुख्य रूप से परिष्कृत तांबा धातु का निर्माण करने के लिए तांबा अयस्क के खनन और प्रसंस्करण के व्यवसाय में लगी हुई है, जिसे उपरोक्त खुलासे में एक सेगमेंट के रूप में समूहीकृत किया गया है।
+                            कहा उपचार "सेगमेंट रिपोर्टिंग (एएस -17) पर लेखा मानक के अनुसार है"".
+                        </p>
+                        <p class="note">3) प्रशासनिक मंत्रालय द्वारा प्रस्ताव और अनुमोदन की लंबवत दीक्षा, मजदूरी संशोधन के संबंध में प्रबंधन और मजदूरों के बीच दर्ज समझौता ज्ञापन (एमओयू) की कुछ धाराओं के साथ-साथ, <span lang="en">w.e.f</span>. 01 नवंबर, 2012 को अंतिम रूप देने की जरूरत है, मौजूदा तिमाही के लिए अनुमानित प्रावधान `8.00 करोड़ का है।</p>
+                        <p class="note">4) पिछली अवधि के आंकड़े जहां आवश्यक हो, वहां दोबारा व्यवस्थित किए गए हैं।</p>
+                    </td>
+                </tr>
+            </tbody>
         </table>
-        </div>
-
-
-
-
     </div>
+
+
+
+
+</div>
 

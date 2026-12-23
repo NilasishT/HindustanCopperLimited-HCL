@@ -14,39 +14,32 @@
     <div class="well bs-component" style="min-width: 100%;">
 
         @using (Html.BeginForm())
-        {<div class="form-group">
-
-
-
-            </div>
+        {
+            <div class="form-group"></div>
             <br />
             <br />
 
             <fieldset>
                 <div>
-
                     <div class="row">
                         <div class="col-md-12">
                             <div class="card">
                                 <div class="card-body">
                                     <table id="sampleTableEmploymentNotice" class="table table-hover table-bordered">
+                                        <caption style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+                                            उत्पाद एवं निविदा विवरण
+                                        </caption>
                                         <thead>
-                                            <tr style=" background-color: #916100; color: #fff;">
-
-
-                                                <th>उत्पाद का नाम</th>
-                                                <th>निविदा मात्रा</th>
-
-                                                <th>समाप्ति दिनांक समय</th>
-
-                                                <th>आरक्षित मूल्य</th>
-                                                <th>मुद्रा</th>
-                                                <th>स्थान</th>
+                                            <tr style="background-color: #916100; color: #fff;">
+                                                <th scope="col">उत्पाद का नाम</th>
+                                                <th scope="col">निविदा मात्रा</th>
+                                                <th scope="col">समाप्ति दिनांक समय</th>
+                                                <th scope="col">आरक्षित मूल्य</th>
+                                                <th scope="col">मुद्रा</th>
+                                                <th scope="col">स्थान</th>
                                             </tr>
                                         </thead>
-
-
-
+                                        <tbody></tbody>
                                     </table>
                                 </div>
                             </div>
@@ -54,60 +47,60 @@
                     </div>
                 </div>
             </fieldset>
-
         }
     </div>
 </div>
 
 
 
+
 <script>
-    $(document).ready(function () {
+        $(document).ready(function () {
 
-        $("#sampleTableEmploymentNotice").DataTable({
-            "processing": true, // for show progress bar
-            "serverSide": true, // for process server side
-            "filter": true, // this is for disable filter (search box)
-            "orderMulti": true, // for disable multiple column at once
+            $("#sampleTableEmploymentNotice").DataTable({
+                "processing": true, // for show progress bar
+                "serverSide": true, // for process server side
+                "filter": true, // this is for disable filter (search box)
+                "orderMulti": true, // for disable multiple column at once
 
-            "ajax": {
-                "url": "/Page/LoadProducttender",
-                "type": "POST",
-                "datatype": "json"
-            },
+                "ajax": {
+                    "url": "/Page/LoadProducttender",
+                    "type": "POST",
+                    "datatype": "json"
+                },
 
-            createdRow: function (row, data, index) {
-
-
-
-                if (data.dt_closingtime != null) {
-                    var pattern = /Date\(([^)]+)\)/;
-                    var results = pattern.exec(data.dt_closingtime);
-                    var dt = new Date(parseFloat(results[1]));
-                    $('td', row).eq(2).text(dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear() + " "
-                        + dt.getHours() + ":" + dt.getMinutes());
-
-                }
-            },
+                createdRow: function (row, data, index) {
 
 
+
+                    if (data.dt_closingtime != null) {
+                        var pattern = /Date\(([^)]+)\)/;
+                        var results = pattern.exec(data.dt_closingtime);
+                        var dt = new Date(parseFloat(results[1]));
+                        $('td', row).eq(2).text(dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear() + " "
+                            + dt.getHours() + ":" + dt.getMinutes());
+
+                    }
+                },
 
 
 
 
-            "columns": [
 
 
-                { "data": "str_lmedescription", "name": "str_lmedescription", "autoWidth": true },
-                { "data": "str_quantity", "name": "str_quantity", "autoWidth": true },
-                { "data": "dt_closingtime", "name": "dt_closingtime", "autoWidth": true },
-                { "data": "str_resevedprice", "name": "str_resevedprice", "autoWidth": true },
-                { "data": "str_currency", "name": "str_currency", "autoWidth": true },
-                { "data": "strUnitCode", "name": "strUnitCode", "autoWidth": true },
+                "columns": [
 
-            ]
+
+                    { "data": "str_lmedescription", "name": "str_lmedescription", "autoWidth": true },
+                    { "data": "str_quantity", "name": "str_quantity", "autoWidth": true },
+                    { "data": "dt_closingtime", "name": "dt_closingtime", "autoWidth": true },
+                    { "data": "str_resevedprice", "name": "str_resevedprice", "autoWidth": true },
+                    { "data": "str_currency", "name": "str_currency", "autoWidth": true },
+                    { "data": "strUnitCode", "name": "strUnitCode", "autoWidth": true },
+
+                ]
+
+            });
 
         });
-
-    });
 </script>

@@ -24,23 +24,34 @@
         <div class="content-wrapper" style="margin-left:0px">
             <div class="page-title">
                 <div>
-                  
-                <h1>@ViewBag.Title</h1>
 
+                    <h1>@ViewBag.Title</h1>
+
+                </div>
+                <div>
+                    <ul class="breadcrumb">
+
+                        <li><a href="#">@ViewBag.Title</a></li>
+                    </ul>
+                </div>
             </div>
-            <div>
-                <ul class="breadcrumb">
-                   
-                    <li><a href="#">@ViewBag.Title</a></li>
-                </ul>
+            <div class="row mt-20">
             </div>
-        </div>
-        <div class="row mt-20">
-        </div>
 
-        @RenderBody()
+            @*@RenderBody()*@
 
-    </div>
+            @{
+                var bodyHtml = RenderBody().ToHtmlString();
+
+                var processedHtml = DownloadHtmlProcessor.Process(
+                    bodyHtml,
+                    new HttpContextWrapper(HttpContext.Current)
+                );
+            }
+
+            @Html.Raw(processedHtml)
+
+        </div>
 </div>
 
 <script src="~/Admin/js/jquery-2.1.4.min.js"></script>

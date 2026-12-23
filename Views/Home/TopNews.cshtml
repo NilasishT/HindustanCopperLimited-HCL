@@ -1,14 +1,45 @@
 ﻿@model IEnumerable<Hindustancopperlimited.Models.tbl_mst_News>
+@using Hindustancopperlimited.Helpers
 
+<style>
+    .hcl-news-wrapper {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        overflow: hidden;
+        margin-top: 20px;
+        background: #FFFFFF;
+        /* border: 1px solid #DDA73A;*/
+        border: 1px solid var(--dbim-primary-darkest);
+        border-radius: 4px;
+        box-shadow: none;
+    }
 
-    <style>
-        /* News ticker: keep each news item together */
-        .hcl-news-ticker .hcl-news-item {
-            display: inline-flex;
-            align-items: center;
-            white-space: nowrap;
-            vertical-align: middle;
-        }
+    .hcl_news_wrap_adjust {
+        /* border: 1px solid var(--dbim-gray-01) !important;*/
+        /* border-left: 5px solid var(--dbim-primary-darkest) !important;*/
+        border-radius: 14px;
+        /* padding: 10px 14px;*/
+        box-shadow: 0 6px 6px 0 var(--dbim-gray-01);
+    }
+
+    .hcl-news-wrapper .hcl-news-ticker {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .marquee-with-options.hcl-news-ticker {
+        box-shadow: none;
+        max-width: calc(100% - 60px);
+    }
+
+    .hcl-news-ticker .hcl-news-item {
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
 
         .hcl-news-ticker .hcl-news-item a {
             display: inline-flex;
@@ -17,30 +48,108 @@
             text-decoration: none;
         }
 
-        .hcl-news-ticker .hcl-news-icon {
-            display: inline-block;
-            flex-shrink: 0;
-            width: auto;
-            height: auto;
-            margin-right: 4px;
-            vertical-align: middle;
+    .hcl-news-ticker .hcl-news-icon {
+        display: inline-block;
+        flex-shrink: 0;
+        width: auto;
+        height: auto;
+        margin-right: 4px;
+        vertical-align: middle;
+    }
+
+    .hcl-news-ticker .hcl-news-text {
+        display: inline;
+        white-space: nowrap;
+        line-height: 1.5;
+        padding: 0 6px;
+    }
+
+    .hcl-news-ticker .hcl-news-separator {
+        display: inline-block;
+        white-space: pre;
+        flex-shrink: 0;
+    }
+
+    /* Play/Pause button */
+    .hcl-news-toggle {
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border: none;
+        border-left: 1px solid #DDA73A;
+        border-radius: 0;
+        background: #916100;
+        color: #FFFFFF;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+    }
+
+        .hcl-news-toggle:hover,
+        .hcl-news-toggle:focus {
+            outline-offset: none !important;
+            box-shadow: none !important;
+            outline: none !important;
         }
 
-        .hcl-news-ticker .hcl-news-text {
-            display: inline;
-            white-space: nowrap;
-            line-height: 1.5;
+        .ticker-pause-icon {
+            width: 12px;
+            height: 14px;
+            display: inline-block;
+            position: relative;
         }
 
-        .hcl-news-ticker .hcl-news-separator {
-            display: inline-block;
-            white-space: pre;
-            flex-shrink: 0;
+        .ticker-pause-icon::before,
+        .ticker-pause-icon::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 4px;
+            height: 14px;
+            background: #FFFFFF;
         }
-    </style>
+
+        .ticker-pause-icon::before {
+            left: 0;
+        }
+
+        .ticker-pause-icon::after {
+            right: 0;
+        }
+
+    /* Play icon */
+    .hcl-news-toggle.is-playing .ticker-pause-icon {
+        width: 0;
+        height: 0;
+        border-top: 7px solid transparent;
+        border-bottom: 7px solid transparent;
+        border-left: 11px solid #FFFFFF;
+        margin-left: 3px;
+    }
+
+        .hcl-news-toggle.is-playing .ticker-pause-icon::before,
+        .hcl-news-toggle.is-playing .ticker-pause-icon::after {
+            display: none;
+        }
+
+    .hcl-news-toggle:hover {
+        background: #5D3E00;
+    }
+
+    .hcl-news-toggle:focus-visible {
+        outline: 2px solid #0D6EFD;
+        outline-offset: -3px;
+    }
+</style>
+
+
+<section class="hcl-toolbar">
+
     <div class="clear"></div>
-    <div style="margin-top:20px">
 
+    <div class="hcl-news-wrapper hcl_news_wrap_adjust">
         <div class="marquee-with-options hcl-news-ticker">
 
             @foreach (var item in Model)
@@ -51,11 +160,17 @@
                     {
                         <span class="hcl-news-item">
                             <a href="@item.strFileHindi.Replace("~", "../..")"
-                               target="_blank">
+                               target="_blank" rel="noopener">
                                 <img src="@Url.Content("~/Content/icon/NEW.png")"
-                                     alt="New" loading="lazy" decoding="async"
+                                     alt="New"
+                                     loading="lazy"
+                                     decoding="async"
                                      class="hcl-news-icon" />
-                                <span class="hcl-news-text">@item.strSubjectdfshindi</span>
+
+                                <span lang="@LanguageHelper.DetectLanguage(item.strSubjectdfshindi)"
+                                      class="hcl-news-text">
+                                    @item.strSubjectdfshindi
+                                </span>
                             </a>
                             <span class="hcl-news-separator">&nbsp; | &nbsp;</span>
                         </span>
@@ -67,11 +182,16 @@
                     {
                         <span class="hcl-news-item">
                             <a href="@item.strFileEnglish.Replace("~", "../..")"
-                               target="_blank">
+                               target="_blank" rel="noopener">
                                 <img src="@Url.Content("~/Content/icon/NEW.png")"
-                                     alt="New" loading="lazy" decoding="async"
+                                     alt="New"
+                                     loading="lazy"
+                                     decoding="async"
                                      class="hcl-news-icon" />
-                                <span class="hcl-news-text">@item.strSubjectdfsEnglish</span>
+
+                                <span class="hcl-news-text">
+                                    @item.strSubjectdfsEnglish
+                                </span>
                             </a>
                             <span class="hcl-news-separator">&nbsp; | &nbsp;</span>
                         </span>
@@ -80,22 +200,25 @@
             }
 
         </div>
-        
 
+        <button type="button"
+                id="newsTickerToggle"
+                class="hcl-news-toggle"
+                aria-label="Pause news ticker"
+                aria-pressed="false"
+                title="Pause news ticker">
+            <span class="ticker-pause-icon" aria-hidden="true"></span>
+        </button>
     </div>
- 
 
+</section>
 
-    <script >
-
-
+    <script>
         function newPopup(url) {
             var h = 700;
             var w = 900;
             var y = window.outerHeight / 2 + window.screenY - (h / 2)
             var x = window.outerWidth / 2 + window.screenX - (w / 2)
             popupWindow = window.open(url, "Tender List", 'toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=yes, resizable=no, copyhistory=no, width=' + w + ', height=' + h + ', top=' + y + ', left=' + x);
-
-            //popupWindow = window.open(url, 'popUpWindow', 'height=500,width=800,left=10,top=10,resizable=yes,scrollbars=yes,toolbar=yes,menubar=no,location=no,directories=no,status=yes')
         }
-</script>
+    </script>

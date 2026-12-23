@@ -146,7 +146,7 @@
         }
 
         .search-input {
-            width: 100%;
+            width: unset;
         }
     }
 
@@ -272,6 +272,120 @@
     }
 </style>
 
+
+<style>
+    .ext-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 9999;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 35px;
+    }
+
+        .ext-modal-overlay.is-open {
+            display: flex;
+        }
+
+    .ext-modal-box {
+        background: var(--dbim-bg-page);
+        width: 92%;
+        max-width: 560px;
+        border: 1px solid var(--dbim-gray-01);
+        border-radius: 4px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        padding: 12px 24px 24px;
+        position: relative;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--dbim-bg-surface);
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+    }
+
+        .ext-modal-header h4 {
+            margin: 10px 0 0 0;
+            font-size: 16px !important;
+            font-weight: bold;
+            color: var(--dbim-primary-dark);
+        }
+
+    .ext-modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        margin-top: -6px;
+        margin-right: -12px;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        font-size: 22px !important;
+        line-height: 1;
+        color: var(--dbim-text-body);
+        cursor: pointer;
+        padding: 0;
+    }
+
+        .ext-modal-close:hover {
+            background-color: var(--dbim-primary-lightest);
+            color: var(--dbim-primary-dark);
+        }
+
+        .ext-modal-close:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+
+    .ext-modal-body {
+        font-size: 14px !important;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-proceed {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--dbim-primary-dark);
+        color: var(--dbim-bg-page);
+        border: 1px solid var(--dbim-primary-dark);
+        border-radius: 4px;
+        padding: 0 18px;
+        height: 44px;
+        min-height: 44px;
+        min-width: 44px;
+        font-size: 14px !important;
+        font-weight: bold;
+        line-height: 1;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+        .ext-modal-proceed:hover {
+            background-color: var(--dbim-primary-darkest);
+            border-color: var(--dbim-primary-darkest);
+            color: var(--dbim-bg-page);
+        }
+
+        .ext-modal-proceed:active,
+        .ext-modal-proceed:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+</style>
+
 <div class="colmidl policy-container">
     <h1 class="titile">कार्यालय</h1>
 
@@ -281,73 +395,98 @@
             <input type="text" id="officeSearch" class="search-input" placeholder="शहर या कार्यालय का नाम लिखें..." onkeyup="filterOfficesTable()" aria-label="कार्यालय खोजें" />
         </div>
         <div>
+            <button type="button" class="btn-share" id="SalesOfficeHReset" style="margin-top: 28px;margin-right: 295px !important;"> फ़िल्टर रीसेट</button>
+        </div>
+        <div>
             <span style="display: block; font-weight: bold; margin-right: 5px; font-size: 13px;">पेज शेयर करें:</span>
-            <a href="https://facebook.com" target="_blank" class="btn-share" rel="noopener" aria-label="फेसबुक पर शेयर करें">फेसबुक</a>
-            <a href="https://twitter.com" target="_blank" class="btn-share" rel="noopener" aria-label="ट्विटर पर शेयर करें">ट्विटर</a>
+            <a href="https://www.facebook.com/hindcopper/" target="_blank" class="btn-share external-alert-link" rel="noopener noreferrer" aria-label="फेसबुक पर शेयर करें">फेसबुक</a>
+            <a href="https://twitter.com/copper_ltd" target="_blank" class="btn-share external-alert-link" rel="noopener noreferrer" aria-label="ट्विटर पर शेयर करें">ट्विटर</a>
             <button onclick="navigator.clipboard.writeText(window.location.href); alert('संपर्क पेज का लिंक कॉपी हो गया!');" class="btn-share" style="cursor:pointer;" aria-label="संपर्क पेज का लिंक कॉपी करें">लिंक कॉपी करें</button>
         </div>
     </div>
+
+
+    <div id="externalLinkModal" class="ext-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="extModalTitle">
+        <div class="ext-modal-box">
+            <div class="ext-modal-header">
+                <h4 id="extModalTitle">चेतावनी</h4>
+                <button type="button" id="extModalCloseBtn" class="ext-modal-close" aria-label="चेतावनी बंद करें">&times;</button>
+            </div>
+            <div class="ext-modal-body">
+                आपको बाहरी वेबसाइट पर भेजा जा रहा है। क्या आप सुनिश्चित हैं?
+            </div>
+            <div>
+                <button type="button" id="extModalProceedBtn" class="ext-modal-proceed">हाँ, आगे बढ़ें</button>
+            </div>
+        </div>
+    </div>
+
     <div id="viewTable" class="table-responsive-container">
         <table width="100%" cellpadding="0" cellspacing="0" id="officesDataTable">
+            <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">कार्यालयों के पते, फ़ोन और ईमेल</caption>
 
-            <tr class="office-row">
-                <td rowspan="3"><p class="tblcol1h">मुख्य व्यवसायिक कार्यालय</p></td>
-                <td><p class="tblcol2h">पता</p></td>
-                <td>
-                    <p class="tblcol2t">
-                        हिंदुस्तान कॉपर लिमिटेड <br />
-                        ताम्र भवन, <br />
-                        1, आशुतोष चौधरी एवेन्यू, <br />
-                        कोलकाता– 700 019
-                    </p>
-                </td>
-            </tr>
-            <tr class="office-row">
-                <td><p class="tblcol2h">फ़ोन</p></td>
-                <td style="text-align:right;">
-                    <p class="tblcol2t">
-                        <a href="tel:03322832226" class="policy-link" style="font-size: 14px;" aria-label="मुख्य व्यवसायिक कार्यालय को कॉल करें 033-22832226">033-22832226</a>
-                    </p>
-                </td>
-            </tr>
-            <tr class="office-row">
-                <td><p class="tblcol2h">ईमेल</p></td>
-                <td>
-                    <p class="tblcol2t">
-                        <a href="mailto:anil_ks@hindustancopper.com" class="policy-link" style="font-size: 14px;" aria-label="मुख्य व्यवसायिक कार्यालय को ईमेल करें">anil_ks@hindustancopper.com</a>
-                    </p>
-                </td>
-            </tr>
+            <tbody>
+                <tr class="office-row">
+                    <th scope="rowgroup" rowspan="3"><p class="tblcol1h">मुख्य व्यवसायिक कार्यालय</p></th>
+                    <th scope="row"><p class="tblcol2h">पता</p></th>
+                    <td>
+                        <p class="tblcol2t">
+                            हिंदुस्तान कॉपर लिमिटेड <br />
+                            ताम्र भवन, <br />
+                            1, आशुतोष चौधरी एवेन्यू, <br />
+                            कोलकाता– 700 019
+                        </p>
+                    </td>
+                </tr>
+                <tr class="office-row">
+                    <th scope="row"><p class="tblcol2h">फ़ोन</p></th>
+                    <td style="text-align:right;">
+                        <p class="tblcol2t">
+                            <a href="tel:03322832226" class="policy-link" style="font-size: 14px;" aria-label="मुख्य व्यवसायिक कार्यालय को कॉल करें 033-22832226">033-22832226</a>
+                        </p>
+                    </td>
+                </tr>
+                <tr class="office-row">
+                    <th scope="row"><p class="tblcol2h">ईमेल</p></th>
+                    <td>
+                        <p class="tblcol2t">
+                            <a href="mailto:anil_ks@hindustancopper.com" lang="en" class="policy-link" style="font-size: 14px;" aria-label="मुख्य व्यवसायिक कार्यालय को ईमेल करें">anil_ks@hindustancopper.com</a>
+                        </p>
+                    </td>
+                </tr>
+            </tbody>
 
-            <tr class="office-row">
-                <td rowspan="3"><p class="tblcol1h">समन्वय कार्यालय - नई दिल्ली</p></td>
-                <td><p class="tblcol2h">पता</p></td>
-                <td>
-                    <p class="tblcol2t">
-                        हिंदुस्तान कॉपर लिमिटेड <br />
-                        “स्कोप मिनार”, <br />
-                        दूसरी मंजिल, नॉर्थ टॉवर, <br />
-                        लक्ष्मी नगर,<br />
-                        दिल्ली-110 092
-                    </p>
-                </td>
-            </tr>
-            <tr class="office-row">
-                <td><p class="tblcol2h">फ़ोन</p></td>
-                <td style="text-align:right;">
-                    <p class="tblcol2t">
-                        <a href="tel:01122445010" class="policy-link" style="font-size: 14px;" aria-label="दिल्ली कार्यालय को कॉल करें 011-22445010">011-22445010</a>
-                    </p>
-                </td>
-            </tr>
-            <tr class="office-row">
-                <td><p class="tblcol2h">ईमेल</p></td>
-                <td>
-                    <p class="tblcol2t">
-                        <a href="mailto:jaswant_kr@hindustancopper.com" class="policy-link" style="font-size: 14px;" aria-label="दिल्ली कार्यालय को ईमेल करें">jaswant_kr@hindustancopper.com</a>
-                    </p>
-                </td>
-            </tr>
+            <tbody>
+                <tr class="office-row">
+                    <th scope="rowgroup" rowspan="3"><p class="tblcol1h">समन्वय कार्यालय - नई दिल्ली</p></th>
+                    <th scope="row"><p class="tblcol2h">पता</p></th>
+                    <td>
+                        <p class="tblcol2t">
+                            हिंदुस्तान कॉपर लिमिटेड <br />
+                            “स्कोप मिनार”, <br />
+                            दूसरी मंजिल, नॉर्थ टॉवर, <br />
+                            लक्ष्मी नगर,<br />
+                            दिल्ली-110 092
+                        </p>
+                    </td>
+                </tr>
+                <tr class="office-row">
+                    <th scope="row"><p class="tblcol2h">फ़ोन</p></th>
+                    <td style="text-align:right;">
+                        <p class="tblcol2t">
+                            <a href="tel:01122445010" class="policy-link" style="font-size: 14px;" aria-label="दिल्ली कार्यालय को कॉल करें 011-22445010">011-22445010</a>
+                        </p>
+                    </td>
+                </tr>
+                <tr class="office-row">
+                    <th scope="row"><p class="tblcol2h">ईमेल</p></th>
+                    <td>
+                        <p class="tblcol2t">
+                            <a href="mailto:jaswant_kr@hindustancopper.com" lang="en" class="policy-link" style="font-size: 14px;" aria-label="दिल्ली कार्यालय को ईमेल करें">jaswant_kr@hindustancopper.com</a>
+                        </p>
+                    </td>
+                </tr>
+            </tbody>
         </table>
     </div>
 
@@ -365,7 +504,7 @@
             <button type="button"
                     id="findNearestOfficeBtn"
                     class="nearest-office-button">
-                <img class="dbim--icon" src="/Content/icon/Location.svg" alt="Location">
+                <img class="dbim--icon" src="/Content/icon/Location.svg" alt="">
                 मेरा निकटतम कार्यालय खोजें
             </button>
 
@@ -387,18 +526,18 @@
                 </p>
 
                 @*<a id="nearestOfficeDirections"
-                   class="nearest-office-directions"
-                   href="#"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Google Maps पर रास्ता देखें
-                </a>*@
+                       class="nearest-office-directions"
+                       href="#"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Google Maps पर रास्ता देखें
+                    </a>*@
                 <a id="nearestOfficeDirections"
                    class="policy-link"
                    href="#"
                    target="_blank"
                    rel="noopener noreferrer">
-                    Google Maps पर रास्ता देखें
+                    <span lang="en">Google Maps</span> पर रास्ता देखें
                 </a>
             </div>
         </div>
@@ -412,15 +551,15 @@
             </p>
 
             @*<div id="nearestOfficeMap"
-             role="region"
-             aria-label="कोलकाता और नई दिल्ली के कार्यालयों का मानचित्र">
-        </div>*@
+                     role="region"
+                     aria-label="कोलकाता और नई दिल्ली के कार्यालयों का मानचित्र">
+                </div>*@
             <div id="nearestOfficeMap"
                  role="region"
                  aria-label="कोलकाता और नई दिल्ली में हिंदुस्तान कॉपर लिमिटेड के कार्यालयों का इंटरैक्टिव मानचित्र">
             </div>
 
-            <div id="nearestOfficeMapStatus" role="status" aria-live="polite">
+            <div id="nearestOfficeMapStatus" lang="en" role="status" aria-live="polite">
                 Loading the interactive office map...
                 <br />
                 If the map does not load, use these direct links:
@@ -1042,4 +1181,77 @@
 
     })();
 </script>
+<script>
+    document.getElementById('SalesOfficeHReset').addEventListener('click', function () {
+        var officeSearch = document.getElementById('officeSearch');
+        if (officeSearch) {
+            officeSearch.value = '';
+        }
 
+        if (typeof filterOfficesTable === 'function') {
+            filterOfficesTable();
+        }
+    });
+</script>
+
+<script>
+    (function () {
+        var modal = document.getElementById('externalLinkModal');
+        var proceedBtn = document.getElementById('extModalProceedBtn');
+        var closeBtn = document.getElementById('extModalCloseBtn');
+        var pendingUrl = '';
+        var lastTrigger = null;
+
+        modal.setAttribute('tabindex', '-1');
+
+        function openExternalModal(url, triggerEl) {
+            pendingUrl = url;
+            lastTrigger = triggerEl;
+            modal.classList.add('is-open');
+            modal.focus({ preventScroll: true });
+        }
+
+        function closeExternalModal() {
+            modal.classList.remove('is-open');
+            pendingUrl = '';
+            if (lastTrigger) {
+                lastTrigger.focus();
+            }
+        }
+
+        document.querySelectorAll('.external-alert-link').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                openExternalModal(this.href, this);
+            });
+        });
+
+        proceedBtn.addEventListener('click', function () {
+            if (pendingUrl) {
+                window.open(pendingUrl, '_blank', 'noopener,noreferrer');
+            }
+            closeExternalModal();
+        });
+
+        closeBtn.addEventListener('click', closeExternalModal);
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeExternalModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+                closeExternalModal();
+            }
+        });
+    })();
+</script>
+
+
+<style>
+    #viewTable table th p {
+        color: #ffffff!important;
+    }
+</style>

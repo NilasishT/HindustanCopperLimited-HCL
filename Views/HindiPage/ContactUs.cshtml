@@ -251,20 +251,146 @@
                 font-size: 15px !important;
             }
     }
+
+    .webmanager a {
+        color: #0D6EFD;
+        text-decoration: underline;
+        overflow-wrap: anywhere;
+    }
+
+        .webmanager a:hover {
+            color: var(--dbim-primary-dark);
+        }
 </style>
+
+
+<style>
+    .ext-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 9999;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 35px;
+    }
+
+        .ext-modal-overlay.is-open {
+            display: flex;
+        }
+
+    .ext-modal-box {
+        background: var(--dbim-bg-page);
+        width: 92%;
+        max-width: 560px;
+        border: 1px solid var(--dbim-gray-01);
+        border-radius: 4px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        padding: 12px 24px 24px;
+        position: relative;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--dbim-bg-surface);
+        padding-bottom: 8px;
+        margin-bottom: 16px;
+    }
+
+        .ext-modal-header h4 {
+            margin: 10px 0 0 0;
+            font-size: 16px !important;
+            font-weight: bold;
+            color: var(--dbim-primary-dark);
+        }
+
+    .ext-modal-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        margin-top: -6px;
+        margin-right: -12px;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        font-size: 22px !important;
+        line-height: 1;
+        color: var(--dbim-text-body);
+        cursor: pointer;
+        padding: 0;
+    }
+
+        .ext-modal-close:hover {
+            background-color: var(--dbim-primary-lightest);
+            color: var(--dbim-primary-dark);
+        }
+
+        .ext-modal-close:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+
+    .ext-modal-body {
+        font-size: 14px !important;
+        margin-bottom: 20px;
+        line-height: 1.6;
+        color: var(--dbim-text-body);
+    }
+
+    .ext-modal-proceed {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--dbim-primary-dark);
+        color: var(--dbim-bg-page);
+        border: 1px solid var(--dbim-primary-dark);
+        border-radius: 4px;
+        padding: 0 18px;
+        height: 44px;
+        min-height: 44px;
+        min-width: 44px;
+        font-size: 14px !important;
+        font-weight: bold;
+        line-height: 1;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+        .ext-modal-proceed:hover {
+            background-color: var(--dbim-primary-darkest);
+            border-color: var(--dbim-primary-darkest);
+            color: var(--dbim-bg-page);
+        }
+
+        .ext-modal-proceed:active,
+        .ext-modal-proceed:focus-visible {
+            outline: 2px solid var(--dbim-link-color);
+            outline-offset: 2px;
+        }
+</style>
+
 
 <nav class="colleft" aria-label="एचसीएल साइडबार">
     <div class="sliderw">
         <ul class="sidebar-menu">
             <li class="sidebar-header">अन्य सूचनाएँ</li>
-            <li><a href="https://www.pgportal.gov.in/" target="_blank"><img class="dbim--icon" src="/Content/icon/Checklist.svg" alt="Public Grievance"><span>&nbsp;सार्वजनिक शिकायतें</span></a></li>
-            <li><a href="@Url.Action("RelatedLink", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Attachment.svg" alt="Related Links"><span>&nbsp;संबंधित लिंक</span></a></li>
-            <li><a href="@Url.Action("RIAct", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Pending_Actions.svg" alt="Right to Information Act"><span>&nbsp;सूचना अधिकार अधिनियम</span></a></li>
+            <li><a class="external-alert-link" href="https://www.pgportal.gov.in/" target="_blank" rel="noopener noreferrer"><img class="dbim--icon" src="/Content/icon/Checklist.svg" alt=""><span>&nbsp;सार्वजनिक शिकायतें</span></a></li>
+            <li><a href="@Url.Action("RelatedLink", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Attachment.svg" alt=""><span>&nbsp;संबंधित लिंक</span></a></li>
+            <li><a href="@Url.Action("RIAct", "HindiPage")"><img class="dbim--icon" src="/Content/icon/Pending_Actions.svg" alt=""><span>&nbsp;सूचना अधिकार अधिनियम</span></a></li>
         </ul>
     </div>
 </nav>
 
-<div class="colmidl">
+
+<div class="colmidl" style="padding:0;">
     <h1 class="titile">हमसे संपर्क करें</h1>
 
     @{
@@ -274,17 +400,37 @@
     <div class="contact-utility-bar" role="region" aria-label="खोजें और साझा करें">
         <div>
             <label for="contactSearchInput" style="display: block; font-weight: bold; margin-right: 5px; font-size: 13px;">संपर्क खोजें:</label>
-            <input type="text" id="contactSearchInput" class="search-box-input" placeholder="शहर या कार्यालय का नाम दर्ज करें..." oninput="filterContactsList()" aria-describedby="contactSearchStatus" autocomplete="off" />
+            <div style="display:flex; gap: 10px">
+                <input type="text" id="contactSearchInput" class="search-box-input" placeholder="शहर या कार्यालय का नाम दर्ज करें..." oninput="filterContactsList()" aria-describedby="contactSearchStatus" autocomplete="off" />
+                <button style="margin: 0;" type="button" class="btn-share" id="ContactUsHReset"> फ़िल्टर रीसेट</button>
+            </div>
+
             <p id="contactSearchStatus" class="sr-only" role="status" aria-live="polite"></p>
         </div>
         <div role="group" aria-labelledby="sharePageLabel">
             <span id="sharePageLabel" style="display: block; font-weight: bold; margin-right: 5px; font-size: 13px;">पेज साझा करें:</span>
-            <a href="https://www.facebook.com/sharer/sharer.php?u=@pageUrl" target="_blank" class="btn-share" rel="noopener noreferrer" aria-label="फेसबुक: इस संपर्क पेज को साझा करें (नए टैब में खुलता है)">फेसबुक</a>
-            <a href="https://twitter.com/intent/tweet?url=@pageUrl&amp;text=@pageTitle" target="_blank" class="btn-share" rel="noopener noreferrer" aria-label="ट्विटर: इस संपर्क पेज को साझा करें (नए टैब में खुलता है)">ट्विटर</a>
+            <a href="https://www.facebook.com/hindcopper/" target="_blank" class="btn-share external-alert-link" rel="noopener noreferrer" aria-label="फेसबुक: इस संपर्क पेज को साझा करें (नए टैब में खुलता है)">फेसबुक</a>
+            <a href="https://twitter.com/copper_ltd" target="_blank" class="btn-share external-alert-link" rel="noopener noreferrer" aria-label="ट्विटर: इस संपर्क पेज को साझा करें (नए टैब में खुलता है)">ट्विटर</a>
             <button type="button" onclick="copyContactPageLink()" class="btn-share" style="cursor:pointer;" aria-label="लिंक कॉपी करें: इस संपर्क पेज का लिंक">लिंक कॉपी करें</button>
             <span id="copyStatus" role="status" aria-live="polite"></span>
         </div>
     </div>
+
+    <div id="externalLinkModal" class="ext-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="extModalTitle">
+        <div class="ext-modal-box">
+            <div class="ext-modal-header">
+                <h4 id="extModalTitle">चेतावनी</h4>
+                <button type="button" id="extModalCloseBtn" class="ext-modal-close" aria-label="चेतावनी बंद करें">&times;</button>
+            </div>
+            <div class="ext-modal-body">
+                आपको बाहरी वेबसाइट पर भेजा जा रहा है। क्या आप सुनिश्चित हैं?
+            </div>
+            <div>
+                <button type="button" id="extModalProceedBtn" class="ext-modal-proceed">हाँ, आगे बढ़ें</button>
+            </div>
+        </div>
+    </div>
+
 
     <!-- स्थान-आधारित कार्यालय सुझाव -->
     <section id="officeRecommendations"
@@ -362,7 +508,29 @@
 
     </section>
 
+    <!-- HCL कार्यालयों के स्थानों का इंटरैक्टिव मानचित्र -->
+    <section class="office-map-section"
+             aria-labelledby="officeMapTitle">
 
+        <h2 id="officeMapTitle">HCL कार्यालय एवं परियोजना स्थल</h2>
+
+        <p>
+            पूरे भारत में हिंदुस्तान कॉपर लिमिटेड के कार्यालयों,
+            खदानों और संयंत्रों के स्थानों को देखें।
+            स्थान का विवरण देखने के लिए मानचित्र पर दिए गए मार्कर का चयन करें।
+        </p>
+
+        <div id="hclOfficeMap"
+             role="region"
+             aria-label="हिंदुस्तान कॉपर लिमिटेड के कार्यालयों और परियोजना स्थलों को दर्शाने वाला इंटरैक्टिव मानचित्र"
+             tabindex="0">
+        </div>
+
+        <p class="map-accessibility-note">
+            स्थानों का विवरण देखने के लिए आप ऊपर दिए गए शहर चयनकर्ता
+            या नीचे दी गई संपर्क जानकारी का भी उपयोग कर सकते हैं।
+        </p>
+    </section>
 
     <div id="viewTable">
         <div id="div2">
@@ -455,7 +623,7 @@
                     <tr class="contact-data-row">
                         <th scope="row" class="row-title"><h3>तलोजा कॉपर प्रोजेक्ट</h3></th>
                         <td>
-                            प्लॉट नंबर E-33 से E-36, MIDC क्षेत्र, डाकघर: तलोजा,<br>
+                            प्लॉट नंबर <span lang="en">E-33</span> से <span lang="en">E-36</span>, <span lang="en">MIDC</span> क्षेत्र, डाकघर: तलोजा,<br>
                             जिला: रायगढ़, महाराष्ट्र &ndash; 410208<br>
                             टेलीफोन नंबर: +91 (0) 22 2741 1912 <br>
                             फैक्स नंबर: 022 2741 2468 <br>
@@ -465,7 +633,7 @@
                     <tr class="contact-data-row">
                         <th scope="row" class="row-title"><h3>गुजरात कॉपर प्रोजेक्ट</h3></th>
                         <td>
-                            प्लॉट नंबर 747, GIDC एस्टेट<br>
+                            प्लॉट नंबर 747, <span lang="en">GIDC</span> एस्टेट<br>
                             डाकघर: झगड़िया<br>
                             जिला: भरूच<br>
                             गुजरात &ndash; 393 110<br>
@@ -477,7 +645,302 @@
         </div>
     </div>
 
+    <!-- वेब सूचना प्रबंधक -->
+    <div class="office-recommendations"
+         role="region"
+         aria-labelledby="webInfoTitle">
+
+        <h2 id="webInfoTitle">
+            वेब सूचना प्रबंधक
+        </h2>
+
+        <div class="recommended-office-result">
+
+            <h3>श्री सितेन्दु दाश</h3>
+
+            <div>
+                <strong>पदनाम:</strong>
+                <span>उप महाप्रबंधक - प्रणाली एवं मुख्य सूचना सुरक्षा अधिकारी</span>
+            </div>
+
+            <div class="webmanager">
+                <strong>ई-मेल:</strong>
+                <!--email_off-->
+                <a href="mailto:sitendu_d@hindustancopper.com">
+                    sitendu_d@hindustancopper.com
+                </a>
+                <!--/email_off-->
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
+
+
+
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin="anonymous" />
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin="anonymous"></script>
+
+<script>
+    (function () {
+
+        var mapElement = document.getElementById("hclOfficeMap");
+
+        if (!mapElement) {
+            console.error("HCL मानचित्र कंटेनर नहीं मिला।");
+            return;
+        }
+
+        // एक से अधिक बार मानचित्र शुरू होने से रोकें।
+        if (mapElement.dataset.mapInitialized === "true") {
+            return;
+        }
+
+        // Leaflet लाइब्रेरी लोड होने की जांच करें।
+        if (typeof L === "undefined") {
+
+            mapElement.innerHTML =
+                "<p style='padding:15px;'>इंटरैक्टिव मानचित्र वर्तमान में उपलब्ध नहीं है। कृपया नीचे दिए गए कार्यालय के पते देखें।</p>";
+
+            console.error("Leaflet लाइब्रेरी लोड नहीं हुई।");
+            return;
+        }
+
+        mapElement.dataset.mapInitialized = "true";
+
+        // HCL कार्यालयों और परियोजना स्थलों का विवरण।
+        // English keys को city selector integration के लिए सुरक्षित रखें।
+        var officeLocations = {
+
+            "Kolkata": {
+                name: "कॉर्पोरेट कार्यालय — कोलकाता",
+                displayName: "कोलकाता",
+                lat: 22.513,
+                lon: 88.364
+            },
+
+            "Delhi": {
+                name: "समन्वय कार्यालय — नई दिल्ली",
+                displayName: "नई दिल्ली",
+                lat: 28.628,
+                lon: 77.277
+            },
+
+            "Khetri": {
+                name: "खेतड़ी कॉपर कॉम्प्लेक्स",
+                displayName: "खेतड़ी",
+                lat: 28.020,
+                lon: 75.790
+            },
+
+            "Ghatsila": {
+                name: "इंडियन कॉपर कॉम्प्लेक्स",
+                displayName: "घाटशिला",
+                lat: 22.590,
+                lon: 86.470
+            },
+
+            "Malanjkhand": {
+                name: "मलाजखंड कॉपर परियोजना",
+                displayName: "मलाजखंड",
+                lat: 22.160,
+                lon: 80.720
+            },
+
+            "Taloja": {
+                name: "तलो़जा कॉपर परियोजना",
+                displayName: "तलोजा",
+                lat: 19.080,
+                lon: 73.100
+            },
+
+            "Jhagadia": {
+                name: "गुजरात कॉपर परियोजना",
+                displayName: "झगड़िया",
+                lat: 21.700,
+                lon: 73.130
+            }
+        };
+
+        // मानचित्र शुरू करें।
+        var map = L.map("hclOfficeMap", {
+            scrollWheelZoom: false,
+            zoomControl: true,
+            keyboard: true,
+            dragging: true,
+            touchZoom: true
+        });
+
+        // OpenStreetMap लेयर जोड़ें।
+        var tileLayer = L.tileLayer(
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                minZoom: 4,
+                maxZoom: 18,
+                attribution:
+                    '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> योगदानकर्ता'
+            }
+        );
+
+        tileLayer.addTo(map);
+
+        // मानचित्र की स्थिति बताने के लिए संदेश।
+        var mapStatus = document.getElementById("hclMapStatus");
+
+        if (!mapStatus) {
+
+            mapStatus = document.createElement("p");
+            mapStatus.id = "hclMapStatus";
+            mapStatus.className = "map-accessibility-note";
+            mapStatus.setAttribute("role", "status");
+            mapStatus.setAttribute("aria-live", "polite");
+
+            mapElement.insertAdjacentElement("afterend", mapStatus);
+        }
+
+        var tileErrorCount = 0;
+
+        // मानचित्र टाइल लोड होने में त्रुटि होने पर संदेश दिखाएं।
+        tileLayer.on("tileerror", function () {
+
+            tileErrorCount++;
+
+            if (tileErrorCount >= 3) {
+
+                mapStatus.textContent =
+                    "मानचित्र के कुछ हिस्से लोड नहीं हो सके। कृपया अपना इंटरनेट कनेक्शन जांचें या नीचे दिए गए कार्यालय के पते देखें।";
+            }
+        });
+
+        var markers = {};
+        var bounds = [];
+
+        // सभी कार्यालयों के मार्कर जोड़ें।
+        Object.keys(officeLocations).forEach(function (city) {
+
+            var office = officeLocations[city];
+
+            var marker = L.marker(
+                [office.lat, office.lon],
+                {
+                    title: office.name,
+                    alt: office.name,
+                    keyboard: true
+                }
+            ).addTo(map);
+
+            // मानचित्र पर शहर का नाम हिंदी में हमेशा दिखाएं।
+            marker.bindTooltip(office.displayName, {
+                permanent: true,
+                direction: "top",
+                offset: [0, -10],
+                opacity: 0.9
+            });
+
+            // Google Maps दिशा-निर्देश लिंक।
+            var googleMapsUrl =
+                "https://www.google.com/maps/search/?api=1&query=" +
+                office.lat + "," + office.lon;
+
+            // मार्कर पर क्लिक करने पर कार्यालय का विवरण दिखाएं।
+            var popupContent =
+                '<div class="hcl-map-popup">' +
+                '<h3>' + office.name + '</h3>' +
+                '<p>' + office.displayName + '</p>' +
+                '<a href="' + googleMapsUrl +
+                '" target="_blank" rel="noopener noreferrer">' +
+                'दिशा-निर्देश प्राप्त करें</a>' +
+                '</div>';
+
+            marker.bindPopup(popupContent);
+
+            // मार्कर पर क्लिक करने पर शहर चयनकर्ता अपडेट करें।
+            marker.on("click", function () {
+
+                var select =
+                    document.getElementById("officeCitySelect");
+
+                if (select) {
+
+                    select.value = city;
+
+                    if (typeof showRecommendedOffice === "function") {
+                        showRecommendedOffice();
+                    }
+                }
+            });
+
+            // शहर चयनकर्ता के लिए मार्कर उपलब्ध रखें।
+            markers[city] = marker;
+
+            bounds.push([office.lat, office.lon]);
+
+        });
+
+        // शुरुआत में सभी सात स्थान दिखाएं।
+        map.fitBounds(bounds, {
+            padding: [30, 30],
+            maxZoom: 5
+        });
+
+        // शहर चयनकर्ता से मानचित्र अपडेट करें।
+        window.updateHclOfficeMap = function (city) {
+
+            if (!city || !markers[city]) {
+
+                map.fitBounds(bounds, {
+                    padding: [30, 30],
+                    maxZoom: 5
+                });
+
+                return;
+            }
+
+            var marker = markers[city];
+
+            map.setView(marker.getLatLng(), 12);
+
+            marker.openPopup();
+        };
+
+        // पेज लेआउट बदलने पर मानचित्र का आकार ठीक करें।
+        function refreshMapSize() {
+            map.invalidateSize(true);
+        }
+
+        // पेज पूरी तरह लोड होने के बाद मानचित्र अपडेट करें।
+        window.addEventListener("load", function () {
+
+            setTimeout(refreshMapSize, 300);
+
+        });
+
+        // मोबाइल और डेस्कटॉप स्क्रीन के आकार में बदलाव संभालें।
+        window.addEventListener("resize", function () {
+
+            setTimeout(function () {
+                map.invalidateSize(true);
+            }, 200);
+
+        });
+
+        // प्रारंभिक मानचित्र रेंडरिंग ठीक करें।
+        setTimeout(function () {
+
+            map.invalidateSize(true);
+
+        }, 300);
+
+    })();
+</script>
 
 
 <script>
@@ -860,6 +1323,76 @@
         }
     }
 </script>
+
+<script>
+    document.getElementById('ContactUsHReset').addEventListener('click', function () {
+        var searchInput = document.getElementById('contactSearchInput');
+        if (searchInput) {
+            searchInput.value = '';
+        }
+
+        if (typeof filterContactsList === 'function') {
+            filterContactsList();
+        }
+    });
+</script>
+
+<script>
+    (function () {
+        var modal = document.getElementById('externalLinkModal');
+        var proceedBtn = document.getElementById('extModalProceedBtn');
+        var closeBtn = document.getElementById('extModalCloseBtn');
+        var pendingUrl = '';
+        var lastTrigger = null;
+
+        modal.setAttribute('tabindex', '-1');
+
+        function openExternalModal(url, triggerEl) {
+            pendingUrl = url;
+            lastTrigger = triggerEl;
+            modal.classList.add('is-open');
+            modal.focus({ preventScroll: true });
+        }
+
+        function closeExternalModal() {
+            modal.classList.remove('is-open');
+            pendingUrl = '';
+            if (lastTrigger) {
+                lastTrigger.focus();
+            }
+        }
+
+        document.querySelectorAll('.external-alert-link').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                openExternalModal(this.href, this);
+            });
+        });
+
+        proceedBtn.addEventListener('click', function () {
+            if (pendingUrl) {
+                window.open(pendingUrl, '_blank', 'noopener,noreferrer');
+            }
+            closeExternalModal();
+        });
+
+        closeBtn.addEventListener('click', closeExternalModal);
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeExternalModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+                closeExternalModal();
+            }
+        });
+    })();
+</script>
+
+
 <style>
     /* #region My Lists, Filters, and Sorting */
     .sidebar-menu {
@@ -1113,7 +1646,205 @@
             min-height: 44px;
         }
     }
+
     html body button#findNearestOfficeBtn:hover {
         background-color: var(--dbim-primary-darkest) !important;
+    }
+</style>
+
+<style>
+    /* =========================================
+       HCL INTERACTIVE LOCATION MAP - DBIM v3
+       ========================================= */
+
+    /* Main map section */
+    .office-map-section {
+        margin: 20px 0;
+        padding: 18px;
+        background-color: #EBEAEA;
+        border: 1px solid #DDA73A;
+        border-left: 4px solid #916100;
+        border-radius: 4px;
+    }
+
+        .office-map-section h2 {
+            margin-top: 0;
+            color: #5D3E00;
+            font-size: 20px;
+        }
+
+        .office-map-section p {
+            color: #150202;
+        }
+
+    /* Map container */
+    #hclOfficeMap {
+        width: 100%;
+        height: 450px;
+        min-height: 350px;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #DDA73A;
+        border-radius: 4px;
+        background-color: #EBEAEA;
+        z-index: 1;
+    }
+
+        /* Keyboard focus for map */
+        #hclOfficeMap:focus-visible {
+            outline: 3px solid #0D6EFD;
+            outline-offset: 3px;
+        }
+
+    /* Accessibility note */
+    .map-accessibility-note {
+        color: #150202;
+        font-size: 13px;
+        margin-bottom: 0;
+    }
+
+    /* Map loading/error status */
+    #hclMapStatus {
+        color: #150202;
+        margin-top: 8px;
+        font-size: 13px;
+    }
+    /* =========================================
+       LEAFLET POPUP
+       ========================================= */
+
+    .hcl-map-popup h3 {
+        color: #5D3E00;
+        font-size: 15px;
+        margin: 0 0 8px;
+    }
+
+    .hcl-map-popup p {
+        color: #150202;
+    }
+
+    .hcl-map-popup a {
+        color: #0D6EFD;
+        text-decoration: underline;
+        font-weight: 600;
+    }
+
+        .hcl-map-popup a:hover,
+        .hcl-map-popup a:focus {
+            color: #5D3E00;
+            text-decoration: underline;
+        }
+
+        .hcl-map-popup a:focus-visible {
+            outline: 2px solid #0D6EFD;
+            outline-offset: 2px;
+        }
+    /* =========================================
+       LEAFLET POPUP CLOSE BUTTON
+       Contrast accessibility fix
+       ========================================= */
+
+    .leaflet-container a.leaflet-popup-close-button {
+        color: #150202 !important;
+        background-color: #EBEAEA;
+        opacity: 1;
+        font-weight: bold;
+    }
+
+        .leaflet-container a.leaflet-popup-close-button:hover,
+        .leaflet-container a.leaflet-popup-close-button:focus {
+            color: #5D3E00 !important;
+            background-color: #F4D390;
+            opacity: 1;
+        }
+
+        .leaflet-container a.leaflet-popup-close-button:focus-visible {
+            outline: 2px solid #0D6EFD;
+            outline-offset: 2px;
+        }
+    /* =========================================
+       PERMANENT MARKER LABELS
+       ========================================= */
+
+    .leaflet-tooltip {
+        font-weight: bold;
+        color: #150202;
+        background-color: #FFFFFF;
+        border: 1px solid #916100;
+    }
+    /* =========================================
+       RESPONSIVE MAP
+       ========================================= */
+
+    @@media (max-width: 768px) {
+        #hclOfficeMap {
+            height: 350px;
+            min-height: 300px;
+        }
+
+        .office-map-section {
+            padding: 12px;
+        }
+
+            .office-map-section h2 {
+                font-size: 18px;
+            }
+    }
+</style>
+<style>
+    .contact-utility-bar,
+    .contact-utility-bar * {
+        box-sizing: border-box;
+        max-width: 100%;
+    }
+
+    .contact-utility-bar {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    @@media (max-width: 768px) {
+        .contact-utility-bar > div:first-child > div {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            width: 100% !important;
+            gap: 10px !important;
+        }
+
+        .contact-utility-bar #contactSearchInput {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+        }
+
+        .contact-utility-bar #ContactUsReset {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            display: block !important;
+            text-align: center !important;
+        }
+
+        .contact-utility-bar [role="group"] {
+            width: 100% !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 8px !important;
+            margin-top: 15px !important;
+        }
+
+            .contact-utility-bar [role="group"] .btn-share {
+                width: 100% !important;
+                min-width: 0 !important;
+                margin: 0 !important;
+                text-align: center !important;
+                display: block !important;
+            }
+        #totalCol .wrap {
+            padding: 0 !important;
+        }
     }
 </style>
