@@ -7,43 +7,312 @@
 
 }
 
+<style>
+        /* =========================================
+       HCL DBIM - EX EMPLOYEE PORTAL BUTTON
+    ========================================= */
 
-<main role="main">
-    <div class="colmidl no-sidebar-content" style="margin: 0 auto!important; float: unset!important">
-        <h1 class="titile">पूर्व कर्मचारी कॉर्नर</h1>
+        .ex-employee-portal-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0 25px 0;
+        }
 
-        <div id="viewTable">
-            <table width="100%" cellpadding="0" cellspacing="0">
-                <caption style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
-                    पूर्व कर्मचारी कॉर्नर
-                </caption>
-                <thead>
-                    <tr>
-                        <th colspan="3" scope="colgroup" style="padding-top:6px; padding-bottom:6px;">पूर्व कर्मचारी कॉर्नर</th>
-                    </tr>
-                    <tr>
-                        <th scope="col" style="padding-top:6px; padding-bottom:6px; width:65%;">समाचार हेडलाइन</th>
-                        <th scope="col" style="padding-top:6px; padding-bottom:6px;">संदर्भ दस्तावेज़</th>
-                        <th scope="col" style="padding-top:6px; padding-bottom:6px;">संदर्भ संपर्क</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var item in Model)
-                    {
-                        <tr>
-                            <td class="tblcol2t" height="24">@item.strSubjectdfshindi</td>
-                            <td class="tblcol2t" height="24">
-                                <a href="@item.strFileHindi.Replace("~", "../..")" target="_blank" rel="noopener noreferrer" lang="en">Download</a>
-                            </td>
-                            <td class="tblcol2t text-center" height="24">
-                                <a href="#" aria-label="वेबसाइट पर जाएं: @item.strSubjectdfshindi">
-                                    <img class="dbim--icon" src="/Content/icon/External_Link.svg" alt="">
-                                </a>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    </div>
-</main>
+        .ex-employee-portal-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background-color: #916100;
+            color: #FFFFFF !important;
+            border: 1px solid #5D3E00;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none !important;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            .ex-employee-portal-btn img {
+                width: 17px;
+                height: 17px;
+                filter: brightness(0) invert(1);
+            }
+
+            .ex-employee-portal-btn:hover {
+                background-color: #5D3E00;
+                color: #FFFFFF !important;
+                text-decoration: none !important;
+            }
+
+            .ex-employee-portal-btn:focus-visible {
+                outline: 3px solid #0D6EFD;
+                outline-offset: 3px;
+            }
+
+            .ex-employee-portal-btn:active {
+                background-color: #5D3E00;
+            }
+
+        /* Mobile responsive */
+
+        @@media (max-width: 576px) {
+            .ex-employee-portal-btn {
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+        }
+
+        .ext-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 9999;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 35px;
+        }
+
+            .ext-modal-overlay.is-open {
+                display: flex;
+            }
+
+        .ext-modal-box {
+            background: var(--dbim-bg-page);
+            width: 92%;
+            max-width: 560px;
+            border: 1px solid var(--dbim-gray-01);
+            border-radius: 4px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            padding: 12px 24px 24px;
+            position: relative;
+            color: var(--dbim-text-body);
+        }
+
+        .ext-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--dbim-bg-surface);
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+        }
+
+            .ext-modal-header h4 {
+                margin: 10px 0 0 0;
+                font-size: 16px !important;
+                font-weight: bold;
+                color: var(--dbim-primary-dark);
+            }
+
+        .ext-modal-close {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            min-height: 44px;
+            margin-top: -6px;
+            margin-right: -12px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            font-size: 22px !important;
+            line-height: 1;
+            color: var(--dbim-text-body);
+            cursor: pointer;
+            padding: 0;
+        }
+
+            .ext-modal-close:hover {
+                background-color: var(--dbim-primary-lightest);
+                color: var(--dbim-primary-dark);
+            }
+
+            .ext-modal-close:focus-visible {
+                outline: 2px solid var(--dbim-link-color);
+                outline-offset: 2px;
+            }
+
+        .ext-modal-body {
+            font-size: 14px !important;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: var(--dbim-text-body);
+        }
+
+        .ext-modal-proceed {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--dbim-primary-dark);
+            color: var(--dbim-bg-page);
+            border: 1px solid var(--dbim-primary-dark);
+            border-radius: 4px;
+            padding: 0 18px;
+            height: 44px;
+            min-height: 44px;
+            min-width: 44px;
+            font-size: 14px !important;
+            font-weight: bold;
+            line-height: 1;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+            .ext-modal-proceed:hover {
+                background-color: var(--dbim-primary-darkest);
+                border-color: var(--dbim-primary-darkest);
+                color: var(--dbim-bg-page);
+            }
+
+            .ext-modal-proceed:active,
+            .ext-modal-proceed:focus-visible {
+                outline: 2px solid var(--dbim-link-color);
+                outline-offset: 2px;
+            }
+</style>
+
+
+ <main role="main">
+     <div class="colmidl no-sidebar-content" style="margin: 0 auto!important; float: unset!important">
+         <h1 class="titile">पूर्व कर्मचारी कॉर्नर</h1>
+         <div class="ex-employee-portal-wrapper">
+             <a href="https://hindustancopper.com/cprms"
+                class="ex-employee-portal-btn external-alert-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="सीपीआरएमएस पूर्व-कर्मचारी पोर्टल खोलें (नए टैब में खुलेगा)">
+                 <span>सीपीआरएमएस पूर्व-कर्मचारी पोर्टल</span>
+                 <img src="/Content/icon/External_Link.svg"
+                      alt=""
+                      aria-hidden="true" />
+             </a>
+         </div>
+         <div id="viewTable">
+             <table width="100%" cellpadding="0" cellspacing="0">
+                 <caption style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+                     पूर्व कर्मचारी कॉर्नर
+                 </caption>
+                 <thead>
+                     <tr>
+                         <th colspan="3" scope="colgroup" style="padding-top:6px; padding-bottom:6px;">पूर्व कर्मचारी कॉर्नर</th>
+                     </tr>
+                     <tr>
+                         <th scope="col" style="padding-top:6px; padding-bottom:6px; width:65%;">समाचार हेडलाइन</th>
+                         <th scope="col" style="padding-top:6px; padding-bottom:6px;">संदर्भ दस्तावेज़</th>
+                         <th scope="col" style="padding-top:6px; padding-bottom:6px;">संदर्भ संपर्क</th>
+                     </tr>
+                 </thead>
+                 <tbody>
+                     @foreach (var item in Model)
+                     {
+                         <tr>
+                             <td class="tblcol2t" height="24">@item.strSubjectdfshindi</td>
+                             <td class="tblcol2t" height="24">
+                                 <a href="@item.strFileHindi.Replace("~", "../..")" target="_blank" rel="noopener noreferrer" lang="en">Download</a>
+                             </td>
+                             <td class="tblcol2t text-center" height="24">
+                                 <a href="#" aria-label="वेबसाइट पर जाएं: @item.strSubjectdfshindi">
+                                     <img class="dbim--icon" src="/Content/icon/External_Link.svg" alt="">
+                                 </a>
+                             </td>
+                         </tr>
+                     }
+                 </tbody>
+             </table>
+         </div>
+     </div>
+     <div id="externalLinkModal" class="ext-modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="extModalTitle">
+
+         <div class="ext-modal-box">
+
+             <div class="ext-modal-header">
+                 <h4 id="extModalTitle">सूचना</h4>
+
+                 <button type="button"
+                         id="extModalCloseBtn"
+                         class="ext-modal-close"
+                         aria-label="सूचना बंद करें">
+                     &times;
+                 </button>
+             </div>
+
+             <div class="ext-modal-body">
+                 आपको बाहरी वेबसाइट पर भेजा जा रहा है। क्या आप आगे बढ़ना चाहते हैं?
+             </div>
+
+             <div>
+                 <button type="button"
+                         id="extModalProceedBtn"
+                         class="ext-modal-proceed">
+                     हाँ, आगे बढ़ें
+                 </button>
+             </div>
+
+         </div>
+     </div>
+ </main>
+
+ <script>
+(function () {
+        var modal = document.getElementById('externalLinkModal');
+        var proceedBtn = document.getElementById('extModalProceedBtn');
+        var closeBtn = document.getElementById('extModalCloseBtn');
+        var pendingUrl = '';
+        var lastTrigger = null;
+
+        modal.setAttribute('tabindex', '-1');
+
+        function openExternalModal(url, triggerEl) {
+            pendingUrl = url;
+            lastTrigger = triggerEl;
+            modal.classList.add('is-open');
+            modal.focus({ preventScroll: true });
+        }
+
+        function closeExternalModal() {
+            modal.classList.remove('is-open');
+            pendingUrl = '';
+            if (lastTrigger) {
+                lastTrigger.focus();
+            }
+        }
+
+        document.querySelectorAll('.external-alert-link').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                openExternalModal(this.href, this);
+            });
+        });
+
+        proceedBtn.addEventListener('click', function () {
+            if (pendingUrl) {
+                window.open(pendingUrl, '_blank', 'noopener,noreferrer');
+            }
+            closeExternalModal();
+        });
+
+        closeBtn.addEventListener('click', closeExternalModal);
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeExternalModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+                closeExternalModal();
+            }
+        });
+    })();</script>
