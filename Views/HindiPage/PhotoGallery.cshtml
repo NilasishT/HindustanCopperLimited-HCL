@@ -141,51 +141,99 @@
 }
 
 <style>
-    /* Gallery Header & Sort Toolbar */
+    /* Gallery Header & Filter/Sort Toolbar */
     .gallery-toolbar {
         display: flex;
         flex-wrap: wrap;
-        align-items: center;
+        align-items: flex-end;
         justify-content: space-between;
-        gap: 12px;
+        gap: 14px;
         margin-bottom: 16px;
-        padding-bottom: 10px;
+        padding-bottom: 12px;
         border-bottom: 1px solid var(--dbim-gray-01);
     }
 
         .gallery-toolbar .titile {
             margin: 0;
+            align-self: center;
         }
 
-    .gallery-sort-box {
+    .gallery-controls-row {
         display: flex;
-        align-items: center;
-        gap: 8px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 12px;
+    }
+
+    .gallery-control-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
     }
 
     .gallery-sort-label {
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 600;
         color: var(--dbim-text-body);
         margin: 0;
     }
 
+    .gallery-search-input,
     .gallery-sort-select {
         min-height: 40px;
+        height: 40px;
         padding: 6px 12px;
         font-size: 14px;
         color: var(--dbim-text-body);
         background-color: var(--dbim-bg-page);
         border: 1px solid var(--dbim-primary-dark);
         border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    .gallery-search-input {
+        min-width: 220px;
+    }
+
+    .gallery-sort-select {
         cursor: pointer;
     }
 
+        .gallery-search-input:focus,
+        .gallery-search-input:focus-visible,
         .gallery-sort-select:focus,
         .gallery-sort-select:focus-visible {
             outline: 3px solid var(--dbim-status-warning);
             outline-offset: 2px;
             border-color: var(--dbim-primary-darkest);
+        }
+
+    .gallery-reset-btn {
+        min-height: 44px;
+        min-width: 44px;
+        height: 44px;
+        padding: 0 16px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--dbim-bg-page);
+        background-color: var(--dbim-primary-dark);
+        border: 1px solid var(--dbim-primary-dark);
+        border-radius: 4px;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+
+        .gallery-reset-btn:hover {
+            background-color: var(--dbim-primary-darkest);
+            border-color: var(--dbim-primary-darkest);
+            color: var(--dbim-bg-page);
+        }
+
+        .gallery-reset-btn:focus,
+        .gallery-reset-btn:focus-visible {
+            outline: 3px solid var(--dbim-status-warning);
+            outline-offset: 2px;
         }
 </style>
 
@@ -302,14 +350,28 @@
     <div class="gallery-toolbar">
         <h1 class="titile">चित्र प्रदर्शनी</h1>
 
-        <div class="gallery-sort-box">
-            <label for="gallerySortSelect" class="gallery-sort-label">क्रमबद्ध करें:</label>
-            <select id="gallerySortSelect" class="gallery-sort-select" aria-controls="photoGalleryGrid">
-                <option value="newest">नवीनतम पहले (अवरोही)</option>
-                <option value="oldest">पुराने पहले (आरोही)</option>
-                <option value="title-asc">शीर्षक (क से ज्ञ)</option>
-                <option value="title-desc">शीर्षक (ज्ञ से क)</option>
-            </select>
+        <div class="gallery-controls-row">
+            <div class="gallery-control-group">
+                <label for="gallerySearchInput" class="gallery-sort-label">खोजें / फ़िल्टर:</label>
+                <input type="search"
+                       id="gallerySearchInput"
+                       class="gallery-search-input"
+                       placeholder="कीवर्ड या वर्ष से खोजें..."
+                       aria-controls="photoGalleryGrid" />
+            </div>
+            <div class="gallery-control-group">
+                <label for="gallerySortSelect" class="gallery-sort-label">क्रमबद्ध करें:</label>
+                <select id="gallerySortSelect" class="gallery-sort-select" aria-controls="photoGalleryGrid">
+                    <option value="newest">नवीनतम पहले (अवरोही)</option>
+                    <option value="oldest">पुराने पहले (आरोही)</option>
+                    <option value="title-asc">शीर्षक (क से ज्ञ)</option>
+                    <option value="title-desc">शीर्षक (ज्ञ से क)</option>
+                </select>
+            </div>
+            <button type="button" id="galleryResetBtn" class="gallery-reset-btn" aria-controls="photoGalleryGrid">
+                फ़िल्टर रीसेट
+            </button>
+
         </div>
     </div>
 
@@ -361,6 +423,9 @@
             </li>
         }
     </ul>
+    <p id="galleryEmptyMsg" class="gallery-empty-msg" role="status" aria-live="polite">
+        कोई मिलते-जुलते फ़ोटो नहीं मिले।
+    </p>
 </div>
 
 
@@ -522,7 +587,7 @@
         }
 </style>
 
-<script>
+@*<script>
     (function () {
         var sortSelect = document.getElementById('gallerySortSelect');
         var grid = document.getElementById('photoGalleryGrid');
@@ -554,5 +619,68 @@
                 grid.appendChild(item);
             });
         });
+    })();
+</script>*@
+
+<script>
+    (function () {
+        var searchInput = document.getElementById('gallerySearchInput');
+        var sortSelect = document.getElementById('gallerySortSelect');
+        var resetBtn = document.getElementById('galleryResetBtn');
+        var grid = document.getElementById('photoGalleryGrid');
+        var emptyMsg = document.getElementById('galleryEmptyMsg');
+
+        if (!grid) return;
+
+        function applyFilterAndSort() {
+            var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            var mode = sortSelect ? sortSelect.value : 'newest';
+            var items = Array.prototype.slice.call(grid.querySelectorAll('li.gallery-cell'));
+            var visibleCount = 0;
+
+            items.sort(function (a, b) {
+                var idxA = parseInt(a.getAttribute('data-index'), 10) || 0;
+                var idxB = parseInt(b.getAttribute('data-index'), 10) || 0;
+                var titleA = (a.getAttribute('data-title') || '').trim();
+                var titleB = (b.getAttribute('data-title') || '').trim();
+
+                if (mode === 'oldest') {
+                    return idxB - idxA;
+                } else if (mode === 'title-asc') {
+                    return titleA.localeCompare(titleB);
+                } else if (mode === 'title-desc') {
+                    return titleB.localeCompare(titleA);
+                } else {
+                    return idxA - idxB;
+                }
+            });
+
+            items.forEach(function (item) {
+                var text = (item.getAttribute('data-title') || '') + ' ' + (item.textContent || '').toLowerCase();
+                var isMatch = !query || text.indexOf(query) !== -1;
+                item.style.display = isMatch ? '' : 'none';
+                if (isMatch) visibleCount++;
+                grid.appendChild(item);
+            });
+
+            if (emptyMsg) {
+                emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', applyFilterAndSort);
+        }
+        if (sortSelect) {
+            sortSelect.addEventListener('change', applyFilterAndSort);
+        }
+        if (resetBtn) {
+            resetBtn.addEventListener('click', function () {
+                if (searchInput) searchInput.value = '';
+                if (sortSelect) sortSelect.value = 'newest';
+                applyFilterAndSort();
+                resetBtn.focus();
+            });
+        }
     })();
 </script>
