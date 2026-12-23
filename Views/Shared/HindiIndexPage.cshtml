@@ -6877,6 +6877,68 @@
         })();
     </script>
 
+
+
+    @*Offline Code*@
+
+    <script>
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", async function () {
+
+                try {
+
+                    const registration =
+                        await navigator.serviceWorker.register(
+                            "/service-worker.js",
+                            {
+                                scope: "/"
+                            }
+                        );
+
+                    console.log(
+                        "[SW] Registered:",
+                        registration.scope
+                    );
+
+                    await navigator.serviceWorker.ready;
+
+                    console.log("[SW] Activated and ready.");
+
+                    // Wait until the current page is controlled.
+                    if (!navigator.serviceWorker.controller) {
+
+                        await new Promise(function (resolve) {
+
+                            navigator.serviceWorker.addEventListener(
+                                "controllerchange",
+                                resolve,
+                                { once: true }
+                            );
+
+                        });
+
+                    }
+
+                    console.log("[SW] Current page is controlled.");
+
+                }
+                catch (error) {
+
+                    console.error(
+                        "[SW] Registration error:",
+                        error
+                    );
+
+                }
+
+            });
+
+        }
+    </script>
+
+
+
     <script>
         $(document).ready(function () {
 
