@@ -4002,6 +4002,12 @@
 
             <!--end Wrap-->
         </div><!--end totalCol-->
+
+
+
+
+
+
         <!-- ===== UX4G: Quick access zone (location + SSO), Core Values, History ===== -->
         <div class="hcl-zone">
             <section class="hcl-section" id="core-values" aria-labelledby="cvHeading">
@@ -4301,94 +4307,96 @@
             </div>
             <div class="footer-right">
                 <h3 id="subscribeHeading" class="footer-heading">SUBSCRIBE FOR UPDATES</h3>
-                <form id="subscribeForm" class="subscribe-form" method="post" action="" aria-labelledby="subscribeHeading">
+                @using (Html.BeginForm( "Subscribe", "EmailSubscription", FormMethod.Post, new { id = "subscribeForm", @class = "subscribe-form", aria_labelledby = "subscribeHeading" }))
+                {
+                    @Html.AntiForgeryToken()
                     <div class="subscribe-row">
                         <input type="email" id="subscribeEmail" name="email" maxlength="254"
-                           placeholder="Enter your e-mail" aria-label="Enter your email address" autocomplete="email" required />
+                               placeholder="Enter your e-mail" aria-label="Enter your email address" autocomplete="email" required />
                         <button type="submit">Subscribe</button>
                     </div>
-                </form>
+                }
 
-                <div class="social-icons">
-                    <a rel="noopener noreferrer"
-                       aria-label="Twitter"
-                       target="_blank"
-                       class="soc_tooltip external-alert-link"
-                       href="https://twitter.com/copper_ltd">
+                    <div class="social-icons">
+                        <a rel="noopener noreferrer"
+                           aria-label="Twitter"
+                           target="_blank"
+                           class="soc_tooltip external-alert-link"
+                           href="https://twitter.com/copper_ltd">
 
-                        <img class="dbim-icon"
-                             src="~/Content/icon/X.svg"
-                             alt="Twitter" />
-                    </a>
-                    <a rel="noopener noreferrer"
-                       aria-label="Instagram"
-                       target="_blank"
-                       class="soc_tooltip external-alert-link"
-                       href="https://www.instagram.com/hindustancopper/">
+                            <img class="dbim-icon"
+                                 src="~/Content/icon/X.svg"
+                                 alt="Twitter" />
+                        </a>
+                        <a rel="noopener noreferrer"
+                           aria-label="Instagram"
+                           target="_blank"
+                           class="soc_tooltip external-alert-link"
+                           href="https://www.instagram.com/hindustancopper/">
 
-                        <img class="dbim-icon"
-                             src="~/Content/icon/Instagram.svg"
-                             alt="Instagram" />
-                    </a>
-                    <a rel="noopener noreferrer"
-                       aria-label="Facebook"
-                       target="_blank"
-                       class="soc_tooltip external-alert-link"
-                       href="https://www.facebook.com/hindcopper/">
+                            <img class="dbim-icon"
+                                 src="~/Content/icon/Instagram.svg"
+                                 alt="Instagram" />
+                        </a>
+                        <a rel="noopener noreferrer"
+                           aria-label="Facebook"
+                           target="_blank"
+                           class="soc_tooltip external-alert-link"
+                           href="https://www.facebook.com/hindcopper/">
 
-                        <img class="dbim-icon"
-                             src="~/Content/icon/Facebook.svg"
-                             alt="Facebook" />
-                    </a>
-                    <a rel="noopener noreferrer"
-                       aria-label="LinkedIn"
-                       target="_blank"
-                       class="soc_tooltip external-alert-link"
-                       href="https://in.linkedin.com/company/hindustancopper">
+                            <img class="dbim-icon"
+                                 src="~/Content/icon/Facebook.svg"
+                                 alt="Facebook" />
+                        </a>
+                        <a rel="noopener noreferrer"
+                           aria-label="LinkedIn"
+                           target="_blank"
+                           class="soc_tooltip external-alert-link"
+                           href="https://in.linkedin.com/company/hindustancopper">
 
-                        <img class="dbim-icon"
-                             src="~/Content/icon/LinkedIn.svg"
-                             alt="LinkedIn" />
-                    </a>
+                            <img class="dbim-icon"
+                                 src="~/Content/icon/LinkedIn.svg"
+                                 alt="LinkedIn" />
+                        </a>
+                    </div>
+                    <div class="gov-badges">
+                        <a class="badge-box mygov external-alert-link"
+                           href="https://mygov.in"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="MyGov">
+                            <img src="~/Content/icon/My_Gov.svg"
+                                 alt="MyGov"
+                                 loading="eager"
+                                 decoding="async">
+                        </a>
+                        <a class="badge-box indiagov external-alert-link"
+                           href="https://india.gov.in"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="National Portal of India">
+                            <img class="CI-33"
+                                 src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")"
+                                 alt="National Portal of India"
+                                 loading="eager"
+                                 decoding="async">
+                        </a>
+                    </div>
+                    <p class="last-updated">
+                        <strong>Visitors : </strong>
+                        @ApplicationInstance.Application["NoOfVisitors"]
+                    </p>
+                    <p class="last-updated">
+                        <strong>Last Updated :</strong>
+                        @if (ApplicationInstance.Application["lastUpdated"] != null)
+                        {
+                            DateTime publishedDate =
+                                (DateTime)ApplicationInstance.Application["lastUpdated"];
+
+                            @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
+                        }
+                    </p>
                 </div>
-                <div class="gov-badges">
-                    <a class="badge-box mygov external-alert-link"
-                       href="https://mygov.in"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="MyGov">
-                        <img src="~/Content/icon/My_Gov.svg"
-                             alt="MyGov"
-                             loading="eager"
-                             decoding="async">
-                    </a>
-                    <a class="badge-box indiagov external-alert-link"
-                       href="https://india.gov.in"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="National Portal of India">
-                        <img class="CI-33"
-                             src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")"
-                             alt="National Portal of India"
-                             loading="eager"
-                             decoding="async">
-                    </a>
-                </div>
-                <p class="last-updated">
-                    <strong>Visitors : </strong>
-                    @ApplicationInstance.Application["NoOfVisitors"]
-                </p>
-                <p class="last-updated">
-                    <strong>Last Updated :</strong>
-                    @if (ApplicationInstance.Application["lastUpdated"] != null)
-                    {
-                        DateTime publishedDate =
-                            (DateTime)ApplicationInstance.Application["lastUpdated"];
-
-                        @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
-                    }
-                </p>
-            </div>
         </div>
         <a class="scrollToTop" href="#" aria-label="Scroll to top"><img class="dbim--icon" src="../content/icon/Arrow_Downward.svg" alt="Scroll To Top" loading="lazy" decoding="async"></a>
     </footer>
