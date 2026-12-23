@@ -3363,8 +3363,8 @@
 
                 <div class="gx-logos">
                     @*<a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
-                <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="भारत का राज्य प्रतीक - खान मंत्रालय, भारत सरकार" decoding="async">
-            </a>*@
+                            <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="भारत का राज्य प्रतीक - खान मंत्रालय, भारत सरकार" decoding="async">
+                        </a>*@
 
                     <a class="gx-logo-link" href="@Url.Action("Index", "")" title="हिंदुस्तान कॉपर लिमिटेड - मुखपृष्ठ">
                         <img class="gx-logo" src="@Url.VersionedImage("~/Content/img/logoHindi.png")" alt="हिंदुस्तान कॉपर लिमिटेड" decoding="async">
@@ -3395,8 +3395,8 @@
                 </form>
 
                 @*<a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="डिजिटल इंडिया">
-            <img src="~/Content/icon/Digital_India.svg" alt="डिजिटल इंडिया" loading="lazy" decoding="async" style=" height: 84px;">
-        </a>*@
+                        <img src="~/Content/icon/Digital_India.svg" alt="डिजिटल इंडिया" loading="lazy" decoding="async" style=" height: 84px;">
+                    </a>*@
 
                 <a class="gx--login--btn external-alert-link" href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
                     <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="भारत का राज्य प्रतीक - खान मंत्रालय, भारत सरकार" decoding="async">
@@ -6849,5 +6849,67 @@
 
         })();
     </script>
+
+
+
+    @*Offline Code*@
+
+    <script>
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", async function () {
+
+                try {
+
+                    const registration =
+                        await navigator.serviceWorker.register(
+                            "/service-worker.js",
+                            {
+                                scope: "/"
+                            }
+                        );
+
+                    console.log(
+                        "[SW] Registered:",
+                        registration.scope
+                    );
+
+                    await navigator.serviceWorker.ready;
+
+                    console.log("[SW] Activated and ready.");
+
+                    // Wait until the current page is controlled.
+                    if (!navigator.serviceWorker.controller) {
+
+                        await new Promise(function (resolve) {
+
+                            navigator.serviceWorker.addEventListener(
+                                "controllerchange",
+                                resolve,
+                                { once: true }
+                            );
+
+                        });
+
+                    }
+
+                    console.log("[SW] Current page is controlled.");
+
+                }
+                catch (error) {
+
+                    console.error(
+                        "[SW] Registration error:",
+                        error
+                    );
+
+                }
+
+            });
+
+        }
+    </script>
+
+
 </body>
 </html>
