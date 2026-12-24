@@ -4779,399 +4779,56 @@
     </script>
 
 
-
-
     <script>
-        (function ($) {
+        (function () {
 
-            $(document).ready(function () {
+            $(document)
+                .off('click.hclBanner', '#hclBannerToggle')
+                .on('click.hclBanner', '#hclBannerToggle', function (e) {
 
-                var $gallery = $('#captioned-gallery');
-                var $slides = $gallery.find('.slider > figure');
-                var $toggle = $('#hclBannerToggle');
+                    e.preventDefault();
+                    e.stopPropagation();
 
-                if (!$gallery.length || !$slides.length) {
-                    console.error('HCL banner or slides not found.');
-                    return;
-                }
+                    var $button = $(this);
+                    var $gallery = $('#captioned-gallery');
 
-                var currentSlide = 0;
-                var slideTimer = null;
-                var slideInterval = 5000;
-
-                // Display selected slide
-                function showSlide(index) {
-
-                    currentSlide = (index + $slides.length) % $slides.length;
-
-                    $slides.each(function (i) {
-
-                        var active = (i === currentSlide);
-
-                        $(this)
-                            .toggleClass('hcl-slide-active', active)
-                            .attr('aria-hidden', active ? 'false' : 'true');
-
-                    });
-
-                }
-
-                // Stop automatic slideshow
-                function stopSlideshow() {
-
-                    if (slideTimer !== null) {
-                        clearInterval(slideTimer);
-                        slideTimer = null;
-                    }
-
-                }
-
-                // Start automatic slideshow
-                function startSlideshow() {
-
-                    stopSlideshow();
-
-                    if ($gallery.hasClass('is-paused')) {
+                    if (!$gallery.length) {
+                        console.error('Banner slideshow not found.');
                         return;
                     }
 
-                    slideTimer = setInterval(function () {
-                        showSlide(currentSlide + 1);
-                    }, slideInterval);
+                    var isPaused = $gallery.hasClass('is-paused');
 
-                }
+                    if (!isPaused) {
 
-                // Previous button
-                $(document)
-                    .off('click.hclBanner', '#hclBannerPrev')
-                    .on('click.hclBanner', '#hclBannerPrev', function (e) {
+                        $gallery.addClass('is-paused');
 
-                        e.preventDefault();
+                        $button.addClass('is-playing')
+                            .attr({
+                                'aria-label': 'Play banner slideshow',
+                                'title': 'Play banner slideshow',
+                                'aria-pressed': 'true'
+                            });
 
-                        showSlide(currentSlide - 1);
+                    } else {
 
-                        if (!$gallery.hasClass('is-paused')) {
-                            startSlideshow();
-                        }
+                        $gallery.removeClass('is-paused');
 
-                    });
+                        $button.removeClass('is-playing')
+                            .attr({
+                                'aria-label': 'Pause banner slideshow',
+                                'title': 'Pause banner slideshow',
+                                'aria-pressed': 'false'
+                            });
+                    }
 
-                // Next button
-                $(document)
-                    .off('click.hclBanner', '#hclBannerNext')
-                    .on('click.hclBanner', '#hclBannerNext', function (e) {
+                });
 
-                        e.preventDefault();
-
-                        showSlide(currentSlide + 1);
-
-                        if (!$gallery.hasClass('is-paused')) {
-                            startSlideshow();
-                        }
-
-                    });
-
-                // Play / Pause button
-                $(document)
-                    .off('click.hclBanner', '#hclBannerToggle')
-                    .on('click.hclBanner', '#hclBannerToggle', function (e) {
-
-                        e.preventDefault();
-                        e.stopPropagation();
-
-                        if (!$gallery.hasClass('is-paused')) {
-
-                            // PAUSE
-                            $gallery.addClass('is-paused');
-
-                            stopSlideshow();
-
-                            $toggle.addClass('is-playing')
-                                .attr({
-                                    'aria-label': 'Play banner slideshow',
-                                    'title': 'Play banner slideshow',
-                                    'aria-pressed': 'true'
-                                });
-
-                        } else {
-
-                            // PLAY
-                            $gallery.removeClass('is-paused');
-
-                            $toggle.removeClass('is-playing')
-                                .attr({
-                                    'aria-label': 'Pause banner slideshow',
-                                    'title': 'Pause banner slideshow',
-                                    'aria-pressed': 'false'
-                                });
-
-                            startSlideshow();
-
-                        }
-
-                    });
-
-                // Show first slide
-                showSlide(0);
-
-                // Start slideshow automatically
-                startSlideshow();
-
-            });
-
-        })(jQuery);
+        })();
     </script>
 
 
-    <style>
 
-     /* ==========================================
-           HCL BANNER SLIDESHOW
-        ========================================== */
-
-                #captioned-gallery {
-                    position: relative;
-                    width: 100%;
-                    overflow: hidden;
-                }
-
-                    /* Slider container */
-                    #captioned-gallery .slider {
-                        position: relative;
-                        width: 100%;
-                        height: 40vh;
-                        min-height: 220px;
-                        max-height: 500px;
-                        margin: 0;
-                        overflow: hidden;
-                    }
-
-                        /* Individual slides */
-                        #captioned-gallery .slider > figure {
-                            display: none;
-                            width: 100%;
-                            height: 100%;
-                            margin: 0;
-                        }
-
-                            /* First slide visible initially */
-                            #captioned-gallery .slider > figure:first-child {
-                                display: block;
-                            }
-
-                        /* Banner images */
-                        #captioned-gallery .slider img {
-                            display: block;
-                            width: 100%;
-                            height: 100%;
-                            object-fit: cover;
-                            object-position: center;
-                        }
-
-                /* ==========================================
-           PREVIOUS / NEXT BUTTONS
-        ========================================== */
-
-                .hcl-banner-nav {
-                    position: absolute;
-                    top: 50%;
-                    transform: translateY(-50%);
-                    z-index: 20;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    width: 44px;
-                    height: 44px;
-                    padding: 0;
-                    border: 1px solid rgba(255, 255, 255, 0.5);
-                    border-radius: 50%;
-                    background: rgba(0, 0, 0, 0.55);
-                    color: #ffffff;
-                    font-size: 22px;
-                    line-height: 1;
-                    cursor: pointer;
-                    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-                }
-
-                /* Previous button */
-                .hcl-banner-prev {
-                    left: 15px;
-                }
-
-                /* Next button */
-                .hcl-banner-next {
-                    right: 15px;
-                }
-
-                /* Hover effect */
-                .hcl-banner-nav:hover {
-                    background: #916100;
-                    color: #ffffff;
-                    transform: translateY(-50%) scale(1.08);
-                }
-
-                /* Keyboard accessibility */
-                .hcl-banner-nav:focus-visible {
-                    outline: 3px solid #0b57d0;
-                    outline-offset: 3px;
-                }
-
-                /* ==========================================
-           PLAY / PAUSE BUTTON
-        ========================================== */
-
-                #hclBannerToggle {
-                    position: absolute;
-                    bottom: 15px;
-                    right: 15px;
-                    z-index: 25;
-                    width: 42px;
-                    height: 42px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    padding: 0;
-                    border: 1px solid rgba(255, 255, 255, 0.5);
-                    border-radius: 50%;
-                    background: rgba(0, 0, 0, 0.65);
-                    color: #ffffff;
-                    cursor: pointer;
-                    transition: background 0.3s ease, transform 0.3s ease;
-                }
-
-                    /* Hover */
-                    #hclBannerToggle:hover {
-                        background: #916100;
-                        transform: scale(1.08);
-                    }
-
-                /* Pause icon */
-                .ticker-pause-icon {
-                    position: relative;
-                    display: inline-block;
-                    width: 14px;
-                    height: 16px;
-                    border-left: 4px solid #ffffff;
-                    border-right: 4px solid #ffffff;
-                }
-
-                /* Play icon when paused */
-                #hclBannerToggle.is-playing .ticker-pause-icon {
-                    width: 0;
-                    height: 0;
-                    border-top: 8px solid transparent;
-                    border-bottom: 8px solid transparent;
-                    border-left: 13px solid #ffffff;
-                    border-right: 0;
-                }
-
-                /* Keyboard accessibility */
-                #hclBannerToggle:focus-visible {
-                    outline: 3px solid #0b57d0;
-                    outline-offset: 3px;
-                }
-
-                /* ==========================================
-           PAUSED STATE
-        ========================================== */
-
-                #captioned-gallery.is-paused .slider {
-                    animation-play-state: paused;
-                }
-
-                /* ==========================================
-           TABLET RESPONSIVE
-        ========================================== */
-
-                @@media (max-width: 768px) {
-
-                    #captioned-gallery .slider {
-                        height: 32vh;
-                        min-height: 200px;
-                    }
-
-                    .hcl-banner-nav {
-                        width: 38px;
-                        height: 38px;
-                        font-size: 19px;
-                    }
-
-                    .hcl-banner-prev {
-                        left: 10px;
-                    }
-
-                    .hcl-banner-next {
-                        right: 10px;
-                    }
-
-                    #hclBannerToggle {
-                        width: 38px;
-                        height: 38px;
-                        bottom: 10px;
-                        right: 10px;
-                    }
-                }
-
-                /* ==========================================
-           MOBILE RESPONSIVE
-        ========================================== */
-
-                @@media (max-width: 480px) {
-
-                    #captioned-gallery .slider {
-                        height: 25vh;
-                        min-height: 150px;
-                    }
-
-                    .hcl-banner-nav {
-                        width: 32px;
-                        height: 32px;
-                        font-size: 17px;
-                    }
-
-                    .hcl-banner-prev {
-                        left: 7px;
-                    }
-
-                    .hcl-banner-next {
-                        right: 7px;
-                    }
-
-                    #hclBannerToggle {
-                        width: 34px;
-                        height: 34px;
-                        bottom: 8px;
-                        right: 8px;
-                    }
-                }
-
-
-        /* HCL slideshow slide control */
-
-        #captioned-gallery .slider > figure {
-            display: none !important;
-            animation: none !important;
-            opacity: 1 !important;
-            visibility: visible !important;
-            position: relative !important;
-            width: 100%;
-            height: 100%;
-            margin: 0;
-        }
-
-            #captioned-gallery .slider > figure.hcl-slide-active {
-                display: block !important;
-            }
-
-            /* Keep banner image visible */
-            #captioned-gallery .slider > figure img {
-                display: block;
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-            }
-
-    </style>
 
 
 
