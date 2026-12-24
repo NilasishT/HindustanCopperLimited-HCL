@@ -357,7 +357,262 @@ namespace Hindustancopperlimited.Helpers
 
             { "Page/SiteMap",
                 P("Useful Links", "उपयोगी लिंक",
-                  "Sitemap", "साइटमैप") }
+                  "Sitemap", "साइटमैप") },
+
+
+            
+           // ==========================================
+           // ADDITIONAL PAGES - INVESTORS & OTHERS
+           // ==========================================
+
+           { "Page/AnnualReport",
+               P("Investors", "निवेशक",
+                 "Annual Report", "वार्षिक विवरण") },
+
+           { "Page/AnnualReportInvestorRelation",
+               P("Investors", "निवेशक",
+                 "Annual Report", "वार्षिक विवरण") },
+
+           { "Page/AnnualReportSubsidiaryOrJV",
+               P("Investors", "निवेशक",
+                 "Annual Report of Subsidiary / JV",
+                 "कंपनी/संयुक्त उद्यम की वार्षिक रिपोर्ट") },
+
+           { "Page/AudioOrVideoRecordings",
+               P("Investors", "निवेशक",
+                 "Audio or Video recordings and transcripts of post earnings / quarterly calls",
+                 "ऑडियो और वीडियो रिकॉर्डिंग्स एंड ट्रांसक्रिप्ट्स ऑफ पोस्ट अर्निंग्स / क्वार्टरली कॉल्स") },
+
+           { "Page/BoardCommittees",
+               P("Investors", "निवेशक",
+                 "Committees of the Board", "बोर्ड की समितियां") },
+
+           { "Page/BookClosureAGM",
+               P("Investors", "निवेशक",
+                 "Book Closure & AGM", "बुक क्लोजर और एजीएम") },
+
+           { "Page/BookingOptions",
+               P("Business & Product", "व्यवसाय एवं उत्पाद",
+                 "Booking Options", "बुकिंग विकल्प") },
+
+           { "Page/BusinessResponsibility",
+               P("Investors", "निवेशक",
+                 "Business Responsibility Report",
+                 "व्यावसायिक उत्तरदायित्व और स्थिरता रिपोर्ट") },
+
+           { "Page/CategoryDocuments",
+               P("Investors", "निवेशक",
+                 "Category Documents", "श्रेणी दस्तावेज़") },
+
+           { "Page/ChairmanAddress",
+               P("Investors", "निवेशक",
+                 "Chairman's Address", "अध्यक्ष का भाषण") },
+
+           { "Page/CodeandPolicy",
+               P("Investors", "निवेशक",
+                 "Code and Policy", "कोड और नीति") },
+
+           { "Page/companysec",
+               P("Investors", "निवेशक",
+                 "Company Secretary", "कंपनी सचिव") },
+
+           { "Page/Complaints",
+               P("Investors", "निवेशक",
+                 "Complaints", "शिकायतें") },
+
+           { "Page/Compliance",
+               P("Investors", "निवेशक",
+                 "Compliance of Corporate Governance",
+                 "कॉर्पोरेट गवर्नेंस का अनुपालन") },
+
+           { "Page/CreditRating",
+               P("Investors", "निवेशक",
+                 "Credit Rating of HCL", "क्रेडिट रेटिंग") },
+
+           { "Page/CriterianonexecutiveDirectors",
+               P("Investors", "निवेशक",
+                 "Criteria of making payment to non-executive Directors",
+                 "गैर-कार्यकारी निदेशकों को भुगतान करने का मानदंड") },
+
+           { "Page/CSR",
+               P("About HCL", "एचसीएल के बारे में",
+                 "Corporate Social Responsibility",
+                 "कॉर्पोरेट की सामाजिक जिम्मेदारी") },
+
+           { "Page/DecisionMaking",
+               P("Investors", "निवेशक",
+                 "Decision Making", "निर्णय लेना") },
+
+           { "Page/detailofbusiness",
+               P("Investors", "निवेशक",
+                 "Detail of Business", "व्यापार का विवरण") },
+
+           { "Page/Discounts",
+               P("Business & Product", "व्यवसाय एवं उत्पाद",
+                 "Incentives", "छूट") },
+
+           { "Page/Download",
+               P("Useful Links", "उपयोगी लिंक",
+                 "Download", "डाउनलोड") },
+
+           { "Page/EmployeeRemunerations",
+               P("Investors", "निवेशक",
+                 "Employee Remunerations", "कर्मचारी अनुमोदन") },
+
+           { "Page/EmployeeStrength",
+               P("About HCL", "एचसीएल के बारे में",
+                 "Employee Strength", "कर्मचारी शक्ति") },
+
+           { "Page/FamiliarizationProgramme",
+               P("Investors", "निवेशक",
+                 "Familiarization Programme imparted to Independent Directors",
+                 "स्वतंत्रता कार्यक्रम के लिए स्वतंत्रता प्रदान की गई") },
+
+           { "Page/FeedbackandBusiness",
+               P("Business & Product", "व्यवसाय एवं उत्पाद",
+                 "Feedback and Business", "प्रतिक्रिया और व्यापार",
+                 "Business Services", "व्यावसायिक सेवाएँ") },
+
+           { "Page/Godowns",
+               P("About HCL", "एचसीएल के बारे में",
+                 "Godown and Offices", "गोदाम और कार्यालय") },
+
+           { "Page/HCLForum",
+               P("News & Notices", "समाचार एवं सूचनाएँ",
+                 "HCL Forum", "एचसीएल फोरम",
+                 "News & Media", "समाचार एवं मीडिया") },
+
+           { "Page/IEPF",
+               P("Investors", "निवेशक",
+                 "IEPF", "आईईपीएफ") },
+
+           { "Page/Informationinelectronic",
+               P("Investors", "निवेशक",
+                 "Information in electronic form through website",
+                 "वेबसाइट के माध्यम से इलेक्ट्रॉनिक रूप में जानकारी") },
+
+           { "Page/InformationStockExchanges",
+               P("Investors", "निवेशक",
+                 "Event/ Information to Stock Exchanges",
+                 "स्टॉक एक्सचेंजों के लिए घटना / सूचना") },
+
+           { "Page/Investors",
+               P("Investors", "निवेशक",
+                 "Investors", "निवेशक") },
+
+           { "Page/NormsforDischarge",
+               P("Investors", "निवेशक",
+                 "Norms for Discharge of Functions",
+                 "कार्यों के निर्वहन के लिए नियम") },
+
+           { "Page/pankyc",
+               P("Investors", "निवेशक",
+                 "Mandatory furnishing of PAN and KYC details by Physical Shareholders",
+                 "भौतिक शेयरधारकों द्वारा PAN और KYC विवरण प्रस्तुत करना अनिवार्य") },
+
+           { "Page/PIO",
+               P("Useful Links", "उपयोगी लिंक",
+                 "Procedure for Information Retrieval",
+                 "सूचना पुनर्प्राप्ति के लिए प्रक्रिया") },
+
+           { "Page/PostalBallot",
+               P("Investors", "निवेशक",
+                 "Postal Ballot", "डाक मतपत्र") },
+
+           { "Page/Premium",
+               P("Business & Product", "व्यवसाय एवं उत्पाद",
+                 "Pricing Formula and Premium for Copper Products",
+                 "कॉपर उत्पाद के लिए मूल्य निर्धारण फॉर्मूला और प्रीमियम",
+                 "Business Services", "व्यावसायिक सेवाएँ") },
+
+           { "Home/PrivacyPolicy",
+               P("Useful Links", "उपयोगी लिंक",
+                 "Privacy Policy", "Privacy Policy") },
+
+           { "Page/QuarterlyResult",
+               P("Investors", "निवेशक",
+                 "Quarterly Result", "त्रैमासिक परिणाम") },
+
+           { "Page/QIP",
+               P("Investors", "निवेशक",
+                 "QIP", "QIP") },
+
+           { "Page/Reg74OfSEBI",
+               P("Investors", "निवेशक",
+                 "Certificate under Reg 74(5) of SEBI (DP) Reg, 2018",
+                 "सेबी (डि.पी.), विनियम, 2018 के विनियम 74(5)") },
+
+           { "Page/Regulation47Advertisements",
+               P("Investors", "निवेशक",
+                 "Advertisements under Regulation 47",
+                 "विनियमन 47 के तहत विज्ञापन") },
+
+           { "Page/ResignationDirectors",
+               P("Investors", "निवेशक",
+                 "Resignation of Directors", "निदेशक का इस्तीफा") },
+
+           { "Page/RealTimeLME",
+               P("Business & Product", "व्यवसाय एवं उत्पाद",
+                 "Real Time LME Copper Price", "वास्तविक समय एलएमई कॉपर मूल्य") },
+
+           { "Page/RIAct",
+               P("Useful Links", "उपयोगी लिंक",
+                 "Right to Information Act", "राइट टू इनफार्मेशन एक्ट") },
+
+           { "Page/RulesRegulations",
+               P("Investors", "निवेशक",
+                 "Rules and Regulations", "नियम और विनिमय") },
+
+           { "Page/SBAbhiyan",
+               P("About HCL", "एचसीएल के बारे में",
+                 "Swachh Bharat Abhiyan", "स्वच्छ भारत अभियान") },
+
+           { "Page/ScheduleOfAnalyst",
+               P("Investors", "निवेशक",
+                 "Schedule of Analyst or Institutional Investors meet and presentation",
+                 "Schedule of Analyst or Institutional Investors meet and presentation") },
+
+           { "Page/SecretarialComplianceReport",
+               P("Investors", "निवेशक",
+                 "Secretarial Compliance Report",
+                 "Secretarial Compliance Report") },
+
+           { "Page/Shareholding",
+               P("Investors", "निवेशक",
+                 "Shareholding Pattern", "शेयरहोल्डिंग पैटर्न") },
+
+           { "Page/StatementOfDeviation",
+               P("Investors", "निवेशक",
+                 "Statement of Deviation(s) or Variation(s) under Reg 32 of the LODR",
+                 "भौतिक शेयरधारकों द्वारा PAN और KYC विवरण प्रस्तुत करना अनिवार्य") },
+
+           { "Page/Sustainability",
+               P("Investors", "निवेशक",
+                 "Sustainability", "वहनीयता") },
+
+           { "Page/TandCIndependentDirectors",
+               P("Investors", "निवेशक",
+                 "T & C of Appointment of Independent Directors",
+                 "स्वतंत्र निदेशकों की नियुक्ति के टी एंड सी") },
+
+           { "Home/TermsandCondition",
+               P("Useful Links", "उपयोगी लिंक",
+                 "Terms and Conditions", "Terms and Conditions") },
+
+           { "Page/ThirdPartyRTIauditReport",
+               P("Useful Links", "उपयोगी लिंक",
+                 "Third Party RTI Audit Report",
+                 "तृतीय पक्ष आरटीआई ऑडिट रिपोर्ट") },
+
+           { "Page/Tradingwindowclosurenotices",
+               P("Investors", "निवेशक",
+                 "Trading window closure notice",
+                 "ट्रेडिंग विंडो क्लोजर नोटिस") },
+
+           { "Page/UnpaidandUnclaimedDividend",
+               P("Investors", "निवेशक",
+                 "Unpaid And Unclaimed Dividend",
+                 "अवैतनिक और दावा न किए गए लाभांश") }
 
         };
 
@@ -453,6 +708,19 @@ namespace Hindustancopperlimited.Helpers
             {
                 normalizedAction = "Profile_of_CVO_HCL";
             }
+            else if (action.Equals(
+                "BusinessDetails_Hindi",
+                StringComparison.OrdinalIgnoreCase))
+            {
+                normalizedAction = "detailofbusiness";
+            }
+            else if (action.Equals(
+                "Req74",
+                StringComparison.OrdinalIgnoreCase))
+            {
+                normalizedAction = "Reg74OfSEBI";
+            }
+
 
             string key = normalizedController +
                          "/" + normalizedAction;
