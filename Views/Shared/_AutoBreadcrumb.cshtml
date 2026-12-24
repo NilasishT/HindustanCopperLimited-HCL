@@ -20,13 +20,20 @@
     );
 }
 
-@* Show breadcrumbs for the audit tool if the URL is /home (but do not show on the root / page) *@
-@if (currentPath == "/home")
+
+@if (currentPath == "" || currentPath == "/hindipage" || currentPath == "/hindipage/index")
 {
     <nav class="hcl-breadcrumb" aria-label="Breadcrumb">
         <ol>
-            <li><a href="/">Home (हिन्दी)</a></li>
-            <li><span aria-current="page">Home (English)</span></li>
+            <li><span aria-current="page">मुखपृष्ठ</span></li>
+        </ol>
+    </nav>
+}
+else if (currentPath == "/home" || currentPath == "/home/index")
+{
+    <nav class="hcl-breadcrumb" aria-label="Breadcrumb">
+        <ol>
+            <li><span aria-current="page">Home</span></li>
         </ol>
     </nav>
 }
@@ -54,3 +61,4 @@ else if (breadcrumbItems != null && breadcrumbItems.Count > 1)
         </ol>
     </nav>
 }
+
