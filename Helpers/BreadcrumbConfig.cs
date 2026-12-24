@@ -612,7 +612,11 @@ namespace Hindustancopperlimited.Helpers
            { "Page/UnpaidandUnclaimedDividend",
                P("Investors", "निवेशक",
                  "Unpaid And Unclaimed Dividend",
-                 "अवैतनिक और दावा न किए गए लाभांश") }
+                 "अवैतनिक और दावा न किए गए लाभांश") },
+
+           { "Page/Award",
+                P("About HCL", "एचसीएल के बारे में",
+                  "Award", "पुरस्कार") }
 
         };
 
