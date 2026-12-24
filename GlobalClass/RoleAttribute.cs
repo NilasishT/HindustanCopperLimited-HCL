@@ -41,6 +41,8 @@ namespace Hindustancopperlimited.GlobalClass
             if (controllerName.ToLower() == "return") return;
             if (controllerName.ToLower() == "admin" && actionName.ToLower() == "login") return;
             if (controllerName.ToLower() == "home") return;
+            if (controllerName.Equals("EmailSubscription", StringComparison.OrdinalIgnoreCase))
+                return;
             if (controllerName.ToLower() == "page") return;
             if (controllerName.ToLower() == "vigilance") return;
             if (controllerName.ToLower() == "hindivigilance") return;

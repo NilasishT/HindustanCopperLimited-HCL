@@ -1837,8 +1837,8 @@
 
                 <div class="gx-logos">
                     @*<a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
-                <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="भारत का राज्य प्रतीक - खान मंत्रालय, भारत सरकार" decoding="async">
-            </a>*@
+                            <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="भारत का राज्य प्रतीक - खान मंत्रालय, भारत सरकार" decoding="async">
+                        </a>*@
 
                     <a class="gx-logo-link" href="@Url.Action("Index", "")" title="हिंदुस्तान कॉपर लिमिटेड - मुखपृष्ठ">
                         <img class="gx-logo" src="@Url.VersionedImage("~/Content/img/logoHindi.png")" alt="हिंदुस्तान कॉपर लिमिटेड" decoding="async">
@@ -1869,8 +1869,8 @@
                 </form>
 
                 @*<a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="डिजिटल इंडिया">
-            <img src="~/Content/icon/Digital_India.svg" alt="डिजिटल इंडिया" loading="lazy" decoding="async" style=" height: 84px;">
-        </a>*@
+                        <img src="~/Content/icon/Digital_India.svg" alt="डिजिटल इंडिया" loading="lazy" decoding="async" style=" height: 84px;">
+                    </a>*@
 
                 <a class="gx--login--btn external-alert-link" href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
                     <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="भारत का राज्य प्रतीक - खान मंत्रालय, भारत सरकार" decoding="async">
@@ -1881,7 +1881,7 @@
                 </button>
 
                 <div class="desktop-login-wrapper mobile-login-wrapper">
-                    <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn">
+                    <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn" title="लॉगिन" aria-label="लॉगिन">
                         लॉगिन
                     </a>
                 </div>
@@ -2061,7 +2061,7 @@
                     </ul>
 
                     <div class="desktop-login-wrapper mobile-login-wrapper-none">
-                        <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn">
+                        <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn" title="लॉगिन" aria-label="लॉगिन">
                             लॉगिन
                         </a>
                     </div>
@@ -2201,111 +2201,125 @@
                     </p>
                 </div>*@
             <!-- Right Section: Socials, Badges & Last Updated -->
-            <div class="footer-right">
+        <div class="footer-right">
 
-                @*<h3 class="footer-heading">अपडेट प्राप्त करने के लिए सदस्यता लें</h3>*@
-
-                <div class="social-icons">
-
-                    <!-- Twitter / X -->
-                    <a rel="noopener noreferrer"
-                       aria-label="ट्विटर"
-                       target="_blank"
-                       class="soc_tooltip external-alert-link"
-                       href="https://twitter.com/copper_ltd">
-
-                        <img class="dbim-icon"
-                             src="~/Content/icon/X.svg"
-                             alt="ट्विटर" />
-                    </a>
-
-                    <!-- Instagram -->
-                    <a rel="noopener noreferrer"
-                       aria-label="इंस्टाग्राम"
-                       target="_blank"
-                       class="soc_tooltip external-alert-link"
-                       href="https://www.instagram.com/hindustancopper/">
-
-                        <img class="dbim-icon"
-                             src="~/Content/icon/Instagram.svg"
-                             alt="इंस्टाग्राम" />
-                    </a>
-
-                    <!-- Facebook -->
-                    <a rel="noopener noreferrer"
-                       aria-label="फेसबुक"
-                       target="_blank"
-                       class="soc_tooltip external-alert-link"
-                       href="https://www.facebook.com/hindcopper/">
-
-                        <img class="dbim-icon"
-                             src="~/Content/icon/Facebook.svg"
-                             alt="फेसबुक" />
-                    </a>
-
-                    <!-- LinkedIn -->
-                    <a rel="noopener noreferrer"
-                       aria-label="लिंक्डइन"
-                       target="_blank"
-                       class="soc_tooltip external-alert-link"
-                       href="https://in.linkedin.com/company/hindustancopper">
-
-                        <img class="dbim-icon"
-                             src="~/Content/icon/LinkedIn.svg"
-                             alt="लिंक्डइन" />
-                    </a>
-
+            <h3 id="subscribeHeading" class="footer-heading">अपडेट प्राप्त करने के लिए सदस्यता लें</h3>
+            @using (Html.BeginForm("Subscribe", "EmailSubscription", FormMethod.Post, new
+            {
+                id = "subscribeForm",
+                @class = "subscribe-form",
+                aria_labelledby = "subscribeHeading"
+            }))
+            {
+                @Html.AntiForgeryToken()
+                <div class="subscribe-row">
+                    <input type="email" id="subscribeEmail" name="email" maxlength="254" placeholder="अपना ई-मेल दर्ज करें"
+                           aria-label="अपना ई-मेल पता दर्ज करें" autocomplete="email" required />
+                    <button type="submit">सदस्यता लें</button>
                 </div>
+            }
 
-                <div class="gov-badges">
+            <div class="social-icons">
 
-                    <!-- MyGov -->
-                    <a class="badge-box mygov external-alert-link"
-                       href="https://mygov.in"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="माय गवर्नमेंट">
+                <!-- Twitter / X -->
+                <a rel="noopener noreferrer"
+                   aria-label="ट्विटर"
+                   target="_blank"
+                   class="soc_tooltip external-alert-link"
+                   href="https://twitter.com/copper_ltd">
 
-                        <img src="~/Content/icon/My_Gov.svg"
-                             alt="माय गवर्नमेंट"
-                             loading="eager"
-                             decoding="async">
-                    </a>
+                    <img class="dbim-icon"
+                         src="~/Content/icon/X.svg"
+                         alt="ट्विटर" />
+                </a>
 
-                    <!-- National Portal of India -->
-                    <a class="badge-box indiagov external-alert-link"
-                       href="https://india.gov.in"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="भारत का राष्ट्रीय पोर्टल">
+                <!-- Instagram -->
+                <a rel="noopener noreferrer"
+                   aria-label="इंस्टाग्राम"
+                   target="_blank"
+                   class="soc_tooltip external-alert-link"
+                   href="https://www.instagram.com/hindustancopper/">
 
-                        <img class="CI-33"
-                             src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")"
-                             alt="भारत का राष्ट्रीय पोर्टल"
-                             loading="eager"
-                             decoding="async">
-                    </a>
+                    <img class="dbim-icon"
+                         src="~/Content/icon/Instagram.svg"
+                         alt="इंस्टाग्राम" />
+                </a>
 
-                </div>
+                <!-- Facebook -->
+                <a rel="noopener noreferrer"
+                   aria-label="फेसबुक"
+                   target="_blank"
+                   class="soc_tooltip external-alert-link"
+                   href="https://www.facebook.com/hindcopper/">
 
-                <p class="last-updated">
-                    <strong>आगंतुक : </strong>
-                    @ApplicationInstance.Application["NoOfVisitors"]
-                </p>
+                    <img class="dbim-icon"
+                         src="~/Content/icon/Facebook.svg"
+                         alt="फेसबुक" />
+                </a>
 
-                <p class="last-updated">
-                    <strong>अंतिम अपडेट :</strong>
+                <!-- LinkedIn -->
+                <a rel="noopener noreferrer"
+                   aria-label="लिंक्डइन"
+                   target="_blank"
+                   class="soc_tooltip external-alert-link"
+                   href="https://in.linkedin.com/company/hindustancopper">
 
-                    @if (ApplicationInstance.Application["lastUpdated"] != null)
-                    {
-                        DateTime publishedDate =
-                            (DateTime)ApplicationInstance.Application["lastUpdated"];
-
-                        @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
-                    }
-                </p>
+                    <img class="dbim-icon"
+                         src="~/Content/icon/LinkedIn.svg"
+                         alt="लिंक्डइन" />
+                </a>
 
             </div>
+
+            <div class="gov-badges">
+
+                <!-- MyGov -->
+                <a class="badge-box mygov external-alert-link"
+                   href="https://mygov.in"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="माय गवर्नमेंट">
+
+                    <img src="~/Content/icon/My_Gov.svg"
+                         alt="माय गवर्नमेंट"
+                         loading="eager"
+                         decoding="async">
+                </a>
+
+                <!-- National Portal of India -->
+                <a class="badge-box indiagov external-alert-link"
+                   href="https://india.gov.in"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="भारत का राष्ट्रीय पोर्टल">
+
+                    <img class="CI-33"
+                         src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")"
+                         alt="भारत का राष्ट्रीय पोर्टल"
+                         loading="eager"
+                         decoding="async">
+                </a>
+
+            </div>
+
+            <p class="last-updated">
+                <strong>आगंतुक : </strong>
+                @ApplicationInstance.Application["NoOfVisitors"]
+            </p>
+
+            <p class="last-updated">
+                <strong>अंतिम अपडेट :</strong>
+
+                @if (ApplicationInstance.Application["lastUpdated"] != null)
+                {
+                    DateTime publishedDate =
+                        (DateTime)ApplicationInstance.Application["lastUpdated"];
+
+                    @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
+                }
+            </p>
+
+        </div>
         </div>
 
         <a class="scrollToTop" href="#" aria-label="ऊपर जाएँ"><img class="dbim--icon" src="../content/icon/Arrow_Downward.svg" alt="ऊपर जाएँ" loading="lazy" decoding="async"></a>
@@ -3712,5 +3726,64 @@
 
         })();
     </script>
+
+    @*Offline Code*@
+
+    <script>
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", async function () {
+
+                try {
+
+                    const registration =
+                        await navigator.serviceWorker.register(
+                            "/service-worker.js",
+                            {
+                                scope: "/"
+                            }
+                        );
+
+                    console.log(
+                        "[SW] Registered:",
+                        registration.scope
+                    );
+
+                    await navigator.serviceWorker.ready;
+
+                    console.log("[SW] Activated and ready.");
+
+                    // Wait until the current page is controlled.
+                    if (!navigator.serviceWorker.controller) {
+
+                        await new Promise(function (resolve) {
+
+                            navigator.serviceWorker.addEventListener(
+                                "controllerchange",
+                                resolve,
+                                { once: true }
+                            );
+
+                        });
+
+                    }
+
+                    console.log("[SW] Current page is controlled.");
+
+                }
+                catch (error) {
+
+                    console.error(
+                        "[SW] Registration error:",
+                        error
+                    );
+
+                }
+
+            });
+
+        }
+    </script>
+
 </body>
 </html>

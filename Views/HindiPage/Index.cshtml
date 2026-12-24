@@ -348,14 +348,15 @@
                             </figure>
 
                         </figure>
+                        
 
                         <!-- Play/Pause Button -->
                         <button type="button"
                                 id="hclBannerToggle"
                                 class="hcl-news-toggle"
-                                aria-label="बैनर स्लाइडशो रोकें"
+                                aria-label="Pause banner slideshow"
                                 aria-pressed="false"
-                                title="बैनर स्लाइडशो रोकें">
+                                title="Pause banner slideshow">
                             <span class="ticker-pause-icon" aria-hidden="true"></span>
                         </button>
                     </div>
@@ -407,7 +408,14 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="panel-footer"><small>ईओआई = रुचि की अभिव्यक्ति (<span lang="en">Expression of Interest</span>)। आरएफक्यू = कोटेशन हेतु अनुरोध (<span lang="en">Request for Quotation</span>)।</small></div>
+                        <div class="panel-footer">
+                            <small>
+                                ईओआई = रुचि की अभिव्यक्ति (<span lang="en">Expression of Interest</span>)। आरएफक्यू = कोटेशन हेतु अनुरोध (<span lang="en">Request for Quotation</span>)।
+                            </small>
+                            <div style="margin-top: 8px; clear: both;">
+                                <a href="@Url.Action("TenderList", "HindiPage")" class="btn btn-default read-more-default">सभी निविदाएं देखें</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -428,11 +436,14 @@
 
                                             @*<a href="@Url.Action("VisionandMission", "HindiPage")" class=" btn btn-default text-center">अधिक पढ़ें</a>*@
 
-                                            <button type="button"
+                                            @*<button type="button"
                                                     class="btn btn-default read-more-default"
                                                     onclick="window.location.href='@Url.Action("VisionandMission", "HindiPage")'">
                                                 विज़न एवं मिशन
-                                            </button>
+                                            </button>*@
+                                            <a href="@Url.Action("VisionandMission", "HindiPage")" class="btn btn-default read-more-default" style="float:left !important;">
+                                                विज़न एवं मिशन जानें
+                                            </a>
                                         </div>
                                     </div>
                                     <div class="col-lg-4 col-md-4 col-sm-4">
@@ -440,11 +451,14 @@
                                             <h2>संयंत्र और सुविधाएं</h2>
                                             <p>हमारी घाटशिला (झारखंड) इकाइयाँ सिंहभूम कॉपर बेल्ट (एससीबी) से तांबे का अयस्क निकालती और संसाधित करती हैं, जो भारत के सबसे पुराने तांबा-युक्त क्षेत्रों में से एक है। खदानें, अयस्क-संसाधन संयंत्र, स्मेल्टर और रिफाइनरी इस अयस्क को शुद्ध तांबे में बदलते हैं। भूविज्ञान का तकनीकी विवरण संयंत्र और सुविधाएं पृष्ठ पर उपलब्ध है।</p>
                                             @*<a href="@Url.Action("PlantsandOffices", "HindiPage")" class=" btn btn-default text-center"> अधिक पढ़ें</a>*@
-                                            <button type="button"
+                                            @*<button type="button"
                                                     class="btn btn-default read-more-default"
                                                     onclick="window.location.href='@Url.Action("PlantsandOffices", "HindiPage")'">
                                                 संयंत्र और सुविधाएं
-                                            </button>
+                                            </button>*@
+                                            <a href="@Url.Action("PlantsandOffices", "HindiPage")" class="btn btn-default read-more-default" style="float:left !important;">
+                                                संयंत्र और सुविधाएं जानें
+                                            </a>
                                         </div>
                                     </div>
                                     <div class="col-lg-4 col-md-4 col-sm-4">
@@ -454,11 +468,14 @@
                                                 कंपनी अधिनियम, 1956 के प्रावधानों और सरकार द्वारा समय-समय पर जारी दिशानिर्देश / निर्देश और ज्ञापन और अंतर्नियम में निहित प्रावधानों के अधीन ...
                                             </p>
                                             @*<a href="@Url.Action("ManagementPhilosophy", "HindiPage")" class=" btn btn-default text-center"> अधिक पढ़ें</a>*@
-                                            <button type="button"
+                                            @*<button type="button"
                                                     class="btn btn-default read-more-default"
                                                     onclick="window.location.href='@Url.Action("ManagementPhilosophy", "HindiPage")'">
                                                 प्रबंधन
-                                            </button>
+                                            </button>*@
+                                            <a href="@Url.Action("ManagementPhilosophy", "HindiPage")" class="btn btn-default read-more-default" style="float:left !important;">
+                                                प्रबंधन के बारे में जानें
+                                            </a>
                                         </div>
                                     </div>
                                 </div>
@@ -666,10 +683,14 @@
                                                                         <p lang="@LanguageHelper.DetectLanguage((string)events.strSubjectdfsHindi)" class="events_awarded">@events.strSubjectdfsHindi</p>
                                                                         <p lang="@LanguageHelper.DetectLanguage((string)events.strDescriptiondfsHindi)" class="events_awarded_P">@events.strDescriptiondfsHindi</p>
                                                                         <small>
-                                                                            <button type="button" class="btn btn-default read-more-default"
+                                                                            @*<button type="button" class="btn btn-default read-more-default"
                                                                                     onclick="window.location.href='@Url.Action("Award", "HindiPage")'">
                                                                                 उपलब्धि और पुरस्कार
-                                                                            </button>
+                                                                            </button>*@
+                                                                            <a href="@Url.Action("Award", "HindiPage")"
+                                                                               class="btn btn-default read-more-default" style="float:left !important;">
+                                                                                सभी उपलब्धियां और पुरस्कार देखें
+                                                                            </a>
                                                                         </small>
                                                                     </div>
                                                                 </div>
@@ -693,11 +714,15 @@
                                                                         <p lang="@LanguageHelper.DetectLanguage((string)events.strDescriptiondfsHindi)" class="events_awarded_P">@events.strDescriptiondfsHindi</p>
                                                                         <small>
 
-                                                                            <button type="button"
+                                                                            @*<button type="button"
                                                                                     class="btn btn-default read-more-default"
                                                                                     onclick="window.location.href='@Url.Action("Award", "HindiPage")'">
                                                                                 उपलब्धि और पुरस्कार
-                                                                            </button>
+                                                                            </button>*@
+                                                                            <a href="@Url.Action("Award", "HindiPage")"
+                                                                               class="btn btn-default read-more-default" style="float:left !important;">
+                                                                                सभी उपलब्धियां और पुरस्कार देखें
+                                                                            </a>
                                                                         </small>
                                                                     </div>
 

@@ -1357,7 +1357,7 @@
                     <span></span><span></span><span></span>
                 </button>
                 <div class="desktop-login-wrapper mobile-login-wrapper">
-                    <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn">
+                    <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn" title="Login" aria-label="Login">
                         Login
                     </a>
                 </div>
@@ -1537,7 +1537,7 @@
                     </ul>
 
                     <div class="desktop-login-wrapper mobile-login-wrapper-none">
-                        <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn">
+                        <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn" title="Login" aria-label="Login">
                             Login
                         </a>
                     </div>
@@ -1809,14 +1809,15 @@
         <div class="footer-right">
 
             <h3 id="subscribeHeading" class="footer-heading">SUBSCRIBE FOR UPDATES</h3>
-            <form id="subscribeForm" class="subscribe-form" method="post" action="" aria-labelledby="subscribeHeading">
+            @using (Html.BeginForm("Subscribe", "EmailSubscription", FormMethod.Post, new { id = "subscribeForm", @class = "subscribe-form", aria_labelledby = "subscribeHeading" }))
+            {
+                @Html.AntiForgeryToken()
                 <div class="subscribe-row">
                     <input type="email" id="subscribeEmail" name="email" maxlength="254"
                            placeholder="Enter your e-mail" aria-label="Enter your email address" autocomplete="email" required />
                     <button type="submit">Subscribe</button>
                 </div>
-            </form>
-
+            }
 
             <div class="social-icons">
 
