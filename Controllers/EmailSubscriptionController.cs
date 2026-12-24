@@ -91,7 +91,9 @@ namespace Hindustancopperlimited.Controllers
             {
                 return Content( "Please enter your email address.");
             }
-            return Content("Thank you! Please check your email " + "and verify your subscription.");
+            //return Content("Thank you! Please check your email " + "and verify your subscription.");
+            return Redirect(Request.UrlReferrer?.ToString() ?? Url.Action("Index", "Home"));
+            #region Block
             //email = email.Trim();
             //if (email.Length > 254 || !new EmailAddressAttribute().IsValid(email))
             //{
@@ -145,6 +147,7 @@ namespace Hindustancopperlimited.Controllers
             //{
             //    return Content( "Something went wrong while processing your subscription. " + "Please try again later.");
             //}
+            #endregion Block
         }
 
         // =========================================

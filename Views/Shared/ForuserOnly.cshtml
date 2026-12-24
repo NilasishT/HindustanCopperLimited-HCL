@@ -1669,13 +1669,15 @@
             <!-- Right Section: Socials, Badges & Last Updated -->
         <div class="footer-right">
             <h3 id="subscribeHeading" class="footer-heading">SUBSCRIBE FOR UPDATES</h3>
-            <form id="subscribeForm" class="subscribe-form" method="post" action="" aria-labelledby="subscribeHeading">
+            @using (Html.BeginForm("Subscribe", "EmailSubscription", FormMethod.Post, new { id = "subscribeForm", @class = "subscribe-form", aria_labelledby = "subscribeHeading" }))
+            {
+                @Html.AntiForgeryToken()
                 <div class="subscribe-row">
                     <input type="email" id="subscribeEmail" name="email" maxlength="254"
                            placeholder="Enter your e-mail" aria-label="Enter your email address" autocomplete="email" required />
                     <button type="submit">Subscribe</button>
                 </div>
-            </form>
+            }
 
             <div class="social-icons">
                 <!-- Twitter / X -->
