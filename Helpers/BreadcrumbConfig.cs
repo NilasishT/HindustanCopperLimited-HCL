@@ -616,7 +616,21 @@ namespace Hindustancopperlimited.Helpers
 
            { "Page/Award",
                 P("About HCL", "एचसीएल के बारे में",
-                  "Award", "पुरस्कार") }
+                  "Award", "पुरस्कार") },
+
+            { "Page/CorporatePresentation",
+                P("Investors", "निवेशक",
+                  "Corporate/ Investor Presentation",
+                  "कॉर्पोरेट / निवेशक प्रस्तुति") },
+
+            { "Services/TownAdministration",
+                P("Services", "सेवाएँ",
+                  "Terms and Conditions for Online Payment System",
+                  "Terms and Conditions for Online Payment System") },
+
+            { "Page/Archrive",
+                P("Useful Links", "उपयोगी लिंक",
+                  "Archive", "Archive") }
 
         };
 

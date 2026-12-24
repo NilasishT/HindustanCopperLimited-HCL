@@ -1378,7 +1378,9 @@ namespace Hindustancopperlimited.Controllers
         public ActionResult Archrive()
         {
             var ArchrivePageLst = db.tbl_mst_InvestorRelationsPage.Where(x => x.isActive == false).OrderByDescending(x => x.pk_int_InvestorRelationsID).ToList();
-            return View(ArchrivePageLst);
+           // return View(ArchrivePageLst);
+            return RedirectToAction("Archrive", "Page");
+
         }
         public ActionResult Legal()
         {
