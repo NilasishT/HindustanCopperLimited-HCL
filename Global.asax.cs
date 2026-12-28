@@ -72,6 +72,28 @@ namespace Hindustancopperlimited
             // 1. Strict-Transport-Security (HSTS) - Forces HTTPS for 1 year
             HttpContext.Current.Response.AddHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
            
+            //HttpContext.Current.Response.AddHeader(
+            //    "Content-Security-Policy",
+            //    "default-src 'self'; " +
+            //    "script-src 'self' 'unsafe-inline' 'unsafe-eval' " +
+            //    "https://static.cloudflareinsights.com " +
+            //    "https://unpkg.com " +
+            //    "https://cse.google.com " +
+            //    "https://www.google.com; " +
+            //    "style-src 'self' 'unsafe-inline' " +
+            //    "https://fonts.googleapis.com " +
+            //    "https://cdnjs.cloudflare.com " +
+            //    "https://unpkg.com; " +
+            //    "font-src 'self' https://fonts.gstatic.com " +
+            //    "https://cdnjs.cloudflare.com data:; " +
+            //    "img-src 'self' data: https:; " +
+            //    "connect-src 'self' " +
+            //    "https://*.tile.openstreetmap.org " +
+            //    "https://unpkg.com " +
+            //    "https://cse.google.com " +
+            //    "https://www.google.com;"
+            //);
+            //Note:-Added By Beas
             HttpContext.Current.Response.AddHeader(
                 "Content-Security-Policy",
                 "default-src 'self'; " +
@@ -79,11 +101,14 @@ namespace Hindustancopperlimited
                 "https://static.cloudflareinsights.com " +
                 "https://unpkg.com " +
                 "https://cse.google.com " +
-                "https://www.google.com; " +
+                "https://www.google.com " +
+                "https://www.gstatic.com; " +
                 "style-src 'self' 'unsafe-inline' " +
                 "https://fonts.googleapis.com " +
                 "https://cdnjs.cloudflare.com " +
-                "https://unpkg.com; " +
+                "https://unpkg.com " +
+                "https://www.google.com " +
+                "https://www.gstatic.com; " +
                 "font-src 'self' https://fonts.gstatic.com " +
                 "https://cdnjs.cloudflare.com data:; " +
                 "img-src 'self' data: https:; " +
@@ -91,9 +116,9 @@ namespace Hindustancopperlimited
                 "https://*.tile.openstreetmap.org " +
                 "https://unpkg.com " +
                 "https://cse.google.com " +
-                "https://www.google.com;"
+                "https://www.google.com " +
+                "https://www.gstatic.com;"
             );
-            //Note:-Added By Beas
         }
 
         
