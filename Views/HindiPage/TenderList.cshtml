@@ -455,23 +455,44 @@
     })();
 </script>
 
+@*<script>
+        $(function () {
+            if ($.fn.DataTable) {
+                if ($.fn.DataTable.isDataTable('#sampleTable')) {
+                    $('#sampleTable').DataTable().destroy();
+                }
+
+                $('#sampleTable').DataTable({
+                    order: [[2, 'desc']],
+                    columnDefs: [
+                        {
+                            targets: '_all',
+                            orderSequence: ['asc', 'desc']
+                        }
+                    ]
+                });
+            }
+        });
+    </script>*@
+
 <script>
     $(function () {
         if ($.fn.DataTable) {
             if ($.fn.DataTable.isDataTable('#sampleTable')) {
                 $('#sampleTable').DataTable().destroy();
             }
-
+            $('#sampleTable thead th').off('click.DT keypress.DT selectstart.DT');
             $('#sampleTable').DataTable({
-                order: [[2, 'desc']], // Opens sorted by Enquiry Date newest-first (#CI-29)
+                order: [[2, 'desc']], 
                 columnDefs: [
                     {
                         targets: '_all',
-                        orderSequence: ['asc', 'desc'] // Keeps 2-click asc/desc toggle working (#CI-30)
+                        orderSequence: ['asc', 'desc']
                     }
                 ]
             });
         }
     });
 </script>
+
 
