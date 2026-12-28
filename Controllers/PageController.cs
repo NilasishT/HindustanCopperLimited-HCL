@@ -237,8 +237,8 @@ namespace Hindustancopperlimited.Controllers
         public ActionResult Search(string q)
         {
 
-            TempData["SearchText"] = q;
-
+            //TempData["SearchText"] = q;
+            ViewBag.SearchText = q;
             return View();
         }
 
