@@ -1326,8 +1326,8 @@
 
                 <div class="gx-logos">
                     @*<a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
-                            <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
-                        </a>*@
+                <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
+            </a>*@
 
                     <a class="gx-logo-link" href="@Url.Action("Index", "Home")" title="Hindustan Copper Limited - Home">
                         <img class="gx-logo" src="@Url.VersionedImage("~/Content/img/logo2.png")" alt="Hindustan Copper Limited" decoding="async">
@@ -1346,8 +1346,8 @@
                     </button>
                 </form>
                 @*<a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="Digital India">
-                        <img src="~/Content/icon/Digital_India.svg" alt="Digital India" loading="lazy" decoding="async" style=" height: 84px;">
-                    </a>*@
+            <img src="~/Content/icon/Digital_India.svg" alt="Digital India" loading="lazy" decoding="async" style=" height: 84px;">
+        </a>*@
 
                 <a class="gx--login--btn external-alert-link" href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
                     <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
@@ -1356,12 +1356,16 @@
                 <button type="button" class="gx-burger" id="gxBurger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="gxNavPanel">
                     <span></span><span></span><span></span>
                 </button>
+                @*<div class="desktop-login-wrapper mobile-login-wrapper">
+            <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn" title="Login" aria-label="Login">
+                Login
+            </a>
+        </div>*@
                 <div class="desktop-login-wrapper mobile-login-wrapper">
-                    <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn" title="Login" aria-label="Login">
+                    <a href="@Url.Action("login", "VendorRegistration")" class="hcl-login-btn" title="Login" aria-label="Login">
                         Login
                     </a>
                 </div>
-
             </div>
         </div>
 
@@ -1536,11 +1540,17 @@
 
                     </ul>
 
+                    @*<div class="desktop-login-wrapper mobile-login-wrapper-none">
+            <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn" title="Login" aria-label="Login">
+                Login
+            </a>
+        </div>*@
                     <div class="desktop-login-wrapper mobile-login-wrapper-none">
-                        <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn" title="Login" aria-label="Login">
+                        <a href="@Url.Action("login", "VendorRegistration")" class="hcl-login-btn" title="Login" aria-label="Login">
                             Login
                         </a>
                     </div>
+
                 </div>
             </div>
         </div>
@@ -2710,5 +2720,232 @@
 
         })();
     </script>
+
+    @* Search Autocomplete *@
+    <script>
+    (function () {
+        'use strict';
+
+        function initSearchAutocomplete() {
+
+            var input = document.getElementById('gxSearchInput');
+
+            if (!input || !input.form) return;
+
+            var form = input.form;
+            var suggestionUrl = '@Url.Action("GetSearchSuggestions", "Page")';
+
+            var timer = null;
+            var activeIndex = -1;
+            var suggestions = [];
+
+            // Create suggestion list dynamically
+            var list = document.createElement('ul');
+
+            list.id = 'gxSearchSuggestions';
+            list.className = 'gx-search-suggestions';
+            list.setAttribute('role', 'listbox');
+            list.setAttribute('aria-label', 'Search suggestions');
+            list.hidden = true;
+
+            // Insert immediately after search input
+            form.insertBefore(list, input.nextSibling);
+
+            input.setAttribute('autocomplete', 'off');
+            input.setAttribute('aria-autocomplete', 'list');
+            input.setAttribute('aria-controls', list.id);
+            input.setAttribute('aria-expanded', 'false');
+
+            function hideSuggestions() {
+
+                list.hidden = true;
+                list.innerHTML = '';
+
+                input.setAttribute('aria-expanded', 'false');
+                input.removeAttribute('aria-activedescendant');
+
+                activeIndex = -1;
+                suggestions = [];
+            }
+
+            function selectSuggestion(value) {
+
+                input.value = value;
+                hideSuggestions();
+
+                if (typeof form.requestSubmit === 'function') {
+                    form.requestSubmit();
+                } else {
+                    form.submit();
+                }
+            }
+
+            function showSuggestions(data) {
+
+                list.innerHTML = '';
+                suggestions = data;
+                activeIndex = -1;
+
+                if (!data || data.length === 0) {
+                    hideSuggestions();
+                    return;
+                }
+
+                data.forEach(function (value, index) {
+
+                    var item = document.createElement('li');
+
+                    item.id = 'gxSearchOption' + index;
+                    item.textContent = value;
+                    item.setAttribute('role', 'option');
+                    item.setAttribute('aria-selected', 'false');
+
+                    item.addEventListener('mousedown', function (event) {
+                        event.preventDefault();
+                        selectSuggestion(value);
+                    });
+
+                    list.appendChild(item);
+                });
+
+                list.hidden = false;
+                input.setAttribute('aria-expanded', 'true');
+
+                console.log('Search suggestions:', data);
+            }
+
+            // Fetch suggestions while typing
+            input.addEventListener('input', function () {
+
+                clearTimeout(timer);
+
+                var term = input.value.trim();
+
+                hideSuggestions();
+
+                if (term.length < 2) return;
+
+                timer = setTimeout(function () {
+
+                    fetch(suggestionUrl + '?term=' +
+                        encodeURIComponent(term))
+
+                        .then(function (response) {
+
+                            if (!response.ok) {
+                                throw new Error(
+                                    'HTTP error: ' + response.status
+                                );
+                            }
+
+                            return response.json();
+                        })
+
+                        .then(function (data) {
+
+                            if (input.value.trim() !== term) return;
+
+                            showSuggestions(data);
+                        })
+
+                        .catch(function (error) {
+
+                            console.error(
+                                'Autocomplete error:',
+                                error
+                            );
+
+                            hideSuggestions();
+                        });
+
+                }, 300);
+            });
+
+            // Keyboard navigation
+            input.addEventListener('keydown', function (event) {
+
+                if (list.hidden || !suggestions.length) return;
+
+                if (event.key === 'ArrowDown') {
+
+                    event.preventDefault();
+
+                    activeIndex =
+                        (activeIndex + 1) % suggestions.length;
+
+                } else if (event.key === 'ArrowUp') {
+
+                    event.preventDefault();
+
+                    activeIndex =
+                        (activeIndex - 1 + suggestions.length) %
+                        suggestions.length;
+
+                } else if (event.key === 'Enter' && activeIndex >= 0) {
+
+                    event.preventDefault();
+
+                    selectSuggestion(suggestions[activeIndex]);
+                    return;
+
+                } else if (event.key === 'Escape') {
+
+                    hideSuggestions();
+                    return;
+
+                } else {
+                    return;
+                }
+
+                var items = list.querySelectorAll('[role="option"]');
+
+                items.forEach(function (item, index) {
+
+                    var selected = index === activeIndex;
+
+                    item.setAttribute('aria-selected', selected);
+
+                    if (selected) {
+                        input.setAttribute(
+                            'aria-activedescendant',
+                            item.id
+                        );
+                    }
+                });
+            });
+
+            // Close suggestions when clicking outside
+            document.addEventListener('click', function (event) {
+
+                if (event.target !== input &&
+                    !list.contains(event.target)) {
+
+                    hideSuggestions();
+                }
+            });
+
+            // Reset search
+            form.addEventListener('reset', function () {
+
+                hideSuggestions();
+            });
+        }
+
+        if (document.readyState === 'loading') {
+
+            document.addEventListener(
+                'DOMContentLoaded',
+                initSearchAutocomplete
+            );
+
+        } else {
+
+            initSearchAutocomplete();
+        }
+
+    })();
+    </script>
+
+
 </body>
 </html>
