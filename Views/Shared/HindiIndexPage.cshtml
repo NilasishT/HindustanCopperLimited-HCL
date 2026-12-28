@@ -4503,7 +4503,7 @@
                     कॉपीराइट © 2026 यह हिंदुस्तान कॉपर लिमिटेड (एचसीएल) की आधिकारिक वेबसाइट है, जो भारत सरकार के खान मंत्रालय के अंतर्गत एक सार्वजनिक क्षेत्र का उपक्रम है। सर्वाधिकार सुरक्षित।
                 </p>
             </div>
-          
+
             <!-- Right Section: Socials, Badges & Last Updated -->
             <div class="footer-right">
 
@@ -4511,16 +4511,31 @@
                 @using (Html.BeginForm("Subscribe", "EmailSubscription", FormMethod.Post, new
                 {
                     id = "subscribeForm",
-                    @class = "subscribe-form",
-                    aria_labelledby = "subscribeHeading"
+                    @class = "subscribe-form js-email-validation",
+                    aria_labelledby = "subscribeHeading",
+                    data_validation_language = "hi",
+                    novalidate = "novalidate"
                 }))
                 {
                     @Html.AntiForgeryToken()
+
                     <div class="subscribe-row">
-                        <input type="email" id="subscribeEmail" name="email" maxlength="254" placeholder="अपना ई-मेल दर्ज करें"
-                               aria-label="अपना ई-मेल पता दर्ज करें" autocomplete="email" required />
+                        <input type="email"
+                               id="subscribeEmail"
+                               name="email"
+                               maxlength="254"
+                               placeholder="अपना ई-मेल दर्ज करें"
+                               aria-label="अपना ई-मेल पता दर्ज करें"
+                               aria-describedby="subscribeEmailError"
+                               autocomplete="email"
+                               required />
+
                         <button type="submit">सदस्यता लें</button>
                     </div>
+
+                    <span id="subscribeEmailError"
+                          class="email-validation-error"
+                          aria-live="polite"></span>
                 }
 
                 <div class="social-icons">
@@ -4649,6 +4664,7 @@
     <!-- End footer bottom area -->
     <!-- initialize jQuery Library -->
 
+
     <script src="@Url.Content("~/Content/js/jquery-last-min.js")"></script>
 
     <script src="@Url.Content("~/Content/js/jquery.bootstrap.newsbox.min.js")"></script>
@@ -4682,6 +4698,7 @@
     <script src="@Url.Content("~/Content/js/jquery.number.js?a=5")"></script>
     <script src="@Url.Content("~/Content/js/redirect.confirm.js?a=5")"></script>
     <script src="@Url.Content("~/Content/js/jquery.marquee.js?a=5")"></script>
+    <script src="@Url.Content("~/Content/js/EmailValidation.js")"></script>
 
     <script>
         (function () {
@@ -4897,7 +4914,7 @@
             });
 
         });
-       
+
 
         $('#search').keypress(function (e) {
             var key = e.which;
@@ -5180,7 +5197,7 @@
 
         });
 
-       
+
         var sttt = setTimeout(function () { }, 1000);
         $(window).scroll(function () {
             clearTimeout(sttt);

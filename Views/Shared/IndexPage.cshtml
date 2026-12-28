@@ -4390,14 +4390,34 @@
             </div>
             <div class="footer-right">
                 <h3 id="subscribeHeading" class="footer-heading">SUBSCRIBE FOR UPDATES</h3>
-                @using (Html.BeginForm("Subscribe", "EmailSubscription", FormMethod.Post, new { id = "subscribeForm", @class = "subscribe-form", aria_labelledby = "subscribeHeading" }))
+                @using (Html.BeginForm("Subscribe", "EmailSubscription", FormMethod.Post, new
+                {
+                    id = "subscribeForm",
+                    @class = "subscribe-form js-email-validation",
+                    aria_labelledby = "subscribeHeading",
+                    data_validation_language = "en",
+                    novalidate = "novalidate"
+                }))
                 {
                     @Html.AntiForgeryToken()
+
                     <div class="subscribe-row">
-                        <input type="email" id="subscribeEmail" name="email" maxlength="254"
-                               placeholder="Enter your e-mail" aria-label="Enter your email address" autocomplete="email" required />
+                        <input type="email"
+                               id="subscribeEmail"
+                               name="email"
+                               maxlength="254"
+                               placeholder="Enter your e-mail"
+                               aria-label="Enter your email address"
+                               aria-describedby="subscribeEmailError"
+                               autocomplete="email"
+                               required />
+
                         <button type="submit">Subscribe</button>
                     </div>
+
+                    <span id="subscribeEmailError"
+                          class="email-validation-error"
+                          aria-live="polite"></span>
                 }
 
                 <div class="social-icons">
@@ -4538,6 +4558,8 @@
     <script src="@Url.Content("~/Content/js/jquery.number.js?a=5")"></script>
     <script src="@Url.Content("~/Content/js/redirect.confirm.js?a=5")"></script>
     <script src="@Url.Content("~/Content/js/jquery.marquee.js?a=5")"></script>
+    <script src="@Url.Content("~/Content/js/EmailValidation.js")"></script>
+
 
     <script>
         (function () {
@@ -4733,13 +4755,7 @@
     </script>
 
 
-
-
-
-
     <script>
-
-
         $(document).ready(function () {
 
             $(window).on('load', function () {

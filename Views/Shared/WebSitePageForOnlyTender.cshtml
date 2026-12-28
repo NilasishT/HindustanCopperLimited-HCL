@@ -1317,8 +1317,8 @@
 
                 <div class="gx-logos">
                     @*<a href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
-                <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
-            </a>*@
+                            <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
+                        </a>*@
 
                     <a class="gx-logo-link" href="@Url.Action("Index", "Home")" title="Hindustan Copper Limited - Home">
                         <img class="gx-logo" src="@Url.VersionedImage("~/Content/img/logo2.png")" alt="Hindustan Copper Limited" decoding="async">
@@ -1337,8 +1337,8 @@
                     </button>
                 </form>
                 @*<a class="gx--login--btn" href="https://digitalindia.gov.in" target="_blank" rel="noopener noreferrer" title="Digital India">
-            <img src="~/Content/icon/Digital_India.svg" alt="Digital India" loading="lazy" decoding="async" style=" height: 84px;">
-        </a>*@
+                        <img src="~/Content/icon/Digital_India.svg" alt="Digital India" loading="lazy" decoding="async" style=" height: 84px;">
+                    </a>*@
 
                 <a class="gx--login--btn external-alert-link" href="https://mines.gov.in/" target="_blank" title="State Emblem of India - Ministry of Mines, Government of India">
                     <img class="gx-emblem" src="@Url.VersionedImage("~/Content/icon/Emblem.png")" alt="State Emblem of India - Ministry of Mines, Government of India" decoding="async">
@@ -1777,164 +1777,156 @@
                     Ministry of Mines. All rights reserved
                 </p>
             </div>
-            <!-- Right Section: Socials, Badges & Last Updated -->
-            @*<div class="footer-right">
-                    <h3 class="footer-heading">SUBSCRIBE FOR UPDATES</h3>
-                    <div class="social-icons">
-                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" target="_blank" class="soc_tooltip external-alert-link" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
-                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" target="_blank" class="soc_tooltip external-alert-link" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
-                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" target="_blank" class="soc_tooltip external-alert-link" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
-                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" target="_blank" class="soc_tooltip external-alert-link" href="https://in.linkedin.com/company/hindustancopper"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
-                    </div>
-                    <div class="gov-badges">
-                        <a class="badge-box mygov external-alert-link" href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
-                            <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="eager" decoding="async">
-                        </a>
-                        <a class="badge-box indiagov external-alert-link" href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
-                            <img class="CI-33" src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="eager" decoding="async">
-                        </a>
-                    </div>
-                    <p class="last-updated"><strong>Visitors : </strong> @ApplicationInstance.Application["NoOfVisitors"]</p>
-                    <p class="last-updated">
-                        <strong>Last Updated :</strong>
-                        @if (ApplicationInstance.Application["lastUpdated"] != null)
-                        {
-                            DateTime publishedDate = (DateTime)ApplicationInstance.Application["lastUpdated"];
-
-                            @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
-                        }
-                    </p>
-                </div>*@
 
             <!-- Right Section: Socials, Badges & Last Updated -->
-        <div class="footer-right">
-            <h3 id="subscribeHeading" class="footer-heading">SUBSCRIBE FOR UPDATES</h3>
-            @using (Html.BeginForm("Subscribe", "EmailSubscription", FormMethod.Post, new { id = "subscribeForm", @class = "subscribe-form", aria_labelledby = "subscribeHeading" }))
-            {
-                @Html.AntiForgeryToken()
-                <div class="subscribe-row">
-                    <input type="email" id="subscribeEmail" name="email" maxlength="254"
-                           placeholder="Enter your e-mail" aria-label="Enter your email address" autocomplete="email" required />
-                    <button type="submit">Subscribe</button>
-                </div>
-            }
-
-
-            <div class="social-icons">
-
-                <!-- Twitter / X -->
-                <a rel="noopener noreferrer"
-                   aria-label="Twitter"
-                   target="_blank"
-                   class="soc_tooltip external-alert-link"
-                   href="https://twitter.com/copper_ltd">
-
-                    <img class="dbim-icon"
-                         src="~/Content/icon/X.svg"
-                         alt="Twitter" />
-                </a>
-
-                <!-- Instagram -->
-                <a rel="noopener noreferrer"
-                   aria-label="Instagram"
-                   target="_blank"
-                   class="soc_tooltip external-alert-link"
-                   href="https://www.instagram.com/hindustancopper/">
-
-                    <img class="dbim-icon"
-                         src="~/Content/icon/Instagram.svg"
-                         alt="Instagram" />
-                </a>
-
-                <!-- Facebook -->
-                <a rel="noopener noreferrer"
-                   aria-label="Facebook"
-                   target="_blank"
-                   class="soc_tooltip external-alert-link"
-                   href="https://www.facebook.com/hindcopper/">
-
-                    <img class="dbim-icon"
-                         src="~/Content/icon/Facebook.svg"
-                         alt="Facebook" />
-                </a>
-
-                @*
-            <a rel="noopener noreferrer"
-               aria-label="LinkedIn"
-               class="soc_tooltip"
-               href="https://www.linkedin.com/company/96686711/admin/feed/posts/">
-
-                <img class="dbim-icon"
-                     src="~/Content/icon/LinkedIn.svg"
-                     alt="LinkedIn" />
-            </a>
-                *@
-
-                <!-- LinkedIn -->
-                <a rel="noopener noreferrer"
-                   aria-label="LinkedIn"
-                   target="_blank"
-                   class="soc_tooltip external-alert-link"
-                   href="https://in.linkedin.com/company/hindustancopper">
-
-                    <img class="dbim-icon"
-                         src="~/Content/icon/LinkedIn.svg"
-                         alt="LinkedIn" />
-                </a>
-
-            </div>
-
-            <div class="gov-badges">
-
-                <!-- MyGov -->
-                <a class="badge-box mygov external-alert-link"
-                   href="https://mygov.in"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="MyGov">
-
-                    <img src="~/Content/icon/My_Gov.svg"
-                         alt="MyGov"
-                         loading="eager"
-                         decoding="async">
-                </a>
-
-                <!-- National Portal of India -->
-                <a class="badge-box indiagov external-alert-link"
-                   href="https://india.gov.in"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="National Portal of India">
-
-                    <img class="CI-33"
-                         src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")"
-                         alt="National Portal of India"
-                         loading="eager"
-                         decoding="async">
-                </a>
-
-            </div>
-
-            <p class="last-updated">
-                <strong>Visitors : </strong>
-                @ApplicationInstance.Application["NoOfVisitors"]
-            </p>
-
-            <p class="last-updated">
-
-                <strong>Last Updated :</strong>
-
-                @if (ApplicationInstance.Application["lastUpdated"] != null)
+            <div class="footer-right">
+                <h3 id="subscribeHeading" class="footer-heading">SUBSCRIBE FOR UPDATES</h3>
+                @using (Html.BeginForm("Subscribe", "EmailSubscription", FormMethod.Post, new
                 {
-                    DateTime publishedDate =
-                        (DateTime)ApplicationInstance.Application["lastUpdated"];
+                    id = "subscribeForm",
+                    @class = "subscribe-form js-email-validation",
+                    aria_labelledby = "subscribeHeading",
+                    data_validation_language = "en",
+                    novalidate = "novalidate"
+                }))
+                {
+                    @Html.AntiForgeryToken()
 
-                    @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
+                    <div class="subscribe-row">
+                        <input type="email"
+                               id="subscribeEmail"
+                               name="email"
+                               maxlength="254"
+                               placeholder="Enter your e-mail"
+                               aria-label="Enter your email address"
+                               aria-describedby="subscribeEmailError"
+                               autocomplete="email"
+                               required />
+
+                        <button type="submit">Subscribe</button>
+                    </div>
+
+                    <span id="subscribeEmailError"
+                          class="email-validation-error"
+                          aria-live="polite"></span>
                 }
 
-            </p>
 
-        </div>
+                <div class="social-icons">
+
+                    <!-- Twitter / X -->
+                    <a rel="noopener noreferrer"
+                       aria-label="Twitter"
+                       target="_blank"
+                       class="soc_tooltip external-alert-link"
+                       href="https://twitter.com/copper_ltd">
+
+                        <img class="dbim-icon"
+                             src="~/Content/icon/X.svg"
+                             alt="Twitter" />
+                    </a>
+
+                    <!-- Instagram -->
+                    <a rel="noopener noreferrer"
+                       aria-label="Instagram"
+                       target="_blank"
+                       class="soc_tooltip external-alert-link"
+                       href="https://www.instagram.com/hindustancopper/">
+
+                        <img class="dbim-icon"
+                             src="~/Content/icon/Instagram.svg"
+                             alt="Instagram" />
+                    </a>
+
+                    <!-- Facebook -->
+                    <a rel="noopener noreferrer"
+                       aria-label="Facebook"
+                       target="_blank"
+                       class="soc_tooltip external-alert-link"
+                       href="https://www.facebook.com/hindcopper/">
+
+                        <img class="dbim-icon"
+                             src="~/Content/icon/Facebook.svg"
+                             alt="Facebook" />
+                    </a>
+
+                    @*
+                        <a rel="noopener noreferrer"
+                           aria-label="LinkedIn"
+                           class="soc_tooltip"
+                           href="https://www.linkedin.com/company/96686711/admin/feed/posts/">
+
+                            <img class="dbim-icon"
+                                 src="~/Content/icon/LinkedIn.svg"
+                                 alt="LinkedIn" />
+                        </a>
+                    *@
+
+                    <!-- LinkedIn -->
+                    <a rel="noopener noreferrer"
+                       aria-label="LinkedIn"
+                       target="_blank"
+                       class="soc_tooltip external-alert-link"
+                       href="https://in.linkedin.com/company/hindustancopper">
+
+                        <img class="dbim-icon"
+                             src="~/Content/icon/LinkedIn.svg"
+                             alt="LinkedIn" />
+                    </a>
+
+                </div>
+
+                <div class="gov-badges">
+
+                    <!-- MyGov -->
+                    <a class="badge-box mygov external-alert-link"
+                       href="https://mygov.in"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="MyGov">
+
+                        <img src="~/Content/icon/My_Gov.svg"
+                             alt="MyGov"
+                             loading="eager"
+                             decoding="async">
+                    </a>
+
+                    <!-- National Portal of India -->
+                    <a class="badge-box indiagov external-alert-link"
+                       href="https://india.gov.in"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="National Portal of India">
+
+                        <img class="CI-33"
+                             src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")"
+                             alt="National Portal of India"
+                             loading="eager"
+                             decoding="async">
+                    </a>
+
+                </div>
+
+                <p class="last-updated">
+                    <strong>Visitors : </strong>
+                    @ApplicationInstance.Application["NoOfVisitors"]
+                </p>
+
+                <p class="last-updated">
+
+                    <strong>Last Updated :</strong>
+
+                    @if (ApplicationInstance.Application["lastUpdated"] != null)
+                    {
+                        DateTime publishedDate =
+                            (DateTime)ApplicationInstance.Application["lastUpdated"];
+
+                        @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
+                    }
+
+                </p>
+
+            </div>
 
         </div>
         <a class="scrollToTop" href="#" aria-label="Scroll to top"><img class="dbim--icon" src="../content/icon/Arrow_Downward.svg" alt="Scroll To Top" loading="lazy" decoding="async"></a>
@@ -1990,6 +1982,7 @@
     <script src="@Url.Content("~/AdminCssJs/js/main.js")"></script>
     <script type="text/javascript" src="@Url.Content("~/AdminCssJs/js/plugins/jquery.dataTables.min.js")"></script>
     <script type="text/javascript" src="@Url.Content("~/AdminCssJs/js/plugins/dataTables.bootstrap.min.js")"></script>
+    <script src="@Url.Content("~/Content/js/EmailValidation.js")"></script>
 
     <script type="text/javascript">
         $('#sampleTable').DataTable();
@@ -2063,46 +2056,6 @@
 
             function save(key, value) { try { localStorage.setItem(key, value); } catch (e) { } }
             function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
-
-            // /* ---------- Top popups (language / accessibility) ---------- */
-            // var popupButtons = header.querySelectorAll('[data-gx-popup]');
-            // var menuButtons = header.querySelectorAll('.gx-menu-item > button.gx-menu-link');
-
-            // function closePopups() {
-            //     header.querySelectorAll('.gx-popup.gx-open').forEach(function (p) { p.classList.remove('gx-open'); });
-            //     popupButtons.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
-            // }
-            // function closeMenus() {
-            //     header.querySelectorAll('.gx-dropdown.gx-open').forEach(function (d) { d.classList.remove('gx-open'); });
-            //     menuButtons.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
-            // }
-
-            // popupButtons.forEach(function (btn) {
-            //     btn.addEventListener('click', function () {
-            //         var popup = document.getElementById(btn.getAttribute('data-gx-popup'));
-            //         var wasOpen = popup.classList.contains('gx-open');
-            //         closePopups(); closeMenus();
-            //         if (!wasOpen) { popup.classList.add('gx-open'); btn.setAttribute('aria-expanded', 'true'); }
-            //     });
-            // });
-
-            // /* ---------- Menu dropdowns ---------- */
-            // menuButtons.forEach(function (btn) {
-            //     btn.addEventListener('click', function () {
-            //         var drop = btn.nextElementSibling;
-            //         var wasOpen = drop.classList.contains('gx-open');
-            //         closeMenus(); closePopups();
-            //         if (!wasOpen) { drop.classList.add('gx-open'); btn.setAttribute('aria-expanded', 'true'); }
-            //     });
-            // });
-
-            // /* Click outside or Esc closes popups and dropdowns */
-            // document.addEventListener('click', function (e) {
-            //     if (!e.target.closest('.gx-tool, .gx-menu-item')) { closePopups(); closeMenus(); }
-            // });
-            // document.addEventListener('keydown', function (e) {
-            //     if (e.key === 'Escape') { closePopups(); closeMenus(); }
-            // });
 
 
             /* ---------- Start Top popups and accessible menu dropdowns ---------- */
