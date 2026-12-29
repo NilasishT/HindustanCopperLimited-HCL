@@ -43,7 +43,24 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach (var item in Model)
+                @*@foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="tblcol2t" height="24">
+                                <a href="@Url.Action("AnnouncementOffer", "HindiPage", new { id = item.Pk_intNewsID })">@item.strSubjectdfshindi</a>
+                            </td>
+                            <td class="tblcol2t" height="24" align="left">
+                                <a href="@item.strFileHindi.Replace("~", "../..")" target="_blank" rel="noopener noreferrer">डाउनलोड</a>
+                            </td>
+                            <td class="tblcol2t" height="24" align="center">
+                                <a aria-label="घोषणा विवरण देखें: @item.strSubjectdfshindi" href="@Url.Action("AnnouncementOffer", "HindiPage", new { id = item.Pk_intNewsID })">
+                                    <img class="dbim--icon" src="/Content/icon/External_Link.svg" alt="">
+                                </a>
+                            </td>
+                        </tr>
+                    }*@
+
+                @foreach (var item in ((IEnumerable<dynamic>)Model).OrderBy(x => ((string)(x.strSubjectdfshindi ?? "")).Trim(), StringComparer.Create(System.Globalization.CultureInfo.GetCultureInfo("hi-IN"), true)))
                 {
                     <tr>
                         <td class="tblcol2t" height="24">
@@ -59,6 +76,7 @@
                         </td>
                     </tr>
                 }
+
             </tbody>
         </table>
     </div>
