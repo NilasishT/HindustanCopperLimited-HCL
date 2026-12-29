@@ -247,228 +247,514 @@ namespace Hindustancopperlimited.Controllers
         public JsonResult GetSearchSuggestions(string term)
         {
             var keywords = new List<string>
-    {
-        // General information
-        "Hindustan Copper Limited",
-        "About Hindustan Copper",
-        "About HCL",
-        "Company Profile",
-        "Company Overview",
-        "History of HCL",
-        "Vision and Mission",
-        "Corporate Information",
-        "Corporate Office",
-        "Registered Office",
-        "Management",
-        "Board of Directors",
-        "Chairman and Managing Director",
-        "Directors",
-        "Senior Management",
-        "Organization Structure",
-        "Our Achievements",
-        "Awards and Recognition",
-
-        // Copper and mining operations
-        "Copper",
-        "Copper Production",
-        "Copper Mining",
-        "Copper Mines",
-        "Copper Mining Operations",
-        "Copper Ore",
-        "Copper Concentrate",
-        "Copper Cathode",
-        "Copper Products",
-        "Copper Reserves",
-        "Copper Resources",
-        "Copper Beneficiation",
-        "Copper Smelting",
-        "Copper Refining",
-        "Mining Technology",
-        "Mining Projects",
-        "Mining Activities",
-        "Mineral Exploration",
-        "Underground Mining",
-        "Open Cast Mining",
-        "Mine Expansion",
-        "Production Performance",
-
-        // HCL Units
-        "Khetri Copper Complex",
-        "Malanjkhand Copper Project",
-        "Indian Copper Complex",
-        "Ghatsila Copper Plant",
-        "Taloja Copper Project",
-        "Jhagadia Copper Plant",
-        "Kolkata Office",
-
-        // Tenders and procurement
-        "Tender",
-        "Tenders",
-        "Tender List",
-        "Latest Tenders",
-        "Active Tenders",
-        "Archived Tenders",
-        "E Tender",
-        "E Procurement",
-        "Tender Notice",
-        "Notice Inviting Tender",
-        "Expression of Interest",
-        "EOI",
-        "Corrigendum",
-        "Tender Documents",
-        "Purchase Orders",
-        "Vendor Registration",
-        "Vendor Login",
-        "Supplier Registration",
-        "Procurement Policy",
-
-        // Recruitment and careers
-        "Recruitment",
-        "Current Recruitment",
-        "Recruitment Advertisement",
-        "Career",
-        "Careers",
-        "Job Vacancy",
-        "Job Opportunities",
-        "Employment Notification",
-        "Online Application",
-        "Candidate Login",
-        "Admit Card",
-        "Interview Schedule",
-        "Results of Recruitment",
-        "Apprenticeship",
-        "Apprentice Recruitment",
-        "Executive Recruitment",
-        "Non Executive Recruitment",
-
-        // Investor relations
-        "Investor Relations",
-        "Annual Report",
-        "Annual Reports",
-        "Financial Results",
-        "Quarterly Results",
-        "Financial Statements",
-        "Balance Sheet",
-        "Profit and Loss",
-        "Shareholding Pattern",
-        "Dividend",
-        "Dividend History",
-        "Corporate Governance",
-        "Stock Exchange Information",
-        "BSE",
-        "NSE",
-        "Investor Information",
-        "Unclaimed Dividend",
-        "Notice to Shareholders",
-        "Annual General Meeting",
-        "AGM",
-        "Postal Ballot",
-        "Investor Grievance",
-
-        // Policies and compliance
-        "Website Policies",
-        "Privacy Policy",
-        "Copyright Policy",
-        "Terms and Conditions",
-        "Hyperlinking Policy",
-        "Accessibility Statement",
-        "RTI",
-        "Right to Information",
-        "RTI Act",
-        "Vigilance",
-        "Vigilance Department",
-        "Integrity Pact",
-        "Whistle Blower Policy",
-        "Anti Corruption",
-        "Citizen Charter",
-        "Public Grievance",
-
-        // CSR and sustainability
-        "Corporate Social Responsibility",
-        "CSR",
-        "CSR Activities",
-        "CSR Projects",
-        "Sustainability",
-        "Environment",
-        "Environmental Protection",
-        "Environmental Clearance",
-        "Forest Clearance",
-        "Safety",
-        "Health and Safety",
-        "Occupational Health",
-        "Community Development",
-        "Skill Development",
-        "Education Initiatives",
-        "Healthcare Initiatives",
-
-        // Employee information
-        "Employee Services",
-        "Employee Remuneration",
-        "Scale of Pay",
-        "Pay Scale",
-        "Employee Welfare",
-        "Employee Benefits",
-        "Grievance Redressal",
-        "Transfer Policy",
-        "Pension",
-        "Retirement Benefits",
-
-        // Public information and services
-        "Contact Us",
-        "Feedback",
-        "Site Map",
-        "Search",
-        "Frequently Asked Questions",
-        "FAQ",
-        "News",
-        "Latest News",
-        "Press Release",
-        "Photo Gallery",
-        "Video Gallery",
-        "Downloads",
-        "Forms",
-        "Public Notices",
-        "Important Links",
-        "Helpline",
-        "Telephone Directory"
-    };
-
-            // Validate search term
-            if (string.IsNullOrWhiteSpace(term) ||
-                term.Trim().Length < 2)
             {
-                return Json(
-                    new List<string>(),
-                    JsonRequestBehavior.AllowGet
-                );
-            }
+                // General information
+                "Hindustan Copper Limited",
+                "About Hindustan Copper",
+                "About HCL",
+                "Company Profile",
+                "Company Overview",
+                "History of HCL",
+                "Vision and Mission",
+                "Corporate Information",
+                "Corporate Office",
+                "Registered Office",
+                "Management",
+                "Board of Directors",
+                "Chairman and Managing Director",
+                "Directors",
+                "Senior Management",
+                "Organization Structure",
+                "Our Achievements",
+                "Awards and Recognition",
+
+                // Copper and mining operations
+                "Copper",
+                "Copper Production",
+                "Copper Mining",
+                "Copper Mines",
+                "Copper Mining Operations",
+                "Copper Ore",
+                "Copper Concentrate",
+                "Copper Cathode",
+                "Copper Products",
+                "Copper Reserves",
+                "Copper Resources",
+                "Copper Beneficiation",
+                "Copper Smelting",
+                "Copper Refining",
+                "Mining Technology",
+                "Mining Projects",
+                "Mining Activities",
+                "Mineral Exploration",
+                "Underground Mining",
+                "Open Cast Mining",
+                "Mine Expansion",
+                "Production Performance",
+
+                // HCL Units
+                "Khetri Copper Complex",
+                "Malanjkhand Copper Project",
+                "Indian Copper Complex",
+                "Ghatsila Copper Plant",
+                "Taloja Copper Project",
+                "Jhagadia Copper Plant",
+                "Kolkata Office",
+
+                // Tenders and procurement
+                "Tender",
+                "Tenders",
+                "Tender List",
+                "Latest Tenders",
+                "Active Tenders",
+                "Archived Tenders",
+                "E Tender",
+                "E Procurement",
+                "Tender Notice",
+                "Notice Inviting Tender",
+                "Expression of Interest",
+                "EOI",
+                "Corrigendum",
+                "Tender Documents",
+                "Purchase Orders",
+                "Vendor Registration",
+                "Vendor Login",
+                "Supplier Registration",
+                "Procurement Policy",
+
+                // Recruitment and careers
+                "Recruitment",
+                "Current Recruitment",
+                "Recruitment Advertisement",
+                "Career",
+                "Careers",
+                "Job Vacancy",
+                "Job Opportunities",
+                "Employment Notification",
+                "Online Application",
+                "Candidate Login",
+                "Admit Card",
+                "Interview Schedule",
+                "Results of Recruitment",
+                "Apprenticeship",
+                "Apprentice Recruitment",
+                "Executive Recruitment",
+                "Non Executive Recruitment",
+
+                // Investor relations
+                "Investor Relations",
+                "Annual Report",
+                "Annual Reports",
+                "Financial Results",
+                "Quarterly Results",
+                "Financial Statements",
+                "Balance Sheet",
+                "Profit and Loss",
+                "Shareholding Pattern",
+                "Dividend",
+                "Dividend History",
+                "Corporate Governance",
+                "Stock Exchange Information",
+                "BSE",
+                "NSE",
+                "Investor Information",
+                "Unclaimed Dividend",
+                "Notice to Shareholders",
+                "Annual General Meeting",
+                "AGM",
+                "Postal Ballot",
+                "Investor Grievance",
+
+                // Policies and compliance
+                "Website Policies",
+                "Privacy Policy",
+                "Copyright Policy",
+                "Terms and Conditions",
+                "Hyperlinking Policy",
+                "Accessibility Statement",
+                "RTI",
+                "Right to Information",
+                "RTI Act",
+                "Vigilance",
+                "Vigilance Department",
+                "Integrity Pact",
+                "Whistle Blower Policy",
+                "Anti Corruption",
+                "Citizen Charter",
+                "Public Grievance",
+
+                // CSR and sustainability
+                "Corporate Social Responsibility",
+                "CSR",
+                "CSR Activities",
+                "CSR Projects",
+                "Sustainability",
+                "Environment",
+                "Environmental Protection",
+                "Environmental Clearance",
+                "Forest Clearance",
+                "Safety",
+                "Health and Safety",
+                "Occupational Health",
+                "Community Development",
+                "Skill Development",
+                "Education Initiatives",
+                "Healthcare Initiatives",
+
+                // Employee information
+                "Employee Services",
+                "Employee Remuneration",
+                "Scale of Pay",
+                "Pay Scale",
+                "Employee Welfare",
+                "Employee Benefits",
+                "Grievance Redressal",
+                "Transfer Policy",
+                "Pension",
+                "Retirement Benefits",
+
+                // Public information and services
+                "Contact Us",
+                "Feedback",
+                "Site Map",
+                "Search",
+                "Frequently Asked Questions",
+                "FAQ",
+                "News",
+                "Latest News",
+                "Press Release",
+                "Photo Gallery",
+                "Video Gallery",
+                "Downloads",
+                "Forms",
+                "Public Notices",
+                "Important Links",
+                "Helpline",
+                "Telephone Directory"
+            };
+
+            if (string.IsNullOrWhiteSpace(term) || term.Trim().Length < 2)
+                return Json(new List<string>(), JsonRequestBehavior.AllowGet);
 
             var searchTerm = term.Trim();
 
-            // First preference: Suggestions starting with typed text
+            // 1. First try normal matching
             var suggestions = keywords
-                .Where(x => x.StartsWith(
-                    searchTerm,
-                    StringComparison.OrdinalIgnoreCase))
+                .Where(x => x.StartsWith(searchTerm, StringComparison.OrdinalIgnoreCase))
                 .Take(8)
                 .ToList();
 
-            // Second preference: Suggestions containing typed text
+            // 2. Then try partial matching
             if (!suggestions.Any())
             {
                 suggestions = keywords
-                    .Where(x => x.IndexOf(
-                        searchTerm,
-                        StringComparison.OrdinalIgnoreCase) >= 0)
+                    .Where(x => x.IndexOf(searchTerm, StringComparison.OrdinalIgnoreCase) >= 0)
                     .Take(8)
                     .ToList();
             }
 
-            return Json(
-                suggestions,
-                JsonRequestBehavior.AllowGet
-            );
+            // 3. Finally try spelling correction
+            if (!suggestions.Any() && searchTerm.Length >= 4)
+            {
+                var matches = keywords
+                    .SelectMany(keyword =>
+                        System.Text.RegularExpressions.Regex
+                            .Split(keyword, @"[^\p{L}\p{N}]+")
+                            .Where(word => word.Length >= 4)
+                            .Select(word => new
+                            {
+                                Keyword = keyword,
+                                Word = word,
+                                Distance = GetDamerauLevenshteinDistance(
+                                    searchTerm.ToLowerInvariant(),
+                                    word.ToLowerInvariant())
+                            }))
+                    .Where(x => x.Distance <= 1)
+                    .OrderBy(x => x.Distance)
+                    .ThenBy(x => Math.Abs(x.Word.Length - searchTerm.Length))
+                    .ThenBy(x => x.Word.Length)
+                    .ThenBy(x => x.Word, StringComparer.OrdinalIgnoreCase)
+                    .Take(1)
+                    .ToList();
+
+                if (matches.Any())
+                {
+                    var bestMatch = matches.First();
+
+                    suggestions.Add("Did you mean: " + bestMatch.Word + "?");
+                }
+            }
+
+            return Json(suggestions, JsonRequestBehavior.AllowGet);
         }
+
+        private int GetDamerauLevenshteinDistance(string source, string target)
+        {
+            int[,] matrix = new int[source.Length + 1, target.Length + 1];
+
+            for (int i = 0; i <= source.Length; i++)
+                matrix[i, 0] = i;
+
+            for (int j = 0; j <= target.Length; j++)
+                matrix[0, j] = j;
+
+            for (int i = 1; i <= source.Length; i++)
+            {
+                for (int j = 1; j <= target.Length; j++)
+                {
+                    int cost = source[i - 1] == target[j - 1] ? 0 : 1;
+
+                    matrix[i, j] = Math.Min(
+                        Math.Min(
+                            matrix[i - 1, j] + 1,
+                            matrix[i, j - 1] + 1
+                        ),
+                        matrix[i - 1, j - 1] + cost
+                    );
+
+                    // Handle adjacent character transposition
+                    if (i > 1 && j > 1 &&
+                        source[i - 1] == target[j - 2] &&
+                        source[i - 2] == target[j - 1])
+                    {
+                        matrix[i, j] = Math.Min(
+                            matrix[i, j],
+                            matrix[i - 2, j - 2] + 1
+                        );
+                    }
+                }
+            }
+
+            return matrix[source.Length, target.Length];
+        }
+
+
+        //    [HttpGet]
+        //    public JsonResult GetSearchSuggestions(string term)
+        //    {
+        //        var keywords = new List<string>
+        //{
+        //    // General information
+        //    "Hindustan Copper Limited",
+        //    "About Hindustan Copper",
+        //    "About HCL",
+        //    "Company Profile",
+        //    "Company Overview",
+        //    "History of HCL",
+        //    "Vision and Mission",
+        //    "Corporate Information",
+        //    "Corporate Office",
+        //    "Registered Office",
+        //    "Management",
+        //    "Board of Directors",
+        //    "Chairman and Managing Director",
+        //    "Directors",
+        //    "Senior Management",
+        //    "Organization Structure",
+        //    "Our Achievements",
+        //    "Awards and Recognition",
+
+        //    // Copper and mining operations
+        //    "Copper",
+        //    "Copper Production",
+        //    "Copper Mining",
+        //    "Copper Mines",
+        //    "Copper Mining Operations",
+        //    "Copper Ore",
+        //    "Copper Concentrate",
+        //    "Copper Cathode",
+        //    "Copper Products",
+        //    "Copper Reserves",
+        //    "Copper Resources",
+        //    "Copper Beneficiation",
+        //    "Copper Smelting",
+        //    "Copper Refining",
+        //    "Mining Technology",
+        //    "Mining Projects",
+        //    "Mining Activities",
+        //    "Mineral Exploration",
+        //    "Underground Mining",
+        //    "Open Cast Mining",
+        //    "Mine Expansion",
+        //    "Production Performance",
+
+        //    // HCL Units
+        //    "Khetri Copper Complex",
+        //    "Malanjkhand Copper Project",
+        //    "Indian Copper Complex",
+        //    "Ghatsila Copper Plant",
+        //    "Taloja Copper Project",
+        //    "Jhagadia Copper Plant",
+        //    "Kolkata Office",
+
+        //    // Tenders and procurement
+        //    "Tender",
+        //    "Tenders",
+        //    "Tender List",
+        //    "Latest Tenders",
+        //    "Active Tenders",
+        //    "Archived Tenders",
+        //    "E Tender",
+        //    "E Procurement",
+        //    "Tender Notice",
+        //    "Notice Inviting Tender",
+        //    "Expression of Interest",
+        //    "EOI",
+        //    "Corrigendum",
+        //    "Tender Documents",
+        //    "Purchase Orders",
+        //    "Vendor Registration",
+        //    "Vendor Login",
+        //    "Supplier Registration",
+        //    "Procurement Policy",
+
+        //    // Recruitment and careers
+        //    "Recruitment",
+        //    "Current Recruitment",
+        //    "Recruitment Advertisement",
+        //    "Career",
+        //    "Careers",
+        //    "Job Vacancy",
+        //    "Job Opportunities",
+        //    "Employment Notification",
+        //    "Online Application",
+        //    "Candidate Login",
+        //    "Admit Card",
+        //    "Interview Schedule",
+        //    "Results of Recruitment",
+        //    "Apprenticeship",
+        //    "Apprentice Recruitment",
+        //    "Executive Recruitment",
+        //    "Non Executive Recruitment",
+
+        //    // Investor relations
+        //    "Investor Relations",
+        //    "Annual Report",
+        //    "Annual Reports",
+        //    "Financial Results",
+        //    "Quarterly Results",
+        //    "Financial Statements",
+        //    "Balance Sheet",
+        //    "Profit and Loss",
+        //    "Shareholding Pattern",
+        //    "Dividend",
+        //    "Dividend History",
+        //    "Corporate Governance",
+        //    "Stock Exchange Information",
+        //    "BSE",
+        //    "NSE",
+        //    "Investor Information",
+        //    "Unclaimed Dividend",
+        //    "Notice to Shareholders",
+        //    "Annual General Meeting",
+        //    "AGM",
+        //    "Postal Ballot",
+        //    "Investor Grievance",
+
+        //    // Policies and compliance
+        //    "Website Policies",
+        //    "Privacy Policy",
+        //    "Copyright Policy",
+        //    "Terms and Conditions",
+        //    "Hyperlinking Policy",
+        //    "Accessibility Statement",
+        //    "RTI",
+        //    "Right to Information",
+        //    "RTI Act",
+        //    "Vigilance",
+        //    "Vigilance Department",
+        //    "Integrity Pact",
+        //    "Whistle Blower Policy",
+        //    "Anti Corruption",
+        //    "Citizen Charter",
+        //    "Public Grievance",
+
+        //    // CSR and sustainability
+        //    "Corporate Social Responsibility",
+        //    "CSR",
+        //    "CSR Activities",
+        //    "CSR Projects",
+        //    "Sustainability",
+        //    "Environment",
+        //    "Environmental Protection",
+        //    "Environmental Clearance",
+        //    "Forest Clearance",
+        //    "Safety",
+        //    "Health and Safety",
+        //    "Occupational Health",
+        //    "Community Development",
+        //    "Skill Development",
+        //    "Education Initiatives",
+        //    "Healthcare Initiatives",
+
+        //    // Employee information
+        //    "Employee Services",
+        //    "Employee Remuneration",
+        //    "Scale of Pay",
+        //    "Pay Scale",
+        //    "Employee Welfare",
+        //    "Employee Benefits",
+        //    "Grievance Redressal",
+        //    "Transfer Policy",
+        //    "Pension",
+        //    "Retirement Benefits",
+
+        //    // Public information and services
+        //    "Contact Us",
+        //    "Feedback",
+        //    "Site Map",
+        //    "Search",
+        //    "Frequently Asked Questions",
+        //    "FAQ",
+        //    "News",
+        //    "Latest News",
+        //    "Press Release",
+        //    "Photo Gallery",
+        //    "Video Gallery",
+        //    "Downloads",
+        //    "Forms",
+        //    "Public Notices",
+        //    "Important Links",
+        //    "Helpline",
+        //    "Telephone Directory"
+        //};
+
+        //        // Validate search term
+        //        if (string.IsNullOrWhiteSpace(term) ||
+        //            term.Trim().Length < 2)
+        //        {
+        //            return Json(
+        //                new List<string>(),
+        //                JsonRequestBehavior.AllowGet
+        //            );
+        //        }
+
+        //        var searchTerm = term.Trim();
+
+        //        // First preference: Suggestions starting with typed text
+        //        var suggestions = keywords
+        //            .Where(x => x.StartsWith(
+        //                searchTerm,
+        //                StringComparison.OrdinalIgnoreCase))
+        //            .Take(8)
+        //            .ToList();
+
+        //        // Second preference: Suggestions containing typed text
+        //        if (!suggestions.Any())
+        //        {
+        //            suggestions = keywords
+        //                .Where(x => x.IndexOf(
+        //                    searchTerm,
+        //                    StringComparison.OrdinalIgnoreCase) >= 0)
+        //                .Take(8)
+        //                .ToList();
+        //        }
+
+        //        return Json(
+        //            suggestions,
+        //            JsonRequestBehavior.AllowGet
+        //        );
+        //    }
 
 
         public ActionResult CompanyProfile()

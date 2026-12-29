@@ -6611,7 +6611,12 @@
 
             function selectSuggestion(value) {
 
-                input.value = value;
+                var correctedValue = value
+                    .replace(/^Did you mean:\s*/i, '')
+                    .replace(/\?$/, '');
+
+                input.value = correctedValue;
+
                 hideSuggestions();
 
                 if (typeof form.requestSubmit === 'function') {
