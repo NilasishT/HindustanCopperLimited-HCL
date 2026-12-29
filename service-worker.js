@@ -1,5 +1,5 @@
 ﻿
-const CACHE_VERSION = "dbim-v1";
+const CACHE_VERSION = "dbim-v2";
 
 const PAGE_CACHE = `${CACHE_VERSION}-pages`;
 const STATIC_CACHE = `${CACHE_VERSION}-static`;

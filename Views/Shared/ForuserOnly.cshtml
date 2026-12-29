@@ -1353,12 +1353,16 @@
                 <button type="button" class="gx-burger" id="gxBurger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="gxNavPanel">
                     <span></span><span></span><span></span>
                 </button>
+                @*<div class="desktop-login-wrapper mobile-login-wrapper">
+            <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn" title="Login" aria-label="Login">
+                Login
+            </a>
+        </div>*@
                 <div class="desktop-login-wrapper mobile-login-wrapper">
-                    <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn" title="Login" aria-label="Login">
+                    <a href="@Url.Action("login", "VendorRegistration")" class="hcl-login-btn" title="Login" aria-label="Login">
                         Login
                     </a>
                 </div>
-
             </div>
         </div>
 
@@ -1537,8 +1541,13 @@
 
                     </ul>
 
+                    @*<div class="desktop-login-wrapper mobile-login-wrapper-none">
+            <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn" title="Login" aria-label="Login">
+                Login
+            </a>
+        </div>*@
                     <div class="desktop-login-wrapper mobile-login-wrapper-none">
-                        <a href="@Url.Action("EmployeeSection", "Page")" class="hcl-login-btn" title="Login" aria-label="Login">
+                        <a href="@Url.Action("login", "VendorRegistration")" class="hcl-login-btn" title="Login" aria-label="Login">
                             Login
                         </a>
                     </div>
@@ -1645,141 +1654,142 @@
                     Ministry of Mines. All rights reserved
                 </p>
             </div>
-            <!-- Right Section: Socials, Badges & Last Updated -->
-            @*<div class="footer-right">
-                    <h3 class="footer-heading">SUBSCRIBE FOR UPDATES</h3>
-                    <div class="social-icons">
-                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Twitter" title="Twitter" target="_blank" class="soc_tooltip external-alert-link" href="https://twitter.com/copper_ltd"><img class="dbim-icon" src="~/Content/icon/X.svg" alt="X" /></a>
-                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Instagram" title="Instagram" target="_blank" class="soc_tooltip external-alert-link" href="https://www.instagram.com/hindustancopper/"><img class="dbim-icon" src="~/Content/icon/Instagram.svg" alt="Instagram" /></a>
-                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Facebook" title="Facebook" target="_blank" class="soc_tooltip external-alert-link" href="https://www.facebook.com/hindcopper/"><img class="dbim-icon" src="~/Content/icon/Facebook.svg" alt="Facebook" /></a>
-                        <a data-toggle="tooltip" rel="noopener noreferrer" data-placement="top" aria-label="Linkedin" title="Linkedin" target="_blank" class="soc_tooltip external-alert-link" href="https://in.linkedin.com/company/hindustancopper"><img class="dbim-icon" src="~/Content/icon/LinkedIn.svg" alt="LinkedIn" /></a>
-                    </div>
-                    <div class="gov-badges">
-                        <a class="badge-box mygov external-alert-link" href="https://mygov.in" target="_blank" rel="noopener noreferrer" title="MyGov">
-                            <img src="~/Content/icon/My_Gov.svg" alt="MyGov" loading="eager" decoding="async">
-                        </a>
-                        <a class="badge-box indiagov external-alert-link" href="https://india.gov.in" target="_blank" rel="noopener noreferrer" title="National Portal of India">
-                            <img class="CI-33" src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")" alt="National Portal of India" loading="eager" decoding="async">
-                        </a>
-                    </div>
-                    <p class="last-updated"><strong>Visitors : </strong> @ApplicationInstance.Application["NoOfVisitors"]</p>
-                    <p class="last-updated"><strong>Last Updated :</strong> @ApplicationInstance.Application["lastUpdated"]</p>
-                </div>*@
+
 
             <!-- Right Section: Socials, Badges & Last Updated -->
-        <div class="footer-right">
-            <h3 id="subscribeHeading" class="footer-heading">SUBSCRIBE FOR UPDATES</h3>
-            @using (Html.BeginForm("Subscribe", "EmailSubscription", FormMethod.Post, new { id = "subscribeForm", @class = "subscribe-form", aria_labelledby = "subscribeHeading" }))
-            {
-                @Html.AntiForgeryToken()
-                <div class="subscribe-row">
-                    <input type="email" id="subscribeEmail" name="email" maxlength="254"
-                           placeholder="Enter your e-mail" aria-label="Enter your email address" autocomplete="email" required />
-                    <button type="submit">Subscribe</button>
-                </div>
-            }
-
-            <div class="social-icons">
-                <!-- Twitter / X -->
-                <a rel="noopener noreferrer"
-                   aria-label="Twitter"
-                   target="_blank"
-                   class="soc_tooltip external-alert-link"
-                   href="https://twitter.com/copper_ltd">
-                    <img class="dbim-icon"
-                         src="~/Content/icon/X.svg"
-                         alt="Twitter" />
-                </a>
-
-                <!-- Instagram -->
-                <a rel="noopener noreferrer"
-                   aria-label="Instagram"
-                   target="_blank"
-                   class="soc_tooltip external-alert-link"
-                   href="https://www.instagram.com/hindustancopper/">
-                    <img class="dbim-icon"
-                         src="~/Content/icon/Instagram.svg"
-                         alt="Instagram" />
-                </a>
-                <!-- Facebook -->
-                <a rel="noopener noreferrer"
-                   aria-label="Facebook"
-                   target="_blank"
-                   class="soc_tooltip external-alert-link"
-                   href="https://www.facebook.com/hindcopper/">
-                    <img class="dbim-icon"
-                         src="~/Content/icon/Facebook.svg"
-                         alt="Facebook" />
-                </a>
-                @*
-            <a rel="noopener noreferrer"
-               aria-label="LinkedIn"
-               class="soc_tooltip"
-               href="https://www.linkedin.com/company/96686711/admin/feed/posts/">
-
-                <img class="dbim-icon"
-                     src="~/Content/icon/LinkedIn.svg"
-                     alt="LinkedIn" />
-            </a>
-                *@
-                <!-- LinkedIn -->
-                <a rel="noopener noreferrer"
-                   aria-label="LinkedIn"
-                   target="_blank"
-                   class="soc_tooltip external-alert-link"
-                   href="https://in.linkedin.com/company/hindustancopper">
-                    <img class="dbim-icon"
-                         src="~/Content/icon/LinkedIn.svg"
-                         alt="LinkedIn" />
-                </a>
-            </div>
-            <div class="gov-badges">
-                <!-- MyGov -->
-                <a class="badge-box mygov external-alert-link"
-                   href="https://mygov.in"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="MyGov">
-
-                    <img src="~/Content/icon/My_Gov.svg"
-                         alt="MyGov"
-                         loading="eager"
-                         decoding="async">
-                </a>
-
-                <!-- National Portal of India -->
-                <a class="badge-box indiagov external-alert-link"
-                   href="https://india.gov.in"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="National Portal of India">
-
-                    <img class="CI-33"
-                         src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")"
-                         alt="National Portal of India"
-                         loading="eager"
-                         decoding="async">
-                </a>
-
-            </div>
-
-            <p class="last-updated">
-                <strong>Visitors : </strong>
-                @ApplicationInstance.Application["NoOfVisitors"]
-            </p>
-
-            <p class="last-updated">
-                <strong>Last Updated :</strong>
-                @if (ApplicationInstance.Application["lastUpdated"] != null)
+            <div class="footer-right">
+                <h3 id="subscribeHeading" class="footer-heading">SUBSCRIBE FOR UPDATES</h3>
+                @using (Html.BeginForm("Subscribe", "EmailSubscription", FormMethod.Post, new
                 {
-                    DateTime publishedDate =
-                        (DateTime)ApplicationInstance.Application["lastUpdated"];
+                    id = "subscribeForm",
+                    @class = "subscribe-form js-email-validation",
+                    aria_labelledby = "subscribeHeading",
+                    data_validation_language = "en",
+                    novalidate = "novalidate"
+                }))
+                {
+                    @Html.AntiForgeryToken()
 
-                    @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
+                    <div class="subscribe-row">
+                        <input type="email"
+                               id="subscribeEmail"
+                               name="email"
+                               maxlength="254"
+                               placeholder="Enter your e-mail"
+                               aria-label="Enter your email address"
+                               aria-describedby="subscribeEmailError"
+                               autocomplete="email"
+                               required />
+
+                        <button type="submit">Subscribe</button>
+                    </div>
+
+                    <span id="subscribeEmailError"
+                          class="email-validation-error"
+                          aria-live="polite"></span>
                 }
 
-            </p>
-        </div>
+                <div class="social-icons">
+                    <!-- Twitter / X -->
+                    <a rel="noopener noreferrer"
+                       aria-label="Twitter"
+                       target="_blank"
+                       class="soc_tooltip external-alert-link"
+                       href="https://twitter.com/copper_ltd">
+                        <img class="dbim-icon"
+                             src="~/Content/icon/X.svg"
+                             alt="Twitter" />
+                    </a>
+
+                    <!-- Instagram -->
+                    <a rel="noopener noreferrer"
+                       aria-label="Instagram"
+                       target="_blank"
+                       class="soc_tooltip external-alert-link"
+                       href="https://www.instagram.com/hindustancopper/">
+                        <img class="dbim-icon"
+                             src="~/Content/icon/Instagram.svg"
+                             alt="Instagram" />
+                    </a>
+                    <!-- Facebook -->
+                    <a rel="noopener noreferrer"
+                       aria-label="Facebook"
+                       target="_blank"
+                       class="soc_tooltip external-alert-link"
+                       href="https://www.facebook.com/hindcopper/">
+                        <img class="dbim-icon"
+                             src="~/Content/icon/Facebook.svg"
+                             alt="Facebook" />
+                    </a>
+                    @*
+                        <a rel="noopener noreferrer"
+                           aria-label="LinkedIn"
+                           class="soc_tooltip"
+                           href="https://www.linkedin.com/company/96686711/admin/feed/posts/">
+
+                            <img class="dbim-icon"
+                                 src="~/Content/icon/LinkedIn.svg"
+                                 alt="LinkedIn" />
+                        </a>
+                    *@
+                    <!-- LinkedIn -->
+                    <a rel="noopener noreferrer"
+                       aria-label="LinkedIn"
+                       target="_blank"
+                       class="soc_tooltip external-alert-link"
+                       href="https://in.linkedin.com/company/hindustancopper">
+                        <img class="dbim-icon"
+                             src="~/Content/icon/LinkedIn.svg"
+                             alt="LinkedIn" />
+                    </a>
+                </div>
+                <div class="gov-badges">
+                    <!-- MyGov -->
+                    <a class="badge-box mygov external-alert-link"
+                       href="https://mygov.in"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="MyGov">
+
+                        <img src="~/Content/icon/My_Gov.svg"
+                             alt="MyGov"
+                             loading="eager"
+                             decoding="async">
+                    </a>
+
+                    <!-- National Portal of India -->
+                    <a class="badge-box indiagov external-alert-link"
+                       href="https://india.gov.in"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="National Portal of India">
+
+                        <img class="CI-33"
+                             src="@Url.VersionedImage("~/Content/icon/npi_logo_Blue.svg")"
+                             alt="National Portal of India"
+                             loading="eager"
+                             decoding="async">
+                    </a>
+
+                </div>
+
+                <p class="last-updated">
+                    <strong>Visitors : </strong>
+                    @ApplicationInstance.Application["NoOfVisitors"]
+                </p>
+
+                <p class="last-updated">
+                    <strong>Last Updated :</strong>
+                    @if (ApplicationInstance.Application["lastUpdated"] != null)
+                    {
+                        DateTime publishedDate =
+                            (DateTime)ApplicationInstance.Application["lastUpdated"];
+
+                        @publishedDate.ToString("dd/MM/yyyy HH:mm:ss")
+                    }
+
+                </p>
+            </div>
         </div>
         <a class="scrollToTop" href="#" aria-label="Scroll to top"><img class="dbim--icon" src="../content/icon/Arrow_Downward.svg" alt="Scroll To Top" loading="lazy" decoding="async"></a>
     </footer>
@@ -1806,7 +1816,7 @@
     <script src="@Url.Content("~/Content/js/jquery.multiple.select.js")"></script>
     <script src="@Url.Content("~/Content/js/jquery.number.js")"></script>
     <script src="@Url.Content("~/AdminCssJs/js/bootstrap-datepicker.js")"></script>
-
+    <script src="@Url.Content("~/Content/js/EmailValidation.js")"></script>
 
 
 </body>
@@ -1878,45 +1888,6 @@
         function save(key, value) { try { localStorage.setItem(key, value); } catch (e) { } }
         function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
 
-        // /* ---------- Top popups (language / accessibility) ---------- */
-        // var popupButtons = header.querySelectorAll('[data-gx-popup]');
-        // var menuButtons = header.querySelectorAll('.gx-menu-item > button.gx-menu-link');
-
-        // function closePopups() {
-        //     header.querySelectorAll('.gx-popup.gx-open').forEach(function (p) { p.classList.remove('gx-open'); });
-        //     popupButtons.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
-        // }
-        // function closeMenus() {
-        //     header.querySelectorAll('.gx-dropdown.gx-open').forEach(function (d) { d.classList.remove('gx-open'); });
-        //     menuButtons.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
-        // }
-
-        // popupButtons.forEach(function (btn) {
-        //     btn.addEventListener('click', function () {
-        //         var popup = document.getElementById(btn.getAttribute('data-gx-popup'));
-        //         var wasOpen = popup.classList.contains('gx-open');
-        //         closePopups(); closeMenus();
-        //         if (!wasOpen) { popup.classList.add('gx-open'); btn.setAttribute('aria-expanded', 'true'); }
-        //     });
-        // });
-
-        // /* ---------- Menu dropdowns ---------- */
-        // menuButtons.forEach(function (btn) {
-        //     btn.addEventListener('click', function () {
-        //         var drop = btn.nextElementSibling;
-        //         var wasOpen = drop.classList.contains('gx-open');
-        //         closeMenus(); closePopups();
-        //         if (!wasOpen) { drop.classList.add('gx-open'); btn.setAttribute('aria-expanded', 'true'); }
-        //     });
-        // });
-
-        // /* Click outside or Esc closes popups and dropdowns */
-        // document.addEventListener('click', function (e) {
-        //     if (!e.target.closest('.gx-tool, .gx-menu-item')) { closePopups(); closeMenus(); }
-        // });
-        // document.addEventListener('keydown', function (e) {
-        //     if (e.key === 'Escape') { closePopups(); closeMenus(); }
-        // });
 
         /* ---------- Start Top popups and accessible menu dropdowns ---------- */
 
@@ -2443,6 +2414,231 @@
 
             initVoiceSearch();
 
+        }
+
+    })();
+</script>
+
+@* Search Autocomplete *@
+<script>
+    (function () {
+        'use strict';
+
+        function initSearchAutocomplete() {
+
+            var input = document.getElementById('gxSearchInput');
+
+            if (!input || !input.form) return;
+
+            var form = input.form;
+            var suggestionUrl = '@Url.Action("GetSearchSuggestions", "Page")';
+
+            var timer = null;
+            var activeIndex = -1;
+            var suggestions = [];
+
+            // Create suggestion list dynamically
+            var list = document.createElement('ul');
+
+            list.id = 'gxSearchSuggestions';
+            list.className = 'gx-search-suggestions';
+            list.setAttribute('role', 'listbox');
+            list.setAttribute('aria-label', 'Search suggestions');
+            list.hidden = true;
+
+            // Insert immediately after search input
+            form.insertBefore(list, input.nextSibling);
+
+            input.setAttribute('autocomplete', 'off');
+            input.setAttribute('aria-autocomplete', 'list');
+            input.setAttribute('aria-controls', list.id);
+            input.setAttribute('aria-expanded', 'false');
+
+            function hideSuggestions() {
+
+                list.hidden = true;
+                list.innerHTML = '';
+
+                input.setAttribute('aria-expanded', 'false');
+                input.removeAttribute('aria-activedescendant');
+
+                activeIndex = -1;
+                suggestions = [];
+            }
+
+            function selectSuggestion(value) {
+
+                input.value = value;
+                hideSuggestions();
+
+                if (typeof form.requestSubmit === 'function') {
+                    form.requestSubmit();
+                } else {
+                    form.submit();
+                }
+            }
+
+            function showSuggestions(data) {
+
+                list.innerHTML = '';
+                suggestions = data;
+                activeIndex = -1;
+
+                if (!data || data.length === 0) {
+                    hideSuggestions();
+                    return;
+                }
+
+                data.forEach(function (value, index) {
+
+                    var item = document.createElement('li');
+
+                    item.id = 'gxSearchOption' + index;
+                    item.textContent = value;
+                    item.setAttribute('role', 'option');
+                    item.setAttribute('aria-selected', 'false');
+
+                    item.addEventListener('mousedown', function (event) {
+                        event.preventDefault();
+                        selectSuggestion(value);
+                    });
+
+                    list.appendChild(item);
+                });
+
+                list.hidden = false;
+                input.setAttribute('aria-expanded', 'true');
+
+                console.log('Search suggestions:', data);
+            }
+
+            // Fetch suggestions while typing
+            input.addEventListener('input', function () {
+
+                clearTimeout(timer);
+
+                var term = input.value.trim();
+
+                hideSuggestions();
+
+                if (term.length < 2) return;
+
+                timer = setTimeout(function () {
+
+                    fetch(suggestionUrl + '?term=' +
+                        encodeURIComponent(term))
+
+                        .then(function (response) {
+
+                            if (!response.ok) {
+                                throw new Error(
+                                    'HTTP error: ' + response.status
+                                );
+                            }
+
+                            return response.json();
+                        })
+
+                        .then(function (data) {
+
+                            if (input.value.trim() !== term) return;
+
+                            showSuggestions(data);
+                        })
+
+                        .catch(function (error) {
+
+                            console.error(
+                                'Autocomplete error:',
+                                error
+                            );
+
+                            hideSuggestions();
+                        });
+
+                }, 300);
+            });
+
+            // Keyboard navigation
+            input.addEventListener('keydown', function (event) {
+
+                if (list.hidden || !suggestions.length) return;
+
+                if (event.key === 'ArrowDown') {
+
+                    event.preventDefault();
+
+                    activeIndex =
+                        (activeIndex + 1) % suggestions.length;
+
+                } else if (event.key === 'ArrowUp') {
+
+                    event.preventDefault();
+
+                    activeIndex =
+                        (activeIndex - 1 + suggestions.length) %
+                        suggestions.length;
+
+                } else if (event.key === 'Enter' && activeIndex >= 0) {
+
+                    event.preventDefault();
+
+                    selectSuggestion(suggestions[activeIndex]);
+                    return;
+
+                } else if (event.key === 'Escape') {
+
+                    hideSuggestions();
+                    return;
+
+                } else {
+                    return;
+                }
+
+                var items = list.querySelectorAll('[role="option"]');
+
+                items.forEach(function (item, index) {
+
+                    var selected = index === activeIndex;
+
+                    item.setAttribute('aria-selected', selected);
+
+                    if (selected) {
+                        input.setAttribute(
+                            'aria-activedescendant',
+                            item.id
+                        );
+                    }
+                });
+            });
+
+            // Close suggestions when clicking outside
+            document.addEventListener('click', function (event) {
+
+                if (event.target !== input &&
+                    !list.contains(event.target)) {
+
+                    hideSuggestions();
+                }
+            });
+
+            // Reset search
+            form.addEventListener('reset', function () {
+
+                hideSuggestions();
+            });
+        }
+
+        if (document.readyState === 'loading') {
+
+            document.addEventListener(
+                'DOMContentLoaded',
+                initSearchAutocomplete
+            );
+
+        } else {
+
+            initSearchAutocomplete();
         }
 
     })();
