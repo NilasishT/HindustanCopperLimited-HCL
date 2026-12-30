@@ -1,5 +1,5 @@
 ﻿@{
-   
+
     ViewBag.Title = "Announcement | Hindustan Copper Limited";
     ViewBag.MetaDescription = "Hindustan Copper Limited (HCL) is India’s leading copper producer, engaged in copper mining, beneficiation, smelting, refining and downstream products.";
     ViewBag.MetaKeywords = "Hindustan Copper Limited, HCL, copper producer, copper mining, copper beneficiation, copper smelting, copper refining, copper products, copper cathodes, copper concentrates, copper rods, Ministry of Mines, HCL India.";
@@ -41,24 +41,25 @@
                         <td class="tblcol2t" height="24"><a href="@Url.Action("VideoPlay", "Page")" >Download</a></td>
                         <td class="tblcol2t" height="24"><a href="@Url.Action("VideoPlay", "Page")"><img class="dbim--icon" src="/Content/icon/External_Link.svg" alt=""></a></td>
                     </tr>*@
-                @foreach (var item in Model)
+
+                @*@foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="tblcol2t" height="24"><a href="@Url.Action("AnnouncementOffer/" + @item.Pk_intNewsID, "Page")">@item.strSubjectdfsEnglish</a></td>
+                            <td class="tblcol2t" height="24" align="left"><a href="@item.strFileEnglish.Replace("~", "../..") target="_blank">Download</a></td>
+                            <td class="tblcol2t" height="24" align="center"><a aria-label="Reference Link" href="@Url.Action("AnnouncementOffer/" + @item.Pk_intNewsID, "Page")"><img class="dbim--icon" src="/Content/icon/External_Link.svg" alt=""></a></td>
+                        </tr>
+                    }*@
+
+                @foreach (var item in ((IEnumerable<dynamic>)Model).OrderBy(x => ((string)(x.strSubjectdfsEnglish ?? "")).Trim(), StringComparer.OrdinalIgnoreCase))
                 {
                     <tr>
                         <td class="tblcol2t" height="24"><a href="@Url.Action("AnnouncementOffer/" + @item.Pk_intNewsID, "Page")">@item.strSubjectdfsEnglish</a></td>
-                        <td class="tblcol2t" height="24" align="left"><a href="@item.strFileEnglish.Replace("~", "../..") target="_blank">Download</a></td>
+                        <td class="tblcol2t" height="24" align="left"><a href="@item.strFileEnglish.Replace("~", "../..")" target="_blank">Download</a></td>
                         <td class="tblcol2t" height="24" align="center"><a aria-label="Reference Link" href="@Url.Action("AnnouncementOffer/" + @item.Pk_intNewsID, "Page")"><img class="dbim--icon" src="/Content/icon/External_Link.svg" alt=""></a></td>
                     </tr>
                 }
-                @*<tr>
-                        <td class="tblcol2t" height="24"><a href="@Url.Action("AnnouncementOffer", "Page")">Offer of HCL Shares to its Emp..........</a></td>
-                        <td class="tblcol2t" height="24"><a href="@Url.Content("~/Content/Admin/AnnouncementFiles/Employee_Share_Issue.pdf")" target="_blank">Employee_Share_Issue.pdf</a></td>
-                        <td class="tblcol2t" height="24"><a href="#"><img class="dbim--icon" src="/Content/icon/External_Link.svg" alt=""></a></td>
-                    </tr>*@
-                @*<tr>
-                        <td class="tblcol2t" height="24"><a href="@Url.Action("AnnouncementGromis", "Page")">GROMIS FOR SEPARATED EMPLOYEES</a></td>
-                        <td class="tblcol2t" height="24"><a href="@Url.Content("~/Content/Admin/AnnouncementFiles/GROMIS_Ex_Emp.pdf")" target="_blank">GROMIS_Ex_Emp.pdf</a></td>
-                        <td class="tblcol2t" height="24"><a href="#"><img class="dbim--icon" src="/Content/icon/External_Link.svg" alt=""></a></td>
-                    </tr>*@
+
             </tbody>
         </table>
     </div>
